@@ -38,6 +38,13 @@ AMO_API_BASE = "https://addons.mozilla.org/api/v5"
 AMO_HOST = "addons.mozilla.org"
 UPLOAD_POLL_INTERVAL = 3
 UPLOAD_POLL_TIMEOUT = 120
+_START_TIME = time.monotonic()
+
+
+def _log(message: str) -> None:
+    elapsed = int(time.monotonic() - _START_TIME)
+    minutes, seconds = divmod(elapsed, 60)
+    print(f"[{minutes:02d}:{seconds:02d}] {message}", flush=True)
 
 
 def _normalize_pem(raw_pem: str) -> str:
@@ -98,6 +105,7 @@ def pack_crx3(
     workspace: Path,
 ) -> str:
     """Pack a ZIP archive into a signed CRX3 file and self-verify it."""
+    _log(f"Packing and verifying {output_path.name}...")
     work = workspace / f"crx_{output_path.stem}"
     work.mkdir(parents=True, exist_ok=True)
 
@@ -158,6 +166,9 @@ def pack_crx3(
         if "manifest.json" not in zf.namelist():
             raise ReleaseError(f"{output_path.name}: missing manifest.json in CRX payload.")
 
+    _log(
+        f"Verified {output_path.name} ({_format_size(output_path.stat().st_size)}, CRX3 ID: {extension_id})."
+    )
     return extension_id
 
 
@@ -292,6 +303,7 @@ def _download_and_verify_xpi(
     secret: str,
     output_path: Path,
 ) -> None:
+    _log("Downloading signed XPI from AMO...")
     status, content = _amo_request("GET", file_url, issuer, secret)
     if status != 200:
         raise ReleaseError(f"Failed to download signed XPI (HTTP {status}).")
@@ -308,6 +320,9 @@ def _download_and_verify_xpi(
         raise ReleaseError("Downloaded XPI is missing manifest.json.")
     if "META-INF/mozilla.rsa" not in names:
         raise ReleaseError("Downloaded XPI is missing META-INF/mozilla.rsa signature.")
+    _log(
+        f"Verified {output_path.name} ({_format_size(output_path.stat().st_size)}, META-INF/mozilla.rsa present)."
+    )
 
 
 def _find_existing_version(
@@ -347,6 +362,7 @@ def sign_firefox_xpi(
     encoded_id = urllib.parse.quote(gecko_id, safe="")
 
     # 1. Idempotent pre-check for an existing version on AMO.
+    _log(f"Checking AMO for existing {gecko_id} v{version}...")
     existing = _find_existing_version(encoded_id, version, issuer, secret)
     version_id: Any = None
     outcome = f"newly signed ({channel})"
@@ -354,6 +370,7 @@ def sign_firefox_xpi(
     if existing is not None:
         file_status, file_url = _extract_file_info(existing)
         if file_status == "public" and file_url:
+            _log("Found signed version on AMO; downloading XPI...")
             _download_and_verify_xpi(file_url, issuer, secret, output_path)
             return "downloaded existing signed version"
         if file_status in ("disabled", "rejected"):
@@ -361,10 +378,16 @@ def sign_firefox_xpi(
                 f"AMO version {version} for {gecko_id} is {file_status}."
             )
         version_id = existing.get("id")
+        _log(
+            f"Found existing version on AMO (id={version_id}, status={file_status}); resuming approval poll..."
+        )
         outcome = f"awaited existing version ({channel})"
 
     # 2. Upload & validate if not already submitted.
     if version_id is None:
+        _log(
+            f"Uploading {zip_path.name} ({_format_size(zip_path.stat().st_size)}) to AMO (channel={channel})..."
+        )
         multipart_body, content_type = _build_multipart(
             "upload",
             zip_path,
@@ -386,8 +409,10 @@ def sign_firefox_xpi(
         upload_uuid = upload_data.get("uuid")
         if not upload_uuid:
             raise ReleaseError(f"AMO upload response missing uuid: {upload_data}")
+        _log(f"Upload accepted (uuid={upload_uuid}); polling AMO validation...")
 
-        deadline = time.monotonic() + UPLOAD_POLL_TIMEOUT
+        val_start = time.monotonic()
+        deadline = val_start + UPLOAD_POLL_TIMEOUT
         while True:
             chk_status, chk_data = _amo_json(
                 "GET", f"/addons/upload/{upload_uuid}/", issuer, secret
@@ -401,12 +426,16 @@ def sign_firefox_xpi(
                     raise ReleaseError(
                         f"AMO validation failed: {json.dumps(chk_data.get('validation', chk_data))}"
                     )
+                _log("AMO validation passed.")
                 break
             if time.monotonic() >= deadline:
                 raise ReleaseError("Timed out waiting for AMO upload validation.")
+            elapsed_val = int(time.monotonic() - val_start)
+            _log(f"AMO validation still in progress ({elapsed_val}s/{UPLOAD_POLL_TIMEOUT}s)...")
             time.sleep(UPLOAD_POLL_INTERVAL)
 
         # 3. Attach upload to existing add-on, or create if brand-new Gecko ID.
+        _log(f"Submitting version {version} for {gecko_id}...")
         ver_status, ver_data = _amo_json(
             "POST",
             f"/addons/addon/{encoded_id}/versions/",
@@ -415,6 +444,7 @@ def sign_firefox_xpi(
             json_body={"upload": upload_uuid},
         )
         if ver_status == 404:
+            _log(f"Add-on {gecko_id} not yet registered on AMO; creating new add-on entry...")
             create_status, create_data = _amo_json(
                 "POST",
                 "/addons/addon/",
@@ -439,6 +469,7 @@ def sign_firefox_xpi(
             )
         version_id = ver_data.get("id")
         file_status, file_url = _extract_file_info(ver_data)
+        _log(f"AMO version created (id={version_id}, status={file_status}).")
         if file_status == "public" and file_url:
             _download_and_verify_xpi(file_url, issuer, secret, output_path)
             return outcome
@@ -447,13 +478,19 @@ def sign_firefox_xpi(
     if version_id is None:
         raise ReleaseError(f"AMO version ID is missing for {gecko_id} {version}.")
     poll_target = f"/addons/addon/{encoded_id}/versions/{version_id}/"
-    deadline = time.monotonic() + approval_timeout
+    poll_start = time.monotonic()
+    deadline = poll_start + approval_timeout
     delay = 5
+    last_status = "pending"
     while True:
         if time.monotonic() >= deadline:
             raise ReleaseError(
                 f"Timed out after {approval_timeout}s waiting for AMO signing approval."
             )
+        elapsed_poll = int(time.monotonic() - poll_start)
+        _log(
+            f"Waiting for AMO signing approval (status={last_status}, {elapsed_poll}s/{approval_timeout}s, next check in {delay}s)..."
+        )
         time.sleep(delay)
         delay = min(15, delay + 5)
 
@@ -463,6 +500,7 @@ def sign_firefox_xpi(
                 f"AMO approval poll failed (HTTP {poll_status}): {poll_data}"
             )
         file_status, file_url = _extract_file_info(poll_data)
+        last_status = file_status or "unknown"
         if file_status == "public" and file_url:
             _download_and_verify_xpi(file_url, issuer, secret, output_path)
             return outcome
@@ -561,6 +599,7 @@ def main(argv: list[str] | None = None) -> int:
 
     output_dir: Path = args.output_dir
     output_dir.mkdir(parents=True, exist_ok=True)
+    _log(f"Packaging Hover Zoom+ v{version} (source={source_root}, output={output_dir})")
     summary_rows: list[tuple[str, str, str, str]] = []
 
     with tempfile.TemporaryDirectory(prefix=".hoverzoom-ci-") as tmp:
@@ -618,9 +657,9 @@ def main(argv: list[str] | None = None) -> int:
                 f"`{effective_gecko_id}` ({amo_status})",
             ))
 
-    print(f"\nRelease assets built for v{version}:")
+    print(f"\nRelease assets built for v{version}:", flush=True)
     for name, size, sha256, details in summary_rows:
-        print(f"  - {name} ({size}) sha256:{sha256} [{details}]")
+        print(f"  - {name} ({size}) sha256:{sha256} [{details}]", flush=True)
 
     if args.summary_file is not None:
         lines = [

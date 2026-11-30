@@ -58,7 +58,7 @@ jobs:
           if [ -f "_packager/.github/scripts/package_release.py" ]; then
             SCRIPT="_packager/.github/scripts/package_release.py"
           fi
-          python3 "$SCRIPT" --source-dir . --output-dir dist --summary-file "$GITHUB_STEP_SUMMARY"
+          python3 -u "$SCRIPT" --source-dir . --output-dir dist --summary-file "$GITHUB_STEP_SUMMARY"
 
       - name: Attach assets to GitHub Release
         env:
