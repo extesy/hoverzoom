@@ -81,7 +81,12 @@ def copy_package_source(stage: Path, source_root: Path = ROOT) -> None:
         shutil.copy2(source, stage / filename)
 
 
-def customize_manifest(stage: Path, browser: str, gecko_id: str | None = None) -> None:
+def customize_manifest(
+    stage: Path,
+    browser: str,
+    gecko_id: str | None = None,
+    update_url: str | None = None,
+) -> None:
     path = stage / "manifest.json"
     manifest = load_json(path)
     background = manifest.get("background") if isinstance(manifest, dict) else None
@@ -90,7 +95,7 @@ def customize_manifest(stage: Path, browser: str, gecko_id: str | None = None) -
 
     if browser == "firefox":
         required_key, unwanted_key = "scripts", None
-        if gecko_id:
+        if gecko_id or update_url:
             browser_settings = manifest.get("browser_specific_settings")
             gecko = (
                 browser_settings.get("gecko")
@@ -101,9 +106,14 @@ def customize_manifest(stage: Path, browser: str, gecko_id: str | None = None) -
                 raise ReleaseError(
                     "manifest.json does not contain browser_specific_settings.gecko."
                 )
-            gecko["id"] = gecko_id
+            if gecko_id:
+                gecko["id"] = gecko_id
+            if update_url:
+                gecko["update_url"] = update_url
     else:
         required_key, unwanted_key = "service_worker", "scripts"
+        if update_url:
+            manifest["update_url"] = update_url
 
     if required_key not in background:
         raise ReleaseError(f"manifest.json is missing background.{required_key}.")
@@ -158,7 +168,11 @@ def customize_firefox_ruleset(stage: Path) -> None:
     format_with_jq(path)
 
 
-def verify_variant(stage: Path, browser: str) -> None:
+def verify_variant(
+    stage: Path,
+    browser: str,
+    strip_firefox_headers: bool = True,
+) -> None:
     manifest = load_json(stage / "manifest.json")
     background = manifest.get("background") if isinstance(manifest, dict) else None
     if not isinstance(background, dict):
@@ -172,6 +186,9 @@ def verify_variant(stage: Path, browser: str) -> None:
     rules = load_json(stage / "ruleset.json")
     if not isinstance(rules, list):
         raise ReleaseError("Generated Firefox ruleset.json is not an array.")
+
+    if not strip_firefox_headers:
+        return
 
     for rule in rules:
         action = rule.get("action") if isinstance(rule, dict) else None
@@ -205,15 +222,17 @@ def build_variant(
     workspace: Path,
     gecko_id: str | None = None,
     source_root: Path = ROOT,
+    update_url: str | None = None,
+    strip_firefox_headers: bool = True,
 ) -> Path:
     print(f"Building {browser} release...")
     stage = workspace / browser
     stage.mkdir()
     copy_package_source(stage, source_root=source_root)
-    customize_manifest(stage, browser, gecko_id=gecko_id)
-    if browser == "firefox":
+    customize_manifest(stage, browser, gecko_id=gecko_id, update_url=update_url)
+    if browser == "firefox" and strip_firefox_headers:
         customize_firefox_ruleset(stage)
-    verify_variant(stage, browser)
+    verify_variant(stage, browser, strip_firefox_headers=strip_firefox_headers)
 
     archive_path = workspace / f"hoverzoom_{browser}.zip"
     create_archive(stage, archive_path)

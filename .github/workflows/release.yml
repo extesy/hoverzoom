@@ -65,8 +65,14 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RELEASE_TAG: ${{ inputs.release_tag || github.event.release.tag_name }}
         run: |
-          gh release upload "$RELEASE_TAG" \
-            dist/hoverzoom_chrome.crx \
-            dist/hoverzoom_edge.crx \
-            dist/hoverzoom_firefox.xpi \
-            --clobber
+          ASSETS=(
+            dist/hoverzoom_chrome.crx
+            dist/hoverzoom_edge.crx
+            dist/hoverzoom_firefox.xpi
+            dist/chrome-updates.xml
+            dist/edge-updates.xml
+          )
+          if [ -f dist/firefox-updates.json ]; then
+            ASSETS+=(dist/firefox-updates.json)
+          fi
+          gh release upload "$RELEASE_TAG" "${ASSETS[@]}" --clobber

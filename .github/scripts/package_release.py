@@ -26,6 +26,7 @@ import urllib.request
 import zipfile
 from pathlib import Path
 from typing import Any
+from xml.sax.saxutils import quoteattr
 
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
@@ -526,6 +527,50 @@ def _sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
+def write_chromium_update_xml(
+    output_path: Path,
+    app_id: str,
+    version: str,
+    codebase_url: str,
+) -> None:
+    """Write a Google Update Protocol 2.0 XML manifest for Chrome/Edge .crx."""
+    xml_text = (
+        "<?xml version='1.0' encoding='UTF-8'?>\n"
+        "<gupdate xmlns='http://www.google.com/update2/response' protocol='2.0'>\n"
+        f"  <app appid={quoteattr(app_id)}>\n"
+        f"    <updatecheck codebase={quoteattr(codebase_url)} version={quoteattr(version)} />\n"
+        "  </app>\n"
+        "</gupdate>\n"
+    )
+    output_path.write_text(xml_text, encoding="utf-8", newline="\n")
+
+
+def write_firefox_update_json(
+    output_path: Path,
+    gecko_id: str,
+    version: str,
+    update_link: str,
+    update_hash: str,
+    strict_min_version: str | None,
+) -> None:
+    """Write a Mozilla Firefox updates.json manifest for unlisted .xpi."""
+    entry: dict[str, Any] = {
+        "version": version,
+        "update_link": update_link,
+        "update_hash": f"sha256:{update_hash}",
+    }
+    if strict_min_version:
+        entry["applications"] = {
+            "gecko": {"strict_min_version": strict_min_version}
+        }
+    payload = {"addons": {gecko_id: {"updates": [entry]}}}
+    output_path.write_text(
+        json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description="Build and sign Hover Zoom+ Chrome/Edge .crx and Firefox .xpi assets."
@@ -547,6 +592,11 @@ def main(argv: list[str] | None = None) -> int:
         type=Path,
         default=None,
         help="Optional Markdown summary file path (e.g. $GITHUB_STEP_SUMMARY).",
+    )
+    parser.add_argument(
+        "--repo",
+        default=os.environ.get("GITHUB_REPOSITORY", "extesy/hoverzoom"),
+        help="GitHub owner/repo used for auto-update URLs (default: $GITHUB_REPOSITORY or extesy/hoverzoom).",
     )
     parser.add_argument(
         "--skip-crx",
@@ -599,6 +649,11 @@ def main(argv: list[str] | None = None) -> int:
 
     output_dir: Path = args.output_dir
     output_dir.mkdir(parents=True, exist_ok=True)
+    repo = args.repo.strip() or "extesy/hoverzoom"
+    tag_for_url = release_tag or version
+    encoded_tag = urllib.parse.quote(tag_for_url, safe="")
+    latest_base = f"https://github.com/{repo}/releases/latest/download"
+    tag_base = f"https://github.com/{repo}/releases/download/{encoded_tag}"
     _log(f"Packaging Hover Zoom+ v{version} (source={source_root}, output={output_dir})")
     summary_rows: list[tuple[str, str, str, str]] = []
 
@@ -606,7 +661,12 @@ def main(argv: list[str] | None = None) -> int:
         workspace = Path(tmp)
 
         if not args.skip_crx:
-            chrome_zip = release.build_variant("chrome", workspace, source_root=source_root)
+            chrome_zip = release.build_variant(
+                "chrome",
+                workspace,
+                source_root=source_root,
+                update_url=f"{latest_base}/chrome-updates.xml",
+            )
             chrome_crx = output_dir / "hoverzoom_chrome.crx"
             chrome_id = pack_crx3(chrome_zip, crx_key, chrome_crx, workspace)
             summary_rows.append((
@@ -615,8 +675,27 @@ def main(argv: list[str] | None = None) -> int:
                 _sha256_file(chrome_crx),
                 f"CRX3 ID `{chrome_id}`",
             ))
+            chrome_xml = output_dir / "chrome-updates.xml"
+            write_chromium_update_xml(
+                chrome_xml,
+                chrome_id,
+                version,
+                f"{tag_base}/hoverzoom_chrome.crx",
+            )
+            _log(f"Generated {chrome_xml.name}.")
+            summary_rows.append((
+                chrome_xml.name,
+                _format_size(chrome_xml.stat().st_size),
+                _sha256_file(chrome_xml),
+                f"Auto-update manifest for `{chrome_id}`",
+            ))
 
-            edge_zip = release.build_variant("edge", workspace, source_root=source_root)
+            edge_zip = release.build_variant(
+                "edge",
+                workspace,
+                source_root=source_root,
+                update_url=f"{latest_base}/edge-updates.xml",
+            )
             edge_crx = output_dir / "hoverzoom_edge.crx"
             edge_id = pack_crx3(edge_zip, edge_key, edge_crx, workspace)
             summary_rows.append((
@@ -625,18 +704,37 @@ def main(argv: list[str] | None = None) -> int:
                 _sha256_file(edge_crx),
                 f"CRX3 ID `{edge_id}`",
             ))
+            edge_xml = output_dir / "edge-updates.xml"
+            write_chromium_update_xml(
+                edge_xml,
+                edge_id,
+                version,
+                f"{tag_base}/hoverzoom_edge.crx",
+            )
+            _log(f"Generated {edge_xml.name}.")
+            summary_rows.append((
+                edge_xml.name,
+                _format_size(edge_xml.stat().st_size),
+                _sha256_file(edge_xml),
+                f"Auto-update manifest for `{edge_id}`",
+            ))
 
         if not args.skip_firefox:
+            firefox_update_url = (
+                f"{latest_base}/firefox-updates.json"
+                if amo_channel == "unlisted"
+                else None
+            )
             firefox_zip = release.build_variant(
                 "firefox",
                 workspace,
                 gecko_id=amo_gecko_id,
                 source_root=source_root,
+                update_url=firefox_update_url,
+                strip_firefox_headers=False,
             )
-            effective_gecko_id = (
-                amo_gecko_id
-                or manifest.get("browser_specific_settings", {}).get("gecko", {}).get("id")
-            )
+            gecko_cfg = manifest.get("browser_specific_settings", {}).get("gecko", {})
+            effective_gecko_id = amo_gecko_id or gecko_cfg.get("id")
             if not isinstance(effective_gecko_id, str) or not effective_gecko_id:
                 raise ReleaseError("Firefox Gecko ID could not be determined.")
             firefox_xpi = output_dir / "hoverzoom_firefox.xpi"
@@ -650,12 +748,30 @@ def main(argv: list[str] | None = None) -> int:
                 amo_timeout,
                 firefox_xpi,
             )
+            firefox_sha256 = _sha256_file(firefox_xpi)
             summary_rows.append((
                 firefox_xpi.name,
                 _format_size(firefox_xpi.stat().st_size),
-                _sha256_file(firefox_xpi),
+                firefox_sha256,
                 f"`{effective_gecko_id}` ({amo_status})",
             ))
+            if amo_channel == "unlisted":
+                firefox_json = output_dir / "firefox-updates.json"
+                write_firefox_update_json(
+                    firefox_json,
+                    effective_gecko_id,
+                    version,
+                    f"{tag_base}/hoverzoom_firefox.xpi",
+                    firefox_sha256,
+                    gecko_cfg.get("strict_min_version"),
+                )
+                _log(f"Generated {firefox_json.name}.")
+                summary_rows.append((
+                    firefox_json.name,
+                    _format_size(firefox_json.stat().st_size),
+                    _sha256_file(firefox_json),
+                    f"Auto-update manifest for `{effective_gecko_id}`",
+                ))
 
     print(f"\nRelease assets built for v{version}:", flush=True)
     for name, size, sha256, details in summary_rows:
