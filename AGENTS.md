@@ -80,6 +80,7 @@ hoverZoom.prepareLink($el, [['https://a.jpg'], ['https://b.jpg']]); // Gallery -
 ```
 
 - jQuery `.data()` keys on targets: `hoverZoomSrc` (candidate URL array), `hoverZoomSrcIndex`, `hoverZoomAudioSrc`, `hoverZoomGallerySrc` (array of candidate arrays), `hoverZoomGalleryIndex`, `hoverZoomGalleryCaption`, `hoverZoomCaption`.
+- **When to attach directly instead of `callback()` or `hoverZoom.prepareLink()`**: `imgLinksPrepared()` (`callback`) skips links whose `hoverZoomSrc[0]` equals the thumbnail `src` (breaking downscaled full-res and `blob:` images) and runs `deepUnescape()` (corrupting `%`-encoded signed query params such as `%23thumbnail` → `#thumbnail`). Meanwhile, `hoverZoom.prepareLink($el, src)` treats any array as `hoverZoomGallerySrc`, so it cannot pass a single-image fallback list `[fullUrl, rawUrl]`. In those cases, set `data.hoverZoomSrc = srcs`, `data.hoverZoomSrcIndex = 0`, add `.hoverZoomLink` directly, and call `hoverZoom.displayPicFromElement($el)` on hover.
 - Multi-stream URL syntax (parsed by `getVideoAudioSubtitlesFromUrl()`; `.video`/`.audio`/`.m3u8`/`.mpd` suffixes also force media-type detection when a URL has no extension):
   ```
   videourl.video[_audiourl(.audio|.audiomuted)][_subtitlesurl.subtitles]
@@ -113,9 +114,10 @@ hoverZoom.prepareLink($el, [['https://a.jpg'], ['https://b.jpg']]); // Gallery -
 
 ### Plugins and Options UI
 - **Outermost `.hoverZoomLink` wins**: `documentMouseMove()` builds `target.parents('.hoverZoomLink').add(target)`. jQuery `.add()` returns document order, so `.data()` reads the **outermost** ancestor. Never tag an outer wrapper with a generic source if inner elements need distinct previews.
+- **Plugin boilerplate, state, and delegated listeners**: Always register at top level with `var hoverZoomPlugins = hoverZoomPlugins || []; hoverZoomPlugins.push({ ... });` — never wrap a plugin in an IIFE with `globalThis`/`window.hoverZoomPlugins`. Store caches that must survive repeated scans directly on the plugin object (accessed via `this` inside `prepareImgLinks`). Because `prepareImgLinks()` runs repeatedly on clicks, scrolls, and DOM mutations (`prepareImgLinksAsync()`), bind delegated `document` handlers with a namespaced jQuery event (e.g., `$(document).off('mouseover.hzSite').on('mouseover.hzSite', ...)`) instead of adding an `initialized` flag or stacking listeners.
 - **No top-level DOM/site side effects in `plugins/*.js`**: `js/options.js` (`loadPlugins()`) injects every plugin listed in `manifest.json` into `html/options.html` to build the Plugins tab. Keep all site/DOM logic inside `prepareImgLinks`.
-- **Cookies vs. CORS in plugin fetches**: Use `chrome.runtime.sendMessage({action: 'ajaxGet' | 'ajaxRequest', ...})` for cross-origin requests. Use same-origin `fetch(url, {credentials: 'include'})` from the content script when the endpoint requires `SameSite=Lax` session cookies (background fetches have a foreign origin and omit them).
-- **Hover-resolved SPA plugins**: Clear any `resolved` `WeakSet`/cache whenever `location.href` changes, or elements reused across SPA routes leak stale media.
+- **Cookies vs. CORS in plugin fetches**: Use `chrome.runtime.sendMessage({action: 'ajaxGet' | 'ajaxRequest', ...})` for cross-origin requests. Use direct same-origin `fetch(url, {credentials: 'include'})` from the content script when the endpoint requires `SameSite=Lax` session cookies (background fetches have a foreign origin and omit them). Prefer direct same-origin `fetch()` over adding a `MAIN`-world / `web_accessible_resources` fetch/XHR hook — reserve page-world hooks for APIs that genuinely cannot be replayed from the isolated content script.
+- **Hover-resolved SPA plugins**: Clear any `resolved` `WeakSet`/cache whenever `location.href` changes, or elements reused across SPA routes leak stale media. Do not pre-tag thumbnails that require async full-res resolution with the thumbnail URL on scan, because `documentMouseMove()` checks `if (!imgFullSize)` and locks onto the thumbnail preview before the async upgrade finishes.
 - **Adding a new option**: Update all four places: (1) `factorySettings` in `js/common.js`, (2) control in `html/options.html`, (3) `saveOptions()` + `restoreOptions()` + change listener in `js/options.js` (Gumby checkboxes require `.trigger('gumby.check' / 'gumby.uncheck')` and `.parent().on('gumby.onChange', ...)`), and (4) `opt*` strings in `_locales/en/messages.json`.
 - **Debug logging gotcha**: `init()` overwrites the top-level `debug` flag with `options.debug` (Options → Advanced → Enable debug) once storage loads. Editing `debug = true` at the top of `js/hoverzoom.js` only keeps `Logger()` active (bound at parse time), while `cLog`/`cTime*` and `new Hls({debug})` revert to `options.debug`.
 
@@ -143,6 +145,12 @@ hoverZoom.prepareLink($el, [['https://a.jpg'], ['https://b.jpg']]); // Gallery -
 - **URLs, shortcodes & throttling**: CDN URLs are `oh`-signed (size params `stp`/`ig_cache_key` cannot be rewritten). Media ID = first 11 chars of any shortcode decoded in base-64 (`mediaId()`). Private accounts use 29–39 char codes and client-rendered shells without `og:` meta. Burst probing triggers 404 walls indistinguishable from missing IDs — pace requests and include a known-good control ID.
 - **Live test profiles**: `paperboyo`, `liminalsp3ces`, `github`.
 - **Known unfixed issue**: "Followed by" facepile chips share one `<a href="/…/followers/…">` ancestor (outermost `.hoverZoomLink` wins), so all 3 avatars zoom the same 150×150 image. Fix requires tagging the 32px `role="button"`/`role="link"` wrappers instead and resolving full-size avatars via `hd_profile_pic_url_info`.
+
+### Gemini (`plugins/gemini.js`)
+- `plugins/google_a.js` handles pathname-scoped `=s0` rewriting (preserving `?authuser=...`) and bare `/gg/`/`/rd-` paths, while `plugins/gemini.js` handles Gemini-specific `blob:https://gemini.google.com/` URLs, already-`=s0` downscaled thumbnails, card overlays (`[data-test-id="image-card"]`, `button.image-button`), and skipping `.generated-image-controls` and lightbox dialogs.
+
+### ChatGPT (`plugins/chatgpt.js`)
+- `/images/` cards often render signed Estuary `#thumbnail` URLs (`/backend-api/estuary/content?id=file_...%23thumbnail&sig=...`); `sig` covers `id`, so `%23thumbnail` cannot be stripped and must not pass through `deepUnescape()`. Full-resolution signed URLs come from same-origin `GET /backend-api/my/recent/image_gen?limit=50` authenticated with the Bearer token (and optional `Chatgpt-Account-Id`) from `GET /api/auth/session` (`credentials: 'include'`). Chat images already render full-res Estuary, `oaiusercontent.com`, or `blob:` URLs downscaled by CSS.
 
 ## Updating this file
 

@@ -3183,6 +3183,23 @@
                 "*://*.vinted.si/*",
                 "*://*.vinted.sk/*"
             ]
+        },
+        {
+            "js": [
+                "plugins/gemini.js"
+            ],
+            "matches": [
+                "*://gemini.google.com/*"
+            ]
+        },
+        {
+            "js": [
+                "plugins/chatgpt.js"
+            ],
+            "matches": [
+                "*://chatgpt.com/*",
+                "*://chat.openai.com/*"
+            ]
         }
     ]
 }
