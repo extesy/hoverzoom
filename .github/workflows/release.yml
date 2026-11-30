@@ -1,0 +1,54 @@
+name: Build Release Assets
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Existing release tag to build and attach assets for'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-assets-${{ inputs.release_tag || github.event.release.tag_name }}
+  cancel-in-progress: false
+
+jobs:
+  release-assets:
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout release tag
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.release_tag || github.event.release.tag_name }}
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Build and sign Chrome CRX, Edge CRX, and Firefox XPI
+        env:
+          RELEASE_TAG: ${{ inputs.release_tag || github.event.release.tag_name }}
+          CRX_PRIVATE_KEY: ${{ secrets.CRX_PRIVATE_KEY }}
+          EDGE_CRX_PRIVATE_KEY: ${{ secrets.EDGE_CRX_PRIVATE_KEY }}
+          AMO_JWT_ISSUER: ${{ secrets.AMO_JWT_ISSUER }}
+          AMO_JWT_SECRET: ${{ secrets.AMO_JWT_SECRET }}
+          AMO_GECKO_ID: ${{ vars.AMO_GECKO_ID }}
+          AMO_CHANNEL: ${{ vars.AMO_CHANNEL }}
+          AMO_APPROVAL_TIMEOUT: ${{ vars.AMO_APPROVAL_TIMEOUT }}
+        run: python3 .github/scripts/package_release.py --output-dir dist --summary-file "$GITHUB_STEP_SUMMARY"
+
+      - name: Attach assets to GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ inputs.release_tag || github.event.release.tag_name }}
+        run: |
+          gh release upload "$RELEASE_TAG" \
+            dist/hoverzoom_chrome.crx \
+            dist/hoverzoom_edge.crx \
+            dist/hoverzoom_firefox.xpi \
+            --clobber

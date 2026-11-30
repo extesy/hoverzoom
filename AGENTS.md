@@ -21,7 +21,7 @@ Operational guide for fixing bugs and updating plugins in **Hover Zoom+** (Chrom
 | Option defaults, Options UI, toolbar popup | `js/common.js` (`factorySettings`), `html/options.html` + `js/options.js`, `html/popup.html` + `js/popup.js` |
 | Option names & real semantics (many are negated!) | `_locales/en/messages.json` (`opt*` keys) |
 | Domain matching, plugin registration, page-world shims | `manifest.json` |
-| Packaging Chrome / Firefox / Edge release zips | `release.py` (`release.cmd`) |
+| Packaging Chrome / Firefox / Edge release zips & `.crx`/`.xpi` | `release.py` (`release.cmd`), `.github/workflows/release.yml`, `.github/scripts/package_release.py` |
 
 ## Repo layout
 

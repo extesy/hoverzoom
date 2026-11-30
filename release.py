@@ -81,7 +81,7 @@ def copy_package_source(stage: Path) -> None:
         shutil.copy2(source, stage / filename)
 
 
-def customize_manifest(stage: Path, browser: str) -> None:
+def customize_manifest(stage: Path, browser: str, gecko_id: str | None = None) -> None:
     path = stage / "manifest.json"
     manifest = load_json(path)
     background = manifest.get("background") if isinstance(manifest, dict) else None
@@ -90,6 +90,18 @@ def customize_manifest(stage: Path, browser: str) -> None:
 
     if browser == "firefox":
         required_key, unwanted_key = "scripts", None
+        if gecko_id:
+            browser_settings = manifest.get("browser_specific_settings")
+            gecko = (
+                browser_settings.get("gecko")
+                if isinstance(browser_settings, dict)
+                else None
+            )
+            if not isinstance(gecko, dict):
+                raise ReleaseError(
+                    "manifest.json does not contain browser_specific_settings.gecko."
+                )
+            gecko["id"] = gecko_id
     else:
         required_key, unwanted_key = "service_worker", "scripts"
 
@@ -188,12 +200,12 @@ def create_archive(stage: Path, archive_path: Path) -> None:
         raise ReleaseError(f"Could not create {archive_path.name}: {error}") from error
 
 
-def build_variant(browser: str, workspace: Path) -> Path:
+def build_variant(browser: str, workspace: Path, gecko_id: str | None = None) -> Path:
     print(f"Building {browser} release...")
     stage = workspace / browser
     stage.mkdir()
     copy_package_source(stage)
-    customize_manifest(stage, browser)
+    customize_manifest(stage, browser, gecko_id=gecko_id)
     if browser == "firefox":
         customize_firefox_ruleset(stage)
     verify_variant(stage, browser)
