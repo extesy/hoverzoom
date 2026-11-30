@@ -493,6 +493,12 @@ def main(argv: list[str] | None = None) -> int:
         description="Build and sign Hover Zoom+ Chrome/Edge .crx and Firefox .xpi assets."
     )
     parser.add_argument(
+        "--source-dir",
+        type=Path,
+        default=ROOT,
+        help="Repository directory containing extension sources to package (default: script repo root).",
+    )
+    parser.add_argument(
         "--output-dir",
         type=Path,
         default=Path("dist"),
@@ -519,7 +525,8 @@ def main(argv: list[str] | None = None) -> int:
     if shutil.which("jq") is None:
         raise ReleaseError("jq is required to build release archives.")
 
-    manifest = release.load_json(ROOT / "manifest.json")
+    source_root = args.source_dir.resolve()
+    manifest = release.load_json(source_root / "manifest.json")
     version = manifest.get("version")
     if not isinstance(version, str) or not version:
         raise ReleaseError("manifest.json is missing a valid version.")
@@ -560,7 +567,7 @@ def main(argv: list[str] | None = None) -> int:
         workspace = Path(tmp)
 
         if not args.skip_crx:
-            chrome_zip = release.build_variant("chrome", workspace)
+            chrome_zip = release.build_variant("chrome", workspace, source_root=source_root)
             chrome_crx = output_dir / "hoverzoom_chrome.crx"
             chrome_id = pack_crx3(chrome_zip, crx_key, chrome_crx, workspace)
             summary_rows.append((
@@ -570,7 +577,7 @@ def main(argv: list[str] | None = None) -> int:
                 f"CRX3 ID `{chrome_id}`",
             ))
 
-            edge_zip = release.build_variant("edge", workspace)
+            edge_zip = release.build_variant("edge", workspace, source_root=source_root)
             edge_crx = output_dir / "hoverzoom_edge.crx"
             edge_id = pack_crx3(edge_zip, edge_key, edge_crx, workspace)
             summary_rows.append((
@@ -581,7 +588,12 @@ def main(argv: list[str] | None = None) -> int:
             ))
 
         if not args.skip_firefox:
-            firefox_zip = release.build_variant("firefox", workspace, gecko_id=amo_gecko_id)
+            firefox_zip = release.build_variant(
+                "firefox",
+                workspace,
+                gecko_id=amo_gecko_id,
+                source_root=source_root,
+            )
             effective_gecko_id = (
                 amo_gecko_id
                 or manifest.get("browser_specific_settings", {}).get("gecko", {}).get("id")

@@ -67,15 +67,15 @@ def format_with_jq(path: Path) -> None:
         formatted_path.unlink(missing_ok=True)
 
 
-def copy_package_source(stage: Path) -> None:
+def copy_package_source(stage: Path, source_root: Path = ROOT) -> None:
     for directory in PACKAGE_DIRECTORIES:
-        source = ROOT / directory
+        source = source_root / directory
         if not source.is_dir():
             raise ReleaseError(f"Required directory is missing: {directory}")
         shutil.copytree(source, stage / directory)
 
     for filename in PACKAGE_FILES:
-        source = ROOT / filename
+        source = source_root / filename
         if not source.is_file():
             raise ReleaseError(f"Required file is missing: {filename}")
         shutil.copy2(source, stage / filename)
@@ -200,11 +200,16 @@ def create_archive(stage: Path, archive_path: Path) -> None:
         raise ReleaseError(f"Could not create {archive_path.name}: {error}") from error
 
 
-def build_variant(browser: str, workspace: Path, gecko_id: str | None = None) -> Path:
+def build_variant(
+    browser: str,
+    workspace: Path,
+    gecko_id: str | None = None,
+    source_root: Path = ROOT,
+) -> Path:
     print(f"Building {browser} release...")
     stage = workspace / browser
     stage.mkdir()
-    copy_package_source(stage)
+    copy_package_source(stage, source_root=source_root)
     customize_manifest(stage, browser, gecko_id=gecko_id)
     if browser == "firefox":
         customize_firefox_ruleset(stage)

@@ -30,6 +30,19 @@ jobs:
           fetch-depth: 1
           persist-credentials: false
 
+      - name: Checkout packaging scripts for manual backfill
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: _packager
+          sparse-checkout: |
+            release.py
+            .github/scripts/package_release.py
+          sparse-checkout-cone-mode: false
+          fetch-depth: 1
+          persist-credentials: false
+
       - name: Build and sign Chrome CRX, Edge CRX, and Firefox XPI
         env:
           RELEASE_TAG: ${{ inputs.release_tag || github.event.release.tag_name }}
@@ -37,10 +50,15 @@ jobs:
           EDGE_CRX_PRIVATE_KEY: ${{ secrets.EDGE_CRX_PRIVATE_KEY }}
           AMO_JWT_ISSUER: ${{ secrets.AMO_JWT_ISSUER }}
           AMO_JWT_SECRET: ${{ secrets.AMO_JWT_SECRET }}
-          AMO_GECKO_ID: ${{ vars.AMO_GECKO_ID }}
+          AMO_GECKO_ID: ${{ vars.AMO_GECKO_ID || secrets.AMO_GECKO_ID }}
           AMO_CHANNEL: ${{ vars.AMO_CHANNEL }}
           AMO_APPROVAL_TIMEOUT: ${{ vars.AMO_APPROVAL_TIMEOUT }}
-        run: python3 .github/scripts/package_release.py --output-dir dist --summary-file "$GITHUB_STEP_SUMMARY"
+        run: |
+          SCRIPT=".github/scripts/package_release.py"
+          if [ -f "_packager/.github/scripts/package_release.py" ]; then
+            SCRIPT="_packager/.github/scripts/package_release.py"
+          fi
+          python3 "$SCRIPT" --source-dir . --output-dir dist --summary-file "$GITHUB_STEP_SUMMARY"
 
       - name: Attach assets to GitHub Release
         env:
