@@ -22,7 +22,11 @@
     },
     "background": {
         "service_worker": "js/background.js",
-        "scripts": ["js/tools.js", "js/common.js", "js/background.js"]
+        "scripts": [
+            "js/tools.js",
+            "js/common.js",
+            "js/background.js"
+        ]
     },
     "options_ui": {
         "page": "html/options.html",
@@ -49,12 +53,14 @@
     "host_permissions": [
         "*://*/*"
     ],
-    "declarative_net_request" : {
-        "rule_resources" : [{
-            "id": "ruleset",
-            "enabled": true,
-            "path": "ruleset.json"
-        }]
+    "declarative_net_request": {
+        "rule_resources": [
+            {
+                "id": "ruleset",
+                "enabled": true,
+                "path": "ruleset.json"
+            }
+        ]
     },
     "web_accessible_resources": [
         {
@@ -67,17 +73,21 @@
                 "js/common.js",
                 "js/options.js"
             ],
-            "matches": ["<all_urls>"]
+            "matches": [
+                "<all_urls>"
+            ]
         },
         {
             "resources": [
-                 "js/duckduckgoInjected.js"
+                "js/duckduckgoInjected.js"
             ],
-            "matches": ["*://*.duckduckgo.com/*"]
+            "matches": [
+                "*://*.duckduckgo.com/*"
+            ]
         },
         {
             "resources": [
-                 "js/hoverZoomXHROpen.js"
+                "js/hoverZoomXHROpen.js"
             ],
             "matches": [
                 "*://*.google.ad/*",
@@ -308,7 +318,9 @@
                 "js/hls.js",
                 "js/findMatchingBracket.js"
             ],
-            "matches": ["<all_urls>"],
+            "matches": [
+                "<all_urls>"
+            ],
             "all_frames": true
         },
         {
@@ -319,8 +331,6 @@
                 "plugins/bing_a.js",
                 "plugins/blogspot_a.js",
                 "plugins/chan_a.js",
-                "plugins/clippituser_a.js",
-                "plugins/cloudapp_a.js",
                 "plugins/cloudflare_a.js",
                 "plugins/cloudfront_a.js",
                 "plugins/cloudinary_a.js",
@@ -350,7 +360,6 @@
                 "plugins/mediawiki_a.js",
                 "plugins/medium_a.js",
                 "plugins/niconico_a.js",
-                "plugins/omegle_a.js",
                 "plugins/photoshop_a.js",
                 "plugins/prestashop_a.js",
                 "plugins/rule34video_a.js",
@@ -367,36 +376,55 @@
                 "plugins/twitter_a.js",
                 "plugins/vbulletin_a.js",
                 "plugins/vimeo_a.js",
-                "plugins/vine_a.js",
                 "plugins/wixstatic_a.js",
                 "plugins/wordpress_a.js",
                 "plugins/xhamster_a.js",
                 "plugins/ylilauta_a.js",
                 "plugins/youtube_a.js"
             ],
-            "matches": ["<all_urls>"],
+            "matches": [
+                "<all_urls>"
+            ],
             "all_frames": true
         },
         {
-            "js": ["plugins/facebook.js"],
-            "matches": ["*://*.facebook.com/*"]
+            "js": [
+                "plugins/facebook.js"
+            ],
+            "matches": [
+                "*://*.facebook.com/*"
+            ]
         },
         {
-            "js": ["plugins/flickr.js"],
-            "matches": ["*://*.flickr.com/*",
-                "*://*.flickr.net/*"]
+            "js": [
+                "plugins/flickr.js"
+            ],
+            "matches": [
+                "*://*.flickr.com/*",
+                "*://*.flickr.net/*"
+            ]
         },
         {
-            "js": ["plugins/yahoo.js"],
-            "matches": ["*://*.search.yahoo.com/*",
-                "*://*.search.yahoo.co.jp/*"]
+            "js": [
+                "plugins/yahoo.js"
+            ],
+            "matches": [
+                "*://*.search.yahoo.com/*",
+                "*://*.search.yahoo.co.jp/*"
+            ]
         },
         {
-            "js": ["plugins/deviantart.js"],
-            "matches": ["*://*.deviantart.com/*"]
+            "js": [
+                "plugins/deviantart.js"
+            ],
+            "matches": [
+                "*://*.deviantart.com/*"
+            ]
         },
         {
-            "js": ["plugins/google.js"],
+            "js": [
+                "plugins/google.js"
+            ],
             "matches": [
                 "*://*.google.ad/*",
                 "*://*.google.ae/*",
@@ -581,45 +609,36 @@
             ]
         },
         {
-            "js": ["plugins/opendesktop.js"],
+            "js": [
+                "plugins/opendesktop.js"
+            ],
             "matches": [
                 "*://beryl-themes.org/*",
-                "*://blenderstuff.org/*",
                 "*://box-look.org/*",
-                "*://cli-apps.org/*",
-                "*://compiz-themes.org/*",
-                "*://debian-art.org/*",
-                "*://e17-stuff.org/*",
-                "*://ede-look.org/*",
-                "*://eyeos-apps.org/*",
-                "*://gentoo-art.org/*",
                 "*://gimpstuff.org/*",
                 "*://gnome-look.org/*",
                 "*://gtk-apps.org/*",
-                "*://inkscapestuff.org/*",
-                "*://java-apps.org/*",
                 "*://kde-apps.org/*",
                 "*://kde-files.org/*",
                 "*://kde-look.org/*",
-                "*://kubuntu-art.org/*",
                 "*://linuxmint-art.org/*",
-                "*://mandriva-art.org/*",
                 "*://opendesktop.org/*",
-                "*://qt-apps.org/*",
-                "*://scribusstuff.org/*",
-                "*://server-apps.org/*",
-                "*://suse-art.org/*",
                 "*://ubuntu-art.org/*",
-                "*://wine-apps.org/*",
                 "*://xfce-look.org/*"
             ]
         },
         {
-            "js": ["plugins/gamekult.js"],
-            "matches": ["*://*.gamekult.com/*"]
+            "js": [
+                "plugins/gamekult.js"
+            ],
+            "matches": [
+                "*://*.gamekult.com/*"
+            ]
         },
         {
-            "js": ["plugins/imdb.js"],
+            "js": [
+                "plugins/imdb.js"
+            ],
             "matches": [
                 "*://*.imdb.com/*",
                 "*://*.imdb.de/*",
@@ -630,19 +649,33 @@
             ]
         },
         {
-            "js": ["plugins/image_aspx.js"],
-            "matches": ["*://manager.co.th/*"]
+            "js": [
+                "plugins/image_aspx.js"
+            ],
+            "matches": [
+                "*://manager.co.th/*"
+            ]
         },
         {
-            "js": ["plugins/myspace.js"],
-            "matches": ["*://*.myspace.com/*"]
+            "js": [
+                "plugins/myspace.js"
+            ],
+            "matches": [
+                "*://*.myspace.com/*"
+            ]
         },
         {
-            "js": ["plugins/baidu.js"],
-            "matches": ["*://*.baidu.com/*"]
+            "js": [
+                "plugins/baidu.js"
+            ],
+            "matches": [
+                "*://*.baidu.com/*"
+            ]
         },
         {
-            "js": ["plugins/amazon.js"],
+            "js": [
+                "plugins/amazon.js"
+            ],
             "matches": [
                 "*://*.amazon.com/*",
                 "*://*.amazon.com.au/*",
@@ -665,19 +698,9 @@
             ]
         },
         {
-            "js": ["plugins/windowslive.js"],
-            "matches": ["*://*.photos.live.com/*"]
-        },
-        {
-            "js": ["plugins/hi5.js"],
-            "matches": ["*://*.hi5.com/*"]
-        },
-        {
-            "js": ["plugins/play.js"],
-            "matches": ["*://*.play.com/*"]
-        },
-        {
-            "js": ["plugins/ebay.js"],
+            "js": [
+                "plugins/ebay.js"
+            ],
             "matches": [
                 "*://*.ebay.at/*",
                 "*://*.ebay.be/*",
@@ -701,7 +724,9 @@
             ]
         },
         {
-            "js": ["plugins/allocine.js"],
+            "js": [
+                "plugins/allocine.js"
+            ],
             "matches": [
                 "*://*.allocine.fr/*",
                 "*://*.filmstarts.de/*",
@@ -709,46 +734,66 @@
             ]
         },
         {
-            "js": ["plugins/flixster.js"],
+            "js": [
+                "plugins/flixster.js"
+            ],
             "matches": [
-                "*://*.flixster.com/*",
                 "*://*.rottentomatoes.com/*"
             ]
         },
         {
-            "js": ["plugins/gamespot.js"],
-            "matches": ["*://*.gamespot.com/*"]
-        },
-        {
-            "js": ["plugins/twitter.js"],
+            "js": [
+                "plugins/gamespot.js"
+            ],
             "matches": [
-                "*://*.x.com/*",
-                "*://*.twitter.com/*",
-                "*://*.tweetdeck.com/*"
+                "*://*.gamespot.com/*"
             ]
         },
         {
-            "js": ["plugins/gifbin.js"],
-            "matches": ["*://gifbin.com/*"]
+            "js": [
+                "plugins/twitter.js"
+            ],
+            "matches": [
+                "*://*.x.com/*",
+                "*://*.twitter.com/*"
+            ]
         },
         {
-            "js": ["plugins/ravelry.js"],
-            "matches": ["*://*.ravelry.com/*"]
+            "js": [
+                "plugins/gifbin.js"
+            ],
+            "matches": [
+                "*://gifbin.com/*"
+            ]
         },
         {
-            "js": ["plugins/jeuxvideo_com.js"],
-            "matches": ["*://*.jeuxvideo.com/*"]
+            "js": [
+                "plugins/ravelry.js"
+            ],
+            "matches": [
+                "*://*.ravelry.com/*"
+            ]
         },
         {
-            "js": ["plugins/beautify_it.js"],
-            "matches": ["*://*.beautify.it/*"]
+            "js": [
+                "plugins/jeuxvideo_com.js"
+            ],
+            "matches": [
+                "*://*.jeuxvideo.com/*"
+            ]
         },
         {
-            "js": ["plugins/cnet.js"],
-            "matches": ["*://*.cnet.com/*"]
+            "js": [
+                "plugins/cnet.js"
+            ],
+            "matches": [
+                "*://*.cnet.com/*"
+            ]
         },
         {
-            "js": ["plugins/lastfm.js"],
+            "js": [
+                "plugins/lastfm.js"
+            ],
             "matches": [
                 "*://*.last.fm/*",
                 "*://*.lastfm.com.br/*",
@@ -764,70 +809,88 @@
             ]
         },
         {
-            "js": ["plugins/musicme.js"],
-            "matches": ["*://*.musicme.com/*"]
-        },
-        {
-            "js": ["plugins/tinypic.js"],
-            "matches": ["*://*.tinypic.com/*"]
-        },
-        {
-            "js": ["plugins/photobucket.js"],
-            "matches": ["*://*.photobucket.com/*"]
-        },
-        {
-            "js": ["plugins/backpage.js"],
-            "matches": ["*://*.backpage.com/*"]
-        },
-        {
-            "js": ["plugins/wretch_cc.js"],
-            "matches": ["*://*.wretch.cc/*"]
-        },
-        {
-            "js": ["plugins/events-gallery_ch.js"],
-            "matches": ["*://*.events-gallery.ch/*"]
-        },
-        {
-            "js": ["plugins/knowyourmeme.js"],
-            "matches": ["*://*.knowyourmeme.com/*"]
-        },
-        {
-            "js": ["plugins/tshirthell.js"],
-            "matches": ["*://*.tshirthell.com/*"]
-        },
-        {
-            "js": ["plugins/threadless.js"],
-            "matches": ["*://*.threadless.com/*"]
-        },
-        {
-            "js": ["plugins/viedemerde.js"],
+            "js": [
+                "plugins/musicme.js"
+            ],
             "matches": [
-                "*://*.viedemerde.fr/*",
-                "*://*.fmylife.com/*",
-                "*://*.vitadimerda.it/*",
-                "*://*.vayamierdadevida.com/*",
-                "*://*.fanformittliv.com/*"
+                "*://*.musicme.com/*"
             ]
         },
         {
-            "js": ["plugins/xing.js"],
-            "matches": ["*://*.xing.com/*"]
+            "js": [
+                "plugins/photobucket.js"
+            ],
+            "matches": [
+                "*://*.photobucket.com/*"
+            ]
         },
         {
-            "js": ["plugins/stern_de.js"],
-            "matches": ["*://*.stern.de/*"]
+            "js": [
+                "plugins/events-gallery_ch.js"
+            ],
+            "matches": [
+                "*://*.events-gallery.ch/*"
+            ]
         },
         {
-            "js": ["plugins/gawker.js"],
+            "js": [
+                "plugins/knowyourmeme.js"
+            ],
+            "matches": [
+                "*://*.knowyourmeme.com/*"
+            ]
+        },
+        {
+            "js": [
+                "plugins/tshirthell.js"
+            ],
+            "matches": [
+                "*://*.tshirthell.com/*"
+            ]
+        },
+        {
+            "js": [
+                "plugins/threadless.js"
+            ],
+            "matches": [
+                "*://*.threadless.com/*"
+            ]
+        },
+        {
+            "js": [
+                "plugins/viedemerde.js"
+            ],
+            "matches": [
+                "*://*.viedemerde.fr/*",
+                "*://*.fmylife.com/*"
+            ]
+        },
+        {
+            "js": [
+                "plugins/xing.js"
+            ],
+            "matches": [
+                "*://*.xing.com/*"
+            ]
+        },
+        {
+            "js": [
+                "plugins/stern_de.js"
+            ],
+            "matches": [
+                "*://*.stern.de/*"
+            ]
+        },
+        {
+            "js": [
+                "plugins/gawker.js"
+            ],
             "matches": [
                 "*://*.deadspin.com/*",
                 "*://*.gawker.com/*",
-                "*://*.gizmodo.com.au/*",
                 "*://*.gizmodo.com/*",
                 "*://*.gizmodo.de/*",
                 "*://*.gizmodo.jp/*",
-                "*://*.gizmodo.pl/*",
-                "*://*.io9.com/*",
                 "*://*.jalopnik.com/*",
                 "*://*.jezebel.com/*",
                 "*://*.kotaku.com/*",
@@ -835,41 +898,34 @@
             ]
         },
         {
-            "js": ["plugins/nintendolife.js"],
-            "matches": ["*://*.nintendolife.com/*"]
-        },
-        {
-            "js": ["plugins/skyrock.js"],
-            "matches": ["*://*.skyrock.com/*"]
-        },
-        {
-            "js": ["plugins/leboncoin_fr.js"],
-            "matches": ["*://*.leboncoin.fr/*"]
-        },
-        {
-            "js": ["plugins/linkedin.js"],
-            "matches": ["*://*.linkedin.com/*"]
-        },
-        {
-            "js": ["plugins/phapit.js"],
+            "js": [
+                "plugins/nintendolife.js"
+            ],
             "matches": [
-                "*://*.phapit.com/*",
-                "*://*.reddit.com/*"
+                "*://*.nintendolife.com/*"
             ]
         },
         {
-            "js": ["plugins/fukung.js"],
+            "js": [
+                "plugins/leboncoin_fr.js"
+            ],
             "matches": [
-                "*://*.fukung.net/*",
-                "*://*.reddit.com/*"
+                "*://*.leboncoin.fr/*"
             ]
         },
         {
-            "js": ["plugins/picsarus.js"],
-            "matches": ["*://*.reddit.com/*"]
+            "js": [
+                "plugins/linkedin.js"
+            ],
+            "matches": [
+                "*://*.linkedin.com/*"
+            ]
         },
         {
-            "js": ["plugins/pixiv.js", "js/jszip.js"],
+            "js": [
+                "plugins/pixiv.js",
+                "js/jszip.js"
+            ],
             "matches": [
                 "*://*.fanbox.cc/*",
                 "*://*.pixiv.net/*",
@@ -878,206 +934,170 @@
             ]
         },
         {
-            "js": ["plugins/rakuten.js"],
+            "js": [
+                "plugins/rakuten.js"
+            ],
             "matches": [
                 "*://*.rakuten.co.jp/*",
                 "*://*.rakuten.com/*"
             ]
         },
         {
-            "js": ["plugins/copainsdavant.js"],
-            "matches": ["*://copainsdavant.linternaute.com/*"]
+            "js": [
+                "plugins/copainsdavant.js"
+            ],
+            "matches": [
+                "*://copainsdavant.linternaute.com/*"
+            ]
         },
         {
-            "js": ["plugins/blogcdn.js"],
+            "js": [
+                "plugins/blogcdn.js"
+            ],
             "matches": [
                 "*://*.engadget.com/*",
-                "*://*.joystiq.com/*",
-                "*://*.switched.com/*",
                 "*://*.tuaw.com/*"
             ]
         },
         {
-            "js": ["plugins/badoo.js"],
+            "js": [
+                "plugins/badoo.js"
+            ],
             "matches": [
-                "*://*.badoo.com/*",
-                "*://*.hotornot.com/*"
+                "*://*.badoo.com/*"
             ]
         },
         {
-            "js": ["plugins/steam.js"],
+            "js": [
+                "plugins/steam.js"
+            ],
             "matches": [
                 "*://*.steamcommunity.com/*",
                 "*://*.steampowered.com/*"
             ]
         },
         {
-            "js": ["plugins/1x.js"],
-            "matches": ["*://*.1x.com/*"]
-        },
-        {
-            "js": ["plugins/wired.js"],
-            "matches": ["*://*.wired.com/*"]
-        },
-        {
-            "js": ["plugins/maxmodels.js"],
-            "matches": ["*://*.maxmodels.pl/*"]
-        },
-        {
-            "js": ["plugins/digart.js"],
-            "matches": ["*://*.digart.pl/*"]
-        },
-        {
-            "js": ["plugins/cyworld.js"],
+            "js": [
+                "plugins/1x.js"
+            ],
             "matches": [
-                "*://*.cyworld.com/*",
-                "*://*.cyworld.co.kr/*",
-                "*://*.cyworld.co.cn/*"
+                "*://*.1x.com/*"
             ]
         },
         {
-            "js": ["plugins/fotolog.js"],
-            "matches": ["*://*.fotolog.com/*"]
-        },
-        {
-            "js": ["plugins/panoramio.js"],
-            "matches": ["*://*.panoramio.com/*"]
-        },
-        {
-            "js": ["plugins/oxd_in.js"],
+            "js": [
+                "plugins/wired.js"
+            ],
             "matches": [
-                "*://*.oxd.in/*",
-                "*://*.reddit.com/*"
+                "*://*.wired.com/*"
             ]
         },
         {
-            "js": ["plugins/vk.js"],
+            "js": [
+                "plugins/vk.js"
+            ],
             "matches": [
                 "*://*.vk.com/*",
                 "*://*.vkontakte.ru/*"
             ]
         },
         {
-            "js": ["plugins/plurk.js"],
-            "matches": ["*://*.plurk.com/*"]
+            "js": [
+                "plugins/plurk.js"
+            ],
+            "matches": [
+                "*://*.plurk.com/*"
+            ]
         },
         {
-            "js": ["plugins/bebo.js"],
-            "matches": ["*://*.bebo.com/*"]
+            "js": [
+                "plugins/okcupid.js"
+            ],
+            "matches": [
+                "*://*.okcupid.com/*"
+            ]
         },
         {
-            "js": ["plugins/okcupid.js"],
-            "matches": ["*://*.okcupid.com/*"]
+            "js": [
+                "plugins/paheal.js"
+            ],
+            "matches": [
+                "*://*.paheal.net/*"
+            ]
         },
         {
-            "js": ["plugins/paheal.js"],
-            "matches": ["*://*.paheal.net/*"]
-        },
-        {
-            "matches": ["*://*.reddit.com/*"],
+            "matches": [
+                "*://*.reddit.com/*"
+            ],
             "js": [
                 "plugins/clips.twitch.js",
-                "plugins/gfycat.js",
-                "plugins/livememe.js",
-                "plugins/memedad.js",
-                "plugins/memefive.js",
-                "plugins/memegenerator.js",
                 "plugins/reddit.js",
                 "plugins/redgifs.js"
             ]
         },
         {
-            "js": ["plugins/quickmeme.js"],
+            "js": [
+                "plugins/inkbunny.js"
+            ],
             "matches": [
-                "*://*.feedly.com/*",
-                "*://*.reddit.com/*"
+                "*://*.inkbunny.net/*"
             ]
         },
         {
-            "js": ["plugins/inkbunny.js"],
-            "matches": ["*://*.inkbunny.net/*"]
-        },
-        {
-            "js": ["plugins/instructables.js"],
-            "matches": ["*://*.instructables.com/*"]
-        },
-        {
-            "js": ["plugins/nofrag.js"],
-            "matches": ["*://*.nofrag.com/*"]
-        },
-        {
-            "js": ["plugins/pictmobi.js"],
-            "matches": ["*://*.pict.mobi/*"]
-        },
-        {
-            "js": ["plugins/zing_vn.js"],
-            "matches": ["*://*.zing.vn/*"]
-        },
-        {
-            "js": ["plugins/rootmusic.js"],
+            "js": [
+                "plugins/instructables.js"
+            ],
             "matches": [
-                "*://*.bandpage.com/*",
-                "*://*.rootmusic.com/fb/*"
+                "*://*.instructables.com/*"
             ]
         },
         {
-            "js": ["plugins/liveshare.js"],
-            "matches": ["*://*.liveshare.com/*"]
-        },
-        {
-            "js": ["plugins/weheartit.js"],
-            "matches": ["*://*.weheartit.com/*"]
-        },
-        {
-            "js": ["plugins/funnyjunk.js"],
-            "matches": ["*://*.funnyjunk.com/*"]
-        },
-        {
-            "js": ["plugins/blogo_it.js"],
+            "js": [
+                "plugins/nofrag.js"
+            ],
             "matches": [
-                "*://*.02blog.it/*",
-                "*://*.06blog.it/*",
-                "*://*.artsblog.it/*",
+                "*://*.nofrag.com/*"
+            ]
+        },
+        {
+            "js": [
+                "plugins/funnyjunk.js"
+            ],
+            "matches": [
+                "*://*.funnyjunk.com/*"
+            ]
+        },
+        {
+            "js": [
+                "plugins/blogo_it.js"
+            ],
+            "matches": [
                 "*://*.autoblog.it/*",
                 "*://*.bebeblog.it/*",
                 "*://*.benessereblog.it/*",
-                "*://*.betsblog.it/*",
-                "*://*.booksblog.it/*",
                 "*://*.calcioblog.it/*",
                 "*://*.cineblog.it/*",
-                "*://*.clickblog.it/*",
-                "*://*.comicsblog.it/*",
-                "*://*.crimeblog.it/*",
                 "*://*.deluxeblog.it/*",
-                "*://*.designerblog.it/*",
-                "*://*.downloadblog.it/*",
                 "*://*.ecoblog.it/*",
                 "*://*.fashionblog.it/*",
-                "*://*.finanzablog.it/*",
-                "*://*.gadgetblog.it/*",
                 "*://*.gamesblog.it/*",
                 "*://*.gossipblog.it/*",
                 "*://*.gustoblog.it/*",
                 "*://*.happyblog.it/*",
                 "*://*.melablog.it/*",
-                "*://*.mobileblog.it/*",
                 "*://*.motoblog.it/*",
                 "*://*.motorsportblog.it/*",
                 "*://*.ossblog.it/*",
-                "*://*.outdoorblog.it/*",
                 "*://*.pinkblog.it/*",
-                "*://*.polisblog.it/*",
-                "*://*.queerblog.it/*",
-                "*://*.softblog.it/*",
-                "*://*.soldiblog.it/*",
                 "*://*.soundsblog.it/*",
-                "*://*.toysblog.it/*",
                 "*://*.travelblog.it/*",
                 "*://*.tvblog.it/*"
             ]
         },
         {
-            "js": ["plugins/yelp.js"],
+            "js": [
+                "plugins/yelp.js"
+            ],
             "matches": [
                 "*://*.yelp.ae/*",
                 "*://*.yelp.at/*",
@@ -1108,22 +1128,34 @@
             ]
         },
         {
-            "js": ["plugins/hwzone_il.js"],
-            "matches": ["*://*.hwzone.co.il/*"]
+            "js": [
+                "plugins/hwzone_il.js"
+            ],
+            "matches": [
+                "*://*.hwzone.co.il/*"
+            ]
         },
         {
-            "js": ["plugins/spinchat.js"],
+            "js": [
+                "plugins/spinchat.js"
+            ],
             "matches": [
                 "*://*.spinchat.com/*",
                 "*://*.spin.de/*"
             ]
         },
         {
-            "js": ["plugins/etsy.js"],
-            "matches": ["*://*.etsy.com/*"]
+            "js": [
+                "plugins/etsy.js"
+            ],
+            "matches": [
+                "*://*.etsy.com/*"
+            ]
         },
         {
-            "js": ["plugins/asos.js"],
+            "js": [
+                "plugins/asos.js"
+            ],
             "matches": [
                 "*://*.asos.com/*",
                 "*://*.asos.fr/*",
@@ -1131,7 +1163,9 @@
             ]
         },
         {
-            "js": ["plugins/pinterest.js"],
+            "js": [
+                "plugins/pinterest.js"
+            ],
             "matches": [
                 "*://*.pinterest.ca/*",
                 "*://*.pinterest.ch/*",
@@ -1158,50 +1192,65 @@
             ]
         },
         {
-            "js": ["plugins/500px.js"],
-            "matches": ["*://*.500px.com/*"]
-        },
-        {
-            "js": ["plugins/modelmayhem.js"],
-            "matches": ["*://*.modelmayhem.com/*"]
-        },
-        {
-            "js": ["plugins/yam.js"],
-            "matches": ["*://*.yam.com/*"]
-        },
-        {
-            "js": ["plugins/gmail.js"],
-            "matches": ["*://mail.google.com/*"]
-        },
-        {
-            "js": ["plugins/8tracks.js"],
-            "matches": ["*://*.8tracks.com/*"]
-        },
-        {
-            "js": ["plugins/gameblog.js"],
-            "matches": ["*://*.gameblog.fr/*"]
-        },
-        {
-            "js": ["plugins/diaspora.js"],
+            "js": [
+                "plugins/500px.js"
+            ],
             "matches": [
-                "*://*.diasp.eu/*",
-                "*://*.diasp.org/*",
+                "*://*.500px.com/*"
+            ]
+        },
+        {
+            "js": [
+                "plugins/modelmayhem.js"
+            ],
+            "matches": [
+                "*://*.modelmayhem.com/*"
+            ]
+        },
+        {
+            "js": [
+                "plugins/yam.js"
+            ],
+            "matches": [
+                "*://*.yam.com/*"
+            ]
+        },
+        {
+            "js": [
+                "plugins/gmail.js"
+            ],
+            "matches": [
+                "*://mail.google.com/*"
+            ]
+        },
+        {
+            "js": [
+                "plugins/gameblog.js"
+            ],
+            "matches": [
+                "*://*.gameblog.fr/*"
+            ]
+        },
+        {
+            "js": [
+                "plugins/diaspora.js"
+            ],
+            "matches": [
                 "*://*.joindiaspora.com/*"
             ]
         },
         {
-            "js": ["plugins/memecrunch.js"],
+            "js": [
+                "plugins/jeuxvideo_fr.js"
+            ],
             "matches": [
-                "*://*.memecrunch.com/*",
-                "*://*.reddit.com/*"
+                "*://*.jeuxvideo.fr/*"
             ]
         },
         {
-            "js": ["plugins/jeuxvideo_fr.js"],
-            "matches": ["*://*.jeuxvideo.fr/*"]
-        },
-        {
-            "js": ["plugins/boardgamegeek.js"],
+            "js": [
+                "plugins/boardgamegeek.js"
+            ],
             "matches": [
                 "*://*.boardgamegeek.com/*",
                 "*://*.rpggeek.com/*",
@@ -1209,7 +1258,9 @@
             ]
         },
         {
-            "js": ["plugins/e621.js"],
+            "js": [
+                "plugins/e621.js"
+            ],
             "matches": [
                 "*://*.e621.net/*",
                 "*://*.e6ai.net/*",
@@ -1218,127 +1269,182 @@
             ]
         },
         {
-            "js": ["plugins/jootix.js"],
-            "matches": ["*://*.jootix.com/*"]
-        },
-        {
-            "js": ["plugins/bing.js"],
-            "matches": ["*://*.bing.com/*"],
+            "js": [
+                "plugins/bing.js"
+            ],
+            "matches": [
+                "*://*.bing.com/*"
+            ],
             "all_frames": true
         },
         {
-            "js": ["plugins/xuite.js"],
-            "matches": ["*://*.xuite.net/*"]
-        },
-        {
-            "js": ["plugins/craigslist.js"],
-            "matches": ["*://*.craigslist.org/*"]
-        },
-        {
-            "js": ["plugins/zinio.js"],
-            "matches": ["*://*.zinio.com/*"]
-        },
-        {
-            "js": ["plugins/dribbble.js"],
-            "matches": ["*://*.dribbble.com/*"]
-        },
-        {
-            "js": ["plugins/pixnet.js"],
-            "matches": ["*://*.pixnet.net/*"]
-        },
-        {
-            "js": ["plugins/dropbox.js"],
-            "matches": ["*://*.dropbox.com/*"]
-        },
-        {
-            "js": ["plugins/newegg.js"],
+            "js": [
+                "plugins/craigslist.js"
+            ],
             "matches": [
-                "*://*.newegg.ca/*",
-                "*://*.newegg.com/*",
-                "*://*.newegg.com.cn/*"
+                "*://*.craigslist.org/*"
             ]
         },
         {
-            "js": ["plugins/furaffinity.js"],
-            "matches": ["*://*.furaffinity.net/*"]
+            "js": [
+                "plugins/zinio.js"
+            ],
+            "matches": [
+                "*://*.zinio.com/*"
+            ]
         },
         {
-            "js": ["plugins/furrynetwork.js"],
-            "matches": ["*://*.furrynetwork.com/*"]
+            "js": [
+                "plugins/dribbble.js"
+            ],
+            "matches": [
+                "*://*.dribbble.com/*"
+            ]
         },
         {
-            "js": ["plugins/alicdn.js"],
+            "js": [
+                "plugins/pixnet.js"
+            ],
+            "matches": [
+                "*://*.pixnet.net/*"
+            ]
+        },
+        {
+            "js": [
+                "plugins/dropbox.js"
+            ],
+            "matches": [
+                "*://*.dropbox.com/*"
+            ]
+        },
+        {
+            "js": [
+                "plugins/newegg.js"
+            ],
+            "matches": [
+                "*://*.newegg.ca/*",
+                "*://*.newegg.com/*"
+            ]
+        },
+        {
+            "js": [
+                "plugins/furaffinity.js"
+            ],
+            "matches": [
+                "*://*.furaffinity.net/*"
+            ]
+        },
+        {
+            "js": [
+                "plugins/furrynetwork.js"
+            ],
+            "matches": [
+                "*://*.furrynetwork.com/*"
+            ]
+        },
+        {
+            "js": [
+                "plugins/alicdn.js"
+            ],
             "matches": [
                 "*://*.taobao.com/*",
                 "*://*.tmall.com/*"
             ]
         },
         {
-            "js": ["plugins/lazygirls_info.js"],
-            "matches": ["*://*.lazygirls.info/*"]
+            "js": [
+                "plugins/zhihu.js"
+            ],
+            "matches": [
+                "*://*.zhihu.com/*"
+            ]
         },
         {
-            "js": ["plugins/zhihu.js"],
-            "matches": ["*://*.zhihu.com/*"]
+            "js": [
+                "plugins/hupu.js"
+            ],
+            "matches": [
+                "*://*.hupu.com/*"
+            ]
         },
         {
-            "js": ["plugins/hupu.js"],
-            "matches": ["*://*.hupu.com/*"]
+            "js": [
+                "plugins/weibo.js"
+            ],
+            "matches": [
+                "*://*.weibo.com/*"
+            ]
         },
         {
-            "js": ["plugins/weibo.js"],
-            "matches": ["*://*.weibo.com/*"]
+            "js": [
+                "plugins/douban.js"
+            ],
+            "matches": [
+                "*://*.douban.com/*"
+            ]
         },
         {
-            "js": ["plugins/douban.js"],
-            "matches": ["*://*.douban.com/*"]
+            "js": [
+                "plugins/github.js"
+            ],
+            "matches": [
+                "*://*.github.com/*"
+            ]
         },
         {
-            "js": ["plugins/github.js"],
-            "matches": ["*://*.github.com/*"]
+            "js": [
+                "plugins/freepik.js"
+            ],
+            "matches": [
+                "*://*.freepik.com/*"
+            ]
         },
         {
-            "js": ["plugins/freepik.js"],
-            "matches": ["*://*.freepik.com/*"]
+            "js": [
+                "plugins/weasyl.js"
+            ],
+            "matches": [
+                "*://*.weasyl.com/*"
+            ]
         },
         {
-            "js": ["plugins/weasyl.js"],
-            "matches": ["*://*.weasyl.com/*"]
+            "js": [
+                "plugins/quora.js"
+            ],
+            "matches": [
+                "*://*.quora.com/*"
+            ]
         },
         {
-            "js": ["plugins/quora.js"],
-            "matches": ["*://*.quora.com/*"]
+            "js": [
+                "plugins/wallhaven_cc.js"
+            ],
+            "matches": [
+                "*://*.wallhaven.cc/*"
+            ]
         },
         {
-            "js": ["plugins/wallbase_cc.js"],
-            "matches": ["*://*.wallbase.cc/*"]
+            "js": [
+                "plugins/bluray.js"
+            ],
+            "matches": [
+                "*://*.blu-ray.com/*"
+            ]
         },
         {
-            "js": ["plugins/wallhaven_cc.js"],
-            "matches": ["*://*.wallhaven.cc/*"]
+            "js": [
+                "plugins/choualbox.js"
+            ],
+            "matches": [
+                "*://*.choualbox.com/*"
+            ]
         },
         {
-            "js": ["plugins/bluray.js"],
-            "matches": ["*://*.blu-ray.com/*"]
-        },
-        {
-            "js": ["plugins/minitokyo.js"],
-            "matches": ["*://*.minitokyo.net/*"]
-        },
-        {
-            "js": ["plugins/animepaper.js"],
-            "matches": ["*://*.animepaper.net/*"]
-        },
-        {
-            "js": ["plugins/choualbox.js"],
-            "matches": ["*://*.choualbox.com/*"]
-        },
-        {
-            "js": ["plugins/yandex.js"],
+            "js": [
+                "plugins/yandex.js"
+            ],
             "matches": [
                 "*://*.ya.ru/*",
-                "*://*.yandex.at/*",
-                "*://*.yandex.au/*",
                 "*://*.yandex.be/*",
                 "*://*.yandex.ca/*",
                 "*://*.yandex.ch/*",
@@ -1389,85 +1495,114 @@
             ]
         },
         {
-            "js": ["plugins/kununu.js"],
-            "matches": ["*://*.kununu.com/*"]
+            "js": [
+                "plugins/kununu.js"
+            ],
+            "matches": [
+                "*://*.kununu.com/*"
+            ]
         },
         {
-            "js": ["plugins/miiverse.js"],
-            "matches": ["*://miiverse.nintendo.net/*"]
+            "js": [
+                "plugins/fetlife.js"
+            ],
+            "matches": [
+                "*://*.fetlife.com/*"
+            ]
         },
         {
-            "js": ["plugins/fetlife.js"],
-            "matches": ["*://*.fetlife.com/*"]
+            "js": [
+                "plugins/zenfolio.js"
+            ],
+            "matches": [
+                "*://*.zenfolio.com/*"
+            ]
         },
         {
-            "js": ["plugins/kenmarcus.js"],
-            "matches": ["*://*.kenmarcus.com/*"]
+            "js": [
+                "plugins/escapistmagazine.js"
+            ],
+            "matches": [
+                "*://*.escapistmagazine.com/*"
+            ]
         },
         {
-            "js": ["plugins/zenfolio.js"],
-            "matches": ["*://*.zenfolio.com/*"]
-        },
-        {
-            "js": ["plugins/escapistmagazine.js"],
-            "matches": ["*://*.escapistmagazine.com/*"]
-        },
-        {
-            "js": ["plugins/dirty.js"],
+            "js": [
+                "plugins/dirty.js"
+            ],
             "matches": [
                 "*://*.d3.ru/*",
                 "*://*.dirty.ru/*"
             ]
         },
         {
-            "js": ["plugins/slickdeals.js"],
-            "matches": ["*://*.slickdeals.net/*"]
-        },
-        {
-            "js": ["plugins/flipkart.js"],
-            "matches": ["*://*.flipkart.com/*"]
-        },
-        {
-            "js": ["plugins/artuk.js"],
-            "matches": ["*://*.artuk.org/*"]
-        },
-        {
-            "js": ["plugins/n11.js"],
-            "matches": ["*://*.n11.com/*"]
-        },
-        {
-            "js": ["plugins/carrefoursa.js"],
-            "matches": ["*://*.carrefoursa.com/*"]
-        },
-        {
-            "js": ["plugins/ask.js"],
-            "matches": ["*://ask.fm/*"]
-        },
-        {
-            "js": ["plugins/artlimited.js"],
-            "matches": ["*://*.artlimited.net/*"]
-        },
-        {
-            "js": ["plugins/instagram.js"],
-            "matches": ["*://*.instagram.com/*"]
-        },
-        {
-            "js": ["plugins/kephost.js"],
-            "matches": ["*://kephost.com/*"]
-        },
-        {
-            "js": ["plugins/visualart.js"],
+            "js": [
+                "plugins/slickdeals.js"
+            ],
             "matches": [
-                "*://*.visualart.me/*",
-                "*://*.visualart.ro/*"
+                "*://*.slickdeals.net/*"
             ]
         },
         {
-            "js": ["plugins/photo_net.js"],
-            "matches": ["*://*.photo.net/*"]
+            "js": [
+                "plugins/flipkart.js"
+            ],
+            "matches": [
+                "*://*.flipkart.com/*"
+            ]
         },
         {
-            "js": ["plugins/gettyimages.js"],
+            "js": [
+                "plugins/artuk.js"
+            ],
+            "matches": [
+                "*://*.artuk.org/*"
+            ]
+        },
+        {
+            "js": [
+                "plugins/n11.js"
+            ],
+            "matches": [
+                "*://*.n11.com/*"
+            ]
+        },
+        {
+            "js": [
+                "plugins/carrefoursa.js"
+            ],
+            "matches": [
+                "*://*.carrefoursa.com/*"
+            ]
+        },
+        {
+            "js": [
+                "plugins/artlimited.js"
+            ],
+            "matches": [
+                "*://*.artlimited.net/*"
+            ]
+        },
+        {
+            "js": [
+                "plugins/instagram.js"
+            ],
+            "matches": [
+                "*://*.instagram.com/*"
+            ]
+        },
+        {
+            "js": [
+                "plugins/photo_net.js"
+            ],
+            "matches": [
+                "*://*.photo.net/*"
+            ]
+        },
+        {
+            "js": [
+                "plugins/gettyimages.js"
+            ],
             "matches": [
                 "*://*.gettyimages.ae/*",
                 "*://*.gettyimages.at/*",
@@ -1498,110 +1633,161 @@
             ]
         },
         {
-            "js": ["plugins/pixabay.js"],
-            "matches": ["*://*.pixabay.com/*"]
-        },
-        {
-            "js": ["plugins/freeimages.js"],
-            "matches": ["*://*.freeimages.com/*"]
-        },
-        {
-            "js": ["plugins/artstation.js"],
-            "matches": ["*://*.artstation.com/*"]
-        },
-        {
-            "js": ["plugins/fab.js"],
-            "matches": ["*://*.fab.com/*"]
-        },
-        {
-            "js": ["plugins/artfol.js"],
-            "matches": ["*://*.artfol.co/*"]
-        },
-        {
-            "js": ["plugins/artsper.js"],
-            "matches": ["*://*.artsper.com/*"]
-        },
-        {
-            "js": ["plugins/istockphoto.js"],
-            "matches": ["*://*.istockphoto.com/*"]
-        },
-        {
-            "js": ["plugins/everystockphoto.js"],
-            "matches": ["*://*.everystockphoto.com/*"]
-        },
-        {
-            "js": ["plugins/smugmug.js"],
-            "matches": ["*://*.smugmug.com/*"]
-        },
-        {
-            "js": ["plugins/cgcookie.js"],
-            "matches": ["*://*.cgcookie.com/*"]
-        },
-        {
-            "js": ["plugins/dreamstime.js"],
-            "matches": ["*://*.dreamstime.com/*"]
-        },
-        {
-            "js": ["plugins/cgsociety.js"],
-            "matches": ["*://*.cgsociety.org/*"]
-        },
-        {
-            "js": ["plugins/mobypicture.js"],
-            "matches": ["*://*.mobypicture.com/*"]
-        },
-        {
-            "js": ["plugins/foursquare.js"],
-            "matches": ["*://*.foursquare.com/*"]
-        },
-        {
-            "js": ["plugins/metmuseum.js"],
-            "matches": ["*://*.metmuseum.org/*"]
-        },
-        {
-            "js": ["plugins/wookmark.js"],
-            "matches": ["*://*.wookmark.com/*"]
-        },
-        {
-            "js": ["plugins/stocksnap.js"],
+            "js": [
+                "plugins/pixabay.js"
+            ],
             "matches": [
-                "*://*.stocksnap.io/*",
-                "*://*.stocksnap.com/*"
+                "*://*.pixabay.com/*"
             ]
         },
         {
-            "js": ["plugins/pexels.js"],
-            "matches": ["*://*.pexels.com/*"]
+            "js": [
+                "plugins/artstation.js"
+            ],
+            "matches": [
+                "*://*.artstation.com/*"
+            ]
         },
         {
-            "js": ["plugins/adobestock.js"],
-            "matches": ["*://stock.adobe.com/*"]
+            "js": [
+                "plugins/fab.js"
+            ],
+            "matches": [
+                "*://*.fab.com/*"
+            ]
         },
         {
-            "js": ["plugins/3dtotal.js"],
-            "matches": ["*://*.3dtotal.com/*"]
+            "js": [
+                "plugins/artfol.js"
+            ],
+            "matches": [
+                "*://*.artfol.co/*"
+            ]
         },
         {
-            "js": ["plugins/fubiz.js"],
-            "matches": ["*://*.fubiz.net/*"]
+            "js": [
+                "plugins/artsper.js"
+            ],
+            "matches": [
+                "*://*.artsper.com/*"
+            ]
         },
         {
-            "js": ["plugins/drawcrowd.js"],
-            "matches": ["*://*.drawcrowd.com/*"]
+            "js": [
+                "plugins/istockphoto.js"
+            ],
+            "matches": [
+                "*://*.istockphoto.com/*"
+            ]
         },
         {
-            "js": ["plugins/wykop.js"],
-            "matches": ["*://*.wykop.pl/*"]
+            "js": [
+                "plugins/everystockphoto.js"
+            ],
+            "matches": [
+                "*://*.everystockphoto.com/*"
+            ]
         },
         {
-            "js": ["plugins/9gag.js"],
-            "matches": ["*://9gag.com/*"]
+            "js": [
+                "plugins/smugmug.js"
+            ],
+            "matches": [
+                "*://*.smugmug.com/*"
+            ]
         },
         {
-            "js": ["plugins/hiptest.js"],
-            "matches": ["*://app.hiptest.com/*"]
+            "js": [
+                "plugins/cgcookie.js"
+            ],
+            "matches": [
+                "*://*.cgcookie.com/*"
+            ]
         },
         {
-            "js": ["plugins/safebooru.js"],
+            "js": [
+                "plugins/dreamstime.js"
+            ],
+            "matches": [
+                "*://*.dreamstime.com/*"
+            ]
+        },
+        {
+            "js": [
+                "plugins/metmuseum.js"
+            ],
+            "matches": [
+                "*://*.metmuseum.org/*"
+            ]
+        },
+        {
+            "js": [
+                "plugins/wookmark.js"
+            ],
+            "matches": [
+                "*://*.wookmark.com/*"
+            ]
+        },
+        {
+            "js": [
+                "plugins/stocksnap.js"
+            ],
+            "matches": [
+                "*://*.stocksnap.io/*"
+            ]
+        },
+        {
+            "js": [
+                "plugins/pexels.js"
+            ],
+            "matches": [
+                "*://*.pexels.com/*"
+            ]
+        },
+        {
+            "js": [
+                "plugins/adobestock.js"
+            ],
+            "matches": [
+                "*://stock.adobe.com/*"
+            ]
+        },
+        {
+            "js": [
+                "plugins/3dtotal.js"
+            ],
+            "matches": [
+                "*://*.3dtotal.com/*"
+            ]
+        },
+        {
+            "js": [
+                "plugins/fubiz.js"
+            ],
+            "matches": [
+                "*://*.fubiz.net/*"
+            ]
+        },
+        {
+            "js": [
+                "plugins/wykop.js"
+            ],
+            "matches": [
+                "*://*.wykop.pl/*"
+            ]
+        },
+        {
+            "js": [
+                "plugins/9gag.js"
+            ],
+            "matches": [
+                "*://9gag.com/*"
+            ]
+        },
+        {
+            "js": [
+                "plugins/safebooru.js"
+            ],
             "matches": [
                 "*://*.booru.org/*",
                 "*://*.gelbooru.com/*",
@@ -1611,11 +1797,17 @@
             ]
         },
         {
-            "js": ["plugins/depositphotos.js"],
-            "matches": ["*://*.depositphotos.com/*"]
+            "js": [
+                "plugins/depositphotos.js"
+            ],
+            "matches": [
+                "*://*.depositphotos.com/*"
+            ]
         },
         {
-            "js": ["plugins/airbnb.js"],
+            "js": [
+                "plugins/airbnb.js"
+            ],
             "matches": [
                 "*://*.airbnb.ae/*",
                 "*://*.airbnb.am/*",
@@ -1688,113 +1880,138 @@
             ]
         },
         {
-            "js": ["plugins/booking.js"],
-            "matches": ["*://*.booking.com/*"]
-        },
-        {
-            "js": ["plugins/publicdomainpictures.js"],
-            "matches": ["*://*.publicdomainpictures.net/*"]
-        },
-        {
-            "js": ["plugins/avopix.js"],
+            "js": [
+                "plugins/booking.js"
+            ],
             "matches": [
-                "*://*.avopix.ae/*",
-                "*://*.avopix.at/*",
-                "*://*.avopix.be/*",
-                "*://*.avopix.ca/*",
-                "*://*.avopix.ch/*",
-                "*://*.avopix.cn/*",
-                "*://*.avopix.co.cz/*",
-                "*://*.avopix.co.jp/*",
-                "*://*.avopix.co.nz/*",
-                "*://*.avopix.co.uk/*",
-                "*://*.avopix.com.au/*",
-                "*://*.avopix.com.pl/*",
-                "*://*.avopix.com/*",
-                "*://*.avopix.de/*",
-                "*://*.avopix.dk/*",
-                "*://*.avopix.es/*",
-                "*://*.avopix.fi/*",
-                "*://*.avopix.fr/*",
-                "*://*.avopix.ie/*",
-                "*://*.avopix.in/*",
-                "*://*.avopix.it/*",
-                "*://*.avopix.nl/*",
-                "*://*.avopix.no/*",
-                "*://*.avopix.pt/*",
-                "*://*.avopix.ru/*",
-                "*://*.avopix.se/*"
+                "*://*.booking.com/*"
             ]
         },
         {
-            "js": ["plugins/bakashots.js"],
-            "matches": ["*://*.bakashots.me/*"]
+            "js": [
+                "plugins/publicdomainpictures.js"
+            ],
+            "matches": [
+                "*://*.publicdomainpictures.net/*"
+            ]
         },
         {
-            "js": ["plugins/fanart.js"],
-            "matches": ["*://*.fanart.tv/*"]
+            "js": [
+                "plugins/bakashots.js"
+            ],
+            "matches": [
+                "*://*.bakashots.me/*"
+            ]
         },
         {
-            "js": ["plugins/fotki.js"],
-            "matches": ["*://*.fotki.com/*"]
+            "js": [
+                "plugins/fanart.js"
+            ],
+            "matches": [
+                "*://*.fanart.tv/*"
+            ]
         },
         {
-            "js": ["plugins/free-images.js"],
-            "matches": ["*://*.free-images.com/*"]
+            "js": [
+                "plugins/fotki.js"
+            ],
+            "matches": [
+                "*://*.fotki.com/*"
+            ]
         },
         {
-            "js": ["plugins/galerie-sakura.js"],
-            "matches": ["*://*.galerie-sakura.com/*"]
+            "js": [
+                "plugins/free-images.js"
+            ],
+            "matches": [
+                "*://*.free-images.com/*"
+            ]
         },
         {
-            "js": ["plugins/lostfilm.js"],
-            "matches": ["*://*.lostfilm.info/*"]
+            "js": [
+                "plugins/galerie-sakura.js"
+            ],
+            "matches": [
+                "*://*.galerie-sakura.com/*"
+            ]
         },
         {
-            "js": ["plugins/lostfilmtv.js"],
+            "js": [
+                "plugins/lostfilm.js"
+            ],
+            "matches": [
+                "*://*.lostfilm.info/*"
+            ]
+        },
+        {
+            "js": [
+                "plugins/lostfilmtv.js"
+            ],
             "matches": [
                 "*://*.lostfilm.run/*",
                 "*://*.lostfilm.tv/*"
             ]
         },
         {
-            "js": ["plugins/meetup.js"],
-            "matches": ["*://*.meetup.com/*"]
+            "js": [
+                "plugins/meetup.js"
+            ],
+            "matches": [
+                "*://*.meetup.com/*"
+            ]
         },
         {
-            "js": ["plugins/nasa.js"],
-            "matches": ["*://*.nasa.gov/*"]
+            "js": [
+                "plugins/nasa.js"
+            ],
+            "matches": [
+                "*://*.nasa.gov/*"
+            ]
         },
         {
-            "js": ["plugins/photoblink.js"],
-            "matches": ["*://*.photoblink.com/*"]
+            "js": [
+                "plugins/photoforum.js"
+            ],
+            "matches": [
+                "*://*.photoforum.ru/*"
+            ]
         },
         {
-            "js": ["plugins/photoforum.js"],
-            "matches": ["*://*.photoforum.ru/*"]
+            "js": [
+                "plugins/photo-forum.js"
+            ],
+            "matches": [
+                "*://*.photo-forum.net/*"
+            ]
         },
         {
-            "js": ["plugins/photo-forum.js"],
-            "matches": ["*://*.photo-forum.net/*"]
+            "js": [
+                "plugins/photopost.js"
+            ],
+            "matches": [
+                "*://*.photopost.cz/*"
+            ]
         },
         {
-            "js": ["plugins/photopost.js"],
-            "matches": ["*://*.photopost.cz/*"]
+            "js": [
+                "plugins/picturepush.js"
+            ],
+            "matches": [
+                "*://*.picturepush.com/*"
+            ]
         },
         {
-            "js": ["plugins/photosight.js"],
-            "matches": ["*://*.photosight.ru/*"]
+            "js": [
+                "plugins/tuchong.js"
+            ],
+            "matches": [
+                "*://*.tuchong.com/*"
+            ]
         },
         {
-            "js": ["plugins/picturepush.js"],
-            "matches": ["*://*.picturepush.com/*"]
-        },
-        {
-            "js": ["plugins/tuchong.js"],
-            "matches": ["*://*.tuchong.com/*"]
-        },
-        {
-            "js": ["plugins/wireimage.js"],
+            "js": [
+                "plugins/wireimage.js"
+            ],
             "matches": [
                 "*://*.wireimage.co.in/*",
                 "*://*.wireimage.com.au/*",
@@ -1809,11 +2026,9 @@
             ]
         },
         {
-            "js": ["plugins/wysp.js"],
-            "matches": ["*://*.wysp.ws/*"]
-        },
-        {
-            "js": ["plugins/tripadvisor.js"],
+            "js": [
+                "plugins/tripadvisor.js"
+            ],
             "matches": [
                 "*://*.tripadvisor.at/*",
                 "*://*.tripadvisor.be/*",
@@ -1864,90 +2079,154 @@
             ]
         },
         {
-            "js": ["plugins/freerangestock.js"],
-            "matches": ["*://*.freerangestock.com/*"]
+            "js": [
+                "plugins/freerangestock.js"
+            ],
+            "matches": [
+                "*://*.freerangestock.com/*"
+            ]
         },
         {
-            "js": ["plugins/joemonster.js"],
-            "matches": ["*://*.joemonster.org/*"]
+            "js": [
+                "plugins/joemonster.js"
+            ],
+            "matches": [
+                "*://*.joemonster.org/*"
+            ]
         },
         {
-            "js": ["plugins/voxmedia.js"],
-            "matches": ["*://*.vox.com/*"]
+            "js": [
+                "plugins/voxmedia.js"
+            ],
+            "matches": [
+                "*://*.vox.com/*"
+            ]
         },
         {
-            "js": ["plugins/behance.js"],
-            "matches": ["*://*.behance.net/*"]
+            "js": [
+                "plugins/behance.js"
+            ],
+            "matches": [
+                "*://*.behance.net/*"
+            ]
         },
         {
-            "js": ["plugins/goodreads.js"],
-            "matches": ["*://*.goodreads.com/*"]
+            "js": [
+                "plugins/goodreads.js"
+            ],
+            "matches": [
+                "*://*.goodreads.com/*"
+            ]
         },
         {
-            "js": ["plugins/pikwizard.js"],
-            "matches": ["*://*.pikwizard.com/*"]
-        },
-    	{
-            "js": ["plugins/thingiverse.js"],
-            "matches": ["*://*.thingiverse.com/*"]
-        },
-        {
-            "js": ["plugins/derpibooru.js"],
-            "matches": ["*://*.derpibooru.org/*"]
+            "js": [
+                "plugins/pikwizard.js"
+            ],
+            "matches": [
+                "*://*.pikwizard.com/*"
+            ]
         },
         {
-            "js": ["plugins/aminus3.js"],
-            "matches": ["*://*.aminus3.com/*"]
+            "js": [
+                "plugins/thingiverse.js"
+            ],
+            "matches": [
+                "*://*.thingiverse.com/*"
+            ]
         },
         {
-            "js": ["plugins/livememe.js"],
-            "matches": ["*://*.livememe.com/*"]
+            "js": [
+                "plugins/derpibooru.js"
+            ],
+            "matches": [
+                "*://*.derpibooru.org/*"
+            ]
         },
         {
-            "js": ["plugins/8kun.js"],
+            "js": [
+                "plugins/aminus3.js"
+            ],
+            "matches": [
+                "*://*.aminus3.com/*"
+            ]
+        },
+        {
+            "js": [
+                "plugins/8kun.js"
+            ],
             "matches": [
                 "*://*.8ch.net/*",
                 "*://*.8kun.top/*"
             ]
         },
         {
-            "js": ["plugins/giphy.js"],
-            "matches": ["*://*.giphy.com/*"]
+            "js": [
+                "plugins/giphy.js"
+            ],
+            "matches": [
+                "*://*.giphy.com/*"
+            ]
         },
         {
-            "js": ["plugins/imageevent.js"],
-            "matches": ["*://*.imageevent.com/*"]
+            "js": [
+                "plugins/imageevent.js"
+            ],
+            "matches": [
+                "*://*.imageevent.com/*"
+            ]
         },
         {
-            "js": ["plugins/aol.js"],
-            "matches": ["*://*.aol.com/*"]
+            "js": [
+                "plugins/aol.js"
+            ],
+            "matches": [
+                "*://*.aol.com/*"
+            ]
         },
         {
-            "js": ["plugins/govdeals.js"],
-            "matches": ["*://*.govdeals.com/*"]
+            "js": [
+                "plugins/govdeals.js"
+            ],
+            "matches": [
+                "*://*.govdeals.com/*"
+            ]
         },
         {
-            "js": ["plugins/minds.js"],
-            "matches": ["*://*.minds.com/*"]
+            "js": [
+                "plugins/minds.js"
+            ],
+            "matches": [
+                "*://*.minds.com/*"
+            ]
         },
         {
-            "js": ["plugins/gitlab.js"],
-            "matches": ["*://*.gitlab.com/*"]
+            "js": [
+                "plugins/gitlab.js"
+            ],
+            "matches": [
+                "*://*.gitlab.com/*"
+            ]
         },
         {
-            "js": ["plugins/phorio.js"],
-            "matches": ["*://*.phorio.com/*"]
+            "js": [
+                "plugins/wallapop.js"
+            ],
+            "matches": [
+                "*://*.wallapop.com/*"
+            ]
         },
         {
-            "js": ["plugins/wallapop.js"],
-            "matches": ["*://*.wallapop.com/*"]
+            "js": [
+                "plugins/gog.js"
+            ],
+            "matches": [
+                "*://*.gog.com/*"
+            ]
         },
         {
-            "js": ["plugins/gog.js"],
-            "matches": ["*://*.gog.com/*"]
-        },
-        {
-            "js": ["plugins/picclick.js"],
+            "js": [
+                "plugins/picclick.js"
+            ],
             "matches": [
                 "*://*.picclick.at/*",
                 "*://*.picclick.be/*",
@@ -1965,503 +2244,917 @@
             ]
         },
         {
-            "js": ["plugins/libraryofcongress.js"],
-            "matches": ["*://*.loc.gov/*"]
+            "js": [
+                "plugins/libraryofcongress.js"
+            ],
+            "matches": [
+                "*://*.loc.gov/*"
+            ]
         },
         {
-            "js": ["plugins/duitang.js"],
-            "matches": ["*://*.duitang.com/*"]
+            "js": [
+                "plugins/duitang.js"
+            ],
+            "matches": [
+                "*://*.duitang.com/*"
+            ]
         },
         {
-            "js": ["plugins/wdl.js"],
-            "matches": ["*://*.wdl.org/*"]
+            "js": [
+                "plugins/hibid.js"
+            ],
+            "matches": [
+                "*://*.hibid.com/*"
+            ]
         },
         {
-            "js": ["plugins/hibid.js"],
-            "matches": ["*://*.hibid.com/*"]
+            "js": [
+                "plugins/maxsold.js"
+            ],
+            "matches": [
+                "*://*.maxsold.com/*"
+            ]
         },
         {
-            "js": ["plugins/maxsold.js"],
-            "matches": ["*://*.maxsold.com/*"]
+            "js": [
+                "plugins/myanimelist.js"
+            ],
+            "matches": [
+                "*://*.myanimelist.net/*"
+            ]
         },
         {
-            "js": ["plugins/myanimelist.js"],
-            "matches": ["*://*.myanimelist.net/*"]
+            "js": [
+                "plugins/themoviedb.js"
+            ],
+            "matches": [
+                "*://*.themoviedb.org/*"
+            ]
         },
         {
-            "js": ["plugins/themoviedb.js"],
-            "matches": ["*://*.themoviedb.org/*"]
+            "js": [
+                "plugins/twibooru.js"
+            ],
+            "matches": [
+                "*://*.twibooru.org/*"
+            ]
         },
         {
-            "js": ["plugins/twibooru.js"],
-            "matches": ["*://*.twibooru.org/*"]
+            "js": [
+                "plugins/catawiki.js"
+            ],
+            "matches": [
+                "*://*.catawiki.com/*"
+            ]
         },
         {
-            "js": ["plugins/catawiki.js"],
-            "matches": ["*://*.catawiki.com/*"]
+            "js": [
+                "plugins/qwant.js"
+            ],
+            "matches": [
+                "*://*.qwant.com/*"
+            ]
         },
         {
-            "js": ["plugins/qwant.js"],
-            "matches": ["*://*.qwant.com/*"]
-        },
-        {
-            "js": ["js/duckduckgoInject.js"],
-            "matches": ["*://*.duckduckgo.com/*"],
+            "js": [
+                "js/duckduckgoInject.js"
+            ],
+            "matches": [
+                "*://*.duckduckgo.com/*"
+            ],
             "run_at": "document_start"
         },
         {
-            "js": ["plugins/duckduckgo.js"],
-            "matches": ["*://*.duckduckgo.com/*"]
+            "js": [
+                "plugins/duckduckgo.js"
+            ],
+            "matches": [
+                "*://*.duckduckgo.com/*"
+            ]
         },
         {
-            "js": ["plugins/sogou.js"],
+            "js": [
+                "plugins/sogou.js"
+            ],
             "matches": [
-                "*://*.sogou.cn/*",
                 "*://*.sogou.com/*"
             ]
         },
         {
-            "js": ["plugins/googlesheets.js"],
-            "matches": ["*://docs.google.com/spreadsheets/*"]
-        },
-        {
-            "js": ["plugins/naver.js"],
-            "matches": ["*://*.naver.com/*"]
-        },
-        {
-            "js": ["plugins/allegro.js"],
-            "matches": ["*://*.allegro.pl/*"]
-        },
-        {
-            "js": ["plugins/startpage.js"],
-            "matches": ["*://*.startpage.com/*"]
-        },
-        {
-            "js": ["plugins/redgifs.js"],
-            "matches": ["*://*.redgifs.com/*"]
-        },
-        {
-            "js": ["plugins/you.js"],
-            "matches": ["*://*.you.com/*"]
-        },
-        {
-            "js": ["plugins/wikifeet.js"],
+            "js": [
+                "plugins/googlesheets.js"
+            ],
             "matches": [
-                "*://*.wikifeet.com/*",
-                "*://*.wikifeetx.com/*",
-                "*://*.mywikifeet.com/*"
+                "*://docs.google.com/spreadsheets/*"
             ]
         },
         {
-            "js": ["plugins/gfycat.js"],
-            "matches": ["*://*.gfycat.com/*"]
+            "js": [
+                "plugins/naver.js"
+            ],
+            "matches": [
+                "*://*.naver.com/*"
+            ]
         },
         {
-            "js": ["plugins/tipeee.js"],
-            "matches": ["*://*.tipeee.com/*"]
+            "js": [
+                "plugins/allegro.js"
+            ],
+            "matches": [
+                "*://*.allegro.pl/*"
+            ]
         },
         {
-            "js": ["plugins/pic2me.js"],
-            "matches": ["*://*.pic2.me/*"]
+            "js": [
+                "plugins/startpage.js"
+            ],
+            "matches": [
+                "*://*.startpage.com/*"
+            ]
         },
         {
-            "js": ["plugins/celebs-place.js"],
-            "matches": ["*://*.celebs-place.com/*"]
+            "js": [
+                "plugins/redgifs.js"
+            ],
+            "matches": [
+                "*://*.redgifs.com/*"
+            ]
         },
         {
-            "js": ["plugins/viewbug.js"],
-            "matches": ["*://*.viewbug.com/*"],
+            "js": [
+                "plugins/you.js"
+            ],
+            "matches": [
+                "*://*.you.com/*"
+            ]
+        },
+        {
+            "js": [
+                "plugins/wikifeet.js"
+            ],
+            "matches": [
+                "*://*.wikifeet.com/*",
+                "*://*.wikifeetx.com/*"
+            ]
+        },
+        {
+            "js": [
+                "plugins/tipeee.js"
+            ],
+            "matches": [
+                "*://*.tipeee.com/*"
+            ]
+        },
+        {
+            "js": [
+                "plugins/pic2me.js"
+            ],
+            "matches": [
+                "*://*.pic2.me/*"
+            ]
+        },
+        {
+            "js": [
+                "plugins/celebs-place.js"
+            ],
+            "matches": [
+                "*://*.celebs-place.com/*"
+            ]
+        },
+        {
+            "js": [
+                "plugins/viewbug.js"
+            ],
+            "matches": [
+                "*://*.viewbug.com/*"
+            ],
             "all_frames": true
         },
         {
-            "js": ["plugins/shein.js"],
-            "matches": ["*://*.shein.com/*"]
+            "js": [
+                "plugins/shein.js"
+            ],
+            "matches": [
+                "*://*.shein.com/*"
+            ]
         },
         {
-            "js": ["plugins/huaban.js"],
-            "matches": ["*://*.huaban.com/*"]
+            "js": [
+                "plugins/huaban.js"
+            ],
+            "matches": [
+                "*://*.huaban.com/*"
+            ]
         },
         {
-            "js": ["plugins/bnf.js"],
-            "matches": ["*://*.bnf.fr/*"]
+            "js": [
+                "plugins/bnf.js"
+            ],
+            "matches": [
+                "*://*.bnf.fr/*"
+            ]
         },
         {
-            "js": ["plugins/tiktok.js"],
-            "matches": ["*://*.tiktok.com/*"]
+            "js": [
+                "plugins/tiktok.js"
+            ],
+            "matches": [
+                "*://*.tiktok.com/*"
+            ]
         },
         {
-            "js": ["plugins/unlimphotos.js"],
-            "matches": ["*://*.unlimphotos.com/*"]
+            "js": [
+                "plugins/unlimphotos.js"
+            ],
+            "matches": [
+                "*://*.unlimphotos.com/*"
+            ]
         },
         {
-            "js": ["plugins/eksisozluk.js"],
-            "matches": ["*://*.eksisozluk.com/*"]
+            "js": [
+                "plugins/eksisozluk.js"
+            ],
+            "matches": [
+                "*://*.eksisozluk.com/*"
+            ]
         },
         {
-            "js": ["plugins/moddb.js"],
-            "matches": ["*://*.moddb.com/*",
-                        "*://*.indiedb.com/*"]
+            "js": [
+                "plugins/moddb.js"
+            ],
+            "matches": [
+                "*://*.moddb.com/*",
+                "*://*.indiedb.com/*"
+            ]
         },
         {
-            "js": ["plugins/motherless.js"],
-            "matches": ["*://*.motherless.com/*",
-                        "*://*.motherless.xxx/*"]
+            "js": [
+                "plugins/tnaflix.js"
+            ],
+            "matches": [
+                "*://*.tnaflix.com/*"
+            ]
         },
         {
-            "js": ["plugins/tnaflix.js"],
-            "matches": ["*://*.tnaflix.com/*"]
+            "js": [
+                "plugins/2gis.js"
+            ],
+            "matches": [
+                "*://*.2gis.com/*",
+                "*://*.2gis.ae/*",
+                "*://*.2gis.az/*",
+                "*://*.2gis.cl/*",
+                "*://*.2gis.cz/*",
+                "*://*.2gis.kg/*",
+                "*://*.2gis.kz/*",
+                "*://*.2gis.ru/*",
+                "*://*.2gis.uz/*",
+                "*://*.urbi-bh.com/*",
+                "*://*.urbi-kw.com/*",
+                "*://*.urbi-qa.com/*",
+                "*://*.urbi-sa.com/*"
+            ]
         },
         {
-            "js": ["plugins/2gis.js"],
-            "matches": ["*://*.2gis.com/*",
-                        "*://*.2gis.ae/*",
-                        "*://*.2gis.az/*",
-                        "*://*.2gis.cl/*",
-                        "*://*.2gis.cz/*",
-                        "*://*.2gis.kg/*",
-                        "*://*.2gis.kz/*",
-                        "*://*.2gis.ru/*",
-                        "*://*.2gis.uz/*",
-                        "*://*.urbi-bh.com/*",
-                        "*://*.urbi-kw.com/*",
-                        "*://*.urbi-qa.com/*",
-                        "*://*.urbi-sa.com/*"]
+            "js": [
+                "plugins/rule34.js"
+            ],
+            "matches": [
+                "*://*.rule34.xxx/*"
+            ]
         },
         {
-            "js": ["plugins/rule34.js"],
-            "matches": ["*://*.rule34.xxx/*"]
+            "js": [
+                "plugins/boredpanda.js"
+            ],
+            "matches": [
+                "*://*.boredpanda.com/*"
+            ]
         },
         {
-            "js": ["plugins/boredpanda.js"],
-            "matches": ["*://*.boredpanda.com/*"]
+            "js": [
+                "plugins/homeexchange.js"
+            ],
+            "matches": [
+                "*://*.homeexchange.com/*",
+                "*://*.homeexchange.fr/*",
+                "*://*.homeexchange.it/*"
+            ]
         },
         {
-            "js": ["plugins/yiffer.js"],
-            "matches": ["*://*.yiffer.xyz/*"]
+            "js": [
+                "plugins/fandom.js"
+            ],
+            "matches": [
+                "*://*.fandom.com/*"
+            ]
         },
         {
-            "js": ["plugins/homeexchange.js"],
-            "matches": ["*://*.homeexchange.com/*",
-                        "*://*.homeexchange.fr/*",
-                        "*://*.homeexchange.it/*"]
+            "js": [
+                "plugins/temu.js"
+            ],
+            "matches": [
+                "*://*.temu.com/*"
+            ]
         },
         {
-            "js": ["plugins/fandom.js"],
-            "matches": ["*://*.fandom.com/*"]
+            "js": [
+                "plugins/fotocommunity.js"
+            ],
+            "matches": [
+                "*://*.fotocommunity.com/*",
+                "*://*.fotocommunity.de/*",
+                "*://*.fotocommunity.es/*",
+                "*://*.fotocommunity.fr/*",
+                "*://*.fotocommunity.it/*"
+            ]
         },
         {
-            "js": ["plugins/temu.js"],
-            "matches": ["*://*.temu.com/*"]
+            "js": [
+                "plugins/ecranlarge.js"
+            ],
+            "matches": [
+                "*://*.ecranlarge.com/*"
+            ]
         },
         {
-            "js": ["plugins/fotocommunity.js"],
-            "matches": ["*://*.fotocommunity.com/*",
-                        "*://*.fotocommunity.de/*",
-                        "*://*.fotocommunity.es/*",
-                        "*://*.fotocommunity.fr/*",
-                        "*://*.fotocommunity.it/*"]
+            "js": [
+                "plugins/hejto.js"
+            ],
+            "matches": [
+                "*://*.hejto.pl/*"
+            ]
         },
         {
-            "js": ["plugins/ecranlarge.js"],
-            "matches": ["*://*.ecranlarge.com/*"]
+            "js": [
+                "plugins/geograph.js"
+            ],
+            "matches": [
+                "*://*.geograph.org/*",
+                "*://*.geograph.org.uk/*",
+                "*://*.geograph.org.gg/*",
+                "*://*.geograph.ie/*",
+                "*://*.hlipp.de/*"
+            ]
         },
         {
-            "js": ["plugins/hejto.js"],
-            "matches": ["*://*.hejto.pl/*"]
+            "js": [
+                "plugins/head-fi.js"
+            ],
+            "matches": [
+                "*://*.head-fi.org/*"
+            ]
         },
         {
-            "js": ["plugins/geograph.js"],
-            "matches": ["*://*.geograph.org/*",
-                        "*://*.geograph.org.uk/*",
-                        "*://*.geograph.org.gg/*",
-                        "*://*.geograph.ie/*",
-                        "*://*.hlipp.de/*"]
+            "js": [
+                "plugins/etejo.js"
+            ],
+            "matches": [
+                "*://*.etejo.com/*"
+            ]
         },
         {
-            "js": ["plugins/canmore.js"],
-            "matches": ["*://*.canmore.org.uk/*"]
+            "js": [
+                "plugins/wildcritters.js"
+            ],
+            "matches": [
+                "*://*.wildcritters.ws/*"
+            ]
         },
         {
-            "js": ["plugins/head-fi.js"],
-            "matches": ["*://*.head-fi.org/*"]
+            "js": [
+                "plugins/auscelebs.js"
+            ],
+            "matches": [
+                "*://*.auscelebs.net/*"
+            ]
         },
         {
-            "js": ["plugins/etejo.js"],
-            "matches": ["*://*.etejo.com/*"]
+            "js": [
+                "plugins/douyin.js"
+            ],
+            "matches": [
+                "*://*.douyin.com/*"
+            ]
         },
         {
-            "js": ["plugins/wildcritters.js"],
-            "matches": ["*://*.wildcritters.ws/*"]
+            "js": [
+                "plugins/picsart.js"
+            ],
+            "matches": [
+                "*://*.picsart.com/*"
+            ]
         },
         {
-            "js": ["plugins/auscelebs.js"],
-            "matches": ["*://*.auscelebs.net/*"]
+            "js": [
+                "plugins/lemon8.js"
+            ],
+            "matches": [
+                "*://*.lemon8-app.com/*"
+            ]
         },
         {
-            "js": ["plugins/douyin.js"],
-            "matches": ["*://*.douyin.com/*"]
+            "js": [
+                "plugins/gcsurplus.js"
+            ],
+            "matches": [
+                "*://*.gcsurplus.ca/*"
+            ]
         },
         {
-            "js": ["plugins/picsart.js"],
-            "matches": ["*://*.picsart.com/*"]
+            "js": [
+                "plugins/iwara.js"
+            ],
+            "matches": [
+                "*://*.iwara.tv/*"
+            ]
         },
         {
-            "js": ["plugins/lemon8.js"],
-            "matches": ["*://*.lemon8-app.com/*"]
+            "js": [
+                "plugins/usbeketrica.js"
+            ],
+            "matches": [
+                "*://*.usbeketrica.com/*"
+            ]
         },
         {
-            "js": ["plugins/gcsurplus.js"],
-            "matches": ["*://*.gcsurplus.ca/*"]
+            "js": [
+                "plugins/letterboxd.js"
+            ],
+            "matches": [
+                "*://*.letterboxd.com/*"
+            ]
         },
         {
-            "js": ["plugins/iwara.js"],
-            "matches": ["*://*.iwara.tv/*"]
+            "js": [
+                "plugins/figma.js"
+            ],
+            "matches": [
+                "*://*.figma.com/files/*"
+            ]
         },
         {
-            "js": ["plugins/usbeketrica.js"],
-            "matches": ["*://*.usbeketrica.com/*"]
+            "js": [
+                "plugins/kleinanzeigen.js"
+            ],
+            "matches": [
+                "*://*.kleinanzeigen.de/*"
+            ]
         },
         {
-            "js": ["plugins/letterboxd.js"],
-            "matches": ["*://*.letterboxd.com/*"]
+            "js": [
+                "plugins/tenor.js"
+            ],
+            "matches": [
+                "*://*.tenor.com/*"
+            ]
         },
         {
-            "js": ["plugins/figma.js"],
-            "matches": ["*://*.figma.com/files/*"]
+            "js": [
+                "plugins/trakttv.js"
+            ],
+            "matches": [
+                "*://*.trakt.tv/*"
+            ]
         },
         {
-            "js": ["plugins/kleinanzeigen.js"],
-            "matches": ["*://*.kleinanzeigen.de/*"]
+            "js": [
+                "plugins/vsco.js"
+            ],
+            "matches": [
+                "*://*.vsco.co/*"
+            ]
         },
         {
-            "js": ["plugins/tenor.js"],
-            "matches": ["*://*.tenor.com/*"]
+            "js": [
+                "plugins/woot.js"
+            ],
+            "matches": [
+                "*://*.woot.com/*"
+            ]
         },
         {
-            "js": ["plugins/trakttv.js"],
-            "matches": ["*://*.trakt.tv/*"]
+            "js": [
+                "plugins/vero.js"
+            ],
+            "matches": [
+                "*://*.vero.co/*"
+            ]
         },
         {
-            "js": ["plugins/vsco.js"],
-            "matches": ["*://*.vsco.co/*"]
+            "js": [
+                "plugins/anilist.js"
+            ],
+            "matches": [
+                "*://*.anichart.net/*",
+                "*://*.anilist.co/*"
+            ]
         },
         {
-            "js": ["plugins/woot.js"],
-            "matches": ["*://*.woot.com/*"]
+            "js": [
+                "plugins/freeimagehost.js"
+            ],
+            "matches": [
+                "*://*.freeimage.host/*"
+            ]
         },
         {
-            "js": ["plugins/vero.js"],
-            "matches": ["*://*.vero.co/*"]
+            "js": [
+                "plugins/googledrive.js"
+            ],
+            "matches": [
+                "*://drive.google.com/*"
+            ]
         },
         {
-            "js": ["plugins/anilist.js"],
-            "matches": ["*://*.anichart.net/*", "*://*.anilist.co/*"]
+            "js": [
+                "plugins/findagrave.js"
+            ],
+            "matches": [
+                "*://*.findagrave.com/*"
+            ]
         },
         {
-            "js": ["plugins/freeimagehost.js"],
-            "matches": ["*://*.freeimage.host/*"]
+            "js": [
+                "plugins/ldlc.js"
+            ],
+            "matches": [
+                "*://*.ldlc.com/*"
+            ]
         },
         {
-            "js": ["plugins/googledrive.js"],
-            "matches": ["*://drive.google.com/*"]
+            "js": [
+                "plugins/mubi.js"
+            ],
+            "matches": [
+                "*://*.mubi.com/*"
+            ]
         },
         {
-            "js": ["plugins/findagrave.js"],
-            "matches": ["*://*.findagrave.com/*"]
+            "js": [
+                "plugins/tapas.js"
+            ],
+            "matches": [
+                "*://*.tapas.io/*"
+            ]
         },
         {
-            "js": ["plugins/ldlc.js"],
-            "matches": ["*://*.ldlc.com/*"]
+            "js": [
+                "plugins/sspai.js"
+            ],
+            "matches": [
+                "*://*.sspai.com/*"
+            ]
         },
         {
-            "js": ["plugins/mubi.js"],
-            "matches": ["*://*.mubi.com/*"]
+            "js": [
+                "plugins/bluesky.js"
+            ],
+            "matches": [
+                "*://*.bsky.app/*"
+            ]
         },
         {
-            "js": ["plugins/tapas.js"],
-            "matches": ["*://*.tapas.io/*"]
-        },
-        {
-            "js": ["plugins/sspai.js"],
-            "matches": ["*://*.sspai.com/*"]
-        },
-        {
-            "js": ["plugins/bluesky.js"],
-            "matches": ["*://*.bsky.app/*"]
-        },
-        {
-            "js": ["plugins/threads.js"],
+            "js": [
+                "plugins/threads.js"
+            ],
             "matches": [
                 "*://*.threads.com/*",
                 "*://*.threads.net/*"
             ]
         },
         {
-            "js": ["plugins/onzemondial.js"],
-            "matches": ["*://*.onzemondial.com/*"]
+            "js": [
+                "plugins/onzemondial.js"
+            ],
+            "matches": [
+                "*://*.onzemondial.com/*"
+            ]
         },
         {
-            "js": ["plugins/cineserie.js"],
-            "matches": ["*://*.cineserie.com/*"]
+            "js": [
+                "plugins/cineserie.js"
+            ],
+            "matches": [
+                "*://*.cineserie.com/*"
+            ]
         },
         {
-            "js": ["plugins/opendata92.js"],
-            "matches": ["*://*.opendata.hauts-de-seine.fr/*"]
+            "js": [
+                "plugins/opendata92.js"
+            ],
+            "matches": [
+                "*://*.opendata.hauts-de-seine.fr/*"
+            ]
         },
         {
-            "js": ["plugins/nature.js"],
-            "matches": ["*://*.nature.com/*"]
+            "js": [
+                "plugins/nature.js"
+            ],
+            "matches": [
+                "*://*.nature.com/*"
+            ]
         },
         {
-            "js": ["plugins/galerie9art.js"],
-            "matches": ["*://*.galerie9art.fr/*"]
+            "js": [
+                "plugins/galerie9art.js"
+            ],
+            "matches": [
+                "*://*.galerie9art.fr/*"
+            ]
         },
         {
-            "js": ["plugins/worldatlas.js"],
-            "matches": ["*://*.worldatlas.com/*"]
+            "js": [
+                "plugins/worldatlas.js"
+            ],
+            "matches": [
+                "*://*.worldatlas.com/*"
+            ]
         },
         {
-            "js": ["plugins/kotnauction.js"],
-            "matches": ["*://*.kotnauction.com/*"]
+            "js": [
+                "plugins/kotnauction.js"
+            ],
+            "matches": [
+                "*://*.kotnauction.com/*"
+            ]
         },
         {
-            "js": ["plugins/techradar.js"],
-            "matches": ["*://*.techradar.com/*"]
+            "js": [
+                "plugins/techradar.js"
+            ],
+            "matches": [
+                "*://*.techradar.com/*"
+            ]
         },
         {
-            "js": ["plugins/feedly.js"],
-            "matches": ["*://*.feedly.com/*"]
+            "js": [
+                "plugins/feedly.js"
+            ],
+            "matches": [
+                "*://*.feedly.com/*"
+            ]
         },
         {
-            "js": ["plugins/inoreader.js"],
-            "matches": ["*://*.inoreader.com/*"]
+            "js": [
+                "plugins/inoreader.js"
+            ],
+            "matches": [
+                "*://*.inoreader.com/*"
+            ]
         },
         {
-            "js": ["plugins/unsplash.js"],
-            "matches": ["*://*.unsplash.com/*"]
+            "js": [
+                "plugins/unsplash.js"
+            ],
+            "matches": [
+                "*://*.unsplash.com/*"
+            ]
         },
         {
-            "js": ["plugins/usarmy.js"],
-            "matches": ["*://*.defense.gov/*", "*://*.mil/*"]
+            "js": [
+                "plugins/usarmy.js"
+            ],
+            "matches": [
+                "*://*.defense.gov/*",
+                "*://*.mil/*"
+            ]
         },
         {
-            "js": ["plugins/lacroix.js"],
-            "matches": ["*://*.la-croix.com/*"]
+            "js": [
+                "plugins/lacroix.js"
+            ],
+            "matches": [
+                "*://*.la-croix.com/*"
+            ]
         },
         {
-            "js": ["plugins/routard.js"],
-            "matches": ["*://*.routard.com/*"]
+            "js": [
+                "plugins/routard.js"
+            ],
+            "matches": [
+                "*://*.routard.com/*"
+            ]
         },
         {
-            "js": ["plugins/podcasts_apple.js"],
-            "matches": ["*://podcasts.apple.com/*"]
+            "js": [
+                "plugins/podcasts_apple.js"
+            ],
+            "matches": [
+                "*://podcasts.apple.com/*"
+            ]
         },
         {
-            "js": ["plugins/apple.js"],
-            "matches": ["*://apps.apple.com/*", "*://books.apple.com/*", "*://music.apple.com/*"]
+            "js": [
+                "plugins/apple.js"
+            ],
+            "matches": [
+                "*://apps.apple.com/*",
+                "*://books.apple.com/*",
+                "*://music.apple.com/*"
+            ]
         },
         {
-            "js": ["plugins/monuments_nationaux.js"],
-            "matches": ["*://*.monuments-nationaux.fr/*"]
+            "js": [
+                "plugins/monuments_nationaux.js"
+            ],
+            "matches": [
+                "*://*.monuments-nationaux.fr/*"
+            ]
         },
         {
-            "js": ["plugins/physorg.js"],
-            "matches": ["*://*.phys.org/*", "*://*.medicalxpress.com/*", "*://*.sciencex.com/*", "*://*.techxplore.com/*"]
+            "js": [
+                "plugins/physorg.js"
+            ],
+            "matches": [
+                "*://*.phys.org/*",
+                "*://*.medicalxpress.com/*",
+                "*://*.sciencex.com/*",
+                "*://*.techxplore.com/*"
+            ]
         },
         {
-            "js": ["plugins/spotify.js"],
-            "matches": ["*://*.spotify.com/*"]
+            "js": [
+                "plugins/spotify.js"
+            ],
+            "matches": [
+                "*://*.spotify.com/*"
+            ]
         },
         {
-            "js": ["plugins/songkick.js"],
-            "matches": ["*://*.songkick.com/*"]
+            "js": [
+                "plugins/songkick.js"
+            ],
+            "matches": [
+                "*://*.songkick.com/*"
+            ]
         },
         {
-            "js": ["plugins/nextdoor.js"],
-            "matches": ["*://*.nextdoor.com/*"]
+            "js": [
+                "plugins/nextdoor.js"
+            ],
+            "matches": [
+                "*://*.nextdoor.com/*"
+            ]
         },
         {
-            "js": ["plugins/polona.js"],
-            "matches": ["*://*.polona.pl/*"]
+            "js": [
+                "plugins/polona.js"
+            ],
+            "matches": [
+                "*://*.polona.pl/*"
+            ]
         },
         {
-            "js": ["plugins/raindrop.js"],
-            "matches": ["*://*.raindrop.io/*"]
+            "js": [
+                "plugins/raindrop.js"
+            ],
+            "matches": [
+                "*://*.raindrop.io/*"
+            ]
         },
         {
-            "js": ["plugins/stackoverflow.js"],
-            "matches": ["*://*.stackoverflow.com/*"]
+            "js": [
+                "plugins/stackoverflow.js"
+            ],
+            "matches": [
+                "*://*.stackoverflow.com/*"
+            ]
         },
         {
-            "js": ["plugins/uinotes.js"],
-            "matches": ["*://*.uinotes.com/*"]
+            "js": [
+                "plugins/uinotes.js"
+            ],
+            "matches": [
+                "*://*.uinotes.com/*"
+            ]
         },
         {
-            "js": ["plugins/meiye.js"],
-            "matches": ["*://*.meiye.art/*"]
+            "js": [
+                "plugins/meiye.js"
+            ],
+            "matches": [
+                "*://*.meiye.art/*"
+            ]
         },
         {
-            "js": ["plugins/lummi.js"],
-            "matches": ["*://*.lummi.ai/*"]
+            "js": [
+                "plugins/lummi.js"
+            ],
+            "matches": [
+                "*://*.lummi.ai/*"
+            ]
         },
         {
-            "js": ["plugins/brave.js"],
-            "matches": ["*://*.search.brave.com/*"]
+            "js": [
+                "plugins/brave.js"
+            ],
+            "matches": [
+                "*://*.search.brave.com/*"
+            ]
         },
         {
-            "js": ["plugins/civitai.js"],
-            "matches": ["*://*.civitai.com/*", "*://*.civitai.green/*", "*://*.civitai.red/*"]
+            "js": [
+                "plugins/civitai.js"
+            ],
+            "matches": [
+                "*://*.civitai.com/*",
+                "*://*.civitai.green/*",
+                "*://*.civitai.red/*"
+            ]
         },
         {
-            "js": ["plugins/jike.js"],
-            "matches": ["*://*.ui.cn/*"]
+            "js": [
+                "plugins/bidspotter.js"
+            ],
+            "matches": [
+                "*://*.bidspotter.com/*"
+            ]
         },
         {
-            "js": ["plugins/bidspotter.js"],
-            "matches": ["*://*.bidspotter.com/*"]
+            "js": [
+                "plugins/nexusmods.js"
+            ],
+            "matches": [
+                "*://*.nexusmods.com/*"
+            ]
         },
         {
-            "js": ["plugins/nexusmods.js"],
-            "matches": ["*://*.nexusmods.com/*"]
+            "js": [
+                "plugins/aliexpress.js"
+            ],
+            "matches": [
+                "*://*.aliexpress.com/*"
+            ]
         },
         {
-            "js": ["plugins/aliexpress.js"],
-            "matches": ["*://*.aliexpress.com/*"]
+            "js": [
+                "plugins/yupoo.js"
+            ],
+            "matches": [
+                "*://*.yupoo.com/*"
+            ]
         },
         {
-            "js": ["plugins/yupoo.js"],
-            "matches": ["*://*.yupoo.com/*"]
+            "js": [
+                "plugins/pokellector.js"
+            ],
+            "matches": [
+                "*://*.pokellector.com/*"
+            ]
         },
         {
-            "js": ["plugins/pokellector.js"],
-            "matches": ["*://*.pokellector.com/*"]
+            "js": [
+                "plugins/cosmos.js"
+            ],
+            "matches": [
+                "*://*.cosmos.so/*"
+            ]
         },
         {
-            "js": ["plugins/cosmos.js"],
-            "matches": ["*://*.cosmos.so/*"]
+            "js": [
+                "plugins/printables.js"
+            ],
+            "matches": [
+                "*://*.printables.com/*"
+            ]
         },
         {
-            "js": ["plugins/printables.js"],
-            "matches": ["*://*.printables.com/*"]
+            "js": [
+                "plugins/erome.js"
+            ],
+            "matches": [
+                "*://*.erome.com/*"
+            ]
         },
         {
-            "js": ["plugins/erome.js"],
-            "matches": ["*://*.erome.com/*"]
+            "js": [
+                "plugins/otempo.js"
+            ],
+            "matches": [
+                "*://*.otempo.com.br/*"
+            ]
         },
         {
-            "js": ["plugins/otempo.js"],
-            "matches": ["*://*.otempo.com.br/*"]
+            "js": [
+                "plugins/listal.js"
+            ],
+            "matches": [
+                "*://*.listal.com/*"
+            ]
         },
         {
-            "js": ["plugins/listal.js"],
-            "matches": ["*://*.listal.com/*"]
+            "js": [
+                "plugins/sankaku.js"
+            ],
+            "matches": [
+                "*://*.sankaku.app/*"
+            ]
         },
         {
-            "js": ["plugins/sankaku.js"],
-            "matches": ["*://*.sankaku.app/*"]
-        },
-        {
-            "js": ["plugins/vinted.js"],
+            "js": [
+                "plugins/vinted.js"
+            ],
             "matches": [
                 "*://*.vinted.com/*",
                 "*://*.vinted.at/*",
