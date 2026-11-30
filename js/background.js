@@ -290,6 +290,12 @@ async function isImageBanned(message) {
 
 // Bind events, has to be a top-level command in service worker
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
+    // Reject messages that do not originate from this extension itself
+    // (e.g. a malicious webpage or another extension), preventing unauthorized
+    // use of privileged actions like downloadFileBlob, ajaxRequest, downloadFile.
+    if (!sender.id || sender.id !== chrome.runtime.id) {
+        return false;
+    }
     onMessage(request, sender, sendResponse);
     return true;
 });
