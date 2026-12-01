@@ -18,23 +18,44 @@ var hoverZoomTweetMedia = hoverZoomTweetMedia || (function () {
     }
 
     function videoSrcs(media) {
-        const variants = ((media.video_info && media.video_info.variants) || [])
-            .filter(v => v.content_type === 'video/mp4' && v.url)
-            .sort((a, b) => (b.bitrate || 0) - (a.bitrate || 0));
-        return variants.map(v => v.url);
+        const variants = (media && media.video_info && media.video_info.variants)
+            || (media && media.variants)
+            || [];
+        const mp4s = variants
+            .filter(v => (v.content_type === 'video/mp4' || v.type === 'video/mp4') && (v.url || v.src))
+            .sort((a, b) => (b.bitrate || 0) - (a.bitrate || 0))
+            .map(v => v.url || v.src);
+        const hls = variants
+            .filter(v => (v.content_type === 'application/x-mpegURL' || v.type === 'application/x-mpegURL') && (v.url || v.src))
+            .map(v => v.url || v.src);
+        return mp4s.concat(hls);
     }
 
     function parse(data) {
         if (data && data.__typename === 'TweetTombstone') return null;
         let tweet = data;
         // retweets/quote-less wrappers keep media on the tweet itself; fall back to the quoted tweet
-        let media = (tweet && tweet.mediaDetails) || (tweet && tweet.quoted_tweet && tweet.quoted_tweet.mediaDetails) || [];
+        let media = (tweet && tweet.mediaDetails && tweet.mediaDetails.length)
+            ? tweet.mediaDetails
+            : (tweet && tweet.quoted_tweet && tweet.quoted_tweet.mediaDetails && tweet.quoted_tweet.mediaDetails.length)
+                ? tweet.quoted_tweet.mediaDetails
+                : [];
         const items = [];
         for (const m of media) {
             if (m.type === 'photo') items.push(photoSrcs(m.media_url_https));
             else if (m.type === 'video' || m.type === 'animated_gif') {
                 const srcs = videoSrcs(m);
                 items.push(srcs.length ? srcs : photoSrcs(m.media_url_https));
+            }
+        }
+        if (!items.length && tweet) {
+            if (tweet.video && tweet.video.variants) {
+                const srcs = videoSrcs(tweet.video);
+                if (srcs.length) items.push(srcs);
+            } else if (tweet.photos && tweet.photos.length) {
+                for (const p of tweet.photos) {
+                    if (p && p.url) items.push(photoSrcs(p.url));
+                }
             }
         }
         return items.length ? {items: items, caption: tweet.text || ''} : null;
@@ -74,7 +95,8 @@ var hoverZoomTweetMedia = hoverZoomTweetMedia || (function () {
                 result = null;
             }
             const callbacks = cache[id];
-            cache[id] = result;
+            if (result) cache[id] = result;
+            else delete cache[id];
             callbacks.forEach(cb => cb(result));
         });
     }
