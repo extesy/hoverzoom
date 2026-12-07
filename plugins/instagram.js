@@ -8,6 +8,7 @@ hoverZoomPlugins.push({
     viewerObserver: null,
     resolved: new WeakSet(), // media already resolved (or being resolved): posts and story circles
     hoverBound: false,
+
     prepareImgLinks: function () {
         const self = this;
 
@@ -25,12 +26,14 @@ hoverZoomPlugins.push({
         const webAppId = '936619743392459';   // identifies Instagram's web client to its api
         const apiQuery = '__a=1&__d=dis';     // client display params of the remaining /api/v1 calls
         const shortcodeRe = /\/(?:p|reel|reels)\/([A-Za-z0-9_-]+)\/?(?:[?#]|$)/;
+        const postPageRe = /^\/(?:[^/?#]+\/)?(?:p|reel|reels)\/([A-Za-z0-9_-]+)(?:\/|$)/;
         const cacheLimit = 200;               // entries kept, the oldest are dropped first
         let observedHref = location.href;     // the page the resolved cache belongs to
 
         function mediaId(shortcode) {
             let id = 0n;
-            for (const char of shortcode) id = id * 64n + BigInt(alphabet.indexOf(char));
+            for (const char of shortcode)
+                id = id * 64n + BigInt(alphabet.indexOf(char));
             return id;
         }
 
@@ -170,6 +173,18 @@ hoverZoomPlugins.push({
             return items.map(mediaSrc).filter(srcs => srcs.length);
         }
 
+        // an opened post (the modal viewer or a standalone /p/ or /reel/ page) already
+        // displays its media in Instagram's own viewer, so don't overlap it with a preview.
+        // Thumbnail tiles linking to other posts (e.g. "More posts from ...") still zoom.
+        function isOpenedPost(post) {
+            if (!post.matches('a[href]')) {
+                return Boolean(post.closest('[role="dialog"]')) || postPageRe.test(location.pathname);
+            }
+            const pageShortcode = (location.pathname.match(postPageRe) || [])[1];
+            const linkShortcode = ((post.getAttribute('href') || '').match(shortcodeRe) || [])[1];
+            return Boolean(pageShortcode && linkShortcode && pageShortcode === linkShortcode);
+        }
+
         // the hover target is resolved on demand: feeds re-render their media while
         // scrolling, and overlays cover the tiles' links, so nothing is tagged up front
         function onHover(event) {
@@ -184,25 +199,34 @@ hoverZoomPlugins.push({
             // itself proves the pointer sits on this post, so pause right away: waiting for
             // the async resolution was too late and never ran again for a tagged post.
             const post = hit.closest('a[href*="/p/"], a[href*="/reel/"], article');
-            if (post) pauseBehindPreview(post.querySelector('video'), post);
+            if (post && !isOpenedPost(post)) {
+                const video = post.matches('a[href]')
+                    ? post.querySelector('video')
+                    : Array.from(post.querySelectorAll('video')).find(v => pointerIn(v.getBoundingClientRect(), event));
+                pauseBehindPreview(video, post);
+            }
 
             if (hit.closest('.hoverZoomLink')) return;   // already zoomable
 
             const highlight = hit.closest('a[href*="/stories/highlights/"]');
             if (highlight) return showHighlight(highlight);
-            const reel = profileReelLink(hit, event);
-            if (reel) return showPostMedia(hit, reel);
-            const avatar = profileAvatar(event);
+            const inDialog = Boolean(hit.closest('[role="dialog"]'));
+            const reel = !inDialog && profileReelLink(hit, event);
+            if (reel) return showPostMedia(hit, event, reel);
+            const avatar = !inDialog && profileAvatar(event);
             if (avatar) return showStories(avatar.closest('[role="button"]') || avatar.closest('[role="link"]') || avatar, avatar, profileUsername());
             const circle = hit.closest('[role="button"], [role="link"]');
-            const face = circle && circle.querySelector('img[src*="-19/"], img[src*="profile_pic"]');
-            if (face) showStories(circle, face);
-            else showPostMedia(hit);
+            const face = circle && !circle.querySelector('article, [role="dialog"]') &&
+                circle.querySelector('img[src*="-19/"], img[src*="profile_pic"]');
+            const isAvatarCircle = face && !Array.from(circle.querySelectorAll(photoSelector + ', video')).some(el => el !== face);
+            if (isAvatarCircle) showStories(circle, face);
+            else showPostMedia(hit, event);
         }
 
         // whether the pointer sits inside an element's box
         function pointerIn(rect, event) {
-            return event.clientX >= rect.left && event.clientX <= rect.right &&
+            return rect.width > 0 && rect.height > 0 &&
+                event.clientX >= rect.left && event.clientX <= rect.right &&
                 event.clientY >= rect.top && event.clientY <= rect.bottom;
         }
 
@@ -264,20 +288,26 @@ hoverZoomPlugins.push({
         // advance — the post under the pointer is resolved on hover instead. Its media is
         // the photo or video it holds; profile pictures (Instagram's -19 CDN variant) are
         // not post media.
-        function showPostMedia(hit, forcedPostLink) {
+        function showPostMedia(hit, event, forcedPostLink) {
             // a post is the feed's <article>, or a grid tile's link. The nearest one wins:
             // the saved collection grid wraps all of its tiles in a single <article>, and
             // taking that would resolve every tile to the first post of the grid.
             const post = forcedPostLink || hit.closest('a[href*="/p/"], a[href*="/reel/"], article');
-            if (!post || self.resolved.has(post)) return;
-            // a grid tile can hold its media as a plain image or as a background
-            const media = post.querySelector(photoSelector + ', video') ||
-                (forcedPostLink && post.querySelector('img, [style*="background-image"]'));
+            if (!post || isOpenedPost(post) || self.resolved.has(post)) return;
+            const isLink = post.matches('a[href]');
+            // a grid tile can hold its media as a plain image or as a background;
+            // in a feed <article>, only match media under the pointer (not comments/captions)
+            const media = isLink
+                ? post.querySelector(photoSelector + ', video') ||
+                    (forcedPostLink && post.querySelector('img, [style*="background-image"]'))
+                : Array.from(post.querySelectorAll(photoSelector + ', video'))
+                    .find(el => pointerIn(el.getBoundingClientRect(), event));
 
             // the zoom hangs on the post link, or — where the media sits in a plain
             // wrapper, as in the feed — on the element holding both the pointer and the media
-            let frame = post.matches('a[href]') ? post : null;
+            let frame = isLink ? post : null;
             for (let el = hit; !frame && el && el !== post; el = el.parentElement) {
+                if (el.querySelector('header, section')) break;
                 if (media && el.contains(media)) frame = el;
             }
             if (!media || !frame) return;                 // the pointer is not on the media
@@ -292,16 +322,14 @@ hoverZoomPlugins.push({
                 hoverZoom.prepareLink($(frame), srcs);
             };
             const fallback = () => {                      // the page's own full size photo
-                const cover = post.querySelector(photoSelector);
+                const cover = media.matches(photoSelector) ? media : post.querySelector(photoSelector);
                 const background = getComputedStyle(media).backgroundImage.match(/^url\(["']?(.*?)["']?\)$/);
                 zoom(cover ? cover.src : media.currentSrc || media.src || (background && background[1]));
             };
             const show = srcs => srcs ? zoom(srcs) : fallback();
 
-            const link = forcedPostLink || (post.matches('a[href]') ? post : post.querySelector('a[href*="/p/"], a[href*="/reel/"]'));
-            // on a post's own page there is often no link: the url carries the shortcode
-            const shortcode = (link && (link.getAttribute('href').match(shortcodeRe) || [])[1]) ||
-                (location.pathname.match(shortcodeRe) || [])[1];
+            const link = forcedPostLink || (isLink ? post : post.querySelector('a[href*="/p/"], a[href*="/reel/"]'));
+            const shortcode = link && ((link.getAttribute('href') || '').match(shortcodeRe) || [])[1];
             // media_type: 1 = photo, 2 = video, 8 = album
             if (shortcode) postMedia(shortcode).then(item => {
                 const srcs = item && (item.media_type === 8 ? mediaSrcs(item.carousel_media) : mediaSrc(item)[0]);
