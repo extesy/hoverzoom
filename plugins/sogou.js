@@ -11,31 +11,8 @@ hoverZoomPlugins.push({
 
         // This script is injected into Sogou results page in order to gain access to Sogou internal data: window.__INITIAL_STATE__
         // When triggered (page load or state change) it stores Sogou internal data into sessionStorage for later usage by plug-in
-        $('.hoverZoomScript').remove();
-        var hoverZoomScript = document.createElement('script');
-        hoverZoomScript.type = 'text/javascript';
-        hoverZoomScript.text = `
-            var Sogoucallback = function() {
-                // skip storage if Sogou internal data has not been modified
-                let SogouDataOld = sessionStorage.getItem('SogouData');
-                let SogouDataNew = JSON.stringify(window.__INITIAL_STATE__);
-                if (SogouDataNew != SogouDataOld) {
-                    sessionStorage.setItem('SogouData', SogouDataNew);
-                    // Add & remove empty <a> element to/from DOM to trigger HoverZoom,
-                    // so data just added to sessionStorage can be used
-                    let fakeA = document.createElement('a');
-                    (document.head || document.documentElement).appendChild(fakeA);
-                    (document.head || document.documentElement).removeChild(fakeA);
-                }
-            };
-            if (document.readyState === "complete" || (document.readyState !== "loading" && !document.documentElement.doScroll)) {
-                Sogoucallback();
-            } else {
-                document.addEventListener("DOMContentLoaded", Sogoucallback);
-            }
-        `;
-        hoverZoomScript.classList.add('hoverZoomScript');
-        (document.head || document.documentElement).appendChild(hoverZoomScript);
+        injectPageHook(this, 'sogou');
+        document.dispatchEvent(new CustomEvent('hzSogouSync'));
 
         // Find key(s) in JSON object and return corresponding value(s) and path(s)
         // If key not found then return []

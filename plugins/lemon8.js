@@ -9,42 +9,7 @@ hoverZoomPlugins.push( {
         // Hook Lemon8 'Fetch' XMLHttpRequests to catch data & metadata associated with images & videos
         // Catched data is stored in sessionStorage for later use by plug-in
 
-        if ($('script.HZLemon8Fetch').length == 0) { // Inject hook script in document if not already there
-            var fetchScript = document.createElement('script');
-            fetchScript.type = 'text/javascript';
-            fetchScript.text = `
-                const {fetch: origFetch} = window;
-                window.fetch = async (...args) => {
-                    const response = await origFetch(...args);
-                    // work with the cloned response in a separate promise chain -- could use the same chain with await.
-                    response
-                        .clone()
-                        .json()
-                        .then(body => {
-                            var HZLemon8FetchData = sessionStorage.getItem('HZLemon8FetchData') || '[]';
-                            HZLemon8FetchData = JSON.parse(HZLemon8FetchData);
-                            HZLemon8FetchData.push(body);
-                            //const j = JSON.parse(body);
-                            //HZLemon8FetchData.push(j);
-                            // update sessionStorage, if no more room then reset
-                            try {
-                                sessionStorage.setItem('HZLemon8FetchData', JSON.stringify(HZLemon8FetchData));
-                            } catch {
-                                // reset sessionStorage
-                                HZLemon8FetchData = [];
-                                HZLemon8FetchData.push(j);
-                                sessionStorage.setItem('HZLemon8FetchData', JSON.stringify(HZLemon8FetchData));
-                            }
-                        })
-                        .catch()
-                    ;
-                    // the original response can be resolved unmodified:
-                    return response;
-                }
-            `;
-            fetchScript.classList.add('HZLemon8Fetch');
-            (document.head || document.documentElement).appendChild(fetchScript);
-        };
+        injectPageHook(this, 'lemon8');
 
         // avatars
         // sample:   https://p16.topbuzzcdn.com/img/user-avatar-alisg/57aecf356dc08cbc34413ecf9684b4ab~1200x0.image

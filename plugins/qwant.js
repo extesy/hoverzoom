@@ -12,38 +12,7 @@ hoverZoomPlugins.push({
         // Hook Qwant fetch requests to catch data & metadata associated with pictures displayed
         // These requests are issued by client side to Qwant servers in order to obtain new data when user scrolls down
         // Hooked data is stored in sessionStorage
-        if ($('script.hoverZoomFetch').length == 0) { // Inject hook script in document if not already there
-
-            var fetchScript = document.createElement('script');
-            fetchScript.type = 'text/javascript';
-            fetchScript.text = `if (typeof oldFetch !== 'function') { // Hook only once!
-                oldFetch = window.fetch;
-                window.fetch = function(resource, init) {
-
-                    oldFetch(resource)
-                    .then(response => response.json())
-                    .then(fetched => {
-                        // check if data received is usefull
-                        if (fetched && fetched.data && fetched.data.result && fetched.data.result.items) {
-                            // store items in sessionStorage for later usage by plug-in
-                            try {
-                                sessionStorage.setItem('fetchedData', JSON.stringify(fetched.data.result.items));
-                                // Add & remove empty <a> element to/from DOM to trigger HoverZoom,
-                                // so data & metadata just added to DOM in <script> element can be exploited
-                                let fakeA = document.createElement('a');
-                                (document.head || document.documentElement).appendChild(fakeA);
-                                (document.head || document.documentElement).removeChild(fakeA);
-                            } catch {}
-                        }
-                    });
-
-                    // Proceed with native fetch function
-                    return oldFetch.apply(this, arguments);
-                }
-            }`;
-            fetchScript.classList.add('hoverZoomFetch');
-            (document.head || document.documentElement).appendChild(fetchScript);
-        }
+        injectPageHook(this, 'qwant');
 
         // Find value(s) in JSON object and return corresponding key(s) and path(s)
         // If value not found then return []

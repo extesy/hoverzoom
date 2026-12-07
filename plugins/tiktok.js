@@ -11,31 +11,7 @@ hoverZoomPlugins.push( {
         // Hook TikTok 'Send' XMLHttpRequests to catch data & metadata associated with videos
         // Catched data is stored in sessionStorage for later use by plug-in
         // Warning: origXHRSend must be added to window.XMLHttpRequest.prototype, direct calls to origXHRSend prevent comments & likes
-        if ($('script.HZTikTokSend').length == 0) { // Inject hook script in document if not already there
-            var sendScript = document.createElement('script');
-            sendScript.type = 'text/javascript';
-            sendScript.text = `if (typeof window.XMLHttpRequest.prototype.origXHRSend !== 'function') { // Hook only once!
-                window.XMLHttpRequest.prototype.origXHRSend = window.XMLHttpRequest.prototype.send;
-                window.XMLHttpRequest.prototype.send = function(data) {
-                    // store relevant data as plain text in sessionStorage for later usage by plug-in
-                    if (data && data.indexOf('author_id') != -1 && data.indexOf('group_id') != -1) {
-                        let storedData = sessionStorage.getItem('HZTikTokSendData');
-                        if (storedData == undefined) sessionStorage.setItem('HZTikTokSendData', data);
-                        else {
-                            // check that the 5Mo limit for session storage is respected
-                            if (storedData.length + data.length < 5000000)
-                                sessionStorage.setItem('HZTikTokSendData', storedData + data); // concatenate with previous data
-                            else
-                                sessionStorage.setItem('HZTikTokSendData', storedData.substr(1000000) + data); // make some room by removing oldest data then concatenate
-                        }
-                    }
-                    // proceed with original send function
-                    this.origXHRSend(data);
-                }
-            }`;
-            sendScript.classList.add('HZTikTokSend');
-            (document.head || document.documentElement).appendChild(sendScript);
-        }
+        injectPageHook(this, 'tiktok');
 
         // Profile img
         $('div[class*="DivContainer"').on('mouseover', function() {

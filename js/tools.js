@@ -108,3 +108,15 @@ const localStorageRemove = async (keys) => {
   });
 };
 
+function injectPageHook(plugin, hookName) {
+  if (plugin._hzHookInjected) return;
+  plugin._hzHookInjected = true;
+  const script = document.createElement('script');
+  script.src = chrome.runtime.getURL('js/hoverZoomPageHook.js');
+  script.setAttribute('data-hz-hook', hookName);
+  script.onload = script.onerror = function () {
+    this.remove();
+  };
+  (document.head || document.documentElement).appendChild(script);
+}
+

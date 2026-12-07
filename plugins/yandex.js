@@ -7,55 +7,7 @@ hoverZoomPlugins.push({
 
         // Hook Yandex XMLHttpRequests and fetch to catch data & metadata associated with images and videos.
         // Caught data is stored in sessionStorage for later use by plug-in.
-        if ($('script.HZYandexOpen').length === 0) {
-            var sendScript = document.createElement('script');
-            sendScript.type = 'text/javascript';
-            var nonceScript = document.querySelector('script[nonce]');
-            if (nonceScript && nonceScript.nonce) {
-                sendScript.nonce = nonceScript.nonce;
-            }
-            sendScript.text = `(function() {
-                function saveHooked(text) {
-                    try {
-                        if (!text || (text.indexOf('"serpList"') === -1 && text.indexOf('"entities"') === -1 && text.indexOf('"rld"') === -1)) return;
-                        let stored = sessionStorage.getItem('hookedData') || '[]';
-                        stored = JSON.parse(stored);
-                        stored = stored.slice(Math.max(0, stored.length - 20));
-                        if (stored.indexOf(text) !== -1) return;
-                        stored.push(text);
-                        sessionStorage.setItem('hookedData', JSON.stringify(stored));
-
-                        let fakeA = document.createElement('a');
-                        (document.head || document.documentElement).appendChild(fakeA);
-                        (document.head || document.documentElement).removeChild(fakeA);
-                    } catch (e) {}
-                }
-
-                if (typeof origXHROpen !== 'function') {
-                    origXHROpen = window.XMLHttpRequest.prototype.open;
-                    window.XMLHttpRequest.prototype.open = function() {
-                        this.addEventListener('load', function() {
-                            saveHooked(this.responseText);
-                        });
-                        return origXHROpen.apply(this, arguments);
-                    };
-                }
-
-                if (typeof origFetch !== 'function' && typeof window.fetch === 'function') {
-                    origFetch = window.fetch;
-                    window.fetch = function() {
-                        return origFetch.apply(this, arguments).then(function(res) {
-                            try {
-                                res.clone().text().then(saveHooked).catch(function() {});
-                            } catch (e) {}
-                            return res;
-                        });
-                    };
-                }
-            })();`;
-            sendScript.classList.add('HZYandexOpen');
-            (document.head || document.documentElement).appendChild(sendScript);
-        }
+        injectPageHook(this, 'yandex');
 
         // Search result links with img_url parameter (universal fallback)
         hoverZoom.urlReplace(res,

@@ -7,41 +7,7 @@ hoverZoomPlugins.push( {
 
         // Hook Douyin 'Open' XMLHttpRequests to catch data & metadata associated with videos
         // Catched data is stored in sessionStorage for later use by plug-in
-        if ($('script.HZDouyinOpen').length == 0) { // Inject hook script in document if not already there
-            var hookScript = document.createElement('script');
-            hookScript.type = 'text/javascript';
-            hookScript.text = `if (typeof oldXHROpen !== 'function') { // Hook only once!
-                oldXHROpen = window.XMLHttpRequest.prototype.open;
-                window.XMLHttpRequest.prototype.open = function(method, url, async, user, password) {
-                    // catch responses
-                    this.addEventListener('load', function() {
-                        try {
-                            let data = this.responseText;
-                            // store relevant data as plain text in sessionStorage for later usage by plug-in
-                            if (data.indexOf('cover') != -1) {
-                                var HZDouyinOpenData = sessionStorage.getItem('HZDouyinOpenData') || '[]';
-                                HZDouyinOpenData = JSON.parse(HZDouyinOpenData);
-                                const j = JSON.parse(data);
-                                HZDouyinOpenData.push(j);
-                                // update sessionStorage, if no more room then reset
-                                try {
-                                    sessionStorage.setItem('HZDouyinOpenData', JSON.stringify(HZDouyinOpenData));
-                                } catch {
-                                    // reset sessionStorage
-                                    HZDouyinOpenData = [];
-                                    HZDouyinOpenData.push(j);
-                                    sessionStorage.setItem('HZDouyinOpenData', JSON.stringify(HZDouyinOpenData));
-                                }
-                            }
-                        } catch {}
-                    });
-                    // Proceed with original function
-                    return oldXHROpen.apply(this, arguments);
-                }
-            }`;
-            hookScript.classList.add('HZDouyinOpen');
-            (document.head || document.documentElement).appendChild(hookScript);
-        }
+        injectPageHook(this, 'douyin');
 
         // cover sample: https://p9-pc-sign.douyinpic.com/tos-cn-i-0813c001/8713aa6e959b4efbb7f862b1fab649b1~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=3213915784&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=1681236000&x-signature=uJOrtsKtenxvsMLqJj5Agtolwt4%3D
         //  => cover id: 8713aa6e959b4efbb7f862b1fab649b1

@@ -23,39 +23,7 @@ hoverZoomPlugins.push({
         // These client/server requests are issued when user scrolls down to retrieve more data
         // Catched data is stored in sessionStorage for later use by plug-in
 
-        if ($('script.HZTemuOpen').length == 0) { // Inject hook script in document if not already there
-            var hookScript = document.createElement('script');
-            hookScript.type = 'text/javascript';
-            hookScript.text = `if (typeof oldXHROpen !== 'function') { // Hook only once!
-                oldXHROpen = window.XMLHttpRequest.prototype.open;
-                window.XMLHttpRequest.prototype.open = function(method, url, async, user, password) {
-                    // catch responses
-                    this.addEventListener('load', function() {
-                        try {
-                            let data = this.responseText;
-                            // store relevant data as plain text in sessionStorage for later usage by plug-in
-                            if (data.indexOf('cover_image_url') != -1) {
-                                 // update sessionStorage
-                                let storedHookedDataJson = sessionStorage.getItem('HZOpenData') || '[]';
-                                let storedHookedData = JSON.parse(storedHookedDataJson);
-                                // make some room by removing oldest data
-                                while (storedHookedDataJson.length > 1000000) {
-                                    storedHookedData.pop();
-                                    storedHookedDataJson = JSON.stringify(storedHookedData);
-                                }
-                                storedHookedData.unshift(data);
-                                // store response in sessionStorage for later use by plug-in
-                                sessionStorage.setItem('HZOpenData', JSON.stringify(storedHookedData));
-                            }
-                        } catch {}
-                    });
-                    // Proceed with original function
-                    return oldXHROpen.apply(this, arguments);
-                }
-            }`;
-            hookScript.classList.add('HZTemuOpen');
-            (document.head || document.documentElement).appendChild(hookScript);
-        }
+        injectPageHook(this, 'temu');
 
         // Extract fullsize url from window.rawData
         function extractRawData(imgId) {

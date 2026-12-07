@@ -17,55 +17,7 @@ hoverZoomPlugins.push({
         // These client/server requests are issued when user scrolls down to retrieve more data
         // Catched data is stored in sessionStorage for later use by plug-in
 
-        // Open
-        if ($('script.hoverZoomOpen').length == 0) { // Inject hook script in document if not already there
-            var openScript = document.createElement('script');
-            openScript.type = 'text/javascript';
-            openScript.text = `if (typeof origXHROpen !== 'function') { // Hook only once!
-                origXHROpen = window.XMLHttpRequest.prototype.open;
-                window.XMLHttpRequest.prototype.open = function(method, url, async, user, password) {
-                    // catch responses
-                    this.addEventListener('load', function() {
-                        try {
-                            let data = this.responseText;
-                            if (data.indexOf('{"html":') != -1) {
-                                // update sessionStorage
-                                let storedHookedDataJson = sessionStorage.getItem('HZOpenData') || '[]';
-                                let storedHookedData = JSON.parse(storedHookedDataJson);
-                                // make some room by removing oldest data
-                                while (storedHookedDataJson.length > 1000000) {
-                                    storedHookedData.pop();
-                                    storedHookedDataJson = JSON.stringify(storedHookedData);
-                                }
-                                storedHookedData.unshift(data);
-                                // store response in sessionStorage for later use by plug-in
-                                sessionStorage.setItem('HZOpenData', JSON.stringify(storedHookedData));
-                                triggerHZ();
-                            }
-                        } catch {}
-                    });
-                    // Proceed with original function
-                    return origXHROpen.apply(this, arguments);
-                }
-            }`;
-            openScript.classList.add('hoverZoomOpen');
-            (document.head || document.documentElement).appendChild(openScript);
-        }
-
-        // Add & remove empty <a> element to/from DOM to trigger HoverZoom, so data stored in sessionStorage can be used
-        if ($('script.hoverZoomTrigger').length == 0) { // Inject hook script in document if not already there
-            var triggerScript = document.createElement('script');
-            triggerScript.type = 'text/javascript';
-            triggerScript.text = `
-                function triggerHZ() {
-                    let fakeA = document.createElement('a');
-                    (document.head || document.documentElement).appendChild(fakeA);
-                    (document.head || document.documentElement).removeChild(fakeA);
-                }
-            `;
-            triggerScript.classList.add('hoverZoomTrigger');
-            (document.head || document.documentElement).appendChild(triggerScript);
-        }
+        injectPageHook(this, 'yahoo');
 
         // get init data (before user first scroll)
         chrome.runtime.sendMessage({action:'ajaxRequest',
