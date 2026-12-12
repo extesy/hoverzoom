@@ -2360,6 +2360,14 @@
         },
         {
             "js": [
+                "plugins/thetvdb.js"
+            ],
+            "matches": [
+                "*://*.thetvdb.com/*"
+            ]
+        },
+        {
+            "js": [
                 "plugins/twibooru.js"
             ],
             "matches": [
