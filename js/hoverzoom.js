@@ -137,7 +137,8 @@ var hoverZoom = {
             linkRect = null,
             noFocusMsgAlreadyDisplayed = false,
             lastScrollTime = 0,
-            currentSrcToken = 0;
+            currentSrcToken = 0,
+            pendingKeyUpAction = null;
             /*panning = true,
             panningThumb = null;*/
 
@@ -2514,6 +2515,7 @@ var hoverZoom = {
         }
 
         function cancelSourceLoading() {
+            pendingKeyUpAction = null;
             if (viewerLocked) {
                 return;
             }
@@ -3078,6 +3080,9 @@ var hoverZoom = {
             }
 
             const keyCode = event.which;
+            if (!event.repeat) {
+                pendingKeyUpAction = (imgFullSize && keyCode) ? keyCode : null;
+            }
 
             // Toggle key is pressed down
             if (keyCode === options.toggleKey) {
@@ -3247,6 +3252,10 @@ var hoverZoom = {
             }
 
             const keyCode = event.which;
+            const isPendingKeyUp = pendingKeyUpAction === keyCode;
+            if (isPendingKeyUp) {
+                pendingKeyUpAction = null;
+            }
 
             // Action key (zoom image) is released
             if (keyCode === options.actionKey) {
@@ -3269,24 +3278,26 @@ var hoverZoom = {
             }
             // the following keys are processed only if an image is displayed
             if (imgFullSize) {
-                // "Open image in a new window" key
-                if (keyCode === options.openImageInWindowKey) {
-                    if (srcDetails.video) openVideoInWindow();
-                    else if (srcDetails.audio) openAudioInWindow();
-                    else openImageInWindow();
-                    return false;
-                }
-                // "Open image in a new tab" key
-                if (keyCode === options.openImageInTabKey) {
-                    if (srcDetails.video) openVideoInTab(event.shiftKey);
-                    else if (srcDetails.audio) openAudioInTab();
-                    else openImageInTab(event.shiftKey);
-                    return false;
-                }
-                // "Save image" key
-                if (keyCode === options.saveImageKey) {
-                    saveImage();
-                    return false;
+                if (isPendingKeyUp && !event.ctrlKey && !event.altKey && !event.metaKey) {
+                    // "Open image in a new window" key
+                    if (keyCode === options.openImageInWindowKey) {
+                        if (srcDetails.video) openVideoInWindow();
+                        else if (srcDetails.audio) openAudioInWindow();
+                        else openImageInWindow();
+                        return false;
+                    }
+                    // "Open image in a new tab" key
+                    if (keyCode === options.openImageInTabKey) {
+                        if (srcDetails.video) openVideoInTab(event.shiftKey);
+                        else if (srcDetails.audio) openAudioInTab();
+                        else openImageInTab(event.shiftKey);
+                        return false;
+                    }
+                    // "Save image" key
+                    if (keyCode === options.saveImageKey) {
+                        saveImage();
+                        return false;
+                    }
                 }
                 // "+" key is released
                 if (event.which == 107) {
