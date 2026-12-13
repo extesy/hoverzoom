@@ -3203,6 +3203,93 @@
         },
         {
             "js": [
+                "plugins/publico.js"
+            ],
+            "matches": [
+                "*://*.publico.pt/*"
+            ]
+        },
+        {
+            "js": [
+                "plugins/observador.js"
+            ],
+            "matches": [
+                "*://*.observador.pt/*"
+            ]
+        },
+        {
+            "js": [
+                "plugins/medialivre.js"
+            ],
+            "matches": [
+                "*://*.cmjornal.pt/*",
+                "*://*.record.pt/*",
+                "*://*.sabado.pt/*",
+                "*://*.flash.pt/*",
+                "*://*.jornaldenegocios.pt/*",
+                "*://*.maxima.pt/*"
+            ]
+        },
+        {
+            "js": [
+                "plugins/noticiasilimitadas.js"
+            ],
+            "matches": [
+                "*://*.jn.pt/*",
+                "*://*.ojogo.pt/*",
+                "*://*.tsf.pt/*"
+            ]
+        },
+        {
+            "js": [
+                "plugins/dn.js"
+            ],
+            "matches": [
+                "*://*.dn.pt/*"
+            ]
+        },
+        {
+            "js": [
+                "plugins/abola.js"
+            ],
+            "matches": [
+                "*://*.abola.pt/*"
+            ]
+        },
+        {
+            "js": [
+                "plugins/noticiasaominuto.js"
+            ],
+            "matches": [
+                "*://*.noticiasaominuto.com/*"
+            ]
+        },
+        {
+            "js": [
+                "plugins/rr.js"
+            ],
+            "matches": [
+                "*://*.rr.pt/*"
+            ]
+        },
+        {
+            "js": [
+                "plugins/radiocomercial.js"
+            ],
+            "matches": [
+                "*://*.radiocomercial.pt/*"
+            ]
+        },
+        {
+            "js": [
+                "plugins/sapo.js"
+            ],
+            "matches": [
+                "*://*.sapo.pt/*"
+            ]
+        },
+        {
+            "js": [
                 "plugins/listal.js"
             ],
             "matches": [
