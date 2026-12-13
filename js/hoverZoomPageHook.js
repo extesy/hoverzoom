@@ -161,19 +161,6 @@
             }
             document.addEventListener('hzSogouSync', syncSogou);
         },
-        tiktok: function () {
-            hookXHRSend(function (data) {
-                if (typeof data !== 'string' || data.indexOf('author_id') === -1 || data.indexOf('group_id') === -1) return;
-                const storedData = sessionStorage.getItem('HZTikTokSendData');
-                if (storedData == undefined) {
-                    sessionStorage.setItem('HZTikTokSendData', data);
-                } else if (storedData.length + data.length < 5000000) {
-                    sessionStorage.setItem('HZTikTokSendData', storedData + data);
-                } else {
-                    sessionStorage.setItem('HZTikTokSendData', storedData.slice(1000000) + data);
-                }
-            });
-        },
         yahoo: function () {
             hookXHROpen(function (data) {
                 if (data.indexOf('{"html":') !== -1) {

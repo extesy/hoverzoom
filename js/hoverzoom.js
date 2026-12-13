@@ -1188,7 +1188,6 @@ var hoverZoom = {
 
                             srcDetails.url = src;
                             srcDetails.audioUrl = audioSrc;
-                            getVideoAudioSubtitlesFromUrl();
 
                             clearTimeout(loadFullSizeImageTimeout);
 
@@ -1574,11 +1573,12 @@ var hoverZoom = {
                 hz.createHzViewer(!hideKeyDown);
                 zoomFactor = parseInt(options.zoomFactor);
 
+                const rawUrl = srcDetails.url;
                 getVideoAudioSubtitlesFromUrl();
 
                 srcDetails.playlist = isPlaylistLink(srcDetails.url);
-                srcDetails.video = !srcDetails.playlist && isVideoLink(srcDetails.url);
-                srcDetails.audio = isAudioLink(srcDetails.url);
+                srcDetails.video = !srcDetails.playlist && isVideoLink(rawUrl);
+                srcDetails.audio = isAudioLink(rawUrl);
 
                 if (srcDetails.video) {
                     if (!options.zoomVideos) {

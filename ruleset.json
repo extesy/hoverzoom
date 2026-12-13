@@ -20,7 +20,7 @@
             "type": "modifyHeaders",
             "requestHeaders": [
                 {"header": "referer", "operation": "set", "value": "https://www.tiktok.com/"},
-                {"header": "origin", "operation": "set", "value": "https://www.tiktok.com/"}
+                {"header": "origin", "operation": "set", "value": "https://www.tiktok.com"}
             ],
             "responseHeaders": [
                 {"header": "Access-Control-Allow-Origin", "operation": "set", "value": "*"},
@@ -29,6 +29,7 @@
         },
         "condition": {
             "urlFilter": "||tiktok.com/",
+            "excludedInitiatorDomains": ["tiktok.com"],
             "resourceTypes": ["image", "media"]
         }
     },

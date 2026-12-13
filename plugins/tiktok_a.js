@@ -1,397 +1,255 @@
 ﻿var hoverZoomPlugins = hoverZoomPlugins || [];
-hoverZoomPlugins.push( {
+hoverZoomPlugins.push({
     name: 'tiktok_a',
-    version: '1.6',
-    favicon:'tiktok.svg',
-    prepareImgLinks: function(callback) {
-        const name = this.name;
+    version: '1.8',
+    favicon: 'tiktok.svg',
+    prepareImgLinks: function () {
+        const self = this;
+        const cache = self.cache || (self.cache = new Map());
+        const pausedVideos = self.pausedVideos || (self.pausedVideos = []);
+        const rePost = /^https?:\/\/(?:www\.|m\.)?tiktok\.com\/@[^/?#]+\/(?:video|photo)\/\d+/;
+        const reShort = /^https?:\/\/(?:v[mt]\.tiktok\.com\/|(?:www\.|m\.)?tiktok\.com\/t\/)[^/?#]+/;
+        const reLive = /^https?:\/\/(?:www\.|m\.)?tiktok\.com\/@[^/?#]+\/live(?:[/?#].*)?$/;
+        const reProfile = /^https?:\/\/(?:www\.|m\.)?tiktok\.com\/@[^/?#]+\/?(?:[?#].*)?$/;
 
-        const token1 = 'SIGI_STATE';
-        const token2 = 'SIGI_RETRY';
-
-        function getCookie(cname) {
-            let name = cname + "=";
-            var ca = document.cookie.split(';');
-            for(let i = 0; i < ca.length; i++) {
-                let c = ca[i];
-                while (c.charAt(0)==' ') c = c.substring(1);
-                if (c.indexOf(name) == 0)
-                    return c.substring(name.length,c.length);
-            }
-            return "";
-        }
-
-        var XDeviceID = getCookie('unique_id') || getCookie('unique_id_durable') || 'd56e8463c57c7cd7';
-
-        function getVideo(videoId, jsonData, link) {
+        function fetchPage(url, cb) {
             try {
-                const j = JSON.parse(jsonData);
-                let audioUrl = j.__DEFAULT_SCOPE__['webapp.video-detail']['itemInfo']['itemStruct']["music"]["playUrl"];
-                if (audioUrl) audioUrl += '.audiomuted'; // there is already a soundtrack in video, this one is only for download
-                const videoUrlPlay = j.__DEFAULT_SCOPE__['webapp.video-detail']['itemInfo']['itemStruct']["video"]["playAddr"];
-                const videoUrlDownload = j.__DEFAULT_SCOPE__['webapp.video-detail']['itemInfo']['itemStruct']["video"]["downloadAddr"];
-                let videoUrl = (videoUrlDownload ? videoUrlDownload : videoUrlPlay);
-                const caption = j.__DEFAULT_SCOPE__['webapp.video-detail']['shareMeta'].title;
-                if (videoUrl) videoUrl += '.video';
-                if (videoUrl) {
-                    const urlVideoAudio = (audioUrl ? videoUrl + "_" + audioUrl : videoUrl);
-                    link.data().hoverZoomTikTokVideoUrl = urlVideoAudio;
-                    link.data().hoverZoomTikTokVideoCaption = caption;
-                    link.data().hoverZoomSrc = [urlVideoAudio];
-                    link.data().hoverZoomCaption = caption;
-                    callback(link, name);
-                    // Gallery is displayed iff the cursor is still over the link
-                    if (data.hoverZoomMouseOver)
-                        hoverZoom.displayPicFromElement(link);
+                if (new URL(url).origin === location.origin) {
+                    fetch(url, { credentials: 'include' })
+                        .then(r => (r.ok ? r.text() : null))
+                        .then(cb)
+                        .catch(() => cb(null));
+                    return;
                 }
             } catch {}
+            chrome.runtime.sendMessage({ action: 'ajaxRequest', method: 'GET', url }, cb);
         }
 
-        function getLive(liveId, jsonData, link) {
+        function extractScriptJson(html, scriptId) {
+            if (!html) return null;
+            const re = new RegExp(`<script[^>]*\\bid=["']${scriptId}["'][^>]*>([\\s\\S]*?)<\\/script>`);
+            const m = html.match(re);
+            if (!m) return null;
             try {
-                const j = JSON.parse(jsonData);
-                var streamData = j["LiveRoom"]["liveRoomUserInfo"]["liveRoom"]["streamData"]["pull_data"]["stream_data"];
-                streamData = JSON.stringify(streamData).replaceAll("\\u002F", "//").replaceAll("\\", "").replaceAll(" ", "").replaceAll("\"{", "{").replaceAll("}\"", "}");
-                const caption = j["LiveRoom"]["liveRoomUserInfo"]["liveRoom"].title;
-                const originM3u8 = JSON.parse(streamData).data.origin.main.hls;
-                if (originM3u8) {
-                    link.data().hoverZoomTikTokLiveUrl = originM3u8;
-                    link.data().hoverZoomTikTokLiveCaption = caption;
-                    link.data().hoverZoomSrc = [originM3u8];
-                    link.data().hoverZoomCaption = caption;
-
-                    callback(link, name);
-                    // Gallery is displayed iff the cursor is still over the link
-                    if (data.hoverZoomMouseOver)
-                        hoverZoom.displayPicFromElement(link);
-                }
-            } catch {}
+                return JSON.parse(m[1]);
+            } catch {
+                return null;
+            }
         }
 
-        function getAvatar(userId, jsonData, link) {
+        function extractPostResult(html) {
+            const j = extractScriptJson(html, '__UNIVERSAL_DATA_FOR_REHYDRATION__');
+            const detail = j && j.__DEFAULT_SCOPE__ && j.__DEFAULT_SCOPE__['webapp.video-detail'];
+            const item = detail && detail.itemInfo && detail.itemInfo.itemStruct;
+            if (!item) return null;
+            const caption = (detail.shareMeta && detail.shareMeta.title) || item.desc || '';
+            const images = item.imagePost && item.imagePost.images;
+            if (images && images.length) {
+                const gallery = images
+                    .map(img => img.imageURL && img.imageURL.urlList && img.imageURL.urlList[0])
+                    .filter(Boolean)
+                    .map(url => [url]);
+                if (!gallery.length) return null;
+                return { gallery, captions: gallery.map(() => caption) };
+            }
+            const v = item.video;
+            const videoUrl = v && (v.playAddr || v.downloadAddr || (v.bitrateInfo && v.bitrateInfo[0] && v.bitrateInfo[0].PlayAddr && v.bitrateInfo[0].PlayAddr.UrlList && v.bitrateInfo[0].PlayAddr.UrlList[0]));
+            return videoUrl ? { src: videoUrl + '.video', caption } : null;
+        }
+
+        function extractProfileResult(html) {
+            const j = extractScriptJson(html, '__UNIVERSAL_DATA_FOR_REHYDRATION__');
+            const user = j && j.__DEFAULT_SCOPE__ && j.__DEFAULT_SCOPE__['webapp.user-detail'] && j.__DEFAULT_SCOPE__['webapp.user-detail'].userInfo && j.__DEFAULT_SCOPE__['webapp.user-detail'].userInfo.user;
+            return user && user.avatarLarger ? { src: user.avatarLarger, caption: user.nickname || '' } : null;
+        }
+
+        function extractLiveResult(html) {
+            const j = extractScriptJson(html, 'SIGI_STATE');
+            const liveRoom = j && j.LiveRoom && j.LiveRoom.liveRoomUserInfo && j.LiveRoom.liveRoomUserInfo.liveRoom;
+            if (!liveRoom || !liveRoom.streamData || !liveRoom.streamData.pull_data) return null;
             try {
-                const j = JSON.parse(jsonData);
-                const avatarUrl = j.__DEFAULT_SCOPE__['webapp.user-detail']['userInfo']['user'].avatarLarger;
-                const caption = j.__DEFAULT_SCOPE__['webapp.user-detail']['userInfo']['user'].nickname;
+                const streamData = JSON.parse(liveRoom.streamData.pull_data.stream_data);
+                const hls = streamData && streamData.data && streamData.data.origin && streamData.data.origin.main && streamData.data.origin.main.hls;
+                return hls ? { src: hls, caption: liveRoom.title || '' } : null;
+            } catch {
+                return null;
+            }
+        }
 
-                if (avatarUrl) {
-                    link.data().hoverZoomTikTokAvatarUrl = avatarUrl;
-                    link.data().hoverZoomTikTokAvatarCaption = caption;
-                    link.data().hoverZoomSrc = [avatarUrl];
-                    link.data().hoverZoomCaption = caption;
-                    callback(link, name);
-                    // Gallery is displayed iff the cursor is still over the link
-                    if (data.hoverZoomMouseOver)
-                        hoverZoom.displayPicFromElement(link);
+        function pauseCardVideo(video, container) {
+            if (!video || video.paused || pausedVideos.some(entry => entry[0] === video)) return;
+            pausedVideos.push([video, container]);
+            video.pause();
+            $(container).one('mouseleave.hzTikTokResume', resumePausedVideos);
+            watchViewerClose();
+        }
+
+        function resumePausedVideos() {
+            const viewerOpen = !!document.querySelector('#hzViewer > *');
+            for (let i = pausedVideos.length - 1; i >= 0; i--) {
+                const [video, container] = pausedVideos[i];
+                if (viewerOpen && container.matches(':hover')) continue;
+                pausedVideos.splice(i, 1);
+                if (video.isConnected) video.play().catch(() => {});
+            }
+        }
+
+        function watchViewerClose() {
+            if (self.viewerObserver) return;
+            const viewer = document.getElementById('hzViewer');
+            if (viewer) {
+                self.viewerObserver = new MutationObserver(function () {
+                    if (!viewer.firstChild) resumePausedVideos();
+                });
+                self.viewerObserver.observe(viewer, { childList: true });
+            } else {
+                self.viewerObserver = new MutationObserver(function () {
+                    if (!document.getElementById('hzViewer')) return;
+                    self.viewerObserver.disconnect();
+                    self.viewerObserver = null;
+                    watchViewerClose();
+                });
+                self.viewerObserver.observe(document.body, { childList: true });
+            }
+        }
+
+        function getCardVideo(el) {
+            const heroCard = el.closest('[data-e2e^="explore-hero-card-"]');
+            return el.querySelector('video') || (heroCard && heroCard.querySelector('video'));
+        }
+
+        function getHeroVideoId(el) {
+            const card = el.closest('[data-e2e^="explore-hero-card-"]') || el;
+            const wrapper = card.querySelector('[id^="xgwrapper-"]');
+            const m = wrapper && wrapper.id.match(/(\d{15,})$/);
+            return m ? m[1] : null;
+        }
+
+        function applyResult($link, cacheKey, result) {
+            const data = $link.data();
+            if (result.gallery) {
+                data.hoverZoomGallerySrc = result.gallery;
+                data.hoverZoomGalleryCaption = result.captions;
+                data.hoverZoomGalleryIndex = 0;
+            } else {
+                data.hoverZoomSrc = [result.src];
+                data.hoverZoomCaption = result.caption;
+                data.hoverZoomSrcIndex = 0;
+            }
+            data.hoverZoomTikTokKey = cacheKey;
+            $link.addClass('hoverZoomLink');
+            if (data.hoverZoomMouseOver) {
+                const el = $link[0];
+                pauseCardVideo(getCardVideo(el), el);
+                hoverZoom.displayPicFromElement($link);
+            }
+        }
+
+        function resolveAndApply($link, cacheKey, fetchUrl, extractor) {
+            const data = $link.data();
+            if (data.hoverZoomTikTokKey === cacheKey && $link.hasClass('hoverZoomLink')) {
+                pauseCardVideo(getCardVideo($link[0]), $link[0]);
+                return;
+            }
+
+            const cached = cache.get(cacheKey);
+            if (cached === 'pending') return;
+            if (cached) {
+                applyResult($link, cacheKey, cached);
+                return;
+            }
+
+            cache.set(cacheKey, 'pending');
+            fetchPage(fetchUrl, function (html) {
+                const result = extractor(html);
+                if (!result) {
+                    cache.delete(cacheKey);
+                    return;
                 }
-            } catch {}
+                cache.set(cacheKey, result);
+                applyResult($link, cacheKey, result);
+            });
         }
 
-        function getGallery(videoId, jsonData, link) {
-            try {
-                const j = JSON.parse(jsonData);
-                const images = j.__DEFAULT_SCOPE__['webapp.video-detail']['itemInfo']['itemStruct']['imagePost']['images'];
-                const caption = j.__DEFAULT_SCOPE__['webapp.video-detail']['shareMeta'].title;
+        function onEnter() {
+            const $link = $(this);
+            const data = $link.data();
+            data.hoverZoomMouseOver = true;
 
-                const gallery = images.map(i => [i.imageURL.urlList[0]]);
-                const captions = images.map(i => caption);;
-
-                if (gallery) {
-
-                    link.data().hoverZoomTikTokPhotoGallery = gallery;
-                    link.data().hoverZoomTikTokPhotoCaptions = captions;
-                    link.data().hoverZoomGallerySrc = gallery;
-                    link.data().hoverZoomGalleryCaption = captions;
-
-                    callback(link, name);
-                    // Gallery is displayed iff the cursor is still over the link
-                    if (data.hoverZoomMouseOver)
-                        hoverZoom.displayPicFromElement(link);
+            if (this.hasAttribute('data-hero-cover')) {
+                const videoId = getHeroVideoId(this);
+                if (videoId) {
+                    const url = `https://www.tiktok.com/@_/video/${videoId}`;
+                    resolveAndApply($link, url, url, extractPostResult);
+                    return;
                 }
-            } catch {}
+                if (data.hoverZoomObserver) return;
+                const card = this.closest('[data-e2e^="explore-hero-card-"]') || this;
+                const obs = new MutationObserver(() => {
+                    const id = getHeroVideoId(this);
+                    if (!id) return;
+                    obs.disconnect();
+                    delete data.hoverZoomObserver;
+                    if (!data.hoverZoomMouseOver) return;
+                    const url = `https://www.tiktok.com/@_/video/${id}`;
+                    resolveAndApply($link, url, url, extractPostResult);
+                });
+                data.hoverZoomObserver = obs;
+                obs.observe(card, { childList: true, subtree: true, attributes: true, attributeFilter: ['id'] });
+                return;
+            }
+
+            const href = this.href;
+            if (!href || href.indexOf('tiktok.com/') === -1) return;
+
+            let fetchUrl = null;
+            let cacheKey = null;
+            let extractor = null;
+
+            if (rePost.test(href) || reShort.test(href)) {
+                cacheKey = href.split(/[?#]/)[0];
+                fetchUrl = cacheKey.replace('/photo/', '/video/');
+                extractor = extractPostResult;
+            } else if (reLive.test(href)) {
+                cacheKey = href.split(/[?#]/)[0];
+                fetchUrl = cacheKey;
+                extractor = extractLiveResult;
+            } else if (reProfile.test(href)) {
+                cacheKey = href.split(/[?#]/)[0];
+                fetchUrl = cacheKey;
+                extractor = extractProfileResult;
+            } else {
+                return;
+            }
+
+            resolveAndApply($link, cacheKey, fetchUrl, extractor);
         }
 
-        // load user page then extract user picture url
-        function getUserPictureFromPage(userUrl, userId, link) {
-            chrome.runtime.sendMessage({action:'ajaxRequest',
-                                        method:'GET',
-                                        url:userUrl,
-                                        headers:[{"header":"Content-Type","value":"application/json"}]},
-
-                                        function (response) {
-
-                                            if (response == null) { return; }
-
-                                            // extract JSON data
-                                            const parser = new DOMParser();
-                                            const doc = parser.parseFromString(response, "text/html");
-                                            if (doc.scripts['__UNIVERSAL_DATA_FOR_REHYDRATION__'] == undefined) { return; }
-                                            const jsonData = doc.scripts['__UNIVERSAL_DATA_FOR_REHYDRATION__'].text;
-                                            getAvatar(userId, jsonData, link);
-                                        });
+        function onLeave() {
+            const data = $(this).data();
+            data.hoverZoomMouseOver = false;
+            if (data.hoverZoomObserver) {
+                data.hoverZoomObserver.disconnect();
+                delete data.hoverZoomObserver;
+            }
         }
 
-        // profile pictures
-        // sample: https://www.tiktok.com/@francerugby
-        $('a[href*="/@"]').filter(function() { return (/www.tiktok.com\/@[^\/]{1,}$/.test($(this).prop('href'))) }).one('mouseover', function() {
-            const href = this.href;
-            const link = $(this);
-            if (link.data().hoverZoomMouseOver) return;
-            link.data().hoverZoomMouseOver = true;
-
-            const re1 = /www.tiktok.com\/@([^\/?]{1,})/;   // user id (francerugby)
-            const m = href.match(re1);
-            if (m == undefined) return;
-            const userId = m[1];
-
-            // reuse previous result
-            if (link.data().hoverZoomTikTokUserId == userId) {
-                if (link.data().hoverZoomTikTokAvatarUrl) link.data().hoverZoomSrc = [link.data().hoverZoomTikTokAvatarUrl];
-                if (link.data().hoverZoomTikTokAvatarCaption) link.data().hoverZoomCaption = link.data().hoverZoomTikTokAvatarCaption;
-                return;
-            }
-
-            link.data().hoverZoomTikTokUserId = userId;
-            link.data().hoverZoomTikTokAvatarUrl = undefined;
-            link.data().hoverZoomTikTokAvatarCaption = undefined;
-
-            // clean previous result
-            link.data().hoverZoomSrc = [];
-            getUserPictureFromPage(href, userId, link);
-        }).one('mouseleave', function () {
-            const link = $(this);
-            link.data().hoverZoomMouseOver = false;
-        });
-
-        // load video page then extract video url
-        function getVideoFromPage(videoUrl, videoId, link) {
-            chrome.runtime.sendMessage({action:'ajaxRequest',
-                                        method:'GET',
-                                        url:videoUrl,
-                                        headers:[{"header":"Content-Type","value":"application/json"}]},
-
-                                        function (response) {
-
-                                            if (response == null) { return; }
-
-                                            // extract JSON data
-                                            const parser = new DOMParser();
-                                            const doc = parser.parseFromString(response, "text/html");
-                                            if (doc.scripts['__UNIVERSAL_DATA_FOR_REHYDRATION__'] == undefined) { return; }
-                                            const jsonData = doc.scripts['__UNIVERSAL_DATA_FOR_REHYDRATION__'].text;
-                                            getVideo(videoId, jsonData, link);
-                                        });
+        if (self.onVideoPlay) {
+            document.removeEventListener('play', self.onVideoPlay, true);
         }
+        self.onVideoPlay = function (event) {
+            const video = event.target;
+            if (!(video instanceof HTMLVideoElement)) return;
+            const heroCard = video.closest('[data-e2e^="explore-hero-card-"]');
+            const container = video.closest('.hoverZoomLink') || (heroCard && heroCard.querySelector('[data-hero-cover].hoverZoomLink'));
+            if (!container || !$(container).data().hoverZoomMouseOver) return;
+            pauseCardVideo(video, container);
+        };
+        document.addEventListener('play', self.onVideoPlay, true);
 
-        // videos ("vm" or "vt" kind, as used on Reddit)
-        // sample: https://vm.tiktok.com/TTPdkHATKx/
-        $('a[href*="vm.tiktok.com/"], a[href*="vt.tiktok.com/"]').one('mouseover', function() {
-            const href = this.href;
-            const link = $(this);
-            if (link.data().hoverZoomMouseOver) return;
-            link.data().hoverZoomMouseOver = true;
-
-            const re = /v[mt].tiktok.com\/([^\/?]{1,})/;   // pseudo video id (e.g. TTPdkHATKx)
-            const m = href.match(re);
-            if (m == undefined) return;
-            const pseudoVideoId = m[1];
-
-            // reuse previous result
-            if (link.data().hoverZoomTikTokVideoId == pseudoVideoId) {
-                if (link.data().hoverZoomTikTokVideoUrl) link.data().hoverZoomSrc = [link.data().hoverZoomTikTokVideoUrl];
-                return;
-            }
-
-            link.data().hoverZoomTikTokVideoId = pseudoVideoId;
-            link.data().hoverZoomTikTokVideoUrl = undefined;
-
-            // clean previous result
-            link.data().hoverZoomSrc = [];
-
-            // pseudo video id can not be used, the correct one will be found once page is loaded
-            getVideoFromPage(href, undefined, link);
-        }).one('mouseleave', function () {
-            const link = $(this);
-            link.data().hoverZoomMouseOver = false;
-        });
-
-        // videos
-        //   sample: https://www.tiktok.com/@francerugby/video/7057929275810401541
-        // => audio: https://sf16-ies-music-va.tiktokcdn.com/obj/musically-maliva-obj/7057929269015530246.mp3
-        // => video: https://v16-webapp.tiktok.com/cc389c6a68701f5a2e56fe39b2206a0d/61fc68db/video/tos/useast2a/tos-useast2a-pve-0068/09d6f7e3e4e64b54890746c1b5df9a2f/?a=1988&br=2326&bt=1163&cd=0%7C0%7C1%7C0&ch=0&cr=0&cs=0&cv=1&dr=0&ds=3&er=&ft=XOQ9-3D_nz7TheIAxlXq&l=202202031744150102231230461D200629&lr=tiktok_m&mime_type=video_mp4&net=0&pl=0&qs=0&rc=ajhyZzg6ZmhmOjMzNzczM0ApPDpnaTk3NmQ5N2VkZjc7NWc2YjMzcjRvbm1gLS1kMTZzc2EvLzYzXzJhYWFeL2FhYWI6Yw%3D%3D&vl=&vr=
-        $('a[href*="/@"]').filter(function() { return (/www.tiktok.com\/@.*\/video\/\d+/.test($(this).prop('href'))) }).one('mouseover', function() {
-            const href = this.href;
-            const link = $(this);
-            if (link.data().hoverZoomMouseOver) return;
-            link.data().hoverZoomMouseOver = true;
-
-            const re1 = /www.tiktok.com\/@(.*)\/video\/\d+/;   // user id (e.g. colexicano)
-            let m = href.match(re1);
-            if (m == undefined) return;
-            const userId = m[1];
-
-            const re2 = /www.tiktok.com\/@.*\/video\/(\d+)/;   // video id (e.g. 7013483135040032005)
-            m = href.match(re2);
-            if (m == undefined) return;
-            const videoId = m[1];
-
-            // reuse previous result
-            if (link.data().hoverZoomTikTokVideoId == videoId) {
-                if (link.data().hoverZoomTikTokVideoUrl) link.data().hoverZoomSrc = [link.data().hoverZoomTikTokVideoUrl];
-                if (link.data().hoverZoomTikTokVideoCaption) link.data().hoverZoomCaption = link.data().hoverZoomTikTokVideoCaption;
-                return;
-            }
-
-            link.data().hoverZoomTikTokVideoId = videoId;
-            link.data().hoverZoomTikTokVideoUrl = undefined;
-            link.data().hoverZoomTikTokVideoCaption = undefined;
-
-            // clean previous result
-            link.data().hoverZoomSrc = [];
-            getVideoFromPage(href, videoId, link);
-        }).one('mouseleave', function () {
-            const link = $(this);
-            link.data().hoverZoomMouseOver = false;
-        });
-
-        // load user page then extract original M3U8
-        function getLiveFromPage(userUrl, userId, link) {
-
-             chrome.runtime.sendMessage({action:'ajaxRequest',
-                                        method:'GET',
-                                        url:userUrl,
-                                        headers:[{"header":"Content-Type","value":"application/json"}]},
-                                        function (response) {
-
-                                            if (response == null) { return; }
-
-                                            // extract JSON data
-                                            const parser = new DOMParser();
-                                            const doc = parser.parseFromString(response, "text/html");
-                                            if (doc.scripts['SIGI_STATE'] == undefined) { return; }
-                                            const jsonData = doc.scripts['SIGI_STATE'].text;
-                                            const liveId = undefined;
-                                            getLive(liveId, jsonData, link);
-                                        })
-        }
-
-        // load photos gallery using video url
-        function getPhotoFromPage(photoUrl, videoId, link) {
-            chrome.runtime.sendMessage({action:'ajaxRequest',
-                                        method:'GET',
-                                        url:photoUrl, // sample: 'https://www.tiktok.com/@mikki_loop/video/7265361273989221638',
-                                        headers:[{"header":"Content-Type","value":"application/json"}]},
-
-                                        function (response) {
-
-                                            if (response == null) { return; }
-
-                                            // extract JSON data
-                                            const parser = new DOMParser();
-                                            const doc = parser.parseFromString(response, "text/html");
-                                            if (doc.scripts['__UNIVERSAL_DATA_FOR_REHYDRATION__'] == undefined) { return; }
-                                            const jsonData = doc.scripts['__UNIVERSAL_DATA_FOR_REHYDRATION__'].text;
-                                            getGallery(videoId, jsonData, link);
-                                        });
-        }
-
-        // live
-        // sample: https://www.tiktok.com/@benoit_chevalier/live
-        $('a[href*="/@"]').filter(function() { return (/www.tiktok.com\/@.*\/live/.test($(this).prop('href'))) }).one('mouseover', function() {
-            const href = this.href;
-            const link = $(this);
-            if (link.data().hoverZoomMouseOver) return;
-            link.data().hoverZoomMouseOver = true;
-
-            const re1 = /www.tiktok.com\/@([^\/?]{1,})/;   // user id (e.g. benoit_chevalier)
-            const m = href.match(re1);
-            if (m == undefined) return;
-            const userId = m[1];
-
-            // reuse previous result
-            if (link.data().hoverZoomTikTokUserId == userId) {
-                if (link.data().hoverZoomTikTokLiveUrl) link.data().hoverZoomSrc = [link.data().hoverZoomTikTokLiveUrl];
-                if (link.data().hoverZoomTikTokLiveCaption) link.data().hoverZoomCaption = link.data().hoverZoomTikTokLiveCaption;
-                return;
-            }
-
-            link.data().hoverZoomTikTokUserId = userId;
-            link.data().hoverZoomTikTokLiveUrl = undefined;
-            link.data().hoverZoomTikTokLiveCaption = undefined;
-
-            // clean previous result
-            link.data().hoverZoomSrc = [];
-            getLiveFromPage(href, userId, link);
-        }).one('mouseleave', function () {
-            const link = $(this);
-            link.data().hoverZoomMouseOver = false;
-        });
-
-        // photos gallery
-        // sample: https://www.tiktok.com/@creepy_g0re_130/photo/7305139211676437765
-        $('a[href*="/@"]').filter(function() { return (/www.tiktok.com\/@.*\/photo/.test($(this).prop('href'))) }).one('mouseover', function() {
-            const href = this.href;
-            const link = $(this);
-            if (link.data().hoverZoomMouseOver) return;
-            link.data().hoverZoomMouseOver = true;
-
-            const re1 = /www.tiktok.com\/@([^\/?]{1,})/;   // user id (e.g. benoit_chevalier)
-            const m = href.match(re1);
-            if (m == undefined) return;
-            const userId = m[1];
-
-            // reuse previous result
-            if (link.data().hoverZoomTikTokUserId == userId) {
-                if (link.data().hoverZoomTikTokPhotoGallery) link.data().hoverZoomGallerySrc = [link.data().hoverZoomTikTokPhotoGallery];
-                if (link.data().hoverZoomTikTokPhotoCaption) link.data().hoverZoomGalleryCaption = link.data().hoverZoomTikTokPhotoCaption;
-                return;
-            }
-
-            link.data().hoverZoomTikTokUserId = userId;
-            link.data().hoverZoomTikTokPhotoGallery = undefined;
-            link.data().hoverZoomTikTokPhotoCaption = undefined;
-
-            // clean previous result
-            link.data().hoverZoomGallerySrc = [];
-            getPhotoFromPage(href.replace('/photo/', '/video/'), userId, link);
-        }).one('mouseleave', function () {
-            const link = $(this);
-            link.data().hoverZoomMouseOver = false;
-        });
-
-        // direct API call with video id
-        // sample: https://www.tiktok.com/api/img/?itemId=7064678143478566190&location=0&aid=1988
-        $('a[href*="itemId"]').filter(function() { return (/www.tiktok.com\/.*\/\?itemId=\d+/.test($(this).prop('href'))) }).on('mouseover', function() {
-
-            const href = this.href;
-            const link = $(this);
-
-            const re1 = /www.tiktok.com\/.*\/\?itemId=(\d+)/;   // video id (e.g. 7064678143478566190)
-            const m = href.match(re1);
-            if (m == undefined) return;
-            const videoId = m[1];
-
-            // reuse previous result
-            if (link.data().hoverZoomTikTokVideoId == videoId) {
-                if (link.data().hoverZoomTikTokVideoUrl) link.data().hoverZoomSrc = [link.data().hoverZoomTikTokVideoUrl];
-                return;
-            }
-
-            link.data().hoverZoomTikTokVideoId = videoId;
-            link.data().hoverZoomTikTokVideoUrl = undefined;
-
-            // clean previous result
-            link.data().hoverZoomSrc = [];
-
-            chrome.runtime.sendMessage({action:'ajaxRequest',
-                                        method:'GET',
-                                        url:'https://www.tiktok.com/api/item/detail/?itemId=' + videoId,
-                                        headers:[{"header":"Content-Type","value":"application/json"}]},
-
-                                        function (response) {
-                                            getVideo(videoId, response, link);
-                                        })
-        })
-
+        $(document)
+            .off('mouseenter.hzTikTok mouseleave.hzTikTok')
+            .on('mouseenter.hzTikTok', 'a[href], [data-hero-cover]', onEnter)
+            .on('mouseleave.hzTikTok', 'a[href], [data-hero-cover]', onLeave);
     }
 });

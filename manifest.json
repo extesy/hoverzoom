@@ -366,7 +366,6 @@
                 "*://*.qwant.com/*",
                 "*://*.sogou.com/*",
                 "*://*.you.com/*",
-                "*://*.tiktok.com/*",
                 "*://*.temu.com/*",
                 "*://*.douyin.com/*",
                 "*://*.lemon8-app.com/*"
@@ -2527,14 +2526,6 @@
             ],
             "matches": [
                 "*://*.bnf.fr/*"
-            ]
-        },
-        {
-            "js": [
-                "plugins/tiktok.js"
-            ],
-            "matches": [
-                "*://*.tiktok.com/*"
             ]
         },
         {
