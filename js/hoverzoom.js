@@ -56,7 +56,7 @@ var hoverZoom = {
     hzViewerCss:{
         'background':'none',
         'line-height':'0px',
-        'overflow':'hidden',
+        'overflow':'visible', // shadows are larger than the padding
         'padding':'5px',
         'position':'absolute',
         'z-index':2147483647,
@@ -157,6 +157,11 @@ var hoverZoom = {
                 lastModified:''
             };
 
+        // shadows are visible on any background
+        const mediaShadow = '0 0 1px rgba(0, 0, 0, 0.7), 0 4px 24px rgba(0, 0, 0, 0.45)',
+            captionShadow = '0 0 1px rgba(0, 0, 0, 0.7), 0 2px 8px rgba(0, 0, 0, 0.35)',
+            captionFont = '600 11px/1.35 system-ui, sans-serif'; // the size is an option
+
         var progressCss = {
                 'opacity':'0.5',
                 'position':'absolute',
@@ -185,7 +190,7 @@ var hoverZoom = {
                 'background-size':'100% 100%',
                 'background-position':'center',
                 'background-repeat':'no-repeat',
-                'box-shadow':'1px 1px 5px rgba(0, 0, 0, 0.5), -1px 1px 5px rgba(0, 0, 0, 0.5), 1px -1px 5px rgba(0, 0, 0, 0.5), -1px -1px 5px rgba(0, 0, 0, 0.5)', // cast shadow in every direction
+                'box-shadow':mediaShadow,
                 'outline-style':'none'
             },
             audioControlsCss = {
@@ -255,8 +260,7 @@ var hoverZoom = {
             },
             hzCaptionCss = {
                 'opacity':'1',
-                'font':'menu',
-                'font-weight':'bold',
+                'font':captionFont,
                 'text-align':'center',
                 'overflow':'hidden',
                 'overflow-wrap':'break-word',
@@ -265,12 +269,11 @@ var hoverZoom = {
                 '-webkit-box-orient':'vertical',
                 'min-width':'25%',
                 'z-index':2147483647,
-                'box-shadow':'1px 1px 5px rgba(0, 0, 0, 0.5), -1px 1px 5px rgba(0, 0, 0, 0.5), 1px -1px 5px rgba(0, 0, 0, 0.5), -1px -1px 5px rgba(0, 0, 0, 0.5)' // cast shadow in every direction
+                'box-shadow':captionShadow
             },
             hzMiscellaneousCss = {
                 'opacity':'1',
-                'font':'menu',
-                'font-weight':'bold',
+                'font':captionFont,
                 'text-align':'center',
                 'overflow':'hidden',
                 'overflow-wrap':'break-word',
@@ -279,15 +282,14 @@ var hoverZoom = {
                 '-webkit-box-orient':'vertical',
                 'min-width':'25%',
                 'z-index':2147483647,
-                'box-shadow':'1px 1px 5px rgba(0, 0, 0, 0.5), -1px 1px 5px rgba(0, 0, 0, 0.5), 1px -1px 5px rgba(0, 0, 0, 0.5), -1px -1px 5px rgba(0, 0, 0, 0.5)' // cast shadow in every direction
+                'box-shadow':captionShadow
             },
             hzDetailCss = {
                 'opacity':'1',
-                'font':'menu',
-                'font-weight':'bold',
+                'font':captionFont,
                 'white-space':'nowrap',
                 'z-index':2147483647,
-                'box-shadow':'1px 1px 5px rgba(0, 0, 0, 0.5), -1px 1px 5px rgba(0, 0, 0, 0.5), 1px -1px 5px rgba(0, 0, 0, 0.5), -1px -1px 5px rgba(0, 0, 0, 0.5)' // cast shadow in every direction
+                'box-shadow':captionShadow
             },
             hzAboveCss = {
                 'background':'none',
@@ -320,18 +322,14 @@ var hoverZoom = {
             hzGalleryInfoCss = {
                 'position':'absolute',
                 'z-index':'2147483647',
-                'padding':'2px',
-                'top':'14px',
-                'left':'20px',
-                'font':'menu',
-                'font-size':'14px',
-                'font-weight':'bold',
+                'padding':'3px 9px',
+                'top':'12px',
+                'left':'12px',
+                'border-radius':'99px',
+                'font':'600 12px/1.4 system-ui, sans-serif',
                 'color':'white',
-                'text-shadow':'1px 1px 2px black, -1px 1px 2px black, 1px -1px 2px black, -1px -1px 2px black',
-                'text-align':'center',
-                'overflow':'hidden',
-                'vertical-align':'top',
-                'horizontal-align':'right'
+                'background':'rgba(32, 33, 36, 0.8)',
+                'white-space':'nowrap'
             },
             hzPlaybackProgressCss = {
                 'position':'absolute',
@@ -357,10 +355,7 @@ var hoverZoom = {
                 'right':'0',
                 'top':'0',
                 'height':'14px',
-                'line-height':'14px',
-                'font':'menu',
-                'font-size':'10px',
-                'font-weight':'bold',
+                'font':'600 10px/14px system-ui, sans-serif',
                 'color':'white',
                 'text-align':'center',
                 'text-shadow':'1px 1px 2px black'
@@ -960,13 +955,14 @@ var hoverZoom = {
             if (thickness == "0") imgFullSizeCss.padding = '0px';
             else imgFullSizeCss.padding = '1px';
 
-            imgFullSizeCss.borderWidth = imgFullSizeCss.borderRadius = thickness + 'px';
+            imgFullSizeCss.borderWidth = thickness + 'px';
+            imgFullSizeCss.borderRadius = (thickness > 0 ? parseInt(thickness) + 4 : 0) + 'px';
             audioControlsCss.margin = thickness + 'px';
         }
 
         // show or hide the shadow of captions & details
         function captionDetailShadow(enabled) {
-            hzCaptionCss['box-shadow'] = hzMiscellaneousCss['box-shadow'] = hzDetailCss['box-shadow'] = enabled ? imgFullSizeCss['box-shadow'] : 'none';
+            hzCaptionCss['box-shadow'] = hzMiscellaneousCss['box-shadow'] = hzDetailCss['box-shadow'] = enabled ? captionShadow : 'none';
         }
 
         // set max width in pixels
@@ -985,14 +981,14 @@ var hoverZoom = {
             hzCaptionCss.fontSize = hzMiscellaneousCss.fontSize = hzDetailCss.fontSize = size + 'px';
             hzDetailCss.paddingTop = 0.3 * size + 'px';
             hzDetailCss.paddingBottom = 0.3 * size + 'px';
-            hzDetailCss.paddingLeft = hzDetailCss.paddingRight = 0.5 * size + 'px';
+            hzDetailCss.paddingLeft = hzDetailCss.paddingRight = 0.7 * size + 'px';
             hzDetailCss.lineHeight = size + 'px';
-            hzCaptionCss.padding = hzMiscellaneousCss.padding = 0.2 * size + 'px';
-            hzCaptionCss.paddingLeft = hzMiscellaneousCss.paddingLeft = hzCaptionCss.paddingRight = hzMiscellaneousCss.paddingRight = 0.5 * size + 'px';
+            hzCaptionCss.padding = hzMiscellaneousCss.padding = 0.3 * size + 'px';
+            hzCaptionCss.paddingLeft = hzMiscellaneousCss.paddingLeft = hzCaptionCss.paddingRight = hzMiscellaneousCss.paddingRight = 0.8 * size + 'px';
             hzCaptionCss.marginLeft = hzMiscellaneousCss.marginLeft = hzDetailCss.marginLeft = size + 'px';
             hzCaptionCss.marginRight = hzMiscellaneousCss.marginRight = size + 'px';
-            hzCaptionCss.borderRadius = hzMiscellaneousCss.borderRadius = hzDetailCss.borderRadius = 0.25 * size + 'px';
-            hzAboveCss.marginBottom = hzBelowCss.marginTop = -0.25 * size + 'px';
+            hzCaptionCss.borderRadius = hzMiscellaneousCss.borderRadius = hzDetailCss.borderRadius = 0.5 * size + 'px';
+            hzAboveCss.marginBottom = hzBelowCss.marginTop = 0.4 * size + 'px';
         }
 
         // Stop a video or an audio track and free its resources
@@ -2175,6 +2171,9 @@ var hoverZoom = {
 
             if (options.detailsLocation != "none") displayDetails();
             if (options.captionLocation != "none") displayCaptionMiscellaneous();
+            // the space between the media & the captions is left only where there are some
+            if (hzAbove.is(':empty')) hzAbove.css('margin-bottom', 0);
+            if (hzBelow.is(':empty')) hzBelow.css('margin-top', 0);
         }
 
         function displayCaptionMiscellaneous() {

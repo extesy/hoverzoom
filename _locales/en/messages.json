@@ -39,6 +39,10 @@
         "message": "More options",
         "description": "[popup] More options"
     },
+    "popUnavailable": {
+        "message": "Hover Zoom+ can't be used on this page",
+        "description": "[popup] Message displayed on pages of the browser"
+    },
     "optTitle": {
         "message": "Hover Zoom+ Options",
         "description": "[options] Page title"
@@ -67,6 +71,14 @@
         "message": "Options saved. Some settings might need a page refresh.",
         "description": "[options] Notification after saving options"
     },
+    "optSaveFailed": {
+        "message": "Options could not be saved: $1",
+        "description": "[options] Message displayed if options can't be saved. $1: reason given by the browser"
+    },
+    "optUnsaved": {
+        "message": "Unsaved changes",
+        "description": "[options] Message displayed next to the Save button when options were modified"
+    },
     "optCancel": {
         "message": "Modification(s) cancelled.",
         "description": "[options] Notification after cancelling modification(s) to options"
@@ -86,6 +98,58 @@
     "optDarkMode": {
         "message": "Dark mode",
         "description": "[options] Enable dark mode for Options & Popup"
+    },
+    "optTheme": {
+        "message": "Theme:",
+        "description": "[options] Theme option"
+    },
+    "optThemeAuto": {
+        "message": "Same as system",
+        "description": "[options] Theme option: light or dark, depending on the operating system"
+    },
+    "optThemeLight": {
+        "message": "Light",
+        "description": "[options] Theme option: light"
+    },
+    "optThemeDark": {
+        "message": "Dark",
+        "description": "[options] Theme option: dark"
+    },
+    "optSearchPlaceholder": {
+        "message": "Search options",
+        "description": "[options] Placeholder of the search field"
+    },
+    "optSearchNoResult": {
+        "message": "No matching option",
+        "description": "[options] Message displayed when nothing is found"
+    },
+    "optPageAppearance": {
+        "message": "Appearance",
+        "description": "[options] Page title"
+    },
+    "optPageMedia": {
+        "message": "Video and audio",
+        "description": "[options] Page title"
+    },
+    "optPageSaving": {
+        "message": "Saving files",
+        "description": "[options] Page title"
+    },
+    "optSectionFrame": {
+        "message": "Frame and background",
+        "description": "[options] Section title: frame around the zoomed image"
+    },
+    "optSectionText": {
+        "message": "Caption and details",
+        "description": "[options] Section title: text displayed above or below the zoomed image"
+    },
+    "optSectionAlbums": {
+        "message": "Albums",
+        "description": "[options] Section title: options about albums"
+    },
+    "optSectionLockedImages": {
+        "message": "Locked images",
+        "description": "[options] Section title: options about images locked on screen"
     },
     "optSectionView": {
         "message": "Viewer",
@@ -587,9 +651,17 @@
         "message": "Add",
         "description": "[options] Button for adding a site on sites option page"
     },
+    "optButtonRemoveSite": {
+        "message": "Remove $1",
+        "description": "[options] Button to remove a site from the list. $1: address of the site"
+    },
     "optPageActionKeys": {
         "message": "Action keys",
         "description": "[options] Page title for action key options"
+    },
+    "optKeyMoved": {
+        "message": "This key was already used by \"$1\", which no longer has a key.",
+        "description": "[options, popup] Message displayed when a key was removed from another action. $1: title of this action"
     },
     "optPageAdvanced": {
         "message": "Advanced",
@@ -854,6 +926,10 @@
     "optButtonResetAllBannedImages": {
     	"message": "Reset",
     	"description": "[options] Reset all banned images button"
+    },
+    "optBannedImagesReset": {
+        "message": "Banned images can be zoomed again",
+        "description": "[options] Notification after resetting the list of banned images"
     },
     "optSectionTroubleshooting": {
         "message": "Troubleshooting",
@@ -1158,6 +1234,26 @@
     "optrotateImageKeyDescription": {
         "message": "Press this key to rotate image.",
         "description": "[options] Action key description"
+    },
+    "keyNone": {
+        "message": "None",
+        "description": "Name of key: no key"
+    },
+    "keyRightClickHold": {
+        "message": "Right click (hold)",
+        "description": "Name of key: right mouse button held down"
+    },
+    "keyMiddleClickHold": {
+        "message": "Middle click (hold)",
+        "description": "Name of key: middle mouse button held down"
+    },
+    "keyRightClick": {
+        "message": "Right click",
+        "description": "Name of key: right mouse button"
+    },
+    "keyMiddleClick": {
+        "message": "Middle click",
+        "description": "Name of key: middle mouse button"
     },
     "optFooterSourceCode": {
         "message": "Source code",

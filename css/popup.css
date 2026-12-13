@@ -1,0 +1,60 @@
+/* Toolbar popup. Max size allowed: 800 x 600 */
+
+body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 340px;
+    max-height: 600px;
+    padding: 14px;
+}
+
+header { display: flex; align-items: center; gap: 10px; padding: 0 15px 2px 4px; }
+header h1 { flex: 1; font-size: 16px; font-weight: 600; }
+
+.card { flex: none; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+
+.row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 8px 14px;
+}
+
+.row span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.row .icon { color: var(--text-2); }
+label.row, summary.row { cursor: pointer; }
+#divSite img { border-radius: 4px; }
+#lblSite { font-weight: 600; }
+#lblUnavailable { color: var(--text-2); }
+
+.actions { display: grid; gap: 10px; }
+.actions .btn { flex-direction: column; gap: 6px; padding: 12px 8px; border-radius: var(--radius); line-height: 1.25; text-align: center; }
+.actions svg { width: 22px; height: 22px; color: var(--accent); }
+
+#divSwitches .row + .row { border-top: 1px solid var(--border); }
+
+/* list of keys: once opened, it takes the place of the rest of the menu, in 2 columns */
+body:has(#divKeys[open]) { width: 600px; }
+body:has(#divKeys[open]) > :not(header, #divKeys, #status) { display: none; }
+#divKeys { overflow: hidden; }
+#divKeys[open] { display: flex; flex: 0 1 auto; flex-direction: column; min-height: 0; }
+#divKeys summary { flex: none; list-style: none; border-radius: var(--radius); }
+#divKeys summary:focus-visible { outline-offset: -2px; } /* inside the card, which hides what overflows */
+#divKeys summary::-webkit-details-marker { display: none; }
+#divKeys summary:hover { background: var(--surface-2); }
+#divKeys[open] summary { border-radius: var(--radius) var(--radius) 0 0; font-weight: 600; }
+#divKeys[open] summary .icon { order: -1; transform: rotate(90deg); } /* arrow to go back */
+#tableActionKeys {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 4px;
+    min-height: 0;
+    padding: 6px 0;
+    overflow: auto; /* only if there is still not enough room */
+    border-top: 1px solid var(--border);
+}
+#tableActionKeys .row { min-height: 0; padding-block: 5px; }
+
+.disabled > :not(header, .actions) { opacity: 0.55; }

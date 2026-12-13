@@ -1,6 +1,6 @@
 const factorySettings = {
     extensionEnabled: true,
-    darkMode: false,
+    theme: 'auto',
     zoomFactor: 1,
     maxWidth: 0,
     maxHeight: 0,
@@ -57,12 +57,6 @@ const factorySettings = {
     detailsOpacity: 1,
     useClipboardNameWhenSaving: false,
     displayImageLoader: false,
-    enlargementThresholdEnabled: true,
-    enlargementThreshold: 2,
-    displayedSizeThresholdEnabled: true,
-    displayedSizeThreshold: 300,
-    zoomedSizeThresholdEnabled: true,
-    zoomedSizeThreshold: 100,
     downloadFolder: '',
     addDownloadOrigin: false,
     addDownloadSize: false,
@@ -109,10 +103,37 @@ const factorySettings = {
     debug: false
 }
 
+// Options whose value is the code of a key or a mouse button.
+// The title & the description of each of them are in '_locales': opt<Name>Title and opt<Name>Description.
+const actionKeys = ['actionKey', 'toggleKey', 'closeKey', 'hideKey', 'banKey', 'openImageInWindowKey', 'openImageInTabKey', 'lockImageKey',
+    'saveImageKey', 'fullZoomKey', 'prevImgKey', 'nextImgKey', 'flipImageKey', 'rotateImageKey', 'copyImageKey', 'copyImageUrlKey'];
+
+// Mouse buttons (negative codes) and keys that have a name instead of a character.
+// Names starting with '_' are translated.
+const keyNames = {
+    '-1': '_keyRightClickHold', '-2': '_keyMiddleClickHold', '-3': '_keyRightClick', '-4': '_keyMiddleClick',
+    13: 'Enter', 16: 'Shift', 17: 'Ctrl', 18: 'Alt', 27: 'Esc', 33: 'Page Up', 34: 'Page Down', 35: 'End', 36: 'Home',
+    37: '\u2190', 38: '\u2191', 39: '\u2192', 40: '\u2193', 45: 'Insert', 46: 'Delete', 91: 'Command', 220: '\\'
+};
+
+// Return the name of a key or a mouse button
+function getKeyName(code) {
+    code = parseInt(code);
+    if (!code) return chrome.i18n.getMessage('keyNone');
+    const name = keyNames[code];
+    if (name) return name.startsWith('_') ? chrome.i18n.getMessage(name.substring(1)) : name;
+    if (code >= 112 && code <= 123) return 'F' + (code - 111);
+    return String.fromCharCode(code);
+}
+
 // Load options from storage
 // Return default values if none exist
 async function loadOptions() {
-    return await optionsStorageGet(factorySettings);
+    const options = await optionsStorageGet({...factorySettings, darkMode: null});
+    // 'darkMode' was replaced by 'theme'
+    if (options.darkMode && options.theme === 'auto') options.theme = 'dark';
+    delete options.darkMode;
+    return options;
 }
 
 // The banlist of images, videos & audio tracks is an object whose keys are the banned urls. Older code was meant to store it as JSON text.
@@ -190,61 +211,4 @@ function isExcludedUrl(url, options) {
 // Return true if the url is part of an excluded site
 function isExcludedSite(url) {
     return isExcludedUrl(url, options);
-}
-
-function i18n() {
-    $('[data-i18n]').each(function(index, element) {
-        var elem = $(element);
-        elem.text(chrome.i18n.getMessage(elem.attr('data-i18n')));
-    });
-    $('[data-i18n-placeholder]').each(function(index, element) {
-        var elem = $(element);
-        elem.attr('placeholder', chrome.i18n.getMessage(elem.attr('data-i18n-placeholder')));
-    });
-    $('[data-i18n-tooltip]').each(function(index, element) {
-        var elem = $(element);
-        elem.attr('data-tooltip', chrome.i18n.getMessage(elem.attr('data-i18n-tooltip')));
-    });
-}
-
-// enable/disable dark mode for Options & Popup
-function chkDarkMode() {
-    if (options.darkMode) $('body').addClass('darkmode');
-    else $('body').removeClass('darkmode');
-}
-
-function loadKeys(sel) {
-    $('<option value="0">None</option>').appendTo(sel);
-    $('<option value="-1">Right Click (Hold)</option>').appendTo(sel);
-    $('<option value="-2">Middle Click (Hold)</option>').appendTo(sel);
-    if (sel.attr('id') != 'selHideKey' && sel.attr('id') != 'selFullZoomKey' && sel.attr('id') != 'selActionKey' && sel.attr('id') != 'selToggleKey') {
-        $('<option value="-3">Right Click</option>').appendTo(sel);
-        $('<option value="-4">Middle Click</option>').appendTo(sel);
-    }
-    if (sel.attr('id') != 'selOpenImageInTabKey')
-        $('<option value="16">Shift</option>').appendTo(sel);
-    $('<option value="17">Ctrl</option>').appendTo(sel);
-    $('<option value="18">Alt</option>').appendTo(sel);
-    $('<option value="13">Enter</option>').appendTo(sel);
-    if (navigator.appVersion.indexOf('Macintosh') > -1) {
-        $('<option value="91">Command</option>').appendTo(sel);
-    }
-    for (var i = 65; i < 91; i++) {
-        $('<option value="' + i + '">&#' + i + ';</option>').appendTo(sel);
-    }
-    $('<option value="220">\\</option>').appendTo(sel);
-    for (var i = 112; i < 124; i++) {
-        $('<option value="' + i + '">F' + (i - 111) + '</option>').appendTo(sel);
-    }
-    $('<option value="27">Escape</option>').appendTo(sel);
-    $('<option value="33">Page Up</option>').appendTo(sel);
-    $('<option value="34">Page Down</option>').appendTo(sel);
-    $('<option value="35">End</option>').appendTo(sel);
-    $('<option value="36">Home</option>').appendTo(sel);
-    $('<option value="37">Left</option>').appendTo(sel);
-    $('<option value="38">Up</option>').appendTo(sel);
-    $('<option value="39">Right</option>').appendTo(sel);
-    $('<option value="40">Down</option>').appendTo(sel);
-    $('<option value="45">Insert</option>').appendTo(sel);
-    $('<option value="46">Delete</option>').appendTo(sel);
 }

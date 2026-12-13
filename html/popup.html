@@ -1,55 +1,50 @@
 <!doctype html>
 <html>
 <head>
-    <meta charset="utf-8" />
-    <link rel="stylesheet" href="../css/gumby.css" />
-    <link rel="stylesheet" href="../css/style.css" />
-    <style>
-        /* max size allowed for default popup: 800w x 600h */
-        body {
-            height: 600px;
-        }
-    </style>
+    <meta charset="utf-8">
+    <title>Hover Zoom+</title>
+    <link rel="stylesheet" href="../css/ui.css">
+    <link rel="stylesheet" href="../css/popup.css">
 </head>
-<body class="popup">
-    <div class="pretty container noscrollbars">
-        <div class="header">
-            <div><img src="../images/icon48.png"></div>
-            <h5 id="lblTitle" data-i18n="optTitle"></h5>
-        </div>
-        <div class="field">
-            <label class="checkbox" for="chkExcludeSite">
-                <input type="checkbox" id="chkExcludeSite"><span></span>
-                <div style="display:inline-flex">
-                    <div id="lblToggle"></div><div>&nbsp</div><div id="lblSite"></div>
-                </div>
-            </label>
-        </div>
-        <div>
-            <section>
-                <div class="tab-content active">
-                    <table id="tableActionKeys"></table>
-                </div>
-            </section>
-        </div>
-        <div class="buttons">
-            <div class="small success btn icon-left entypo icon-floppy"><a href="#" id="btnSave" data-i18n="optButtonSave"></a></div>
-            <div class="small warning btn icon-left entypo icon-cancel"><a href="#" id="btnCancel" data-i18n="optButtonCancel"></a></div>
-            <div class="small info btn icon-left entypo icon-arrows-ccw"><a href="#" id="btnReset" data-i18n="optButtonReset"></a></div>
-        </div>
-        <div id="messages" class="row">
-            <div id="msgtxt" class="alert" style="opacity:0">placeholder</div>
-        </div>
-        <div class="footer">
-            <a id="aMoreOptions" href="options.html" target="_blank" data-i18n="popMoreOptions"></a>
-        </div>
+<body>
+    <header>
+        <img src="../images/icon48.png" alt="" width="28" height="28">
+        <h1>Hover Zoom+</h1>
+        <input type="checkbox" class="switch" id="chkExtensionEnabled" data-i18n-label="optExtensionEnabled" data-i18n-title="optExtensionEnabled">
+    </header>
+
+    <label class="card row" id="divSite">
+        <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.5 2.4 3.5 5 3.5 8s-1 5.6-3.5 8c-2.5-2.4-3.5-5-3.5-8s1-5.6 3.5-8z"/></svg>
+        <img id="imgSite" alt="" width="18" height="18" hidden>
+        <span id="lblSite"></span>
+        <input type="checkbox" class="switch" id="chkSite">
+    </label>
+    <p class="card row" id="lblUnavailable" data-i18n="popUnavailable" hidden></p>
+
+    <div class="actions">
+        <button type="button" class="btn" id="btnOptions">
+            <svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>
+            <span data-i18n="popMoreOptions"></span>
+        </button>
     </div>
-    <script src="../js/jquery-3.7.1.js"></script>
-    <script src="../js/gumby.js"></script>
-    <script src="../js/spectrum.js"></script>
+
+    <div class="card" id="divSwitches">
+        <label class="row"><span data-i18n="optZoomVideos"></span><input type="checkbox" class="switch" data-option="zoomVideos"></label>
+        <label class="row"><span data-i18n="optMuteVideos"></span><input type="checkbox" class="switch" data-option="muteVideos"></label>
+        <label class="row"><span data-i18n="optAutoLockImages"></span><input type="checkbox" class="switch" data-option="autoLockImages"></label>
+    </div>
+
+    <details class="card" id="divKeys">
+        <summary class="row">
+            <span data-i18n="optPageActionKeys"></span>
+            <svg class="icon" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></svg>
+        </summary>
+        <div id="tableActionKeys"></div>
+    </details>
+
     <script src="../js/tools.js"></script>
-    <script src="../js/plugins.js"></script>
     <script src="../js/common.js"></script>
+    <script src="../js/ui.js"></script>
     <script src="../js/popup.js"></script>
 </body>
 </html>

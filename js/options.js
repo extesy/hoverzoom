@@ -1,903 +1,660 @@
-var options,
-    hoverZoomPlugins = hoverZoomPlugins || [],
-    actionKeys = ['actionKey', 'toggleKey', 'closeKey', 'hideKey', 'banKey', 'openImageInWindowKey', 'openImageInTabKey', 'lockImageKey', 'saveImageKey', 'fullZoomKey', 'prevImgKey', 'nextImgKey', 'flipImageKey', 'rotateImageKey', 'copyImageKey', 'copyImageUrlKey'];
+// Options page
 
-function getMilliseconds(ctrl) {
-    var value = parseFloat(ctrl.val());
-    value = isNaN(value) ? 0 : value * 1000;
-    ctrl.val(value / 1000);
-    return value;
+// Options displayed in each page. Adding one requires:
+// - its default value: 'factorySettings' in common.js
+// - its texts in _locales/en/messages.json: opt<Name> and opt<Name>Tooltip (optional)
+// - an item in this list. The control depends on the type of the default value: switch, number or text.
+//
+// Properties of items:
+// - name: name of the option
+// - label, help: names of the texts, if different from the ones above
+// - type: 'color' or 'key'
+// - choices: {value: text}, displays a list
+// - min, max, step, unit: for numbers. The displayed value is the stored one multiplied by 'scale'.
+// - range: also displays a slider
+// - clean: function that removes invalid characters from a text
+// - dependsOn: option that must be enabled for this one to be used
+// - extra: second option displayed in the same row. If the first one is a switch, it must be enabled.
+// - checks: options displayed together in the same row
+// - permission: optional permission of the browser, requested when the switch is turned on
+// - button, action: text of a button, and function that it runs
+// - note: text only
+// - template: id of a template in options.html
+const percent = {min: 0, max: 100, scale: 100, unit: 'optOpacityUnitName', range: true},
+    seconds = {min: 0, max: 60, step: 0.1, scale: 0.001, unit: 'optDurationUnitName'},
+    offsetUnits = {pixel: 'optBelowPositionOffsetUnitPixel', percent: 'optBelowPositionOffsetUnitPercent'};
+
+const optionPages = {
+    general: [
+        {options: [
+            {name: 'extensionEnabled'},
+            {name: 'theme', choices: {auto: 'optThemeAuto', light: 'optThemeLight', dark: 'optThemeDark'}}
+        ]},
+        {title: 'optSectionView', options: [
+            {name: 'zoomFactor', min: 1, max: 100, step: 0.1, unit: 'optZoomFactorUnitName'},
+            {name: 'maxWidth', min: 0, unit: 'optMaxSizeUnitName'},
+            {name: 'maxHeight', min: 0, unit: 'optMaxSizeUnitName'},
+            {name: 'showHighRes'},
+            {name: 'showWhileLoading'},
+            {name: 'mouseUnderlap'},
+            {name: 'centerImages'},
+            {name: 'autoLockImages'},
+            {name: 'statusBarOverlap'},
+            {name: 'hScrollBarOverlap'},
+            {name: 'pageActionEnabled'},
+            {name: 'useSeparateTabOrWindowForUnloadableUrlsEnabled', label: 'optUseSeparateTabOrWindowForUnloadableUrls', extra: {
+                name: 'useSeparateTabOrWindowForUnloadableUrls',
+                choices: {tab: 'optUseSeparateTabForUnloadableUrls', window: 'optUseSeparateWindowForUnloadableUrls'}
+            }}
+        ]},
+        {title: 'optSectionLockedImages', options: [
+            {name: 'lockImageZoomFactorEnabled'},
+            {name: 'lockImageZoomDefaultEnabled'},
+            {template: 'zoomSpeedHelp'}
+        ]},
+        {title: 'optSectionAlbums', options: [
+            {name: 'enableGalleries'},
+            {name: 'galleriesMouseWheel', dependsOn: 'enableGalleries'},
+            {name: 'galleriesLoopEnabled', dependsOn: 'enableGalleries'}
+        ]},
+        {title: 'optSectionDelays', options: [
+            {name: 'displayDelay', ...seconds},
+            {name: 'displayDelayVideo', ...seconds},
+            {name: 'fadeDuration', ...seconds},
+            {name: 'hideMouseCursor', extra: {name: 'hideMouseCursorDelay', ...seconds}},
+            {name: 'mouseClickHoldTime', min: 150, max: 500, step: 10, unit: 'optClickHoldTimeUnit', range: true},
+            {name: 'scrollWheelCooldown', min: 0, max: 1000, step: 50, unit: 'optScrollWheelCooldownUnit', range: true}
+        ]}
+    ],
+    appearance: [
+        {title: 'optSectionFrame', options: [
+            {name: 'frameBackgroundColor', type: 'color'},
+            {name: 'frameThickness', min: 0, max: 10, unit: 'optFrameThicknessUnitName', range: true},
+            {name: 'imagePaddingSize', min: 0, max: 12, unit: 'optImagePaddingSizeUnitName', range: true},
+            {name: 'picturesOpacity', ...percent},
+            {name: 'viewerShadowEnabled', label: 'optEnableViewerShadow'},
+            {name: 'ambilightEnabled', label: 'optEnableAmbilight'},
+            {name: 'ambilightHaloSize', ...percent, dependsOn: 'ambilightEnabled'},
+            {name: 'ambilightBackgroundOpacity', ...percent, dependsOn: 'ambilightEnabled'}
+        ]},
+        {title: 'optSectionText', options: [
+            {name: 'captionLocation', choices: {above: 'optCaptionLocationAbove', below: 'optCaptionLocationBelow', none: 'optCaptionLocationNone'}},
+            {name: 'detailsLocation', choices: {above: 'optDetailsLocationAbove', below: 'optDetailsLocationBelow', none: 'optDetailsLocationNone'}},
+            {label: 'optTitleBoxDetails', help: 'optDetailsSelectorTooltip', checks: [
+                'showDetailFilename', 'showDetailHost', 'showDetailLastModified', 'showDetailExtension', 'showDetailContentLength',
+                'showDetailDuration', 'showDetailScale', 'showDetailRatio', 'showDetailDimensions'
+            ]},
+            {name: 'fontSize', min: 8, max: 20, unit: 'optFontSizeUnitName', range: true},
+            {name: 'fontOutline'},
+            {name: 'captionDetailShadowEnabled', label: 'optEnableCaptionDetailShadow'},
+            {name: 'captionOpacity', ...percent},
+            {name: 'detailsOpacity', ...percent},
+            {name: 'fullZoomHidesDetailsCaptions'},
+            {name: 'abovePositionOffset', step: 0.1, extra: {name: 'abovePositionOffsetUnit', choices: offsetUnits}},
+            {name: 'belowPositionOffset', step: 0.1, extra: {name: 'belowPositionOffsetUnit', choices: offsetUnits}}
+        ]}
+    ],
+    media: [
+        {title: 'optSectionVideo', options: [
+            {name: 'zoomVideos'},
+            {name: 'muteVideos', dependsOn: 'zoomVideos'},
+            {name: 'videoVolume', ...percent, dependsOn: 'zoomVideos'},
+            {name: 'videoTimestamp', dependsOn: 'zoomVideos'},
+            {name: 'videoPlaybackProgress', dependsOn: 'zoomVideos'},
+            {name: 'videoPositionStep', min: 1, max: 100, unit: 'optVideoPositionStepUnitName', dependsOn: 'zoomVideos'},
+            {name: 'disableMouseWheelForVideo', dependsOn: 'zoomVideos'}
+        ]},
+        {title: 'optSectionAudio', options: [
+            {name: 'playAudio'},
+            {name: 'audioVolume', ...percent, dependsOn: 'playAudio'}
+        ]}
+    ],
+    keys: [
+        {options: [
+            ...actionKeys.map(name => ({name, type: 'key', label: getOptionMessage(name) + 'Title', help: getOptionMessage(name) + 'Description'}))
+        ]}
+    ],
+    saving: [
+        {options: [
+            {permission: 'downloads', label: 'optAllowMediaSaving'},
+            {name: 'downloadFolder', clean: cleanFolder},
+            {name: 'useClipboardNameWhenSaving'},
+            {name: 'replaceOriginalFilename', label: 'optDownloadReplaceOriginalFilename', extra: {
+                name: 'downloadFilename', placeholder: 'optDownloadReplaceOriginalFilenamePlaceholder', clean: cleanFilename
+            }},
+            {label: 'optRenameDownloads', help: 'optRenameDownloadsTooltip', checks: [
+                'addDownloadOrigin', 'addDownloadSize', 'addDownloadDuration', 'addDownloadIndex', 'addDownloadCaption'
+            ]}
+        ]}
+    ],
+    sites: [
+        {options: [
+            {name: 'whiteListMode'}
+        ]}
+    ],
+    advanced: [
+        {title: 'optSectionAdvanced', options: [
+            {permission: 'history', label: 'optAddToHistory'},
+            {name: 'alwaysPreload'},
+            {name: 'filterNSFW'},
+            {name: 'displayImageLoader'},
+            {name: 'enableNoFocusMsg'},
+            {label: 'optResetAllBannedImages', button: 'optButtonResetAllBannedImages', action: resetBannedImages}
+        ]},
+        {title: 'optSectionTroubleshooting', options: [
+            {name: 'debug', label: 'optEnableDebug'},
+            // only if settings of an old version were kept by the browser
+            ...(localStorage.options ? [{label: 'optMigrateOldSettings', button: 'optButtonMigrateOldSettings', action: migrateOldSettings}] : [])
+        ]}
+    ]
+};
+
+const controls = []; // controls of all options: {item, elements, row}
+
+let savedOptions, // last saved values
+    options; // values displayed in the page
+
+// Texts
+
+function getText(message, ...substitutions) {
+    return chrome.i18n.getMessage(message, substitutions);
 }
 
-// Options that are only enabled for Chromium-based browsers
-const chromiumOnly = [];
-
-function initActionKeys() {
-    actionKeys
-    .filter(key => isChromiumBased || !chromiumOnly.includes(key))
-    .forEach(key => {
-        var id = key[0].toUpperCase() + key.substr(1);
-        var title = chrome.i18n.getMessage("opt" + id + "Title");
-        var description = chrome.i18n.getMessage("opt" + id + "Description");
-        $('<tr><td>' + title + '<p>' + description + '</p></td>' +
-            '<td><select id="sel' + id + '" class="actionKey picker"/></td></tr>').appendTo($('#tableActionKeys'));
-        loadKeys($('#sel' + id));
-    });
+// Name of the text that describes an option
+function getOptionMessage(name) {
+    return 'opt' + name[0].toUpperCase() + name.substring(1);
 }
 
-async function saveOptions(exportSettings = false) {
-    options.extensionEnabled = $('#chkExtensionEnabled')[0].checked;
-    options.darkMode = $('#chkDarkMode')[0].checked;
-    options.zoomFactor = $('#txtZoomFactor')[0].value;
-    options.maxWidth = $('#txtMaxWidth')[0].value;
-    options.maxHeight = $('#txtMaxHeight')[0].value;
-    options.zoomVideos = $('#chkZoomVideos')[0].checked;
-    options.videoPositionStep = $('#txtVideoPositionStep')[0].value;
-    options.muteVideos = $('#chkMuteVideos')[0].checked;
-    options.videoTimestamp = $('#chkVideoTimestamp')[0].checked;
-    options.videoPlaybackProgress = $('#chkVideoPlaybackProgress')[0].checked;
-    options.videoVolume = $('#txtVideoVolume')[0].value / 100;
-    options.playAudio = $('#chkPlayAudio')[0].checked;
-    options.audioVolume = $('#txtAudioVolume')[0].value / 100;
-    options.mouseClickHoldTime = $('#txtMouseClickHoldTime')[0].value;
-    options.scrollWheelCooldown = $('#txtScrollWheelCooldown')[0].value;
-    options.mouseUnderlap = $('#chkMouseUnderlap')[0].checked;
-    options.lockImageZoomFactorEnabled = $('#chkLockImageZoomFactorEnabled')[0].checked;
-    options.lockImageZoomDefaultEnabled = $('#chkLockImageZoomDefaultEnabled')[0].checked;
-    options.pageActionEnabled = $('#chkPageActionEnabled')[0].checked;
-    options.showWhileLoading = $('#chkShowWhileLoading')[0].checked;
-    options.showHighRes = $('#chkShowHighRes')[0].checked;
-    options.galleriesMouseWheel = $('#chkGalleriesMouseWheel')[0].checked;
-    options.galleriesLoopEnabled = $('#chkGalleriesLoopEnabled')[0].checked;
-    options.disableMouseWheelForVideo = $('#chkDisableMouseWheelForVideo')[0].checked;
-    options.displayDelay = getMilliseconds($('#txtDisplayDelay'));
-    options.displayDelayVideo = getMilliseconds($('#txtDisplayDelayVideo'));
-    options.fadeDuration = getMilliseconds($('#txtFadeDuration'));
-    options.hideMouseCursor = $('#chkHideMouseCursor')[0].checked;
-    options.hideMouseCursorDelay = getMilliseconds($('#txtHideMouseCursor'));
-    options.viewerShadowEnabled = $('#chkViewerShadowEnabled')[0].checked;
-    options.captionDetailShadowEnabled = $('#chkCaptionDetailShadowEnabled')[0].checked;
-    options.ambilightEnabled = $('#chkAmbilightEnabled')[0].checked;
-    options.ambilightHaloSize = $('#txtAmbilightHaloSize')[0].value / 100;
-    options.ambilightBackgroundOpacity = $('#txtAmbilightBackgroundOpacity')[0].value / 100;
-    options.imagePaddingSize = $('#txtImagePaddingSize')[0].value;
-    options.fullZoomHidesDetailsCaptions = $('#chkFullZoomHidesDetailsCaptions')[0].checked;
-    options.statusBarOverlap = $('#chkStatusBarOverlap')[0].checked;
-    options.hScrollBarOverlap = $('#chkHScrollBarOverlap')[0].checked;
-    options.centerImages = $('#chkCenterImages')[0].checked;
-    options.autoLockImages = $('#chkAutoLockImages')[0].checked;
-    options.frameBackgroundColor = $('#pickerFrameBackgroundColor')[0].value;
-    options.frameThickness = $('#txtFrameThickness')[0].value;
+// Remove characters that are forbidden in the name of a folder, and clean slashes
+function cleanFolder(value) {
+    const names = value.replace(/[!*:?"<>|]/g, '').split(/[/\\]/).map(name => name.trim()).filter(Boolean);
+    return names.map(name => name + '/').join('');
+}
 
-    options.whiteListMode = $('#chkWhiteListMode')[0].checked;
-    options.excludedSites = [];
-    $('#selExcludedSites').find('span').each(function () {
-        options.excludedSites.push($(this).text());
-    });
+// Remove characters that are forbidden in the name of a file
+function cleanFilename(value) {
+    return value.replace(/[!*:?"<>|/\\]/g, '').trim();
+}
 
-    options.disabledPlugins = [];
-    $('.chkPlugin').each(function () {
-        var self = $(this);
-        if (!self.is(':checked')) options.disabledPlugins.push(self.attr('id').substr('chkPlugin'.length));
-    });
+// Creation of the page
 
-    let rightButtonActive = false;
-    let middleButtonActive = false;
-    options.rightShortClickAndHold = false;
-    options.middleShortClickAndHold = false;
-    options.rightShortClick = false;
-    options.middleShortClick = false;
+function createElement(tag, className = '', text = '') {
+    const element = document.createElement(tag);
+    if (className) element.className = className;
+    if (text) element.textContent = text;
+    return element;
+}
 
-    actionKeys.forEach(function(key) {
-        var id = key[0].toUpperCase() + key.substring(1);
-        options[key] = parseInt($('#sel' + id).val());
+function createInput(type, properties) {
+    return Object.assign(document.createElement('input'), {type}, properties);
+}
 
-        switch (options[key]) {
-            case -3:
-                options.rightShortClick = true;
-            case -1:
-                if (rightButtonActive) // if both selected
-                    options.rightShortClickAndHold = true;
-                else
-                    rightButtonActive = true;
-                break;
-            case -4:
-                options.middleShortClick = true;
-            case -2:
-                if (middleButtonActive) // if both selected
-                    options.middleShortClickAndHold = true;
-                else
-                    middleButtonActive = true;
-                break;
-            default:
+function createButton(text, action) {
+    const button = createElement('button', 'btn', text);
+    button.type = 'button';
+    button.addEventListener('click', action);
+    return button;
+}
+
+// Return the controls of an option. The last one is associated to the label.
+function createControls(item) {
+    const {name, type, choices, range} = item;
+    if (type === 'key') return [createKeySelect(name)];
+    if (type === 'color') return [createInput('color')];
+    if (choices) {
+        const select = document.createElement('select');
+        for (const [value, text] of Object.entries(choices)) select.add(new Option(getText(text), value));
+        return [select];
+    }
+    switch (typeof factorySettings[name]) {
+        case 'boolean':
+            return [createInput('checkbox', {className: 'switch'})];
+        case 'number': {
+            const {min = '', max = '', step = 1} = item;
+            const number = createInput('number', {min, max, step});
+            return range ? [createInput('range', {min, max, step, tabIndex: -1}), number] : [number];
         }
-    });
-
-    options.showDetailFilename = $('#chkShowDetailFilename')[0].checked;
-    options.showDetailHost = $('#chkShowDetailHost')[0].checked;
-    options.showDetailLastModified = $('#chkShowDetailLastModified')[0].checked;
-    options.showDetailExtension = $('#chkShowDetailExtension')[0].checked;
-    options.showDetailContentLength = $('#chkShowDetailContentLength')[0].checked;
-    options.showDetailDuration = $('#chkShowDetailDuration')[0].checked;
-    options.showDetailScale = $('#chkShowDetailScale')[0].checked;
-    options.showDetailRatio = $('#chkShowDetailRatio')[0].checked;
-    options.showDetailDimensions = $('#chkShowDetailDimensions')[0].checked;
-    
-    options.filterNSFW = $('#chkFilterNSFW')[0].checked;
-    options.alwaysPreload = $('#chkAlwaysPreload')[0].checked;
-    options.enableGalleries = $('#chkEnableGalleries')[0].checked;
-    options.enableNoFocusMsg = $('#chkEnableNoFocusMsg')[0].checked;
-    options.picturesOpacity = $('#txtPicturesOpacity')[0].value / 100;
-    options.captionLocation = $('#selectCaptionLocation').val();
-    options.detailsLocation = $('#selectDetailsLocation').val();
-    options.fontSize = $('#txtFontSize')[0].value;
-    options.fontOutline = $('#chkFontOutline')[0].checked;
-    options.belowPositionOffset = $('#txtBelowPositionOffset')[0].value;
-    options.belowPositionOffsetUnit = $('#selectBelowUnitType').val();
-    options.abovePositionOffset = $('#txtAbovePositionOffset')[0].value;
-    options.abovePositionOffsetUnit = $('#selectAboveUnitType').val();
-    options.captionOpacity = $('#txtCaptionOpacity')[0].value / 100;
-    options.detailsOpacity = $('#txtDetailsOpacity')[0].value / 100;
-    options.displayImageLoader = $('#chkDisplayImageLoader')[0].checked;
-    options.useClipboardNameWhenSaving = $('#chkUseClipboardNameWhenSaving')[0].checked;
-    options.downloadFolder = $('#txtDownloadFolder')[0].value;
-    options.addDownloadOrigin = $('#chkAddDownloadOrigin')[0].checked;
-    options.addDownloadSize = $('#chkAddDownloadSize')[0].checked;
-    options.addDownloadDuration = $('#chkAddDownloadDuration')[0].checked;
-    options.addDownloadIndex = $('#chkAddDownloadIndex')[0].checked;
-    options.addDownloadCaption = $('#chkAddDownloadCaption')[0].checked;
-    options.replaceOriginalFilename = $('#chkDownloadReplaceOriginalFilename')[0].checked;
-    options.downloadFilename = $('#txtDownloadReplaceOriginalFilename')[0].value;
-    options.debug = $('#chkEnableDebug')[0].checked;
-    options.useSeparateTabOrWindowForUnloadableUrlsEnabled = $('#chkUseSeparateTabOrWindowForUnloadableUrlsEnabled')[0].checked;
-    options.useSeparateTabOrWindowForUnloadableUrls = $('#selectUseSeparateTabOrWindowForUnloadableUrls').val();
-
-    if (exportSettings) { 
-        $('#txtBoxImportExportSettings').val(JSON.stringify(options));
-    } else {
-        await optionsStorageSet(options);
-        sendOptions(options);
-        // await restoreOptions();
-    }
-    return false;
-}
-
-async function savePermissionOptions() {
-    await optionsStorageSet(options);
-}
-
-// Restores options from factory settings
-async function restoreOptionsFromFactorySettings() {
-    await restoreOptions(Object.assign({}, factorySettings));
-}
-
-// Restores options from storage
-async function restoreOptions(optionsFromFactorySettings) {
-    options = optionsFromFactorySettings || await loadOptions();
-
-    $('#chkExtensionEnabled').trigger(options.extensionEnabled ? 'gumby.check' : 'gumby.uncheck');
-    $('#chkDarkMode').trigger(options.darkMode ? 'gumby.check' : 'gumby.uncheck');
-    $('#txtZoomFactor')[0].value = options.zoomFactor;
-    $('#txtMaxWidth')[0].value = options.maxWidth;
-    $('#txtMaxHeight')[0].value = options.maxHeight;
-    $('#chkZoomVideos').trigger(options.zoomVideos ? 'gumby.check' : 'gumby.uncheck');
-    $('#txtVideoPositionStep')[0].value = options.videoPositionStep;
-    $('#chkMuteVideos').trigger(options.muteVideos ? 'gumby.check' : 'gumby.uncheck');
-    $('#chkVideoTimestamp').trigger(options.videoTimestamp ? 'gumby.check' : 'gumby.uncheck');
-    $('#chkVideoPlaybackProgress').trigger(options.videoPlaybackProgress ? 'gumby.check' : 'gumby.uncheck');
-    $('#rngVideoVolume').val(parseInt(options.videoVolume * 100));
-    $('#txtVideoVolume').val(parseInt(options.videoVolume * 100));
-    $('#chkPlayAudio').trigger(options.playAudio ? 'gumby.check' : 'gumby.uncheck');
-    $('#rngAudioVolume').val(parseInt(options.audioVolume * 100));
-    $('#txtAudioVolume').val(parseInt(options.audioVolume * 100));
-    $('#rngMouseClickHoldTime').val(parseInt(options.mouseClickHoldTime));
-    $('#txtMouseClickHoldTime').val(parseInt(options.mouseClickHoldTime));
-    $('#rngScrollWheelCooldown').val(parseInt(options.scrollWheelCooldown));
-    $('#txtScrollWheelCooldown').val(parseInt(options.scrollWheelCooldown));
-    $('#chkMouseUnderlap').trigger(options.mouseUnderlap ? 'gumby.check' : 'gumby.uncheck');
-    $('#chkLockImageZoomFactorEnabled').trigger(options.lockImageZoomFactorEnabled ? 'gumby.check' : 'gumby.uncheck');
-    $('#chkLockImageZoomDefaultEnabled').trigger(options.lockImageZoomDefaultEnabled ? 'gumby.check' : 'gumby.uncheck');
-    $('#chkPageActionEnabled').trigger(options.pageActionEnabled ? 'gumby.check' : 'gumby.uncheck');
-    $('#chkShowWhileLoading').trigger(options.showWhileLoading ? 'gumby.check' : 'gumby.uncheck');
-    $('#chkShowHighRes').trigger(options.showHighRes ? 'gumby.check' : 'gumby.uncheck');
-    $('#chkGalleriesMouseWheel').trigger(options.galleriesMouseWheel ? 'gumby.check' : 'gumby.uncheck');
-    $('#chkGalleriesLoopEnabled').trigger(options.galleriesLoopEnabled ? 'gumby.check' : 'gumby.uncheck');
-    $('#chkDisableMouseWheelForVideo').trigger(options.disableMouseWheelForVideo ? 'gumby.check' : 'gumby.uncheck');
-    $('#txtDisplayDelay').val((options.displayDelay || 0) / 1000);
-    $('#txtDisplayDelayVideo').val((options.displayDelayVideo || 0) / 1000);
-    $('#txtFadeDuration').val((options.fadeDuration || 0) / 1000);
-    $('#chkHideMouseCursor').trigger(options.hideMouseCursor ? 'gumby.check' : 'gumby.uncheck');
-    $('#txtHideMouseCursor').val((options.hideMouseCursorDelay || 0) / 1000);
-    $('#chkViewerShadowEnabled').trigger(options.viewerShadowEnabled ? 'gumby.check' : 'gumby.uncheck');
-    $('#chkCaptionDetailShadowEnabled').trigger(options.captionDetailShadowEnabled ? 'gumby.check' : 'gumby.uncheck');
-    $('#chkAmbilightEnabled').trigger(options.ambilightEnabled ? 'gumby.check' : 'gumby.uncheck');
-    $('#rngAmbilightHaloSize').val(parseInt(options.ambilightHaloSize * 100));
-    $('#txtAmbilightHaloSize').val(parseInt(options.ambilightHaloSize * 100));
-    $('#rngAmbilightBackgroundOpacity').val(parseInt(options.ambilightBackgroundOpacity * 100));
-    $('#txtAmbilightBackgroundOpacity').val(parseInt(options.ambilightBackgroundOpacity * 100));
-    $('#chkFullZoomHidesDetailsCaptions').trigger(options.fullZoomHidesDetailsCaptions ? 'gumby.check' : 'gumby.uncheck');
-    $('#chkStatusBarOverlap').trigger(options.statusBarOverlap ? 'gumby.check' : 'gumby.uncheck');
-    $('#chkHScrollBarOverlap').trigger(options.hScrollBarOverlap ? 'gumby.check' : 'gumby.uncheck');
-    $('#chkCenterImages').trigger(options.centerImages ? 'gumby.check' : 'gumby.uncheck');
-    $('#chkAutoLockImages').trigger(options.autoLockImages ? 'gumby.check' : 'gumby.uncheck');
-    $('#pickerFrameBackgroundColor').val(options.frameBackgroundColor);
-    $('#rngFrameThickness').val(parseInt(options.frameThickness));
-    $('#txtFrameThickness').val(parseInt(options.frameThickness));
-    $('#selectCaptionLocation').val(options.captionLocation);
-    $('#selectDetailsLocation').val(options.detailsLocation);
-    $('#rngFontSize').val(parseInt(options.fontSize));
-    $('#txtFontSize').val(parseInt(options.fontSize));
-    $('#chkFontOutline').trigger(options.fontOutline ? 'gumby.check' : 'gumby.uncheck');
-    $('#rngImagePaddingSize').val(parseInt(options.imagePaddingSize));
-    $('#txtImagePaddingSize').val(parseInt(options.imagePaddingSize));
-    $('#txtBelowPositionOffset').val(parseFloat(options.belowPositionOffset));
-    $('#selectBelowUnitType').val(options.belowPositionOffsetUnit);
-    $('#txtAbovePositionOffset').val(parseFloat(options.abovePositionOffset));
-    $('#selectAboveUnitType').val(options.abovePositionOffsetUnit);
-    $('#txtCaptionOpacity').val(parseInt(options.captionOpacity * 100));
-    $('#txtDetailsOpacity').val(parseInt(options.detailsOpacity * 100));
-
-    if (options.frameBackgroundColor == "") {
-        initColorPicker('#ffffff');
-    } else {
-        initColorPicker(options.frameBackgroundColor);
-    }
-
-    if (options.ambilightEnabled) {
-        $('#divAmbilight').removeClass('disabled');
-    } else {
-        $('#divAmbilight').addClass('disabled');
-    }
-
-    var plugins = $.unique(hoverZoomPlugins.map(function(plugin) {return plugin.name})).sort(Intl.Collator().compare);
-    plugins.forEach(function(plugin) {
-        var chkName = 'chkPlugin' + plugin.replace(/[^\w\-_]/g, '').toLowerCase();
-        var disabled = (options.disabledPlugins.includes(chkName.substr('chkPlugin'.length)) ? true : false);
-        $('#' + chkName).trigger(disabled ? 'gumby.uncheck' : 'gumby.check');
-    });
-
-    $('#chkWhiteListMode').trigger(options.whiteListMode ? 'gumby.check' : 'gumby.uncheck');
-
-    $('#selExcludedSites').empty();
-    for (var i = 0; i < options.excludedSites.length; i++) {
-        appendExcludedSite(options.excludedSites[i], false);
-    }
-
-    let rightButtonActive = false;
-    let middleButtonActive = false;
-    options.rightShortClickAndHold = false;
-    options.middleShortClickAndHold = false;
-    options.rightShortClick = false;
-    options.middleShortClick = false;
-
-    actionKeys.forEach(function(key) {
-        var id = key[0].toUpperCase() + key.substring(1);
-        $('#sel' + id).val(options[key]);
-
-        switch (options[key]) {
-            case -3:
-                options.rightShortClick = true;
-            case -1:
-                if (rightButtonActive) { // if both selected
-                    options.rightShortClickAndHold = true;
-                } else {
-                    rightButtonActive = true;
-                }
-                break;
-            case -4:
-                options.middleShortClick = true;
-            case -2:
-                if (middleButtonActive) { // if both selected
-                    options.middleShortClickAndHold = true;
-                } else {
-                    middleButtonActive = true;
-                }
-                break;
-            default:
-        }
-    });
-
-    $('#chkShowDetailFilename').trigger(options.showDetailFilename ? 'gumby.check' : 'gumby.uncheck');
-    $('#chkShowDetailHost').trigger(options.showDetailHost ? 'gumby.check' : 'gumby.uncheck');
-    $('#chkShowDetailLastModified').trigger(options.showDetailLastModified ? 'gumby.check' : 'gumby.uncheck');
-    $('#chkShowDetailExtension').trigger(options.showDetailExtension ? 'gumby.check' : 'gumby.uncheck');
-    $('#chkShowDetailContentLength').trigger(options.showDetailContentLength ? 'gumby.check' : 'gumby.uncheck');
-    $('#chkShowDetailDuration').trigger(options.showDetailDuration ? 'gumby.check' : 'gumby.uncheck');
-    $('#chkShowDetailScale').trigger(options.showDetailScale ? 'gumby.check' : 'gumby.uncheck');
-    $('#chkShowDetailRatio').trigger(options.showDetailRatio ? 'gumby.check' : 'gumby.uncheck');
-    $('#chkShowDetailDimensions').trigger(options.showDetailDimensions ? 'gumby.check' : 'gumby.uncheck');
-
-    $('#chkFilterNSFW').trigger(options.filterNSFW ? 'gumby.check' : 'gumby.uncheck');
-    $('#chkAlwaysPreload').trigger(options.alwaysPreload ? 'gumby.check' : 'gumby.uncheck');
-    $('#chkEnableGalleries').trigger(options.enableGalleries ? 'gumby.check' : 'gumby.uncheck');
-    $('#chkEnableNoFocusMsg').trigger(options.enableNoFocusMsg ? 'gumby.check' : 'gumby.uncheck');
-    $('#txtPicturesOpacity').val(parseInt(options.picturesOpacity * 100));
-    $('#chkUseClipboardNameWhenSaving').trigger(options.useClipboardNameWhenSaving ? 'gumby.check' : 'gumby.uncheck');
-    $('#chkDisplayImageLoader').trigger(options.displayImageLoader ? 'gumby.check' : 'gumby.uncheck');
-    $('#chkEnlargementThresholdEnabled').trigger(options.enlargementThresholdEnabled ? 'gumby.check' : 'gumby.uncheck');
-    $('#selectEnlargementThreshold').val(options.enlargementThreshold);
-    $('#chkDisplayedSizeThresholdEnabled').trigger(options.displayedSizeThresholdEnabled ? 'gumby.check' : 'gumby.uncheck');
-    $('#txtDisplayedSizeThreshold').val(parseInt(options.displayedSizeThreshold));
-    $('#chkZoomedSizeThresholdEnabled').trigger(options.zoomedSizeThresholdEnabled ? 'gumby.check' : 'gumby.uncheck');
-    $('#txtZoomedSizeThreshold').val(parseInt(options.zoomedSizeThreshold));
-    $('#txtDownloadFolder').val(options.downloadFolder);
-    $('#chkAddDownloadOrigin').trigger(options.addDownloadOrigin ? 'gumby.check' : 'gumby.uncheck');
-    $('#chkAddDownloadSize').trigger(options.addDownloadSize ? 'gumby.check' : 'gumby.uncheck');
-    $('#chkAddDownloadDuration').trigger(options.addDownloadDuration ? 'gumby.check' : 'gumby.uncheck');
-    $('#chkAddDownloadIndex').trigger(options.addDownloadIndex ? 'gumby.check' : 'gumby.uncheck');
-    $('#chkAddDownloadCaption').trigger(options.addDownloadCaption ? 'gumby.check' : 'gumby.uncheck');
-    $('#chkDownloadReplaceOriginalFilename').trigger(options.replaceOriginalFilename ? 'gumby.check' : 'gumby.uncheck');
-    $('#txtDownloadReplaceOriginalFilename').val(options.downloadFilename);
-    $('#chkUseSeparateTabOrWindowForUnloadableUrlsEnabled').trigger(options.useSeparateTabOrWindowForUnloadableUrlsEnabled ? 'gumby.check' : 'gumby.uncheck');
-    $('#selectUseSeparateTabOrWindowForUnloadableUrls').val(options.useSeparateTabOrWindowForUnloadableUrls);
-    $('#chkEnableDebug').trigger(options.debug ? 'gumby.check' : 'gumby.uncheck');
-
-    $('input[type=checkbox]').each(function() { initCheckBox(this) });
-    $('input[type=text]:not("#txtAddExcludedSite")').each(function() { initText(this) });
-    $('input[type=range]').each(function() { initRange(this) });
-    $('select').each(function() { initSelect(this) });
-
-    checkModifications();
-    return false;
-}
-
-function initRange(range) {
-    if (range.dataset.val0 == undefined) range.dataset.val0 = range.value;
-    else range.dataset.val1 = range.value;
-}
-
-function updateRange(range) {
-    if (range.dataset.val0 == undefined) return; // event fired before init
-    range.dataset.val1 = range.value;
-    checkModification($(range));
-}
-
-function initText(text) {
-    let val = text.value.trim();
-    if (text.dataset.val0 == undefined) text.dataset.val0 = val;
-    else text.dataset.val1 = val;
-}
-
-function updateText(text) {
-    let val = text.value.trim();
-    if (text.dataset.val0 == undefined) return; // event fired before init
-    text.dataset.val1 = val;
-    checkModification($(text));
-}
-
-function initSelect(select) {
-    if (select.dataset.val0 == undefined) select.dataset.val0 = select.value;
-    else select.dataset.val1 = select.value;
-}
-
-function updateSelect(select) {
-    if (select.dataset.val0 == undefined) return; // event fired before init
-    select.dataset.val1 = select.value;
-    checkModification($(select));
-}
-
-function initCheckBox(checkbox) {
-    if (checkbox.dataset.val0 == undefined) checkbox.dataset.val0 = checkbox.checked;
-    else checkbox.dataset.val1 = checkbox.checked;
-}
-
-function updateCheckBox(checkbox) {
-    if ($(checkbox)[0].type != 'checkbox') checkbox = $(checkbox).find('input')[0];
-    if (checkbox.dataset.val0 == undefined) return; // event fired before init
-    checkbox.dataset.val1 = checkbox.checked;
-    checkModification($(checkbox));
-}
-
-function btnAddExcludedSiteOnClick() {
-    let field = $('#txtAddExcludedSite');
-    try {
-        let val = field.val().trim();
-        if (val.indexOf('://') === -1)
-            val = 'http://' + val;
-        let site = new URL(val)['hostname'];
-        if (site.substr(0, 4) === 'www.')
-            site = site.substr(4);
-        if (site)
-            appendExcludedSite(site, true);
-        field.val('').focus();
-    } catch (e) {
-        // ignore the exception
-    }
-    return false;
-}
-
-function appendExcludedSite(site, added) {
-    // do not add site twice
-    var es = $('#selExcludedSites').find('span').filter(function() { if($(this).text() == site) return true; else return false;  });
-    if (es.length != 0) return;
-
-    $('<li><a href="#"><i class="icon-cancel"></i></a> <span' + (added ? ' class="added">' : '>') + site + '</span></li>').appendTo('#selExcludedSites').find('a').on('click', btnRemoveExcludedSiteOnClick);
-}
-
-function btnRemoveExcludedSiteOnClick() {
-    $(this).parent().remove();
-    return false;
-}
-
-function selKeyOnChange(event) {
-    const noneKey = '0'; // sel key code for 'none'
-    let currSel = $(event.target);
-    if (currSel[0].dataset.val0 == undefined) return; // event fired before init
-    currSel[0].dataset.val1 = currSel.val();
-    checkModification(currSel);
-    if (currSel.val() != noneKey) {
-        $('.actionKey').each(function () {
-            if (!$(this).is(currSel) && $(this).val() == currSel.val()) {
-                $(this).val(noneKey);
-                $(this)[0].dataset.val1 = $(this).val();
-                checkModification($(this));
-            }
-        });
-    }
-}
-
-function chkWhiteListModeOnChange() {
-    $('#lblToggle').text(chrome.i18n.getMessage($('#chkWhiteListMode')[0].checked ? "optSectionSitesEnabled" : "optSectionSitesDisabled"));
-}
-
-async function chkPermissionOnChange(permission, selector) {
-    if ($(selector)[0].checked) {
-        const granted = await new Promise(resolve => {
-            chrome.permissions.request({permissions: [permission]}, resolve);
-        });
-        if (granted === false) {
-            $(selector).trigger('gumby.uncheck');
-        }
-    } else {
-        const removed = await new Promise(resolve => {
-            chrome.permissions.remove({permissions: [permission]}, resolve);
-        });
-        if (removed === false) {
-            $(selector).trigger('gumby.check');
-        }
-    }
-}
-
-async function initPermission(permission, selector) {
-    // This timeout ensures that the check is performed in a user gesture context.
-    setTimeout(async () => {
-        const contained = await new Promise(resolve => {
-            chrome.permissions.contains({ permissions: [permission] }, resolve);
-        });
-        $(selector).trigger(contained ? 'gumby.check' : 'gumby.uncheck');
-    }, 10);
-
-    $(selector).parent().on('gumby.onChange', async function() {
-        await chkPermissionOnChange(permission, selector);
-    });
-}
-
-function percentageOnChange(val) {
-    let value = parseInt(typeof val == 'string' ? val : this.value);
-    if (isNaN(value)) value = 100;
-    if (value <= 0) value = 0;
-    if (value > 100) value = 100;
-    this.value = value;
-    return this.value;
-}
-
-function integerOnChange(val) {
-    let value = parseInt(typeof val == 'string' ? val : this.value);
-    if (isNaN(value)) value = 0;
-    if (value <= 0) value = 0;
-    this.value = value;
-    return this.value;
-}
-
-// validate user input
-function downloadFolderOnChange(val) {
-    let value = (typeof val == 'string' ? val : this.value);
-    value = value.trim();
-    if (value == '') return '';
-    // remove Windows Explorer forbidden characters for folder name -> : * ? " < > |
-    // replace \ by / and remove duplicates
-    value = value.replace(/[!*:?"<>|]/g, '').replace(/[\/\\]{1,}/g, '/').replace(/\/ +\//, '/');
-    // remove useless spaces around slashes
-    value = value.replace(/[ ]{0,}\/[ ]{0,}/g, '/');
-    // remove starting slash
-    value = value.replace(/^\//, '');
-    // add ending slash if needed
-    if (! value.endsWith('/')) value += '/';
-    this.value = value;
-    return this.value;
-}
-
-// validate user input
-function replaceOriginalFilenameOnChange(val) {
-    let value = (typeof val == 'string' ? val : this.value);
-    value = value.trim();
-    // remove Windows Explorer forbidden characters for file name -> : * ? " < > | /
-    value = value.replace(/[!*:?"<>|\/\\]/g, '');
-    this.value = value;
-    return this.value;
-}
-
-function btnResetAllBannedImagesOnClick() {
-    const request = {action:'resetBannedImages'};
-    chrome.runtime.sendMessage(request);
-}
-
-function updateDivAmbilight() {
-    if ($('#chkAmbilightEnabled')[0].checked) {
-        $('#divAmbilight').removeClass('disabled');
-    } else {
-        $('#divAmbilight').addClass('disabled');
-    }
-}
-
-function updateDownloadReplaceOriginalFilename() {
-    if ($('#chkDownloadReplaceOriginalFilename')[0].checked) {
-        $('#txtDownloadReplaceOriginalFilename').removeClass('disabled');
-    } else {
-        $('#txtDownloadReplaceOriginalFilename').addClass('disabled');
-    }
-}
-
-function updateUseSeparateTabOrWindowForUnloadableUrls() {
-    if ($('#chkUseSeparateTabOrWindowForUnloadableUrlsEnabled')[0].checked) {
-        $('#selectUseSeparateTabOrWindowForUnloadableUrls').removeClass('disabled');
-    } else {
-        $('#selectUseSeparateTabOrWindowForUnloadableUrls').addClass('disabled');
-    }
-}
-
-function updateDivHideMouseCursor() {
-    if ($('#chkHideMouseCursor')[0].checked) {
-        $('#divHideMouseCursor').removeClass('disabled');
-    } else {
-        $('#divHideMouseCursor').addClass('disabled');
-    }
-}
-
-function updateTxtAmbilightBackgroundOpacity() {
-    $('#txtAmbilightBackgroundOpacity')[0].value = this.value;
-}
-
-function updateRngAmbilightBackgroundOpacity() {
-    this.value = percentageOnChange(this.value);
-    $('#rngAmbilightBackgroundOpacity').val(this.value);
-}
-
-function updateTxtAmbilightHaloSize() {
-    $('#txtAmbilightHaloSize')[0].value = this.value;
-}
-
-function updateRngAmbilightHaloSize() {
-    this.value = percentageOnChange(this.value);
-    $('#rngAmbilightHaloSize').val(this.value);
-}
-
-function updateTxtFrameThickness() {
-    $('#txtFrameThickness')[0].value = this.value;
-}
-
-function updateRngFrameThickness() {
-    this.value = percentageOnChange(this.value);
-    $('#rngFrameThickness').val(this.value);
-}
-
-function updateTxtFontSize() {
-    $('#txtFontSize')[0].value = this.value;
-}
-
-function updateTxtImagePaddingSize() {
-    $('#txtImagePaddingSize')[0].value = this.value;
-}
-
-function updateRngImagePaddingSize() {
-    this.value = percentageOnChange(this.value);
-    $('#rngImagePaddingSize').val(this.value);
-}
-
-function updateTxtBelowPositionOffset() {
-    $('#txtBelowPositionOffset')[0].value = this.value;
-}
-
-function updateTxtAbovePositionOffset() {
-    $('#txtAbovePositionOffset')[0].value = this.value;
-}
-
-function updateTxtCaptionOpacity() {
-    $('#txtCaptionOpacity')[0].value = this.value;
-}
-function updateTxtDetailsOpacity() {
-    $('#txtDetailsOpacity')[0].value = this.value;
-}
-
-function updateRngFontSize() {
-    this.value = percentageOnChange(this.value);
-    $('#rngFontSize').val(this.value);
-}
-
-function updateTxtVideoVolume() {
-    $('#txtVideoVolume')[0].value = this.value;
-}
-
-function updateRngVideoVolume() {
-    this.value = percentageOnChange(this.value);
-    $('#rngVideoVolume').val(this.value);
-}
-
-function updateTxtAudioVolume() {
-    $('#txtAudioVolume')[0].value = this.value;
-}
-
-function updateRngAudioVolume() {
-    this.value = percentageOnChange(this.value);
-    $('#rngAudioVolume').val(this.value);
-}
-
-function updateTxtMouseClickHoldTime() {
-    $('#txtMouseClickHoldTime')[0].value = this.value;
-}
-
-function updateRngMouseClickHoldTime() {
-    this.value = percentageOnChange(this.value);
-    $('#rngMouseClickHoldTime').val(this.value);
-}
-
-function updateTxtScrollWheelCooldown() {
-    $('#txtScrollWheelCooldown')[0].value = this.value;
-}
-
-function updateRngScrollWheelCooldown() {
-    this.value = integerOnChange(this.value);
-    $('#rngScrollWheelCooldown').val(this.value);
-}
-
-function updateDarkMode() {
-    if ($('#chkDarkMode')[0].checked) {
-        $('body').addClass('darkmode');
-    } else {
-        $('body').removeClass('darkmode');
-    }
-}
-
-function onMessage(message, sender, callback) {
-    switch (message.action) {
-        case 'optionsChanged':
-            restoreOptions();
-            break;
-    }
-}
-
-function getPlugins(callback) {
-    const plugins = [];
-    const manifest = chrome.runtime.getManifest();
-
-    manifest.content_scripts.forEach(script => script.js.forEach((path) => {
-        // Path can look like this on Firefox
-        // 'moz-extension://d5438889-adf3-4ed5-89b3-caacec62961b/plugins/skyrock.js'
-        // or like this on Chrome
-        // 'plugins/skyrock.js'
-
-        const split = path.split('/');
-
-        if (split.includes('plugins')) {
-            plugins.push(split[split.length - 1]);
-        }
-    }));
-
-    plugins.sort();
-    callback(plugins);
-}
-
-function loadPlugins() {
-    getPlugins(function(plugins) {
-        plugins.forEach(function(plugin) {
-            var script = document.createElement('script');
-            script.type = 'text/javascript';
-            script.src = '../plugins/' + plugin;
-            document.body.appendChild(script);
-        });
-        window.setTimeout(populatePluginsTable, 500);
-    });
-}
-
-function populatePluginsTable() {
-    var plugins = $.unique(hoverZoomPlugins.map(function(plugin) {return plugin.name})).sort(Intl.Collator().compare);
-    plugins.forEach(function(plugin) {
-        var chkName = 'chkPlugin' + plugin.replace(/[^\w\-_]/g, '').toLowerCase();
-        $('<div class="field"><label class="checkbox" for="' + chkName + '"><input type="checkbox" id="' + chkName + '" class="chkPlugin"><span></span>&nbsp;<div style="display:inline">' + plugin + '</div></label></div>').appendTo('#tblPlugins');
-        $('#' + chkName)[0].checked = !options.disabledPlugins.includes(chkName.substr('chkPlugin'.length));
-        $('#' + chkName).each(function() { initCheckBox(this,  $('#' + chkName)[0].checked) });
-    });
-    $('input[type=checkbox]').each(function() { $(this).parent().on('gumby.onChange', function() { updateCheckBox(this) }) });
-    Gumby.initialize('checkbox');
-}
-
-function initColorPicker(color){
-    var colorPicker = $('#pickerFrameBackgroundColor').spectrum({
-        color: color,
-        preferredFormat: "hex",
-        chooseText: chrome.i18n.getMessage("optFrameBackgroundColorChooseText"),
-        cancelText: chrome.i18n.getMessage("optFrameBackgroundColorCancelText"),
-        change: function(color) {
-            $('#pickerFrameBackgroundColor').attr('value', color.toHexString());
-        }
-    })
-}
-
-const Saved = Symbol("saved");
-const Cancel = Symbol("cancel");
-const Reset = Symbol("reset");
-const Imported = Symbol("imported");
-const ImportFail = Symbol("importFail");
-function displayMsg(msg) {
-    switch (msg)  {
-        case Saved:
-            $('#msgtxt').removeClass().addClass('centered text-center alert success').text(chrome.i18n.getMessage('optSaved')).clearQueue().animate({opacity:1}, 500).delay(5000).animate({opacity:0}, 500);
-            break;
-        case Cancel:
-            $('#msgtxt').removeClass().addClass('centered text-center alert warning').text(chrome.i18n.getMessage('optCancel')).clearQueue().animate({opacity:1}, 500).delay(5000).animate({opacity:0}, 500);
-            break;
-        case Reset:
-            $('#msgtxt').removeClass().addClass('centered text-center alert info').text(chrome.i18n.getMessage('optReset')).clearQueue().animate({opacity:1}, 500).delay(5000).animate({opacity:0}, 500);
-            break;
-        case Imported:
-            $('#msgtxt').removeClass().addClass('centered text-center alert success').text(chrome.i18n.getMessage('optImport')).clearQueue().animate({opacity:1}, 500).delay(5000).animate({opacity:0}, 500);
-            break;
-        case ImportFail:
-            $('#msgtxt').removeClass().addClass('centered text-center alert danger').text(chrome.i18n.getMessage('optImportFailed')).clearQueue().animate({opacity:1}, 500).delay(5000).animate({opacity:0}, 500);
-            break;
         default:
-            break;
+            return [createInput('text', {placeholder: getText(item.placeholder || getOptionMessage(name) + 'Placeholder'), spellcheck: false})];
     }
 }
 
-$(async function () {
-    options = await loadOptions();
-    initActionKeys();
-    i18n();
-    chkWhiteListModeOnChange();
-    await initPermission('history', '#chkAddToHistory');
-    await initPermission('downloads', '#chkAllowMediaSaving');
-    chkDarkMode();
-    $("#version").text(chrome.i18n.getMessage("optFooterVersionCopyright", [chrome.runtime.getManifest().version, new Date().getFullYear()]));
-    $('#btnSave').click(function() { removeModifications(); saveOptions().then(() => displayMsg(Saved)); return false; }); // "return false" needed to prevent page scroll
-    $('#btnCancel').click(function() { removeModifications(); restoreOptions().then(() => displayMsg(Cancel)); return false; });
-    $('#btnReset').click(function() { restoreOptionsFromFactorySettings().then(() => displayMsg(Reset)); return false; });
-    $('#btnDisableAllPlugins').click(function() { disableAllPlugins(); return false; });
-    $('#btnEnableAllPlugins').click(function() { enableAllPlugins(); return false; });
-    $('#btnImportSettings').click(function() { importSettings(); return false; });
-    $('#btnExportSettings').click(function() { exportSettings(); return false; });
-    $('#btnMigrateOldSettings').click(function() { migrateOldSettings(); return false; });
-    $('#chkWhiteListMode').parent().on('gumby.onChange', chkWhiteListModeOnChange);
-    $('#txtZoomFactor').change(percentageOnChange);
-    $('#txtPicturesOpacity').change(percentageOnChange);
-    $('#rngVideoVolume').on('input change', updateTxtVideoVolume);
-    $('#txtVideoVolume').change(updateRngVideoVolume);
-    $('#rngAudioVolume').on('input change', updateTxtAudioVolume);
-    $('#txtAudioVolume').change(updateRngAudioVolume);
-    $('#rngMouseClickHoldTime').on('input change', updateTxtMouseClickHoldTime);
-    $('#txtMouseClickHoldTime').change(updateRngMouseClickHoldTime);
-    $('#rngScrollWheelCooldown').on('input change', updateTxtScrollWheelCooldown);
-    $('#txtScrollWheelCooldown').change(updateRngScrollWheelCooldown);
-    $('#chkAmbilightEnabled').parent().on('gumby.onChange', updateDivAmbilight);
-    $('#rngAmbilightHaloSize').on('input change', updateTxtAmbilightHaloSize);
-    $('#txtAmbilightHaloSize').change(updateRngAmbilightHaloSize);
-    $('#rngAmbilightBackgroundOpacity').on('input change', updateTxtAmbilightBackgroundOpacity);
-    $('#txtAmbilightBackgroundOpacity').change(updateRngAmbilightBackgroundOpacity);
-    $('#rngFrameThickness').on('input change', updateTxtFrameThickness);
-    $('#txtFrameThickness').change(updateRngFrameThickness);
-    $('#rngFontSize').on('input change', updateTxtFontSize);
-    $('#txtFontSize').change(updateRngFontSize);
-    $('#rngImagePaddingSize').on('input change', updateTxtImagePaddingSize);
-    $('#txtImagePaddingSize').change(updateTxtImagePaddingSize);
-    $('#txtBelowPositionOffset').change(updateTxtBelowPositionOffset);
-    $('#txtAbovePositionOffset').change(updateTxtAbovePositionOffset);
-    $('#txtCaptionOpacity').change(updateTxtCaptionOpacity);
-    $('#txtDetailsOpacity').change(updateTxtDetailsOpacity);
-    $('#txtVideoPositionStep').change(percentageOnChange);
-    $('.actionKey').change(selKeyOnChange);
-    $('#btnAddExcludedSite').click(btnAddExcludedSiteOnClick);
-    $('#btnRemoveExcludedSite').click(btnRemoveExcludedSiteOnClick);
-    $('#txtDownloadFolder').change(downloadFolderOnChange);
-    $('#chkDownloadReplaceOriginalFilename').parent().on('gumby.onChange', updateDownloadReplaceOriginalFilename);
-    $('#txtDownloadReplaceOriginalFilename').change(replaceOriginalFilenameOnChange);
-    $('#btnResetAllBannedImages').click(btnResetAllBannedImagesOnClick);
-    $('#chkUseSeparateTabOrWindowForUnloadableUrlsEnabled').parent().on('gumby.onChange', updateUseSeparateTabOrWindowForUnloadableUrls);
-    $('#chkHideMouseCursor').parent().on('gumby.onChange', updateDivHideMouseCursor);
-    $('#chkDarkMode').parent().on('gumby.onChange', updateDarkMode);
+function createRow(item) {
+    if (item.note) return createElement('p', 'note', getText(item.note));
+    if (item.template) {
+        const content = document.getElementById(item.template).content.cloneNode(true);
+        translatePage(content);
+        return content;
+    }
 
-    await restoreOptions();
-    loadPlugins();
+    const message = item.label || getOptionMessage(item.name);
+    const label = getText(message).replace(/\s*[:：]\s*$/, '');
+    const help = getText(item.help || message + 'Tooltip');
+    const row = createElement('div', 'option');
+    const text = createElement(item.checks || item.button ? 'div' : 'label', 'text', label);
+    const area = createElement('div', item.checks ? 'checks' : 'controls');
+    if (help && help !== label) text.append(createElement('span', 'help', help));
+    row.append(text, area);
+    if (item.checks) row.classList.add('wrap');
+    if (item.dependsOn) row.classList.add('sub');
 
-    $('input[type=checkbox]').each(function() { $(this).parent().on('gumby.onChange', function() { updateCheckBox(this) }) });
-    $('input[type=text]:not("#txtAddExcludedSite")').each(function() { $(this).change(function() { updateText(this) }) });
-    $('input[type=range]').each(function() { $(this).change(function() { updateRange(this) }) });
-    $('select').each(function() { $(this).change(function() { updateSelect(this) }) });
-
-    chrome.runtime.onMessage.addListener(onMessage);
-});
-
-function disableAllPlugins() {
-    $('input.chkPlugin').each(function() { $(this).trigger('gumby.uncheck'); })
-}
-
-function enableAllPlugins() {
-    $('input.chkPlugin').each(function() { $(this).trigger('gumby.check'); })
-}
-
-//Checks if string is JSON. 
-//If yes, imports settings and clears textarea.
-async function importSettings() {
-    let jsonImport;
-    try {
-        jsonImport = JSON.parse($('#txtBoxImportExportSettings')[0].value);
-        // Checks if a few HZ+ settings are defined to test if it's a valid HZ+ JSON
-        const jsonTest = [jsonImport.centerImages, jsonImport.fullZoomKey, jsonImport.hideMouseCursor];
-        jsonTest.forEach((variable) => {
-            if (typeof variable === 'undefined') {
-                throw new Error('Not a valid HZ+ import JSON');
+    if (item.checks) {
+        for (const name of item.checks) {
+            const check = createElement('label', 'check');
+            const checkbox = createInput('checkbox');
+            check.title = getText(getOptionMessage(name) + 'Tooltip');
+            check.append(checkbox, getText(getOptionMessage(name)));
+            area.append(check);
+            controls.push({item: {name}, elements: [checkbox], row: check});
+        }
+    } else if (item.button) {
+        area.append(createButton(getText(item.button), item.action));
+    } else if (item.permission) {
+        const checkbox = createInput('checkbox', {className: 'switch', id: 'permission-' + item.permission});
+        text.htmlFor = checkbox.id;
+        initPermission(checkbox, item.permission);
+        area.append(checkbox);
+    } else {
+        const isSwitch = typeof factorySettings[item.name] === 'boolean';
+        for (const option of [item, item.extra].filter(Boolean)) {
+            const elements = createControls(option);
+            elements.forEach(element => element.setAttribute('aria-label', label));
+            controls.push({item: option === item || !isSwitch ? option : {...option, dependsOn: item.name}, elements, row});
+            const group = option.unit ? [...elements, createElement('span', 'unit', getText(option.unit))] : elements;
+            // switches are always displayed at the end of the row
+            if (option !== item && isSwitch) area.prepend(...group);
+            else area.append(...group);
+            if (option === item) {
+                const main = elements.at(-1);
+                main.removeAttribute('aria-label');
+                main.id ||= item.name;
+                text.htmlFor = main.id;
             }
+        }
+    }
+    return row;
+}
+
+function createPages() {
+    for (const [id, sections] of Object.entries(optionPages)) {
+        const cards = sections.map(section => {
+            const card = createElement('div', 'card');
+            if (section.title) card.append(createElement('h3', '', getText(section.title)));
+            card.append(...section.options.map(createRow));
+            return card;
         });
-    } catch (e) {
-        displayMsg(ImportFail);
+        document.querySelector(`#${id} h2`).after(...cards);
+    }
+}
+
+// Permissions are modified immediately
+function initPermission(checkbox, permission) {
+    const request = {permissions: [permission]};
+    const refresh = () => chrome.permissions.contains(request, granted => { checkbox.checked = granted; });
+    checkbox.addEventListener('change', () => {
+        if (checkbox.checked) chrome.permissions.request(request, refresh);
+        else chrome.permissions.remove(request, refresh);
+    });
+    refresh();
+}
+
+// Values
+
+function isSame(name) {
+    return JSON.stringify(options[name]) === JSON.stringify(savedOptions[name]);
+}
+
+function isModified() {
+    return !Object.keys(factorySettings).every(isSame);
+}
+
+// Display all values, except in the field where the user is typing
+function update(currentField) {
+    applyTheme(options.theme);
+    for (const {row} of controls) row.classList.remove('modified');
+    for (const {item, elements, row} of controls) {
+        let value = options[item.name];
+        if (item.scale) value = parseFloat((value * item.scale).toFixed(3));
+        for (const element of elements) {
+            if (element.type === 'checkbox') element.checked = value;
+            else if (element !== currentField) element.value = value;
+            element.disabled = Boolean(item.dependsOn) && !options[item.dependsOn];
+        }
+        if (!isSame(item.name)) row.classList.add('modified');
+    }
+    updateSites();
+    updatePlugins();
+
+    const modified = isModified();
+    document.body.classList.toggle('unsaved', modified);
+    document.getElementById('btnSave').disabled = document.getElementById('btnCancel').disabled = !modified;
+}
+
+// 'input' events are fired while the user is typing, and 'change' ones at the end
+function onControlChange(event) {
+    const element = event.target;
+    const item = controls.find(control => control.elements.includes(element))?.item;
+    if (!item) return;
+
+    const isTyping = event.type === 'input' && ['number', 'text'].includes(element.type);
+    if (element.type === 'checkbox') {
+        options[item.name] = element.checked;
+    } else if (item.type === 'key') {
+        const previous = setActionKey(options, item.name, parseInt(element.value));
+        if (previous) showStatus(getText('optKeyMoved', getActionKeyText(previous, 'Title')));
+    } else if (element.type === 'number' || element.type === 'range') {
+        const {min = -Infinity, max = Infinity, scale = 1} = item;
+        const typed = parseFloat(element.value);
+        const value = Math.min(Math.max(isNaN(typed) ? factorySettings[item.name] * scale : typed, min), max);
+        if (isTyping && value !== typed) return; // not finished: "2" may be the start of "250"
+        options[item.name] = parseFloat((value / scale).toFixed(4));
+    } else {
+        options[item.name] = item.clean ? item.clean(element.value) : element.value;
+    }
+    update(isTyping ? element : null);
+}
+
+// Return options whose values are all valid
+function normalizeOptions(values) {
+    const result = structuredClone(factorySettings);
+    for (const [name, defaultValue] of Object.entries(factorySettings)) {
+        const value = values[name];
+        if (value === undefined || value === null) continue;
+        if (Array.isArray(defaultValue)) {
+            if (Array.isArray(value)) result[name] = value.filter(element => typeof element === 'string');
+        } else if (typeof defaultValue === 'number') {
+            // numbers used to be stored as strings
+            if (value !== '' && Number.isFinite(Number(value))) result[name] = Number(value);
+        } else {
+            result[name] = typeof defaultValue === 'boolean' ? Boolean(value) : String(value);
+        }
+    }
+    result.disabledPlugins.sort(); // older versions didn't sort them
+    if (values.darkMode && !values.theme) result.theme = 'dark';
+    if (!/^#[\da-f]{6}$/i.test(result.frameBackgroundColor)) result.frameBackgroundColor = factorySettings.frameBackgroundColor;
+    for (const {item} of controls) {
+        if (item.choices && !Object.hasOwn(item.choices, result[item.name])) result[item.name] = factorySettings[item.name];
+        if (item.clean) result[item.name] = item.clean(result[item.name]);
+        // imported values are kept within the limits of the field, as typed ones
+        if (typeof result[item.name] === 'number') {
+            const scale = item.scale || 1;
+            if (result[item.name] * scale < item.min) result[item.name] = item.min / scale;
+            if (result[item.name] * scale > item.max) result[item.name] = item.max / scale;
+        }
+    }
+    updateMouseButtonOptions(result);
+    return result;
+}
+
+// Sites
+
+// Return the domain & the path of an address, or null if it isn't valid. See 'isUrlInSite' in common.js.
+function getSite(address) {
+    const [, domain, path = ''] = address.trim().match(/^(?:https?:\/\/)?(?:www\.)?(\[[\da-f:.]+\]|[\p{L}\p{N}.*_-]+)(?::\d+)?(\/[^\s?#]*)?(?:[?#].*)?$/iu) || [];
+    if (!domain) return null;
+    let hostname = domain.toLowerCase();
+    try {
+        // international domains: "é.pt" => "xn--9ca.pt". With a wildcard, the other labels are converted one by one.
+        hostname = !domain.includes('*') ? new URL('http://' + domain).hostname : hostname.split('.')
+            .map(label => /[^\x00-\x7f]/.test(label) && !label.includes('*') ? new URL('http://' + label).hostname : label).join('.');
+    } catch {
+        return null;
+    }
+    return hostname + path.replace(/\/$/, '');
+}
+
+function addSite(event) {
+    event.preventDefault();
+    const field = document.getElementById('txtAddExcludedSite');
+    const site = getSite(field.value);
+    if (!site) {
+        field.select();
+        return;
+    }
+    if (!options.excludedSites.includes(site)) options.excludedSites.push(site);
+    field.value = '';
+    update();
+}
+
+let displayedSites; // the list is built again only when it changes
+
+function updateSites() {
+    document.getElementById('lblToggle').textContent = getText(options.whiteListMode ? 'optSectionSitesEnabled' : 'optSectionSitesDisabled');
+    const sites = JSON.stringify([options.excludedSites, savedOptions.excludedSites]);
+    if (sites === displayedSites) return;
+    displayedSites = sites;
+    const saved = new Set(savedOptions.excludedSites);
+    document.getElementById('selExcludedSites').replaceChildren(...options.excludedSites.map(site => {
+        const button = createButton('', () => {
+            const index = options.excludedSites.indexOf(site);
+            options.excludedSites = options.excludedSites.filter(other => other !== site);
+            update();
+            // the focus goes to the next site, so that several sites can be removed with the keyboard
+            const buttons = document.querySelectorAll('#selExcludedSites button');
+            (buttons[Math.min(index, buttons.length - 1)] || document.getElementById('txtAddExcludedSite')).focus();
+        });
+        button.innerHTML = '<svg class="icon" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+        button.className = '';
+        button.title = getText('optButtonRemoveSite', site);
+        button.setAttribute('aria-label', button.title);
+
+        const element = createElement('li', saved.has(site) ? '' : 'added', site);
+        element.append(button);
+        return element;
+    }));
+}
+
+// Plugins
+
+var hoverZoomPlugins = []; // filled by the plugins
+const plugins = new Map(); // id => {checkbox, label}
+let pluginsLoaded;
+
+// Names of plugins are known only once their scripts are run, so this is done when they are displayed for the first time
+function loadPlugins() {
+    pluginsLoaded ??= (async () => {
+        const files = new Map(); // script => websites
+        for (const {js, matches} of chrome.runtime.getManifest().content_scripts) {
+            for (const url of js) {
+                const path = url.match(/plugins\/.*/)?.[0]; // urls are absolute on Firefox
+                if (!path) continue;
+                const sites = matches.filter(match => match !== '<all_urls>').map(match => match.replace(/^.*?:\/\/(\*\.)?/, '').replace(/\/\*?$/, ''));
+                files.set(path, [...(files.get(path) || []), ...sites]);
+            }
+        }
+
+        const names = new Map(); // name => websites
+        let count = 0;
+        await Promise.all([...files].map(([path, sites]) => new Promise(resolve => {
+            const script = document.createElement('script');
+            script.src = '../' + path;
+            script.async = false; // run scripts one after the other: each 'load' event is fired before the next script is run
+            script.onload = () => {
+                for (const {name} of hoverZoomPlugins.slice(count)) names.set(name, [...(names.get(name) || []), ...sites]);
+                count = hoverZoomPlugins.length;
+                resolve();
+            };
+            script.onerror = resolve;
+            document.body.append(script);
+        })));
+
+        for (const name of [...names.keys()].sort(new Intl.Collator().compare)) {
+            const id = name.replace(/[^\w\-_]/g, '').toLowerCase(); // same as in hoverzoom.js
+            const label = createElement('label');
+            const checkbox = createInput('checkbox');
+            label.title = [...new Set(names.get(name))].slice(0, 10).join(', ');
+            label.append(checkbox, name);
+            checkbox.addEventListener('change', () => enablePlugins([id], checkbox.checked));
+            plugins.set(id, {checkbox, label});
+        }
+        document.getElementById('tblPlugins').append(...[...plugins.values()].map(plugin => plugin.label));
+        updatePlugins();
+    })();
+    return pluginsLoaded;
+}
+
+function enablePlugins(ids, enabled) {
+    const disabled = new Set(options.disabledPlugins);
+    ids.forEach(id => enabled ? disabled.delete(id) : disabled.add(id));
+    options.disabledPlugins = [...disabled].sort();
+    update();
+}
+
+function updatePlugins() {
+    for (const [id, {checkbox, label}] of plugins) {
+        checkbox.checked = !options.disabledPlugins.includes(id);
+        label.classList.toggle('modified', checkbox.checked === savedOptions.disabledPlugins.includes(id));
+    }
+}
+
+// Import, export & reset
+
+function replaceOptions(settings) {
+    // check that these settings come from this extension
+    if (['centerImages', 'fullZoomKey', 'hideMouseCursor'].some(name => settings?.[name] === undefined)) {
+        showStatus(getText('optImportFailed'), true);
         return false;
     }
-    displayMsg(Imported);
-    await restoreOptions(jsonImport);
-    $('#txtBoxImportExportSettings').val('');
+    options = normalizeOptions(settings);
+    update();
+    showStatus(getText('optImport'));
+    return true;
 }
 
-async function exportSettings() {
-    await saveOptions(true);
-}
-
-async function migrateOldSettings() {
-    //Migrates old storage settings into options
-    const options = localStorage && localStorage.options ? JSON.parse(localStorage.options) : factorySettings;
-    await restoreOptions(options);
-    displayMsg(Imported);
-}
-
-// highlight item if modified, unhighlight if not modified
-function checkModification(item) {
-    if (item[0].dataset.val1 == undefined) return;
-    let highlight = (item[0].dataset.val0 != item[0].dataset.val1 ? true : false);
-
-    // choose which control to highlight/unhighlight depending on item's type
-    switch (item[0].type) {
-        case 'checkbox':
-            if (highlight) item.siblings('span').addClass('modified');
-            else item.siblings('span').removeClass('modified');
-            break;
-        case 'select-one':
-            if (highlight) item.addClass('modified');
-            else item.removeClass('modified');
-            break;
-        case 'text':
-        case 'range':
-            if (highlight) {
-                item.addClass('modified');
-                item.siblings('input[type=text],input[type=range],span').addClass('modified');
-                if (item[0].id == 'pickerFrameBackgroundColor') $('.sp-replacer').addClass('modified');
-            }
-            else {
-                item.removeClass('modified');
-                item.siblings('input[type=text],input[type=range],span').removeClass('modified');
-                if (item[0].id == 'pickerFrameBackgroundColor') $('.sp-replacer').removeClass('modified');
-            }
-            break;
-        default:
-            break;
+function parseSettings(text) {
+    try {
+        return JSON.parse(text);
+    } catch {
+        return null;
     }
 }
 
-// highlight/unhighlight all items
-function checkModifications() {
-    $('[data-val0]').each(function() { checkModification($(this)); });
+function importSettings() {
+    const field = document.getElementById('txtBoxImportExportSettings');
+    if (replaceOptions(parseSettings(field.value))) field.value = '';
 }
 
-function removeModifications() {
-    $('.modified').removeClass('modified');
-    $('.added').removeClass('added');
-    $('[data-val0]').each(function() { delete $(this)[0].dataset.val0; });
-    $('[data-val1]').each(function() { delete $(this)[0].dataset.val1; });
+function exportSettings() {
+    const field = document.getElementById('txtBoxImportExportSettings');
+    field.value = JSON.stringify(options);
+    field.select();
 }
+
+function migrateOldSettings() {
+    replaceOptions(parseSettings(localStorage.options));
+}
+
+async function resetBannedImages() {
+    if (await chrome.runtime.sendMessage({action: 'resetBannedImages'})) showStatus(getText('optBannedImagesReset'));
+}
+
+// Navigation
+
+function showPage() {
+    const pages = [...document.querySelectorAll('.page')];
+    const current = pages.find(page => '#' + page.id === location.hash) || pages[0];
+    pages.forEach(page => page.classList.toggle('current', page === current));
+    for (const link of document.querySelectorAll('nav a')) {
+        if (link.hash === '#' + current.id) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
+    }
+    if (current.id === 'plugins') loadPlugins();
+}
+
+// Display only the options that contain all the words typed by the user
+async function search() {
+    const field = document.getElementById('txtSearch');
+    if (field.value.trim()) await loadPlugins();
+
+    const words = field.value.toLowerCase().split(/\s+/).filter(Boolean);
+    const matches = element => {
+        let text = `${element.textContent} ${element.title}`;
+        // the names of the keys listed in a field aren't part of the text of the option
+        for (const select of element.querySelectorAll('select.key')) text = text.replace(select.textContent, '');
+        text = text.toLowerCase();
+        return words.every(word => text.includes(word));
+    };
+    let found = false;
+    for (const page of document.querySelectorAll('.page')) {
+        for (const card of page.querySelectorAll('.card')) {
+            const titleMatches = matches(card.querySelector('h3') || page.querySelector('h2'));
+            const rows = [...card.querySelectorAll('.option, .note, details, .formats, #tblPlugins label')];
+            rows.forEach(row => { row.hidden = !titleMatches && !matches(row); });
+            card.hidden = !titleMatches && rows.every(row => row.hidden);
+        }
+        page.hidden = !page.querySelector('.card:not([hidden])');
+        found ||= !page.hidden;
+    }
+    document.body.classList.toggle('searching', words.length > 0);
+    document.getElementById('noResult').hidden = found;
+}
+
+// Options were saved by the popup: keep the modifications that were done in this page
+function onMessage(message) {
+    if (message.action !== 'optionsChanged') return;
+    const values = normalizeOptions(message.options);
+    for (const name of Object.keys(factorySettings)) {
+        if (isSame(name)) options[name] = structuredClone(values[name]);
+    }
+    savedOptions = values;
+    update();
+}
+
+const buttons = {
+    btnSave: async () => {
+        const draft = structuredClone(options);
+        const values = normalizeOptions(draft);
+        if (!await saveOptions(values)) return;
+        // options modified while they were saved keep their new value
+        for (const name of Object.keys(factorySettings)) {
+            if (JSON.stringify(options[name]) === JSON.stringify(draft[name])) options[name] = structuredClone(values[name]);
+        }
+        savedOptions = values;
+        update();
+        showStatus(getText('optSaved'));
+    },
+    btnCancel: () => {
+        options = structuredClone(savedOptions);
+        update();
+        showStatus(getText('optCancel'));
+    },
+    btnReset: () => {
+        options = structuredClone(factorySettings);
+        update();
+        showStatus(getText('optReset'));
+    },
+    btnImportSettings: importSettings,
+    btnExportSettings: exportSettings,
+    btnEnableAllPlugins: () => enablePlugins([...plugins.keys()], true),
+    btnDisableAllPlugins: () => enablePlugins([...plugins.keys()], false)
+};
+
+(async function () {
+    createPages();
+    translatePage();
+    document.getElementById('version').textContent = getText('optFooterVersionCopyright', chrome.runtime.getManifest().version, String(new Date().getFullYear()));
+
+    savedOptions = normalizeOptions(await loadOptions());
+    options = structuredClone(savedOptions);
+    update();
+    showPage();
+
+    document.addEventListener('input', onControlChange);
+    document.addEventListener('change', onControlChange);
+    document.getElementById('formAddSite').addEventListener('submit', addSite);
+    document.getElementById('txtSearch').addEventListener('input', search);
+    for (const [id, action] of Object.entries(buttons)) document.getElementById(id).addEventListener('click', action);
+    for (const link of document.querySelectorAll('nav a')) {
+        link.addEventListener('click', () => {
+            // a page was chosen, so search is over
+            document.getElementById('txtSearch').value = '';
+            search();
+            window.scrollTo(0, 0);
+        });
+    }
+    window.addEventListener('hashchange', showPage);
+    window.addEventListener('beforeunload', (event) => {
+        if (isModified()) event.preventDefault();
+    });
+    chrome.runtime.onMessage.addListener(onMessage);
+})();

@@ -6,7 +6,7 @@ Operational guide for fixing bugs and updating plugins in **Hover Zoom+** (Chrom
 
 - **Plain classic-script JS only**: NO build step, NO npm/node_modules, NO test suite, NO linter, and **NO ES modules (`import`/`export`)** — content scripts share globals in classic script scope.
 - **Cross-browser MV3 (Chrome / Firefox / Edge)**: Do not rely unconditionally on Chrome-only APIs (check `isChromiumBased` in `js/tools.js`), and **keep both `background.service_worker` and `background.scripts`** in `manifest.json` (`release.py` strips per browser).
-- **Never hand-edit**: `CHANGELOG.md` (auto-generated) or vendored files (`js/hls.js`, `js/jszip.js`, `js/jquery-3.7.1.js`, `js/gumby.js`, `js/spectrum.js`, `js/plugins.js`).
+- **Never hand-edit**: `CHANGELOG.md` (auto-generated) or vendored files (`js/hls.js`, `js/jszip.js`, `js/jquery-3.7.1.js`).
 - **Always syntax-check** every edited `.js` file with `node --check <path>`.
 - **Browser etiquette**: Never navigate or reload the user's browser tabs without asking first (reloading can trigger autoplay media or lose state).
 
@@ -20,7 +20,7 @@ Operational guide for fixing bugs and updating plugins in **Hover Zoom+** (Chrom
 | Site-specific preview broken or missing | `plugins/<site>.js`, **`plugins/*_a.js`** (all-sites embed/CDN plugins), `plugins/default.js` |
 | Media blocked (403, hotlink, Referer, CORS) | `ruleset.json` (`declarativeNetRequest` header rules) |
 | Cross-origin fetch, downloads, history, permissions, new tab/window, banlist | `js/background.js` |
-| Option defaults, Options UI, toolbar popup | `js/common.js` (`factorySettings`), `html/options.html` + `js/options.js`, `html/popup.html` + `js/popup.js` |
+| Option defaults, Options UI, toolbar popup | `js/common.js` (`factorySettings`), `js/options.js` (`optionPages`) + `html/options.html`, `html/popup.html` + `js/popup.js`, `js/ui.js` + `css/ui.css` (shared) |
 | Option names & real semantics (many are negated!) | `_locales/en/messages.json` (`opt*` keys) |
 | Domain matching, plugin registration, page-world shims | `manifest.json` |
 | Packaging Chrome / Firefox / Edge release zips & `.crx`/`.xpi` | `release.py` (`release.cmd`), `.github/workflows/release.yml`, `.github/scripts/package_release.py` |
@@ -28,8 +28,8 @@ Operational guide for fixing bugs and updating plugins in **Hover Zoom+** (Chrom
 ## Repo layout
 
 - `js/hoverzoom.js` — All core preview behavior (~5k lines, single `loadHoverZoom()` closure). Most core bugs live here.
-- `js/common.js` — `factorySettings` (single source of truth for option names/defaults), `loadOptions()`, `isExcludedSite()`, `i18n()`, `loadKeys()`.
-- `js/ui.js` — Loaded by `html/viewer.html`: `loadStreamPlayer()`.
+- `js/common.js` — Shared by content scripts, background and extension pages: `factorySettings` (single source of truth for option names/defaults), `actionKeys` (options holding an action key), `loadOptions()`, `sendOptions()`, `isExcludedSite()`. No DOM code here: helpers for extension pages go in `js/ui.js`.
+- `js/ui.js` — Loaded by every extension page: `translatePage()` (`data-i18n`, `data-i18n-title`, `data-i18n-placeholder`, `data-i18n-label` attributes), `applyTheme()`, `loadStreamPlayer()`, `showStatus()`, action key selects, `saveOptions()`.
 - `js/streaming.js` — `getBestHlsLevel()`, `playStream()` and the DASH to HLS conversion. With `js/hls.js` it is injected by the background script the first time a frame needs it (`loadStreaming` action), so pages that never play a playlist don't pay for it.
 - `js/background.js` — MV3 service worker (Firefox background script): `ajaxGet`, `ajaxRequest`, `ajaxGetHeaders`, `downloadFile`, `downloadFileBlob`, `getPermissionsContains`, `addUrlToHistory`, `showPageAction`, `openViewTab`, `openViewWindow`, `loadStreaming`, session/ban storage.
 - `js/tools.js` — Loaded before `hoverzoom.js`: `isChromiumBased`, `qsa()`, async `chrome.storage` wrappers (`optionsStorage*`, `sessionStorage*`, `localStorage*`). Items of `chrome.storage.sync` are limited to 8 KB, so `optionsStorage*` split long lists (`excludedSites`, `excludedSites#1`…): never call `chrome.storage.sync` directly. All these wrappers return promises and take no callback.
@@ -39,10 +39,10 @@ Operational guide for fixing bugs and updating plugins in **Hover Zoom+** (Chrom
   2. `plugins/*_a.js` — ~60 "all-sites" plugins loaded on `<all_urls>` (`all_frames: true`) for shared hosts/CDNs (e.g., `imgur_a.js`, `twitter_a.js`, `cloudflare_a.js`). **Check these when a URL is unexpectedly rewritten on another site.**
   3. `plugins/<site>.js` — Domain-matched entries in `manifest.json`. Multiple plugins can match the same domain (e.g., `reddit.com` loads `reddit.js`, `redgifs.js`, `clips.twitch.js`, etc.).
 - `ruleset.json` — `declarativeNetRequest` `modifyHeaders` rules (Referer/Origin/CORS). `release.py` strips `Access-Control-Allow-Origin` and `Cross-Origin-Resource-Policy` for Firefox builds.
-- `html/options.html` + `js/options.js`, `html/popup.html` + `js/popup.js` — Extension UI. Control IDs mirror option names (`chk*`, `txt*`, `sel*`, `rng*`).
+- `html/options.html` + `js/options.js`, `html/popup.html` + `js/popup.js` — Extension UI, without jQuery. Option rows are built by `js/options.js` from the `optionPages` table; the `id` of each control is the option name.
 - `_locales/*/messages.json` — UI strings. **Always read `opt*` in `_locales/en/messages.json` before changing option logic**: several options are negated (e.g., `disableMouseWheelForVideo` = checked disables wheel seeking).
 - `manifest.json` — Execution order for core `<all_urls>` content script: `jquery-3.7.1.js` → `tools.js` → `common.js` → `plugins/default.js` → `hoverzoom.js` → `findMatchingBracket.js`. Also exposes page-world shims in `web_accessible_resources` (`js/hoverZoomXHROpen.js`, `js/duckduckgoInjected.js`, `js/hoverZoomVintedFetch.js`, `js/hoverZoomPageHook.js`).
-- **Vendored (do not edit)**: `js/hls.js` (HLS/DASH playback), `js/jszip.js` (pixiv), `js/jquery-3.7.1.js`, `js/gumby.js` (Options/Popup UI), `js/spectrum.js` (color picker), `js/plugins.js` (jQuery Placeholder plugin — **not** Hover Zoom+ plugins).
+- **Vendored (do not edit)**: `js/hls.js` (HLS/DASH playback), `js/jszip.js` (pixiv), `js/jquery-3.7.1.js`.
 
 ## Core architecture (`js/hoverzoom.js`)
 
@@ -122,7 +122,7 @@ hoverZoom.prepareLink($el, [['https://a.jpg'], ['https://b.jpg']]); // Gallery -
 - **No top-level DOM/site side effects in `plugins/*.js`**: `js/options.js` (`loadPlugins()`) injects every plugin listed in `manifest.json` into `html/options.html` to build the Plugins tab. Keep all site/DOM logic inside `prepareImgLinks`.
 - **Cookies vs. CORS in plugin fetches**: Use `chrome.runtime.sendMessage({action: 'ajaxGet' | 'ajaxRequest', ...})` for cross-origin requests. Use direct same-origin `fetch(url, {credentials: 'include'})` from the content script when the endpoint requires `SameSite=Lax` session cookies (background fetches have a foreign origin and omit them). Prefer direct same-origin `fetch()` over adding a `MAIN`-world / `web_accessible_resources` fetch/XHR hook — reserve page-world hooks for APIs that genuinely cannot be replayed from the isolated content script, and always load them from external `web_accessible_resources` scripts (e.g., `injectPageHook()` in `js/tools.js`, guarded on the plugin object) rather than inline `<script>` elements (which fail under nonce CSP and Trusted Types).
 - **Hover-resolved SPA plugins**: Clear any `resolved` `WeakSet`/cache whenever `location.href` changes, or elements reused across SPA routes leak stale media. Do not pre-tag thumbnails that require async full-res resolution with the thumbnail URL on scan, because `documentMouseMove()` checks `if (!imgFullSize)` and locks onto the thumbnail preview before the async upgrade finishes.
-- **Adding a new option**: Update all four places: (1) `factorySettings` in `js/common.js`, (2) control in `html/options.html`, (3) `saveOptions()` + `restoreOptions()` + change listener in `js/options.js` (Gumby checkboxes require `.trigger('gumby.check' / 'gumby.uncheck')` and `.parent().on('gumby.onChange', ...)`), and (4) `opt*` strings in `_locales/en/messages.json`.
+- **Adding a new option**: Update all three places: (1) `factorySettings` in `js/common.js`, (2) an item of the `optionPages` table in `js/options.js` (row, saving, reset and search are automatic), and (3) `opt*` strings in `_locales/en/messages.json`. A new action key is also listed in `actionKeys` in `js/common.js`: the Options page and the popup read it from there.
 - **Media that failed to load are remembered** (`failedUrl`, until the mouse leaves the link): don't request them again on every mouse move.
 - **Debug logging gotcha**: `init()` overwrites the top-level `debug` flag with `options.debug` (Options → Advanced → Enable debug) once storage loads. Editing `debug = true` at the top of `js/hoverzoom.js` only keeps `Logger()` active (bound at parse time), while `cLog`/`cTime*` and `new Hls({debug})` revert to `options.debug`.
 
