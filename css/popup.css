@@ -29,7 +29,7 @@ label.row, summary.row { cursor: pointer; }
 #lblSite { font-weight: 600; }
 #lblUnavailable { color: var(--text-2); }
 
-.actions { display: grid; gap: 10px; }
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .actions .btn { flex-direction: column; gap: 6px; padding: 12px 8px; border-radius: var(--radius); line-height: 1.25; text-align: center; }
 .actions svg { width: 22px; height: 22px; color: var(--accent); }
 

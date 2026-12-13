@@ -1,0 +1,43 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title data-i18n="galTitle"></title>
+    <link rel="icon" href="../images/icon32.png">
+    <link rel="stylesheet" href="../css/ui.css">
+    <link rel="stylesheet" href="../css/gallery.css">
+</head>
+<body>
+    <header>
+        <div class="heading">
+            <h1 id="title"></h1>
+            <a id="pageLink" target="_blank" rel="noreferrer"></a>
+        </div>
+        <label class="selectAll"><input type="checkbox" id="chkSelectAll" data-i18n-label="galSelectAll"><span id="lblCount"></span></label>
+        <button type="button" class="btn" id="btnCopy" data-i18n="galCopyLinks"></button>
+        <button type="button" class="btn primary" id="btnDownload"></button>
+    </header>
+    <main id="grid"></main>
+    <p id="empty" data-i18n="galEmpty" hidden></p>
+
+    <dialog id="lightbox" data-i18n-label="galTitle" tabindex="-1">
+        <div id="media"></div>
+        <button type="button" class="nav" id="btnPrevious" data-i18n-label="galPrevious" data-i18n-title="galPrevious"><svg class="icon" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" class="nav" id="btnNext" data-i18n-label="galNext" data-i18n-title="galNext"><svg class="icon" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+        <div class="bar">
+            <span id="position"></span>
+            <span id="caption"></span>
+            <span id="dimensions"></span>
+            <a id="openLink" target="_blank" rel="noreferrer" data-i18n-label="optOpenImageInTabKeyTitle" data-i18n-title="optOpenImageInTabKeyTitle"><svg class="icon" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+            <button type="button" id="btnClose" data-i18n-label="galClose" data-i18n-title="galClose"><svg class="icon" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        </div>
+    </dialog>
+
+    <script src="../js/tools.js"></script>
+    <script src="../js/common.js"></script>
+    <script src="../js/ui.js"></script>
+    <script src="../js/jszip.js"></script>
+    <script src="../js/gallery.js"></script>
+</body>
+</html>

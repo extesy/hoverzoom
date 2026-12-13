@@ -258,6 +258,45 @@ var hoverZoom = {
                 'box-shadow':'0 4px 16px rgba(0, 0, 0, 0.4)',
                 'pointer-events':'none'
             },
+            helpCss = {
+                'all':'initial', // ignore styles of the page
+                'position':'fixed',
+                'top':'50%',
+                'left':'50%',
+                'transform':'translate(-50%, -50%)',
+                'z-index':2147483647,
+                'box-sizing':'border-box',
+                'display':'grid',
+                'grid-template-columns':'auto 1fr',
+                'gap':'6px 12px',
+                'align-items':'center',
+                'max-width':'min(92vw, 520px)',
+                'max-height':'92vh',
+                'overflow':'auto',
+                'padding':'18px 22px',
+                'border-radius':'12px',
+                'font':'14px/1.4 system-ui, sans-serif',
+                'color':'white',
+                'background':'rgba(32, 33, 36, 0.96)',
+                'box-shadow':'0 8px 32px rgba(0, 0, 0, 0.5)',
+                'pointer-events':'none'
+            },
+            helpKeyCss = {
+                'all':'initial',
+                'justify-self':'end',
+                'padding':'2px 8px',
+                'border':'1px solid rgba(255, 255, 255, 0.35)',
+                'border-radius':'6px',
+                'font':'600 13px/1.4 system-ui, sans-serif',
+                'color':'white',
+                'background':'rgba(255, 255, 255, 0.12)',
+                'white-space':'nowrap'
+            },
+            helpTextCss = {
+                'all':'initial',
+                'font':'14px/1.4 system-ui, sans-serif',
+                'color':'white'
+            },
             hzCaptionCss = {
                 'opacity':'1',
                 'font':captionFont,
@@ -1074,6 +1113,7 @@ var hoverZoom = {
             }
 
             restoreTitles();
+            hideHelp();
 
             if (loading) {
                 now = true;
@@ -1306,12 +1346,14 @@ var hoverZoom = {
             banKey: banImage,
             openImageInWindowKey: openInWindow,
             openImageInTabKey: (event) => openInTab(event.shiftKey),
-            saveImageKey: saveImage
+            saveImageKey: saveImage,
+            searchImageKey: searchImage,
+            pageGalleryKey: openPageGallery
         };
 
         // Actions that may move the focus to another window are triggered when the key is released,
         // otherwise this page would never be told about it
-        const actionsOnKeyUp = ['openImageInWindowKey', 'openImageInTabKey', 'saveImageKey'];
+        const actionsOnKeyUp = ['openImageInWindowKey', 'openImageInTabKey', 'saveImageKey', 'searchImageKey', 'pageGalleryKey'];
 
         // Return the name of the action associated to a key or to a mouse button
         function getViewerAction(code) {
@@ -1424,6 +1466,13 @@ var hoverZoom = {
 
         function documentMouseDown(event) {
             if (!isUserEvent(event)) return;
+            // locked image or frame around it (but not a video, as clicks control playback)
+            if (event.button === 0 && options.clickClosesLockedImage && viewerLocked && imgFullSize && !imgFullSize.is('video') &&
+                (event.target === hz.hzViewer[0] || event.target === imgFullSize[0])) {
+                closeViewerNow();
+                preventDefaultMouseAction(false);
+                return false;
+            }
             // if image is locked and left click is pressed outside of locked image
             if (event.button === 0 && imgFullSize && event.target !== hz.hzViewer[0] && event.target !== imgFullSize[0]) {
                 if (viewerLocked) {
@@ -2645,7 +2694,8 @@ var hoverZoom = {
         }
 
         function loadOptions() {
-            optionsStorageGet(factorySettings).then((result) => {
+            optionsStorageGet({...factorySettings, ...newActionKeys}).then((result) => {
+                assignNewActionKeys(result);
                 options = result;
                 applyOptions();
             })
@@ -2676,6 +2726,9 @@ var hoverZoom = {
             if (message.action === 'optionsChanged') {
                 options = message.options;
                 applyOptions();
+            } else if (message.action === 'openPageGallery') { // sent by the popup to the main frame
+                openPageGallery();
+                sendResponse();
             }
         }
 
@@ -2807,7 +2860,7 @@ var hoverZoom = {
                 if (minusKeyDown || arrowDownKeyDown) {
                     zoomSpeedFactor *= 0.5;
                 }
-                step *= zoomSpeedFactor;
+                step *= zoomSpeedFactor * options.zoomSpeed;
                 zoomFactor = zoomFactor + (event.deltaY < 0 ? 1 : -1) * step;
                 zoomFactor = Math.max(Math.min(zoomFactor, 10), stepInit);
                 posViewer();
@@ -2917,7 +2970,7 @@ var hoverZoom = {
 
             // close key (close zoomed image) is pressed down
             // => zoomed image is closed immediately
-            if (keyCode === options.closeKey && plainKey && closeViewerNow()) {
+            if (keyCode === options.closeKey && plainKey && (hideHelp() || closeViewerNow())) {
                 return false;
             }
 
@@ -2941,6 +2994,11 @@ var hoverZoom = {
                 const action = getViewerAction(keyCode);
                 if (action && !actionsOnKeyUp.includes(action) && !isModifiedKey(event)) {
                     viewerActions[action](event);
+                    return false;
+                }
+                // "?" key is pressed, its position depends on the keyboard layout
+                if (event.key === '?') {
+                    toggleHelp();
                     return false;
                 }
                 // "+" key is pressed
@@ -3200,6 +3258,84 @@ var hoverZoom = {
                     active:!background
                 }
             });
+        }
+
+        // Find images similar to the displayed one, in a new tab
+        function searchImage() {
+            if (!imgFullSize.is('img:not(.hzPlaceholder)')) return;
+            // only the url of the image is sent, so it must be reachable
+            if (!/^https?:/.test(srcDetails.url)) {
+                showToast('msgSearchImpossible', 3000);
+                return;
+            }
+            const engine = searchEngines[options.searchEngine] || searchEngines.google;
+            chrome.runtime.sendMessage({action:'openTab', url:engine.url + encodeURIComponent(srcDetails.url)});
+        }
+
+        // Display all the images of the page in a new tab
+        function openPageGallery() {
+            // pages of the extension can't be displayed in private windows
+            if (chrome.extension.inIncognitoContext) {
+                showToast('msgGalleryPrivate', 3000);
+                return;
+            }
+            const items = getPageGallery();
+            if (!items.length) {
+                showToast('msgGalleryEmpty', 3000);
+                return;
+            }
+            chrome.runtime.sendMessage({action:'openPageGallery', items:items});
+        }
+
+        // Return all the images & videos of the page that can be zoomed
+        function getPageGallery() {
+            const items = new Map(); // by url, as the same image is often found several times
+            $('.hoverZoomLink').each(function() {
+                const data = $(this).data();
+                const thumb = this.nodeName === 'IMG' ? this : this.querySelector('img');
+                const sources = options.enableGalleries && data.hoverZoomGallerySrc ? data.hoverZoomGallerySrc : [data.hoverZoomSrc];
+                sources.forEach((urls, i) => {
+                    if (!Array.isArray(urls)) return;
+                    const allowed = urls.filter(src => src && !isImageBanned(hoverZoom.getFullUrl(src))); // banned media are left out, as when they are hovered
+                    if (!allowed.length) return;
+                    const url = hoverZoom.getFullUrl(allowed[0]); // the type is the one of the first media that is kept
+                    const redditVideo = url.match(/^https?:\/\/v\.redd\.it\/(\w+)/);
+                    const type = isPlaylistLink(url) || redditVideo ? 'stream' : isVideoLink(url) ? 'video' : isAudioLink(url) ? 'audio' : 'image';
+                    const candidates = redditVideo ? [`https://v.redd.it/${redditVideo[1]}/HLSPlaylist.m3u8`] :
+                        allowed
+                            .map(src => hoverZoom.getFullUrl(src).replace(/\.video(_.*)?$|\.audio$/, '')) // see 'getVideoAudioSubtitlesFromUrl'
+                            .filter(src => /^https?:/.test(src));
+                    if (!candidates.length || items.has(candidates[0])) return;
+                    items.set(candidates[0], {
+                        urls: candidates,
+                        type: type,
+                        thumb: i === 0 && thumb && /^https?:/.test(thumb.currentSrc) ? thumb.currentSrc : '',
+                        caption: String(data.hoverZoomGalleryCaption?.[i] || data.hoverZoomCaption || '')
+                    });
+                });
+            });
+            return [...items.values()];
+        }
+
+        // Display the list of available keys, or hide it. Return false if it was hidden.
+        function toggleHelp() {
+            if (hideHelp()) return false;
+            const help = $('<div/>', {id:'hzHelp', role:'dialog', 'aria-label':chrome.i18n.getMessage('optPageActionKeys')}).css(helpCss);
+            for (const key of actionKeys) {
+                if (!options[key]) continue;
+                const name = key[0].toUpperCase() + key.substring(1);
+                $('<span/>', {text:getKeyName(options[key])}).css(helpKeyCss).appendTo(help);
+                $('<span/>', {text:chrome.i18n.getMessage(`opt${name}Title`)}).css(helpTextCss).appendTo(help);
+            }
+            help.appendTo(document.body);
+            return true;
+        }
+
+        // Return true if it was displayed
+        function hideHelp() {
+            const help = $('#hzHelp');
+            help.remove();
+            return help.length > 0;
         }
 
         // infos received from servers, by url

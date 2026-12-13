@@ -50,6 +50,8 @@ const optionPages = {
         {title: 'optSectionLockedImages', options: [
             {name: 'lockImageZoomFactorEnabled'},
             {name: 'lockImageZoomDefaultEnabled'},
+            {name: 'clickClosesLockedImage'},
+            {name: 'zoomSpeed', min: 0.1, max: 5, step: 0.1, unit: 'optZoomSpeedUnitName', range: true},
             {template: 'zoomSpeedHelp'}
         ]},
         {title: 'optSectionAlbums', options: [
@@ -111,7 +113,11 @@ const optionPages = {
     ],
     keys: [
         {options: [
+            {note: 'optKeysHint'},
             ...actionKeys.map(name => ({name, type: 'key', label: getOptionMessage(name) + 'Title', help: getOptionMessage(name) + 'Description'}))
+        ]},
+        {options: [
+            {name: 'searchEngine', choices: searchEngines}
         ]}
     ],
     saving: [
@@ -203,7 +209,7 @@ function createControls(item) {
     if (type === 'color') return [createInput('color')];
     if (choices) {
         const select = document.createElement('select');
-        for (const [value, text] of Object.entries(choices)) select.add(new Option(getText(text), value));
+        for (const [value, text] of Object.entries(choices)) select.add(new Option(text.name || getText(text), value));
         return [select];
     }
     switch (typeof factorySettings[name]) {
@@ -516,6 +522,9 @@ function replaceOptions(settings) {
         return false;
     }
     options = normalizeOptions(settings);
+    // actions that didn't exist when the settings were exported get their key as when options are loaded
+    for (const name of Object.keys(newActionKeys)) if (settings[name] === undefined || settings[name] === null) options[name] = null;
+    assignNewActionKeys(options);
     update();
     showStatus(getText('optImport'));
     return true;

@@ -30,6 +30,7 @@ function update() {
     const isWebPage = /^(https?|file):/.test(tab?.url || '');
     document.getElementById('divSite').hidden = !isWebPage || tab.url.startsWith('file:');
     document.getElementById('lblUnavailable').hidden = isWebPage;
+    document.getElementById('btnGallery').disabled = !isWebPage || !options.extensionEnabled || isExcludedSite(tab.url);
     if (isWebPage) {
         document.getElementById('lblSite').textContent = chrome.i18n.getMessage('popEnableForSite', [getSite(tab.url)]);
         document.getElementById('chkSite').checked = !isExcludedSite(tab.url);
@@ -95,6 +96,18 @@ async function onKeyChange(event) {
             save();
         });
     }
+    document.getElementById('btnGallery').addEventListener('click', () => {
+        // the gallery is opened by the content script
+        chrome.tabs.sendMessage(tab.id, {action: 'openPageGallery'}, {frameId: 0}, () => {
+            if (chrome.runtime.lastError) {
+                // the page was opened before the extension was installed, or it is protected by the browser
+                document.getElementById('btnGallery').disabled = true;
+                showStatus(chrome.i18n.getMessage('popUnavailable'), true);
+                return;
+            }
+            window.close();
+        });
+    });
     document.getElementById('btnOptions').addEventListener('click', async () => {
         await pendingSave; // the pages must receive the options before the popup is closed
         chrome.runtime.openOptionsPage();

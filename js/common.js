@@ -16,6 +16,8 @@ const factorySettings = {
     scrollWheelCooldown: 0,
     lockImageZoomFactorEnabled: true,
     lockImageZoomDefaultEnabled: false,
+    clickClosesLockedImage: false,
+    zoomSpeed: 1,
     pageActionEnabled: true,
     showHighRes: true,
     galleriesMouseWheel: true,
@@ -100,13 +102,17 @@ const factorySettings = {
     flipImageKey: 70,
     rotateImageKey: 82,
     closeKey: 27,
+    searchImageKey: 73,
+    searchEngine: 'google',
+    pageGalleryKey: 71,
     debug: false
 }
 
 // Options whose value is the code of a key or a mouse button.
 // The title & the description of each of them are in '_locales': opt<Name>Title and opt<Name>Description.
 const actionKeys = ['actionKey', 'toggleKey', 'closeKey', 'hideKey', 'banKey', 'openImageInWindowKey', 'openImageInTabKey', 'lockImageKey',
-    'saveImageKey', 'fullZoomKey', 'prevImgKey', 'nextImgKey', 'flipImageKey', 'rotateImageKey', 'copyImageKey', 'copyImageUrlKey'];
+    'saveImageKey', 'fullZoomKey', 'prevImgKey', 'nextImgKey', 'flipImageKey', 'rotateImageKey', 'copyImageKey', 'copyImageUrlKey',
+    'searchImageKey', 'pageGalleryKey'];
 
 // Mouse buttons (negative codes) and keys that have a name instead of a character.
 // Names starting with '_' are translated.
@@ -126,10 +132,30 @@ function getKeyName(code) {
     return String.fromCharCode(code);
 }
 
+// Websites that find images similar to the one whose url is appended
+const searchEngines = {
+    google: {name: 'Google Lens', url: 'https://lens.google.com/uploadbyurl?url='},
+    bing: {name: 'Bing', url: 'https://www.bing.com/images/search?view=detailv2&iss=sbi&form=SBIVSP&sbisrc=UrlPaste&q=imgurl:'},
+    yandex: {name: 'Yandex', url: 'https://yandex.com/images/search?rpt=imageview&url='},
+    tineye: {name: 'TinEye', url: 'https://tineye.com/search?url='},
+    saucenao: {name: 'SauceNAO', url: 'https://saucenao.com/search.php?url='}
+};
+
+// Actions added recently: their default key is given to them only if no other action uses it
+const newActionKeys = {searchImageKey: null, pageGalleryKey: null};
+function assignNewActionKeys(options) {
+    for (const name of Object.keys(newActionKeys)) {
+        if (options[name] !== null) continue; // already saved
+        const code = factorySettings[name];
+        options[name] = actionKeys.some(other => other !== name && options[other] === code) ? 0 : code;
+    }
+}
+
 // Load options from storage
 // Return default values if none exist
 async function loadOptions() {
-    const options = await optionsStorageGet({...factorySettings, darkMode: null});
+    const options = await optionsStorageGet({...factorySettings, ...newActionKeys, darkMode: null});
+    assignNewActionKeys(options);
     // 'darkMode' was replaced by 'theme'
     if (options.darkMode && options.theme === 'auto') options.theme = 'dark';
     delete options.darkMode;

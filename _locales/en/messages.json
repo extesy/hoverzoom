@@ -275,6 +275,14 @@
         "message": "Pressing the 'Lock Image' action key twice will make the image zoom by default. Enabling this instead will make it zoom by on first press",
         "description": "[options] Tooltip for locked images start zoomed in option"
     },
+    "optClickClosesLockedImage": {
+        "message": "Close locked images by clicking on them",
+        "description": "[options] Click closes locked image option"
+    },
+    "optClickClosesLockedImageTooltip": {
+        "message": "If unchecked, clicking on a locked image follows the link below it",
+        "description": "[options] Tooltip for click closes locked image option"
+    },
     "optPageActionEnabled": {
         "message": "Change toolbar icon when images can be zoomed",
         "description": "[options] Change toolbar icon option"
@@ -587,6 +595,18 @@
         "message": "Zoom speed",
         "description": "[options] Page section for zoom speed"
     },
+    "optZoomSpeed": {
+        "message": "Zoom speed of locked images:",
+        "description": "[options] Zoom speed option"
+    },
+    "optZoomSpeedTooltip": {
+        "message": "Higher values zoom faster with the mouse wheel",
+        "description": "[options] Tooltip for zoom speed option"
+    },
+    "optZoomSpeedUnitName": {
+        "message": "times",
+        "description": "[options] Unit of zoom speed option"
+    },
     "optZoomSpeed_P1": {
         "message": "When an image or video is locked on screen, it can be zoomed in or out using mouse wheel.",
         "description": "[options] Zoom speed Part 1"
@@ -659,9 +679,21 @@
         "message": "Action keys",
         "description": "[options] Page title for action key options"
     },
+    "optKeysHint": {
+        "message": "Press \"?\" while an image is displayed to see these keys.",
+        "description": "[options] Hint displayed above the list of keys. The ? character must not be translated"
+    },
     "optKeyMoved": {
         "message": "This key was already used by \"$1\", which no longer has a key.",
         "description": "[options, popup] Message displayed when a key was removed from another action. $1: title of this action"
+    },
+    "optSearchEngine": {
+        "message": "Image search engine:",
+        "description": "[options] Image search engine option"
+    },
+    "optSearchEngineTooltip": {
+        "message": "Website used to search for similar images. Only the address of the image is sent to it, when the action key is pressed.",
+        "description": "[options] Tooltip for image search engine option"
     },
     "optPageAdvanced": {
         "message": "Advanced",
@@ -1235,6 +1267,22 @@
         "message": "Press this key to rotate image.",
         "description": "[options] Action key description"
     },
+    "optSearchImageKeyTitle": {
+        "message": "Search for similar images",
+        "description": "[options, popup] Title of search image action key"
+    },
+    "optSearchImageKeyDescription": {
+        "message": "Press this key to search the web for images similar to the displayed one. The search engine can be chosen below.",
+        "description": "[options] Description of search image action key"
+    },
+    "optPageGalleryKeyTitle": {
+        "message": "View all images of the page",
+        "description": "[options, popup] Title of page gallery action key"
+    },
+    "optPageGalleryKeyDescription": {
+        "message": "Press this key while an image is displayed to view all the images and videos of the page in a new tab, where they can be downloaded together.",
+        "description": "[options] Description of page gallery action key"
+    },
     "keyNone": {
         "message": "None",
         "description": "Name of key: no key"
@@ -1310,5 +1358,69 @@
     "msgAudioLoadFailed": {
         "message": "Failed to load the sound",
         "description": "Message displayed in the page of the extension that shows a single video, when its separate audio track can't be loaded (the video plays without sound)"
+    },
+    "msgSearchImpossible": {
+        "message": "This image has no public address, so it can't be searched",
+        "description": "Message displayed when an image can't be sent to a search engine"
+    },
+    "msgGalleryEmpty": {
+        "message": "There are no images to zoom on this page",
+        "description": "Message displayed when the page gallery is empty"
+    },
+    "msgGalleryPrivate": {
+        "message": "This is not available in private windows",
+        "description": "Message displayed when the page gallery can't be displayed"
+    },
+    "galTitle": {
+        "message": "Images of the page",
+        "description": "[gallery] Title"
+    },
+    "galSelected": {
+        "message": "$1 of $2 selected",
+        "description": "[gallery] Number of selected images"
+    },
+    "galCopyLinks": {
+        "message": "Copy addresses",
+        "description": "[gallery] Button to copy addresses of selected images"
+    },
+    "galSelectAll": {
+        "message": "Select all",
+        "description": "[gallery] Name of the checkbox that selects all the images, for screen readers"
+    },
+    "galSelect": {
+        "message": "Select $1",
+        "description": "[gallery] Name of the checkbox of an image, for screen readers. $1 is the caption of the image or the name of its file"
+    },
+    "galDownload": {
+        "message": "Download as ZIP",
+        "description": "[gallery] Button to download selected images"
+    },
+    "galProgress": {
+        "message": "Downloading $1 of $2",
+        "description": "[gallery] Text of the button during the download"
+    },
+    "galFailures": {
+        "message": "$1 files could not be downloaded",
+        "description": "[gallery] Message displayed after the download"
+    },
+    "galLoadFailed": {
+        "message": "Failed to load",
+        "description": "[gallery] Message displayed when an image can't be loaded"
+    },
+    "galEmpty": {
+        "message": "These images are no longer available. Open the gallery again from the web page.",
+        "description": "[gallery] Message displayed when the gallery is empty"
+    },
+    "galPrevious": {
+        "message": "Previous",
+        "description": "[gallery] Previous image button"
+    },
+    "galNext": {
+        "message": "Next",
+        "description": "[gallery] Next image button"
+    },
+    "galClose": {
+        "message": "Close",
+        "description": "[gallery] Close button"
     }
 }

@@ -132,6 +132,8 @@ function downloadFile(url, filename, conflictAction, sendResponse) {
     }
 }
 
+let lastGalleryTime = 0; // see 'openPageGallery'
+
 async function onMessage(message, sender, sendResponse) {
     // if the options can't be read, the last ones read are kept: the viewer can still be closed, a stream still played...
     options = await loadOptions().catch(() => options || {...factorySettings});
@@ -219,12 +221,28 @@ async function onMessage(message, sender, sendResponse) {
             runWhenLoaded(tab.id, message.createData.url, 'js/viewTab.js');
             break;
         }
+        case 'openTab':
+            await chrome.tabs.create({url: message.url, index: sender.tab.index + 1, windowId: sender.tab.windowId, openerTabId: sender.tab.id})
+                .catch(() => chrome.tabs.create({url: message.url}));
+            break;
         case 'updateViewWindow':
             await chrome.windows.update(sender.tab.windowId, message.updateData).catch(cLog);
             break;
         case 'closeView':
             await chrome.tabs.remove(sender.tab.id);
             break;
+        case 'openPageGallery': {
+            // data is kept until the browser is closed, so that the page can be reloaded
+            // two galleries requested in the same millisecond get different ids
+            const id = 'gallery' + (lastGalleryTime = Math.max(Date.now(), lastGalleryTime + 1));
+            const galleries = Object.keys(await sessionStorageGet(null)).filter(key => /^gallery\d+$/.test(key)).sort();
+            await sessionStorageRemove(galleries.slice(0, -4));
+            await sessionStorageSet({[id]: {title: sender.tab.title, url: sender.tab.url, items: message.items}});
+            const url = chrome.runtime.getURL('html/gallery.html') + '#' + id;
+            // tabs can't be added to the current window if it is a popup
+            await chrome.tabs.create({url, index: sender.tab.index + 1, windowId: sender.tab.windowId, openerTabId: sender.tab.id}).catch(() => chrome.tabs.create({url}));
+            break;
+        }
         case 'loadStreaming':
             // hls.js is big and rarely needed, so it isn't part of the content scripts
             try {
