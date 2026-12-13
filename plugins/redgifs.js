@@ -1,50 +1,77 @@
 var hoverZoomPlugins = hoverZoomPlugins || [];
 hoverZoomPlugins.push({
     name: 'redgifs.com',
-    version: '0.4',
+    version: '0.5',
+
     prepareImgLinks: function(callback) {
         var self = this;
         var res = [];
         var name = this.name;
+        var cache = self.cache || (self.cache = new Map());
         var apiUrl = 'https://api.redgifs.com/v2';
 
-        if (!self.redgifsToken) {
-            chrome.runtime.sendMessage({
-                action: 'ajaxGet',
-                url: `${apiUrl}/auth/temporary`,
-            }, (response) => {
-                const data = JSON.parse(response);
-                self.redgifsToken = data?.token;
-            });
+        function getToken() {
+            if (!self.tokenPromise) {
+                self.tokenPromise = new Promise((resolve) => {
+                    chrome.runtime.sendMessage({
+                        action: 'ajaxGet',
+                        url: `${apiUrl}/auth/temporary`,
+                    }, (response) => {
+                        try {
+                            const token = JSON.parse(response)?.token;
+                            if (token) return resolve(token);
+                        } catch {}
+                        self.tokenPromise = null;
+                        resolve(null);
+                    });
+                });
+            }
+            return self.tokenPromise;
         }
 
-        $('a[href*="redgifs.com/"]').one('mouseenter', function() {
-            const link = $(this);
-            const gfyId = this.href.replace(/.*redgifs.com\/(..\/)?(\w+\/)?(\w+)(?:\.\w+)?/, '$3');
-            if (!self.redgifsToken || gfyId.indexOf('/') !== -1) return;
-
-            chrome.runtime.sendMessage({
-                action: 'ajaxGet',
-                url: `${apiUrl}/gifs/${gfyId}`,
-                headers: [{
-                    header: 'Authorization',
-                    value: `Bearer ${self.redgifsToken}`,
-                }],
-            }, (response) => {
-                let data;
-
-                try {
-                    data = JSON.parse(response);
-                } catch (e) {
-                    return;
-                }
-
-                if (data && data.gif) {
-                    link.data().hoverZoomSrc = [options.zoomVideos ? data.gif.urls.hd : data.gif.urls.gif];
-                    callback(link, name);
-                    hoverZoom.displayPicFromElement(link);
-                }
+        async function fetchGif(gfyId, retried) {
+            const tokenPromise = getToken();
+            const token = await tokenPromise;
+            if (!token) return null;
+            const response = await new Promise((resolve) => {
+                chrome.runtime.sendMessage({
+                    action: 'ajaxGet',
+                    url: `${apiUrl}/gifs/${gfyId}`,
+                    headers: [{ header: 'Authorization', value: `Bearer ${token}` }],
+                }, resolve);
             });
+            if (!response) {
+                if (!retried) {
+                    if (self.tokenPromise === tokenPromise) self.tokenPromise = null;
+                    return fetchGif(gfyId, true);
+                }
+                return null;
+            }
+            try {
+                return JSON.parse(response)?.gif || null;
+            } catch {
+                return null;
+            }
+        }
+
+        $(document).off('mouseenter.hzRedgifs').on('mouseenter.hzRedgifs', 'a[href*="redgifs.com/"]', async function () {
+            const link = $(this);
+            const m = this.href.match(/redgifs\.com\/(?:[a-z]{2}\/)?(?:(?:watch|ifr|i)\/)?([a-z0-9]+)(?:\.\w+)?\/?(?:[?#]|$)/i);
+            if (!m) return;
+            const gfyId = m[1];
+            const data = link.data();
+            if (data.hoverZoomRedgifsId === gfyId || data.hoverZoomRedgifsPending === gfyId) return;
+            data.hoverZoomRedgifsPending = gfyId;
+            const gif = cache.get(gfyId) || await fetchGif(gfyId, false);
+            delete data.hoverZoomRedgifsPending;
+            if (!gif || !gif.urls) return;
+            cache.set(gfyId, gif);
+            const src = options.zoomVideos ? (gif.urls.hd || gif.urls.sd) : (gif.urls.gif || gif.urls.poster || gif.urls.thumbnail);
+            if (!src) return;
+            data.hoverZoomRedgifsId = gfyId;
+            data.hoverZoomSrc = [src];
+            callback(link, name);
+            hoverZoom.displayPicFromElement(link);
         });
 
         // sample:   https://thumbs2.redgifs.com/StickySereneMoray-small.jpg
