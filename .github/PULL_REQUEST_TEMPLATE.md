@@ -29,3 +29,4 @@
 - [ ] I manually tested this change by loading the unpacked extension in a browser using the test URLs above
 - [ ] I ran `node --check` on every modified `.js` file and validated any modified `.json` files
 - [ ] I have read and understand every line of the diff, and verified it does not modify `CHANGELOG.md`, vendored libraries, or non-English locale files
+- [ ] I will respond to all review comments on this PR (from humans and review bots alike, including false positives)

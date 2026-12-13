@@ -17,6 +17,8 @@ Hover Zoom+ has over 300,000 active users across Chrome, Firefox, and Edge. Ther
   - Open one PR at a time and wait for review or feedback before submitting additional PRs, especially for core changes.
 - **No speculative or automated scanner PRs:**
   - Do not submit drive-by static-analysis or security-scanner fixes (such as theoretical CWE patches) without a real, reproducible bug in the extension.
+- **Respond to every PR review comment:**
+  - Answer **all** review comments on your PR — whether from humans or automated review bots (e.g., CodeRabbit, Copilot), and irrespective of whether a comment is valid or a false positive. Fix valid issues and confirm, or briefly explain why a comment is a false positive or does not apply.
 
 ## AI / LLM-Assisted Contributions
 
@@ -53,5 +55,6 @@ Additional verification requirements:
 2. Make a small, focused change.
 3. Load the unpacked extension in your browser, test it thoroughly, and run `node --check` on every modified `.js` file.
 4. Open a pull request against `master` and fill out every section of the pull request template completely.
+5. Monitor your PR and respond to **all** review comments (from both humans and review bots), confirming fixes or briefly explaining false positives.
 
 To report a bug or request support for a new website without submitting code, please use the [GitHub issue templates](https://github.com/extesy/hoverzoom/issues/new/choose).
