@@ -97,7 +97,18 @@ function downloadFile(url, filename, conflictAction, sendResponse) {
     cLog('downloadFile: ' + url);
     let currentId;
     chrome.downloads.onChanged.addListener(onChanged);
-    chrome.downloads.download({url, filename, conflictAction}, id => { currentId = id });
+    chrome.downloads.download({url, filename, conflictAction}, id => {
+        currentId = id;
+        if (chrome.runtime.lastError) {
+            // download didn't even start
+            cLog(chrome.runtime.lastError.message);
+            chrome.downloads.onChanged.removeListener(onChanged);
+            try {
+                URL.revokeObjectURL(url); // remove blob
+            } catch {}
+            sendResponse(true);
+        }
+    });
 
     function onChanged(delta) {
         if (!delta) return;
@@ -122,7 +133,8 @@ function downloadFile(url, filename, conflictAction, sendResponse) {
 }
 
 async function onMessage(message, sender, sendResponse) {
-    options = await loadOptions();
+    // if the options can't be read, the last ones read are kept: the viewer can still be closed, a stream still played...
+    options = await loadOptions().catch(() => options || {...factorySettings});
     switch (message.action) {
         case 'downloadFileBlob':
             cLog('downloadFileBlob: ' + message);
@@ -167,7 +179,7 @@ async function onMessage(message, sender, sendResponse) {
             // Firefox url is located at sender.url, copy sender.url to sender.tab.url
             if (!sender.tab.url && sender.url)
                 sender.tab.url = sender.url
-            showPageAction(sender.tab);
+            showPageAction(sender.tab, message.enabled);
             sendResponse();
             break;
         case 'addUrlToHistory':
@@ -186,106 +198,125 @@ async function onMessage(message, sender, sendResponse) {
             await sessionStorageSet(items);
             break;
         case 'getItem':
-            await sessionStorageGet(message.id).then((result) => {
-                sendResponse(result);
-            });
+            sendResponse((await sessionStorageGet(message.id))[message.id]);
             break;
         case 'removeItem':
             await sessionStorageRemove(message.id);
             break;
-        case 'openViewWindow':
-            let url = message.createData.url;
-            if (url.indexOf('facebook.com/photo/download') !== -1) {
-                message.createData.url = 'data:text/html,<img src="' + url + '">';
+        case 'openViewWindow': {
+            const window = await chrome.windows.create(message.createData).catch(() => {
+                // the position is refused by the browser if most of the window would be outside of the screen
+                const {top, left, ...createData} = message.createData;
+                return chrome.windows.create(createData);
+            });
+            runWhenLoaded(window.tabs[0].id, message.createData.url, 'js/viewWindow.js');
+            break;
+        }
+        case 'openViewTab': {
+            const tab = await chrome.tabs.create({...message.createData, index: sender.tab.index + 1, windowId: sender.tab.windowId, openerTabId: sender.tab.id})
+                // tabs can't be added to the current window if it is a popup
+                .catch(() => chrome.tabs.create(message.createData));
+            runWhenLoaded(tab.id, message.createData.url, 'js/viewTab.js');
+            break;
+        }
+        case 'updateViewWindow':
+            await chrome.windows.update(sender.tab.windowId, message.updateData).catch(cLog);
+            break;
+        case 'closeView':
+            await chrome.tabs.remove(sender.tab.id);
+            break;
+        case 'loadStreaming':
+            // hls.js is big and rarely needed, so it isn't part of the content scripts
+            try {
+                await chrome.scripting.executeScript({
+                    target: {tabId: sender.tab.id, frameIds: [sender.frameId]},
+                    files: ['js/hls.js', 'js/streaming.js']
+                });
+                sendResponse(true);
+            } catch (error) {
+                cLog(error);
+                sendResponse(false);
             }
-            chrome.windows.create(message.createData, function (window) {
-                chrome.scripting.executeScript({
-                    // target: {tabId: window.tabs[0].id},
-                    files: ['js/viewWindow.js']
-                });
-            });
             break;
-        case 'openViewTab':
-            chrome.tabs.query({active: true, currentWindow: true}, function (tabs) {
-                message.createData.index = tabs[0].index + 1;
-                let url = message.createData.url;
-                if (url.indexOf('facebook.com/photo/download') !== -1) {
-                    message.createData.url = 'data:text/html,<img src="' + url + '">';
-                }
-                chrome.tabs.create(message.createData, function (tab) {
-                    chrome.scripting.executeScript({
-                        // target: {tabId: window.tabs[0].id},
-                        files: ['js/viewTab.js']
-                    });
-                });
-            });
-            break;
-        // case 'updateViewWindow':
-        //     chrome.windows.getCurrent(window => {
-        //         chrome.windows.update(window.id, {
-        //             width: message.updateData.width,
-        //             height: message.updateData.height,
-        //             top: message.updateData.top,
-        //             left: message.updateData.left
-        //         })
-        //     });
-        //     break;
         case 'banImage':
             await banImage(message);
             break;
         case 'resetBannedImages':
-            await resetBannedImages();
-            break;
-        case 'isImageBanned':
-            sendResponse(await isImageBanned(message));
+            try {
+                await resetBannedImages();
+                sendResponse(true);
+            } catch (error) {
+                cLog(error);
+                sendResponse(false);
+            }
             break;
     }
 }
 
-function showPageAction(tab) {
+// Run a script in a new tab once its content is loaded.
+// Pages of the extension have their own scripts.
+function runWhenLoaded(tabId, url, file) {
+    if (url.startsWith(chrome.runtime.getURL(''))) return;
+
+    function onUpdated(updatedTabId, changeInfo, tab) {
+        if (updatedTabId === tabId && changeInfo.status === 'complete' && tab.url !== 'about:blank') run();
+    }
+    function onRemoved(removedTabId) {
+        if (removedTabId === tabId) removeListeners();
+    }
+    function removeListeners() {
+        chrome.tabs.onUpdated.removeListener(onUpdated);
+        chrome.tabs.onRemoved.removeListener(onRemoved);
+    }
+    function run() {
+        if (!chrome.tabs.onUpdated.hasListener(onUpdated)) return; // already done
+        removeListeners();
+        chrome.scripting.executeScript({target: {tabId}, files: [file]}).catch(cLog); // not allowed in all pages
+    }
+    chrome.tabs.onUpdated.addListener(onUpdated);
+    chrome.tabs.onRemoved.addListener(onRemoved);
+
+    // the content may have been loaded before the listeners were added
+    // (its address may have changed, when the server redirected it)
+    chrome.tabs.get(tabId).then(tab => { if (tab.status === 'complete' && tab.url && tab.url !== 'about:blank') run(); }, cLog);
+}
+
+// enabled: whether the extension is enabled in the page, which may differ from the saved setting (see 'toggleExtension')
+function showPageAction(tab, enabled = options.extensionEnabled) {
     if (!tab) {
         return;
     }
-    if (!options.extensionEnabled || isExcludedSite(tab.url)) {
+    if (!enabled || isExcludedSite(tab.url)) {
         chrome.action.setIcon({tabId: tab.id, path: '../images/icon19d.png'});
     } else {
         chrome.action.setIcon({tabId: tab.id, path: '../images/icon19e.png'});
     }
  }
 
+// The banlist is modified by one change at a time, so that changes made by several pages at the same time are all kept
+let banlistChange = Promise.resolve();
+function changeBanlist(change) {
+    const result = banlistChange.then(change);
+    banlistChange = result.catch(cLog);
+    return result;
+}
+
 // Add url of image, video or audio track to the banlist, so it will not be zoomed again.
-async function banImage(message) {
+function banImage(message) {
     const url = message.url;
     if (!url) return;
 
-    // store urls to ban in background page local storage so theys are shared by all pages & will survive browser restart
-    let bannedUrls = (await localStorageGet('HoverZoomBannedUrls')) || '{}';
-    try {
-        let update = false;
-        bannedUrls = JSON.parse(bannedUrls);
-        if (url && !bannedUrls[url]) {
-            bannedUrls[url] = { 'location' : message.location };
-            update = true;
-        }
-        if (update) {
-            await localStorageSet({'HoverZoomBannedUrls': JSON.stringify(bannedUrls)});
-        }
-    } catch {}
+    return changeBanlist(async () => {
+        // urls are stored in local storage so they are shared by all pages & will survive browser restart
+        const bannedUrls = readBanlist((await localStorageGet('HoverZoomBannedUrls')).HoverZoomBannedUrls);
+        bannedUrls[url] = { 'location' : message.location };
+        await localStorageSet({'HoverZoomBannedUrls': bannedUrls});
+    });
 }
 
 // clear list of banned image, video or audio track urls
-async function resetBannedImages() {
-    await localStorageRemove('HoverZoomBannedUrls');
-}
-
-// Check if url of image, video or audio track belongs to the banlist.
-async function isImageBanned(message) {
-    const url = message.url;
-    let bannedUrls = (await localStorageGet('HoverZoomBannedUrls')) || '{}';
-    try {
-        bannedUrls = JSON.parse(bannedUrls);
-    } catch { return false; }
-    return bannedUrls[url];
+function resetBannedImages() {
+    return changeBanlist(() => chrome.storage.local.remove('HoverZoomBannedUrls'));
 }
 
 // Bind events, has to be a top-level command in service worker

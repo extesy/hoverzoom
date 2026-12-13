@@ -1,0 +1,28 @@
+/* Page that displays a single media in a tab or a window */
+
+html, body { height: 100%; margin: 0; }
+
+body {
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: #0e0e0e;
+    color: #c8c8c8;
+    font: 14px/1.5 system-ui, sans-serif;
+}
+
+img, video { max-width: 100vw; max-height: 100vh; }
+video { width: 100vw; height: 100vh; }
+video + audio { display: none; }
+
+#error {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translateX(-50%);
+    margin: 0;
+    padding: 8px 14px;
+    border-radius: 6px;
+    background: rgb(0 0 0 / 0.8);
+    color: #ffb4a9;
+}

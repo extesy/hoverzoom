@@ -1182,5 +1182,37 @@
     "msgClickPageToActivateActionKeys": {
         "message": "click anywhere on the page to activate Action Keys",
         "description": "Action keys are active only if page is focused"
+    },
+    "msgExtensionEnabled": {
+        "message": "Hover Zoom+ is on for this page",
+        "description": "Message displayed when the toggle key is pressed"
+    },
+    "msgExtensionDisabled": {
+        "message": "Hover Zoom+ is off for this page",
+        "description": "Message displayed when the toggle key is pressed"
+    },
+    "msgSavingDisabled": {
+        "message": "Saving is disabled. It can be enabled in the options of Hover Zoom+.",
+        "description": "Message displayed when the save key is pressed, but saving is disabled"
+    },
+    "msgLinkCopied": {
+        "message": "Address copied",
+        "description": "Message displayed when the address of an image was copied"
+    },
+    "msgImageCopied": {
+        "message": "Image copied",
+        "description": "Message displayed when an image was copied"
+    },
+    "msgCopyFailed": {
+        "message": "This image could not be copied",
+        "description": "Message displayed when an image or its address could not be copied"
+    },
+    "msgLoadFailed": {
+        "message": "Failed to load",
+        "description": "Message displayed in the page of the extension that shows a single image, video or audio track, when it can't be loaded"
+    },
+    "msgAudioLoadFailed": {
+        "message": "Failed to load the sound",
+        "description": "Message displayed in the page of the extension that shows a single video, when its separate audio track can't be loaded (the video plays without sound)"
     }
 }

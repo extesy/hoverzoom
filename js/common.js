@@ -109,61 +109,87 @@ const factorySettings = {
     debug: false
 }
 
-async function migrateOptions() {
-    const result = await optionsStorageGet('extensionEnabled');
-    if (result !== undefined && result !== null)
-        return;
-    const options = localStorage && localStorage.options ? JSON.parse(localStorage.options) : factorySettings;
-    await optionsStorageSet(options);
-}
-
-// Load options from local storage
+// Load options from storage
 // Return default values if none exist
 async function loadOptions() {
-    await migrateOptions();
     return await optionsStorageGet(factorySettings);
 }
 
+// The banlist of images, videos & audio tracks is an object whose keys are the banned urls. Older code was meant to store it as JSON text.
+function readBanlist(value) {
+    if (typeof value === 'string') {
+        try {
+            value = JSON.parse(value);
+        } catch {
+            value = null;
+        }
+    }
+    return value && typeof value === 'object' ? value : {};
+}
+
 // Send options to all tabs and extension pages
-function sendOptions(options) {
+// The promise is resolved once the options are sent: the page that sends them may then be closed
+async function sendOptions(options) {
     var request = {action: 'optionsChanged', 'options': options};
 
     // Send options to all tabs
-    chrome.windows.getAll(null, function (windows) {
-        for (var i = 0; i < windows.length; i++) {
-            chrome.tabs.query({active: true, windowId: windows[i].id}, function (tabs) {
-                for (var j = 0; j < tabs.length; j++) {
-                    const tab = tabs[j];
-                    if (tab.url && (tab.url.startsWith('http://') || tab.url.startsWith('https://'))) {
-                        chrome.tabs.sendMessage(tab.id, request, function(response) {
-                            // Ignore errors that occur when the receiving end doesn't exist
-                            let lastError = chrome.runtime.lastError;
-                        });
-                    }
-                }
-            });
-        }
-    });
+    const tabs = await chrome.tabs.query({url: ['http://*/*', 'https://*/*', 'file:///*']});
+    for (const tab of tabs) {
+        if (tab.discarded) continue; // options will be loaded along with the page
+        chrome.tabs.sendMessage(tab.id, request, function() {
+            // Ignore errors that occur when the receiving end doesn't exist
+            void chrome.runtime.lastError;
+        });
+    }
 
     // Send options to other extension pages
-    chrome.runtime.sendMessage(request);
+    chrome.runtime.sendMessage(request).catch(() => {}); // there may be none
+}
+
+// Paths are compared without their escapes: example.com/café is the same as example.com/caf%C3%A9
+function decodePath(path) {
+    try {
+        return decodeURI(path).toLowerCase();
+    } catch {
+        return path.toLowerCase();
+    }
+}
+
+// Return true if the url matches an item of the list of sites:
+// - example.com: this domain and its subdomains, so "x.com" doesn't match netflix.com
+// - example.com/path: only the pages of this site whose path starts with /path
+// - example.*, *.example.com: * stands for any characters
+// - example: any domain that contains this word
+function isUrlInSite(url, site) {
+    site = site.trim().toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '');
+    const slash = site.indexOf('/');
+    let domain = slash === -1 ? site : site.substring(0, slash);
+    const path = slash === -1 ? '' : site.substring(slash);
+    domain = domain.replace(/:\d*$/, ''); // port, but not the colons of an IPv6 address: [::1]
+    if (!domain) return false;
+
+    const {hostname, pathname} = new URL(url);
+    if (path.length > 1 && !decodePath(pathname).startsWith(decodePath(path))) return false;
+
+    if (domain.includes('*') || domain.endsWith('.')) {
+        const pattern = domain.replace(/\.$/, '.*').replace(/^\*\./, '').split('*').map(part => part.replace(/[^\w-]/g, '\\$&')).join('.*');
+        return new RegExp(`(^|\\.)${pattern}$`).test(hostname);
+    }
+    if (domain.includes('.')) {
+        return hostname === domain || hostname.endsWith('.' + domain);
+    }
+    return hostname.includes(domain);
+}
+
+// Return true if the extension must not be used for this url
+function isExcludedUrl(url, options) {
+    const listed = options.excludedSites.some(site => isUrlInSite(url, site));
+    return options.whiteListMode ? !listed : listed;
 }
 
 // Return true if the url is part of an excluded site
-function isExcludedSite(link) {
-    let linkHostname = new URL(link)['hostname'];
-    let excluded = !options.whiteListMode;
-    for (let i = 0; i < options.excludedSites.length; i++) {
-
-        // check if excluded site is included in link hostname
-        // e.g:
-        // link hostname = www.tiktok.com
-        // excluded site = tiktok
-        // => link excluded
-        let es = options.excludedSites[i];
-        if (linkHostname.indexOf(es) != -1) return excluded;
-    }
-    return !excluded;
+function isExcludedSite(url) {
+    return isExcludedUrl(url, options);
 }
 
 function i18n() {

@@ -1,5 +1,5 @@
 var hoverZoomPlugins = hoverZoomPlugins || [],
-    regexImgUrl = /\.(jpe?g|gifv?|png|webm|mp4|3gpp|svg|webp|bmp|ico|xbm)([\?#].*)?$/i,
+    regexImgUrl = /\.(jpe?g|jfif|gifv?|a?png|webm|mp4|3gpp|svg|webp|avif|bmp|ico|xbm)([\?#].*)?$/i,
     regexSpecialChars = /[\r\n\t\v\f]/g,
     regexForbiddenChars = /[\\/:*?"<>|~]/g,
     debug = false,
@@ -16,12 +16,6 @@ function cLog(msg) {
 function cTime(msg) {
     if (debug) {
         console.time(msg);
-    }
-}
-
-function cTimeLog(msg) {
-    if (debug) {
-        console.timeLog(msg);
     }
 }
 
@@ -56,7 +50,6 @@ function Logger() {
 var hoverZoom = {
 
     options:{},
-    bannedImages:{},
     currentLink:null,
     hzViewer:null,
     hzLoader:null,
@@ -129,7 +122,10 @@ var hoverZoom = {
             viewerLocked = false,
             zoomFactor = 1,
             zoomFactorSrc = null, // source whose natural size zoomFactor was set for
+            fitZoomFactor = 1, // zoom factor for which the media fits in the window, at most 1
             zoomSpeedFactor = 1,
+            rotation = 0, // clockwise rotation of the media, in degrees: 0, 90, 180 or 270
+            flip = 0, // 0: none, 1: horizontal, 2: horizontal & vertical, 3: vertical
             pageActionShown = false,
             skipFadeIn = false,
             titledElements = null,
@@ -138,7 +134,8 @@ var hoverZoom = {
             noFocusMsgAlreadyDisplayed = false,
             lastScrollTime = 0,
             currentSrcToken = 0,
-            pendingKeyUpAction = null;
+            pendingKeyUpAction = null, // key pressed while the media was displayed: released elsewhere, it does nothing
+            failedUrl = null; // url that can't be loaded: don't try again until the mouse leaves the link
             /*panning = true,
             panningThumb = null;*/
 
@@ -237,6 +234,24 @@ var hoverZoom = {
             },
             msgFontSizeXSCss = {
                 'font-size':'x-small'
+            },
+            toastCss = {
+                'all':'initial', // ignore styles of the page
+                'position':'fixed',
+                'top':'20px',
+                'left':'50%',
+                'transform':'translateX(-50%)',
+                'z-index':2147483647,
+                'box-sizing':'border-box',
+                'max-width':'min(90vw, 480px)',
+                'padding':'10px 16px',
+                'border-radius':'8px',
+                'font':'14px/1.4 system-ui, sans-serif',
+                'text-align':'center',
+                'color':'white',
+                'background':'rgba(32, 33, 36, 0.95)',
+                'box-shadow':'0 4px 16px rgba(0, 0, 0, 0.4)',
+                'pointer-events':'none'
             },
             hzCaptionCss = {
                 'opacity':'1',
@@ -363,7 +378,7 @@ var hoverZoom = {
             .flipXYX video::-webkit-media-text-track-display {
                 transform: matrix(1, 0, 0, -1, 0, 0) !important;
             }`;
-        document.head.appendChild(styleFlip);
+        (document.head || document.documentElement).appendChild(styleFlip);
 
         // blinker
         var styleBlink = document.createElement('style');
@@ -381,13 +396,10 @@ var hoverZoom = {
                 -moz-animation: blinkWarning 1s linear infinite;
                 animation: blinkWarning 1s linear infinite;
             }`;
-        document.head.appendChild(styleBlink);
+        (document.head || document.documentElement).appendChild(styleBlink);
 
         // calculate optimal viewer position and size
         function posViewer(position) {
-
-            imgSkipped = false
-            imgError = false;
 
             if (!imgFullSize) {
                 return;
@@ -402,7 +414,8 @@ var hoverZoom = {
                 padding = Math.max(options.imagePaddingSize, 0), // prevents imagePaddingSize from going below 0 when set to 0
                 zoom = window.devicePixelRatio || 1.0,
                 scrollBarHeight = (!options.hScrollBarOverlap && hasScrollbarH() ? 17 / zoom : 0),
-                statusBarHeight = (!options.statusBarOverlap ? 30 / zoom : padding),
+                // the space is reduced when the page is zoomed in, but not on screens with a scale above 100%: the status bar isn't smaller there
+                statusBarHeight = (!options.statusBarOverlap ? Math.max(30, 30 / zoom) : padding),
                 scrollBarWidth = 17 / zoom,
                 wndWidth = innerWidth,
                 wndHeight = innerHeight,
@@ -434,8 +447,8 @@ var hoverZoom = {
                 // hides caption and details to fill window more with image when fullZoomKey is pressed
                 const fullZoomKey = fullZoomKeyDown;
                 const hideDetailsandCaptions = options.fullZoomHidesDetailsCaptions;
-                const hzAboveHeight = (fullZoomKey && hideDetailsandCaptions || !hzAbove) ? padding : hzAbove.height();
-                const hzBelowHeight = (fullZoomKey && hideDetailsandCaptions || !hzBelow) ? padding : hzBelow.height();
+                const hzAboveHeight = (fullZoomKey && hideDetailsandCaptions || !hzAbove) ? padding : hzAbove.outerHeight(true); // margins included
+                const hzBelowHeight = (fullZoomKey && hideDetailsandCaptions || !hzBelow) ? padding : hzBelow.outerHeight(true);
 
                 // needed so height adjusts properly when fullZoomKey is released
                 if (!fullZoomKey && hideDetailsandCaptions) {
@@ -446,20 +459,20 @@ var hoverZoom = {
                 // this is looped 10x max just in case something goes wrong, to avoid freezing the process
                 let i = 0;
 
-                while (!viewerLocked && hz.hzViewer.height() > wndHeight - statusBarHeight - scrollBarHeight && i++ < 10) {
+                while (!viewerLocked && !isSideways() && hz.hzViewer.height() > wndHeight - statusBarHeight - scrollBarHeight && i++ < 10) {
                     imgFullSize.height(wndHeight - padding - statusBarHeight - scrollBarHeight - (hzAbove ? hzAboveHeight : 0) - (hzBelow ? hzBelowHeight : 0)).width('auto');
                 }
 
                 if (hzCaptionMiscellaneous) {
-                    hzCaptionMiscellaneous.css('max-width', imgFullSize[0].clientWidth);
+                    hzCaptionMiscellaneous.css('max-width', getDisplayedWidth());
                     hzCaptionMiscellaneous.css('opacity', options.captionOpacity);
                 }
                 if (hzDetails) {
-                    hzDetails.css('max-width', imgFullSize[0].clientWidth);
+                    hzDetails.css('max-width', getDisplayedWidth());
                     hzDetails.css('opacity', options.detailsOpacity);
                 }
                 if (hzAbove) {
-                    hzAbove.css('max-width', imgFullSize[0].clientWidth);
+                    hzAbove.css('max-width', getDisplayedWidth());
                     if (options.abovePositionOffsetUnit === 'percent') {
                         hzAbove.css('top', options.abovePositionOffset + '%');
                         if (options.abovePositionOffset != 0)
@@ -469,7 +482,7 @@ var hoverZoom = {
                     }
                 }
                 if (hzBelow) {
-                    hzBelow.css('max-width', imgFullSize[0].clientWidth);
+                    hzBelow.css('max-width', getDisplayedWidth());
                     if (options.belowPositionOffsetUnit === 'percent') {
                         hzBelow.css('bottom', options.belowPositionOffset + '%');
                         if (options.belowPositionOffset != 0)
@@ -480,7 +493,7 @@ var hoverZoom = {
                 }
 
                 // do not display caption nor details if img is too small, or if full zoom key is pressed
-                if (imgFullSize[0].clientWidth < 50 || (fullZoomKey && hideDetailsandCaptions)) {
+                if (getDisplayedWidth() < 50 || (fullZoomKey && hideDetailsandCaptions)) {
                     if (hzAbove) hzAbove.hide();
                     if (hzBelow) hzBelow.hide();
                 } else {
@@ -509,6 +522,17 @@ var hoverZoom = {
                         }
                     }
                 }
+
+                // a rotated media is made smaller when its captions, as narrow as it is, take more room than expected
+                for (let i = 0; !viewerLocked && isSideways() && i < 3; i++) {
+                    const excess = hz.hzViewer.height() - (wndHeight - statusBarHeight - scrollBarHeight);
+                    if (excess <= 0) break;
+                    const width = imgFullSize.width() - excess; // the width of the media before it is rotated is its height on screen
+                    imgFullSize.height(imgFullSize.height() * width / imgFullSize.width()).width(width);
+                    const margin = (imgFullSize[0].offsetWidth - imgFullSize[0].offsetHeight) / 2;
+                    imgFullSize.css('margin', `${margin}px ${-margin}px`);
+                    [hzCaptionMiscellaneous, hzDetails, hzAbove, hzBelow].forEach(element => element?.css('max-width', getDisplayedWidth()));
+                }
             }
 
             if ($(hzAbove).height() == 0) hz.hzViewer.css({'padding-top':`${padding}px`});
@@ -529,7 +553,7 @@ var hoverZoom = {
                 loading = false;
                 imgFullSize.css({'background-image':''}); // remove background image displayed during loading
 
-                imgFullSize.width('auto').height('auto');
+                imgFullSize.width('auto').height('auto').css('margin', 0);
                 hz.hzViewer.width('auto').height('auto');
                 //hz.hzViewer.css('visibility', 'visible');
 
@@ -555,18 +579,41 @@ var hoverZoom = {
                     return;
                 }
 
+                const sideways = isSideways();
+                const availableWidth = wndWidth - offset - padding - 2 * scrollBarWidth;
+                const availableHeight = wndHeight - padding - statusBarHeight - scrollBarHeight;
+
+                fitZoomFactor = Math.min(1,
+                    availableWidth / (sideways ? srcDetails.naturalHeight : srcDetails.naturalWidth),
+                    availableHeight / (sideways ? srcDetails.naturalWidth : srcDetails.naturalHeight));
+
                 // a new item displayed in a locked viewer starts fitted on screen
                 if (viewerLocked && zoomFactorSrc !== srcDetails.naturalSrc) {
                     zoomFactorSrc = srcDetails.naturalSrc;
-                    zoomFactor = Math.min(1,
-                        (wndWidth - offset - padding - 2 * scrollBarWidth) / srcDetails.naturalWidth,
-                        (wndHeight - padding - statusBarHeight - scrollBarHeight) / srcDetails.naturalHeight);
+                    zoomFactor = fitZoomFactor;
                 }
 
                 // width adjustment
                 const fullZoom = options.mouseUnderlap || viewerLocked;
                 const fullZoomKey = fullZoomKeyDown;
-                if (viewerLocked) {
+                if (sideways) {
+                    // width & height are swapped on screen: both are set here
+                    // captions hidden with the full zoom key take no space
+                    const captionsHeight = fullZoomKey && options.fullZoomHidesDetailsCaptions ? 0
+                        : (hzAbove ? hzAbove.outerHeight(true) : 0) + (hzBelow ? hzBelow.outerHeight(true) : 0);
+                    // same width as media that isn't rotated: the whole window, or the space beside the cursor
+                    const widthSpace = (fullZoom || fullZoomKey) ? availableWidth
+                        : (displayOnRight ? wndWidth - position.left - padding + wndScrollLeft : position.left - padding - wndScrollLeft);
+                    const fitFactor = Math.min(widthSpace / srcDetails.naturalHeight, (availableHeight - captionsHeight) / srcDetails.naturalWidth);
+                    let factor = viewerLocked ? zoomFactor : (fullZoomKey ? fitFactor : Math.min(zoomFactor, fitFactor));
+                    // the maximum width & height of the options apply to the media before it is rotated: its proportions are kept
+                    if (options.maxWidth > 0) factor = Math.min(factor, options.maxWidth / srcDetails.naturalWidth);
+                    if (options.maxHeight > 0) factor = Math.min(factor, options.maxHeight / srcDetails.naturalHeight);
+                    imgFullSize.width(srcDetails.naturalWidth * factor).height(srcDetails.naturalHeight * factor);
+                    // a transform has no effect on the layout: margins give the viewer the dimensions of the rotated media
+                    const margin = (imgFullSize[0].offsetWidth - imgFullSize[0].offsetHeight) / 2;
+                    imgFullSize.css('margin', `${margin}px ${-margin}px`);
+                } else if (viewerLocked) {
                     imgFullSize.width(srcDetails.naturalWidth * zoomFactor);
                 } else if (fullZoomKey) {
                     // naturalWidth replaced with wndWidth to make image fill window
@@ -585,7 +632,7 @@ var hoverZoom = {
                 }
 
                 // height adjustment
-                if (!viewerLocked && hz.hzViewer.height() > wndHeight - padding - statusBarHeight - scrollBarHeight) {
+                if (!viewerLocked && !sideways && hz.hzViewer.height() > availableHeight) {
                     imgFullSize.height(wndHeight - padding - statusBarHeight - scrollBarHeight).width('auto');
                 }
 
@@ -645,7 +692,7 @@ var hoverZoom = {
                 }
 
                 // check that viewer is not too much on the right side
-                if (position.left + imgFullSize.width() + 2 * padding > wndScrollLeft + wndWidth) {
+                if (position.left + getDisplayedWidth() + 2 * padding > wndScrollLeft + wndWidth) {
                     position.left = wndScrollLeft + 0.5 * padding;
                 }
 
@@ -664,6 +711,7 @@ var hoverZoom = {
             var clientY = (event && typeof event.clientY === 'number') ? event.clientY : (lastClientPos.y !== null ? lastClientPos.y : (window.innerHeight / 2));
             var width = imgFullSize.width() || imgFullSize[0].width;
             var height = imgFullSize.height() || imgFullSize[0].height;
+            if (isSideways()) [width, height] = [height, width];
             var widthOffset = (width - window.innerWidth) / 2;
             var heightOffset = (height - window.innerHeight) / 2;
             var ratioX = 1 - (2 * clientX / window.innerWidth);
@@ -769,87 +817,83 @@ var hoverZoom = {
             }
         }
 
-        // rendition of the adaptive stream played by hls.js with the best resolution
-        // (ties are resolved by bitrate), so that videos are displayed with the best
-        // possible resolution just like images are displayed at their natural size
-        function getBestHlsLevel() {
-            if (!hls || !hls.levels || !hls.levels.length) return undefined;
-            let best = hls.levels[0];
-            for (let i = 1; i < hls.levels.length; i++) {
-                const level = hls.levels[i];
-                const area = (level.width || 0) * (level.height || 0);
-                const bestArea = (best.width || 0) * (best.height || 0);
-                if (area > bestArea || (area === bestArea && (level.bitrate || 0) > (best.bitrate || 0))) {
-                    best = level;
-                }
-            }
-            return best;
-        }
-
         // best available dimensions for a video: a video only exposes the dimensions of
         // the rendition being decoded (videoWidth/videoHeight) and adaptive streams
         // change rendition during playback (e.g. while seeking), so the dimensions of
         // the best rendition are used instead
         function getVideoNaturalSize(video) {
-            const level = (hls && hls.media === video) ? getBestHlsLevel() : undefined;
+            const level = (hls && hls.media === video) ? getBestHlsLevel(hls) : undefined;
             if (level && level.width && level.height) {
                 return { width:level.width, height:level.height };
             }
             return { width:video.videoWidth, height:video.videoHeight };
         }
 
+        let cancelAmbilightFrame = () => {};
+
+        // Call a function when the next frame of a media is displayed
+        function scheduleAmbilight(media, callback) {
+            if (media.requestVideoFrameCallback) { // not supported before Firefox 132
+                const id = media.requestVideoFrameCallback(callback);
+                cancelAmbilightFrame = () => media.cancelVideoFrameCallback(id);
+            } else {
+                const id = requestAnimationFrame(callback);
+                cancelAmbilightFrame = () => cancelAnimationFrame(id);
+            }
+        }
+
+        // Draw the halo around the image or video. In case of a video the halo is updated at each frame.
         function updateAmbilight() {
-            if (!hz.hzViewer) return;
-            var canvas = hz.hzViewer.find('canvas')[0];
-            if (!canvas || !imgFullSize) return;
+            // only one loop at a time
+            cancelAmbilightFrame();
 
-            var isVideo = isVideoLink(srcDetails.url, true);
+            if (!hz.hzViewer || !imgFullSize) return;
+            const canvas = hz.hzViewer.find('canvas')[0];
+            if (!canvas) return;
 
-            if (!(isVideo || (imgFullSize.get(0).complete && imgFullSize.get(0).naturalWidth))) {
-                window.setTimeout(updateAmbilight, 20);
+            const media = imgFullSize[0];
+            const isVideo = media.tagName === 'VIDEO';
+
+            // wait until there is something to draw
+            if (isVideo ? media.readyState < HTMLMediaElement.HAVE_CURRENT_DATA : !(media.complete && media.naturalWidth)) {
+                scheduleAmbilight(media, updateAmbilight);
                 return;
             }
 
             imgFullSize.css('background-color', '');
 
-            // if image or video is flipped then canvas must be flipped too
-            let transfo = imgFullSize.css('transform');
-            let transfoX = 1;
-            let transfoY = 1;
-            if (transfo == 'matrix(-1, 0, 0, 1, 0, 0)') {
-                transfoX = -1;
-            } else if (transfo == 'matrix(1, 0, 0, -1, 0, 0)') {
-                transfoY = -1;
-            } else if (transfo == 'matrix(-1, 0, 0, -1, 0, 0)') {
-                transfoX = -1;
-                transfoY = -1;
-            }
+            const width = Math.round(imgFullSize.width());
+            const height = Math.round(imgFullSize.height());
+            if (!width || !height) return;
 
-            let width = imgFullSize.width();
-            let height = imgFullSize.height();
-            let blur = options.ambilightHaloSize * 100;
-            let scale = 1 + options.ambilightHaloSize;
-            let scaleW = scale;
-            let scaleH = scale;
-            if (height > width) { scaleH = scale; scaleW = (width + height * (scale - 1)) / width; }
-            if (height < width) { scaleW = scale; scaleH = (height + width * (scale - 1)) / height;  }
+            const blur = options.ambilightHaloSize * 100;
+            const scale = 1 + options.ambilightHaloSize;
+            const scaleW = height > width ? (width + height * (scale - 1)) / width : scale;
+            const scaleH = height < width ? (height + width * (scale - 1)) / height : scale;
+            const padding = 4 * scale * blur;
+            // a media rotated by a quarter turn is centered in an area whose width & height are swapped
+            const shift = isSideways() ? (height - width) / 2 : 0;
 
-            $(canvas).attr('width', width)
-                     .attr('height', height)
-                     .css('padding', 4 * scale * blur + 'px')
-                     .css('margin-top', -4 * scale * blur + 'px')
-                     .css('margin-left', -4 * scale * blur + 'px')
-                     .css('-webkit-filter', 'blur(' + blur + 'px)')
-                     .css('transform', ' scale(' + transfoX * scaleW + ',' + transfoY * scaleH + ') ');
-            var ctx = canvas.getContext('2d');
-            ctx.drawImage(imgFullSize.get(0), 0, 0, width, height);
+            // setting the dimensions clears the canvas
+            if (canvas.width !== width) canvas.width = width;
+            if (canvas.height !== height) canvas.height = height;
+            $(canvas).css({
+                'padding': padding + 'px',
+                'margin-top': -padding - shift + 'px',
+                'margin-left': -padding + shift + 'px',
+                'filter': 'blur(' + blur + 'px)',
+                'transform': `${getMediaTransform()} scale(${scaleW}, ${scaleH})`
+            });
 
-            if (isVideo)
-                window.setTimeout(updateAmbilight, 30);
-        }
-
-        function isPointInRect(point, rect) {
-            return point.top > rect.top && point.top < rect.bottom && point.left > rect.left && point.left < rect.right;
+            const ctx = canvas.getContext('2d');
+            (function draw() {
+                // a transparent image would otherwise keep the colors of the previous one
+                ctx.clearRect(0, 0, width, height);
+                ctx.drawImage(media, 0, 0, width, height);
+                if (isVideo && canvas.isConnected && imgFullSize && imgFullSize[0] === media) {
+                    scheduleAmbilight(media, draw);
+                }
+            })();
         }
 
         function posWhileLoading() {
@@ -920,6 +964,11 @@ var hoverZoom = {
             audioControlsCss.margin = thickness + 'px';
         }
 
+        // show or hide the shadow of captions & details
+        function captionDetailShadow(enabled) {
+            hzCaptionCss['box-shadow'] = hzMiscellaneousCss['box-shadow'] = hzDetailCss['box-shadow'] = enabled ? imgFullSizeCss['box-shadow'] : 'none';
+        }
+
         // set max width in pixels
         function maxWidth(width) {
             imgFullSizeCss['max-width'] = (width > 0) ? width + 'px' : 'none';
@@ -946,6 +995,13 @@ var hoverZoom = {
             hzAboveCss.marginBottom = hzBelowCss.marginTop = -0.25 * size + 'px';
         }
 
+        // Stop a video or an audio track and free its resources
+        function releaseMedia(media) {
+            media.pause();
+            media.removeAttribute('src');
+            media.load(); // cancels pending download
+        }
+
         function removeMedias() {
             stopMedias();
 
@@ -963,27 +1019,12 @@ var hoverZoom = {
         }
 
         function stopMedias() {
-            stopMedia('video');
-            stopMedia('audio');
-        }
-
-        function stopMedia(selector) {
-            if (!hz.hzViewer) return;
-            var el = hz.hzViewer.find(selector).get(0);
-            if (el) {
-                if (selector === 'audio') {
-                    el.pause();
-                    el.src = '';
-                }
-                if (selector === 'video') {
-                    if (hls) {
-                        hls.detachMedia();
-                        hls.destroy(); // free resources
-                    }
-                    el.pause();
-                    el.src = '';
-                }
+            if (hls) {
+                hls.destroy(); // free resources
+                hls = null;
             }
+            if (!hz.hzViewer) return;
+            hz.hzViewer.find('video, audio').each((_, media) => releaseMedia(media));
         }
 
         function pauseMedias() {
@@ -1036,16 +1077,29 @@ var hoverZoom = {
                 return;
             }
 
-            $('#hzAbove').remove();
-            $('#hzBelow').remove();
             restoreTitles();
-
-            removeMedias();
 
             if (loading) {
                 now = true;
             }
+
+            // The media remains visible until the viewer has completely faded out, then it is released.
+            // The state is reset right now as another media may be displayed in the meantime.
+            const closedHls = hls;
+            const closedMedias = hz.hzViewer.find('video, audio').get();
+            closedMedias.forEach(media => media.pause());
+            hls = null;
+            imgFullSize = null;
+            audioControls = null;
+            viewerLocked = false;
+            rotation = 0;
+            flip = 0;
+            hz.hzViewer.css('pointer-events', 'none');
+
             function cleanupViewerState() {
+                if (closedHls) closedHls.destroy();
+                closedMedias.forEach(releaseMedia);
+
                 // If a new source was scheduled/started after this viewer began closing
                 // (quick mouse move onto another link while the viewer was still
                 // fading out), the viewer now belongs to that new source: do not
@@ -1053,20 +1107,11 @@ var hoverZoom = {
                 if (currentSrcToken !== closeSrcToken) {
                     return;
                 }
-                stopMedias();
                 hzCaptionMiscellaneous = null;
                 hzDetails = null;
+                hzAbove = null;
+                hzBelow = null;
                 hz.hzViewer.empty();
-                if (imgFullSize) {
-                    imgFullSize.remove();
-                    imgFullSize = null;
-                    viewerLocked = false;
-                }
-                if (audioControls) {
-                    audioControls.remove();
-                    audioControls = null;
-                    viewerLocked = false;
-                }
                 srcDetails.url = null;
             }
 
@@ -1078,27 +1123,14 @@ var hoverZoom = {
             hz.hzViewer.stop(true, true).fadeOut(options.fadeDuration, cleanupViewerState);
         }
 
-        function normalizeSrc(hoverZoomSrcIndex, links, dataKey) {
-            var data = links.data()[dataKey];
-            if (!data) {
-                return undefined;
-            }
-
-            var src = data[hoverZoomSrcIndex];
-            if (src && src.indexOf('http') !== 0) {
-                if (src.indexOf('//') !== 0) {
-                    if (src.indexOf('/') !== 0) {
-                        // Image has relative path (doesn't start with '/')
-                        var path = window.location.pathname;
-                        path = path.substr(0, path.lastIndexOf('/') + 1);
-                        src = path + src;
-                    }
-                    src = '//' + window.location.host + src;
-                }
-                src = window.location.protocol + src;
-                links.data()[dataKey][hoverZoomSrcIndex] = src;
-            }
-            return src;
+        // Close the viewer immediately, even if it is locked. Return true if a media was displayed.
+        function closeViewerNow() {
+            const displayed = imgFullSize !== null;
+            viewerLocked = false;
+            fullZoomKeyDown = false;
+            closeHoverZoomViewer(true);
+            cancelSourceLoading();
+            return displayed;
         }
 
         var lastMousePosTop = -1, lastMousePosLeft = -1, cursorHideTimeout = 0;
@@ -1174,9 +1206,14 @@ var hoverZoom = {
                     // if the image source has not been set yet
                     if (!imgFullSize) {
                         hz.currentLink = links;
+                        // a media that failed to load may have left these
+                        rotation = 0;
+                        flip = 0;
 
                         if (links.data().hoverZoomSrc && (!options.actionKey || actionKeyDown)) {
-                            const audioSrc = links.data().hoverZoomAudioSrc ? hoverZoom.getFullUrl(links.data().hoverZoomAudioSrc[hoverZoomSrcIndex]) : undefined;
+                            // a plugin may give fewer audio sources than video sources
+                            const audioSrcs = links.data().hoverZoomAudioSrc;
+                            const audioSrc = audioSrcs && audioSrcs[hoverZoomSrcIndex] ? hoverZoom.getFullUrl(audioSrcs[hoverZoomSrcIndex]) : undefined;
 
                             // only works after img has been loaded
                             /*let height = undefined;
@@ -1188,8 +1225,11 @@ var hoverZoom = {
 
                             srcDetails.url = src;
                             srcDetails.audioUrl = audioSrc;
+                            const urlToLoad = srcDetails.audioUrl || srcDetails.url;
 
                             clearTimeout(loadFullSizeImageTimeout);
+
+                            if (urlToLoad === failedUrl && !explicitCall) return;
 
                             // if the action key has been pressed over an image, no delay is applied
                             const delay = actionKeyDown || explicitCall ? 0 : (isVideoLink(srcDetails.url) ? options.displayDelayVideo : options.displayDelay);
@@ -1198,17 +1238,10 @@ var hoverZoom = {
                             // (fade-out still in progress) must not wipe this new state
                             currentSrcToken++;
 
-                            if (srcDetails.audioUrl) {
-                                if (!isImageBanned(srcDetails.audioUrl)) {
-                                    loadFullSizeImageTimeout = setTimeout(loadFullSizeImage, delay);
-                                }
-                            } else if (srcDetails.url) {
-                                if (!isImageBanned(srcDetails.url)) {
-                                    loadFullSizeImageTimeout = setTimeout(loadFullSizeImage, delay);
-                                }
+                            if (urlToLoad && !isImageBanned(urlToLoad)) {
+                                loadFullSizeImageTimeout = setTimeout(loadFullSizeImage, delay);
+                                loading = true;
                             }
-
-                            loading = true;
                         }
                     } else {
                         posViewer();
@@ -1216,6 +1249,8 @@ var hoverZoom = {
                 }
             } else if (hz.currentLink) {
                 cancelSourceLoading();
+            } else {
+                failedUrl = null; // the mouse left the link of a media that couldn't be loaded
             }
         }
 
@@ -1263,6 +1298,70 @@ var hoverZoom = {
             }
         }
 
+        // Actions performed on the displayed media, whether they are triggered by a key or by a mouse button
+        const viewerActions = {
+            lockImageKey: toggleLock,
+            copyImageKey: copyImage,
+            copyImageUrlKey: copyLink,
+            prevImgKey: () => goToNextMedia(-1),
+            nextImgKey: () => goToNextMedia(1),
+            flipImageKey: flipImage,
+            rotateImageKey: rotateImage,
+            banKey: banImage,
+            openImageInWindowKey: openInWindow,
+            openImageInTabKey: (event) => openInTab(event.shiftKey),
+            saveImageKey: saveImage
+        };
+
+        // Actions that may move the focus to another window are triggered when the key is released,
+        // otherwise this page would never be told about it
+        const actionsOnKeyUp = ['openImageInWindowKey', 'openImageInTabKey', 'saveImageKey'];
+
+        // Return the name of the action associated to a key or to a mouse button
+        function getViewerAction(code) {
+            return code ? Object.keys(viewerActions).find(name => options[name] === code) : undefined;
+        }
+
+        // Enable or disable the extension in this page. Return true if a media was displayed.
+        function toggleExtension() {
+            options.extensionEnabled = !options.extensionEnabled;
+            showToast(options.extensionEnabled ? 'msgExtensionEnabled' : 'msgExtensionDisabled');
+            if (options.pageActionEnabled) {
+                chrome.runtime.sendMessage({action:'showPageAction', enabled:options.extensionEnabled});
+            }
+            if (options.extensionEnabled) {
+                init();
+                return false;
+            }
+            return closeViewerNow();
+        }
+
+        // Media fills the window until the key is released
+        function startFullZoom() {
+            if (fullZoomKeyDown) return;
+            fullZoomKeyDown = true;
+            posViewer();
+        }
+
+        // Media is hidden until the key is released
+        function startHiding() {
+            if (hideKeyDown) return;
+            hideKeyDown = true;
+            if (hz.hzViewer) {
+                pauseMedias();
+                hz.hzViewer.hide();
+            }
+        }
+
+        // Media is displayed again
+        function stopHiding() {
+            hideKeyDown = false;
+            if (imgFullSize) {
+                hz.hzViewer.show();
+                playMedias();
+            }
+        }
+
         function mouseAction(mouseButtonKey, img, event) {
             preventDefaultMouseAction((imgFullSize || !hideKeyDown) ? true : false, mouseButtonKey);
             //prevent middle mouse button from firing when action key is used
@@ -1271,102 +1370,23 @@ var hoverZoom = {
                 case options.actionKey:
                     actionKeyDown = true;
                     $(img).mousemove();
-                    if (loading || imgFullSize) {
-                        return false;
-                    }
-                    break;
-                case options.lockImageKey:
-                    lockImageKey(event);
-                    return false;
-                case options.toggleKey: {
-                    options.extensionEnabled = !options.extensionEnabled;
-                    if (!options.extensionEnabled) {
-                        // close zoomed image or video
-                        viewerLocked = false;
-                        if (hz.hzViewer) {
-                            stopMedias();
-                            hz.hzViewer.hide();
-                        }
-                        if (imgFullSize) {
-                            return false;
-                        }
-                    }
                     return;
-                }
+                case options.toggleKey:
+                    toggleExtension();
+                    return;
                 case options.fullZoomKey:
-                    if (!fullZoomKeyDown) {
-                        fullZoomKeyDown = true;
-                        posViewer();
-                        if (imgFullSize) {
-                            return false;
-                        }
-                    }
+                    startFullZoom();
                     return;
-                case options.closeKey: {
-                    viewerLocked = false;
-                    if (hz.hzViewer) {
-                        stopMedias();
-                        hz.hzViewer.hide();
-                    }
-                    if (imgFullSize) {
-                        cancelSourceLoading();
-                        return false;
-                    }
+                case options.closeKey:
+                    closeViewerNow();
                     return;
+                case options.hideKey:
+                    startHiding();
+                    return;
+                default: {
+                    const action = getViewerAction(mouseButtonKey);
+                    if (action && imgFullSize) viewerActions[action](event);
                 }
-                case options.hideKey: {
-                    if (!hideKeyDown) {
-                        hideKeyDown = true;
-                        if (hz.hzViewer) {
-                            pauseMedias();
-                            hz.hzViewer.hide();
-                        }
-                        if (imgFullSize) {
-                            return false;
-                        }
-                    }
-                    return;
-                }
-                case options.copyImageKey:
-                    copyImage();
-                    return false;
-                case options.copyImageUrlKey:
-                    copyLink();
-                    return false;
-                // "Previous image" key
-                case options.prevImgKey:
-                    var linkData = hz.currentLink.data();
-                    if (linkData.hoverZoomGallerySrc && linkData.hoverZoomGallerySrc.length > 1) rotateGalleryImg(-1);
-                    else changeVideoPosition(-parseInt(options.videoPositionStep));
-                    return false;
-                // "Next image" key
-                case options.nextImgKey:
-                    var linkData = hz.currentLink.data();
-                    if (linkData.hoverZoomGallerySrc && linkData.hoverZoomGallerySrc.length > 1) rotateGalleryImg(1);
-                    else changeVideoPosition(parseInt(options.videoPositionStep));
-                    return false;
-                // "Flip image" key
-                case options.flipImageKey:
-                    flipImage();
-                    return false;
-                // "Rotate image" key
-                case options.rotateImageKey:
-                    rotateImage();
-                    return false;
-                case options.openImageInWindowKey:
-                    if (srcDetails.video) openVideoInWindow();
-                    else if (srcDetails.audio) openAudioInWindow();
-                    else openImageInWindow();
-                    return false;
-                case options.openImageInTabKey:
-                    if (srcDetails.video) openVideoInTab(event.shiftKey);
-                    else if (srcDetails.audio) openAudioInTab();
-                    else openImageInTab(event.shiftKey);
-                    return false;
-                case options.saveImageKey:
-                    saveImage();
-                    return false;
-                default:
             }
         }
 
@@ -1407,6 +1427,7 @@ var hoverZoom = {
         }
 
         function documentMouseDown(event) {
+            if (!isUserEvent(event)) return;
             // if image is locked and left click is pressed outside of locked image
             if (event.button === 0 && imgFullSize && event.target !== hz.hzViewer[0] && event.target !== imgFullSize[0]) {
                 if (viewerLocked) {
@@ -1436,22 +1457,8 @@ var hoverZoom = {
                     return;
                 default:
                     // The following only trigger when image is displayed
-                    if (imgFullSize) {
-                        switch (mouseButtonKey) {
-                            case options.lockImageKey:
-                            case options.fullZoomKey:
-                            case options.closeKey:
-                            case options.copyImageKey:
-                            case options.copyImageUrlKey:
-                            case options.flipImageKey:
-                            case options.rotateImageKey:
-                            case options.openImageInWindowKey:
-                            case options.openImageInTabKey:
-                            case options.saveImageKey:
-                                mouseButtonKeyHandler(mouseButtonKey, this, event);
-                                return;
-                            default:
-                        }
+                    if (imgFullSize && ([options.fullZoomKey, options.closeKey].includes(mouseButtonKey) || getViewerAction(mouseButtonKey))) {
+                        mouseButtonKeyHandler(mouseButtonKey, this, event);
                     }
                     return;
             }
@@ -1459,22 +1466,11 @@ var hoverZoom = {
 
         function mouseShortClickHandler(mouseButtonKey, img, event) {
             // The following only trigger when image is displayed
-            if (imgFullSize) {
-                switch (mouseButtonKey) {
-                    case options.copyImageKey:
-                    case options.copyImageUrlKey:
-                    case options.flipImageKey:
-                    case options.rotateImageKey:
-                    case options.openImageInWindowKey:
-                    case options.openImageInTabKey:
-                    case options.saveImageKey:
-                    case options.closeKey:
-                        mouseAction(mouseButtonKey, img, event);
-                        break;
-                    default:
-                        if (mouseButtonKey == options.lockImageKey && !viewerLocked)
-                            mouseAction(mouseButtonKey, img, event);
-                    }
+            if (!imgFullSize) return;
+            // a locked image isn't adjusted by a short click, as it would be confusing when the same button is used to click on it
+            if (mouseButtonKey === options.lockImageKey && viewerLocked) return;
+            if (mouseButtonKey === options.closeKey || getViewerAction(mouseButtonKey)) {
+                mouseAction(mouseButtonKey, img, event);
             }
         }
 
@@ -1500,6 +1496,7 @@ var hoverZoom = {
         }
 
         function documentMouseUp(event) {
+            if (!isUserEvent(event)) return;
             if (event.button !== 1 && event.button !== 2) // We only want right and middle click
                 return;
             // -2 or -4 is middle click, -1 or -3 is right click
@@ -1520,11 +1517,7 @@ var hoverZoom = {
                     $(document).mousemove();
                     break;
                 case options.hideKey:
-                    hideKeyDown = false;
-                    if (imgFullSize) {
-                        hz.hzViewer.show();
-                        playMedias();
-                    }
+                    stopHiding();
                     $(document).mousemove();
                     break;
                 default:
@@ -1551,6 +1544,14 @@ var hoverZoom = {
             return msgFontSizeXSCss;
         }
 
+        // load hls.js in this page if it isn't already
+        function loadStreaming() {
+            if (typeof playStream === 'function') return Promise.resolve(true);
+            return new Promise((resolve) => {
+                chrome.runtime.sendMessage({action:'loadStreaming'}, (loaded) => resolve(!chrome.runtime.lastError && loaded === true));
+            });
+        }
+
         function loadFullSizeImage() {
             cLog('loadFullSizeImage');
 
@@ -1574,6 +1575,8 @@ var hoverZoom = {
                 zoomFactor = parseInt(options.zoomFactor);
 
                 const rawUrl = srcDetails.url;
+                // address as given by the plug-in: banned & failed sources are recognized with it when the mouse comes back
+                srcDetails.requestedUrl = srcDetails.audioUrl || srcDetails.url;
                 getVideoAudioSubtitlesFromUrl();
 
                 srcDetails.playlist = isPlaylistLink(srcDetails.url);
@@ -1768,244 +1771,38 @@ var hoverZoom = {
                     video.volume = options.videoVolume;
                     imgFullSize = $(video).appendTo(hz.hzViewer);
                     video.style.pointerEvents = viewerLocked ? 'auto' : 'none';
-                    hls = new Hls({
-                        debug: debug,
-                        autoStartLoad: false,
-                    });
 
-                    // MP4 buffering
-                    // ref: https://github.com/huzhlei/DASH-to-HLS-Playback
+                    // data of the stream is kept only if it can be saved
                     fmp4Data = { 'audio': [], 'video': [], 'audiovideo': [] };
-                    hls.on(Hls.Events.BUFFER_APPENDING, function(event, data) {
-                        fmp4Data[data.type].push(data.data);
-                    });
-                    hls.on('hlsError', function(event, data) {
-                        cLog(`event: ${event}`);
-                        cLog(`type: ${data.type}`);
-                        cLog(`reason: ${data.reason}`);
-                        cLog(`details: ${data.details}`);
-                        if (data.response) {
-                            cLog(`response.data: ${data.response.data}`);
-                            // retry in case of DASH-MPD
-                            if (data.response.data && data.response.data.indexOf('MPD') != -1) {
-                                // convert MPD to M3U8 playlist then feed it to HLS
-                                const mpdRaw = data.response.data;
-                                var MpdInfo = extractMpdInfo(mpdRaw);
-                                cLog(`MpdInfo: ${MpdInfo}`);
-                                // extract base url
-                                // e.g: https://scontent-cdg4-3.xx.fbcdn.net/hvideo-odn-cln/_nc_cat-111/_nc_sr_t-4/v/rASdx8eImJZyLhAH2flcBQSRy4PYoZZVMdadGC0-MOxAyBA/_nc_ohc-xn2oxj7yZsQAX-2l08Z/live-dash/dash-abr3/794256226039541.mpd?ccb=2-4&ms=m_CTPAL&sc_t=1&oh=00_AfDEa7gEh5wVOsGUdnpotv4Pt7rA_YNQN6BvbjgxQ0oYPA&oe=651B3A07
-                                // => https://scontent-cdg4-3.xx.fbcdn.net/hvideo-odn-cln/_nc_cat-111/_nc_sr_t-4/v/rASdx8eImJZyLhAH2flcBQSRy4PYoZZVMdadGC0-MOxAyBA/_nc_ohc-xn2oxj7yZsQAX-2l08Z/live-dash/dash-abr3/
-                                var url = data.url.split('?')[0];
-                                url = url.substr(0, url.lastIndexOf('/') + 1);
-                                url = url.replace('/live-dash/', '/live-dash/ID/'); // needed for Facebook live
-                                var masterAddress = createMasterPlaylist(MpdInfo, createMediaPlaylist(MpdInfo, url));
-                                hls.loadSource(masterAddress);
-                                hls.attachMedia(video);
-                            }
+                    const streamData = fmp4Data;
+                    let keepStreamData = true;
+                    chrome.runtime.sendMessage({action:'getPermissionsContains', permissions: ['downloads']}, function(granted) {
+                        if (!granted) {
+                            keepStreamData = false;
+                            Object.values(streamData).forEach(segments => segments.length = 0);
                         }
                     });
 
-                    // <-- original code from : https://github.com/huzhlei/DASH-to-HLS-Playback/blob/master/conversion.js
-                    function extractMpdInfo(textToDec)
-                    {
-                        var reg = /(\w+)=\"(.*?)\"/g; // find the pattern [xxx="yyy"], remember xxx and yyy
-                        var key = [];
-                        var item = [];
-                        while(array = reg.exec(textToDec))
-                        {
-                            key.push(array[1]);	// push into array
-                            item.push(array[2]);
+                    // hls.js is loaded only when it is needed
+                    const streamToken = currentSrcToken;
+                    const streamUrl = srcDetails.url;
+                    loadStreaming().then((loaded) => {
+                        // another source may have been displayed in the meantime
+                        if (currentSrcToken !== streamToken || !imgFullSize || imgFullSize[0] !== video) return;
+                        if (!loaded) {
+                            console.warn('[HoverZoom] Failed to load the video player: ' + streamUrl);
+                            removeMedias();
+                            cancelSourceLoading();
+                            // as for a source that can't be loaded, there is no new attempt until the mouse leaves the link
+                            failedUrl = srcDetails.requestedUrl || streamUrl;
+                            return;
                         }
-                        return [key,item];
-                    }
-
-                    function createMediaPlaylist(MpdInfo, url)
-                    {
-                        var header = "#EXTM3U\n" + "#EXT-X-VERSION:6\n";
-                        var tail = "#EXT-X-ENDLIST\n";
-                        var mediaPlaylistBlob = [];
-
-                        var key = MpdInfo[0];
-                        var item = MpdInfo[1];
-
-                        var videoKey = new RegExp('video');
-                        var audioKey = new RegExp('audio');
-                        var idx = key.indexOf('mimeType');
-                        while (idx != -1)
-                        {
-                            var segmentType = item[idx];
-
-                            // #EXT-X-TARGETDURATION:
-                            var rawDuration = item[key.indexOf('duration')] || '30000S';   // use period's total duration as upper bound of media segments, default duration: 30000s
-                            var timePatternFull = /(\d*)H(\d*)M(.*)S/;
-                            var timePatternSec = /(\d*)S/;
-                            var time = timePatternFull.exec(rawDuration);
-                            if (time)
-                            {
-                                var maxDuration = parseFloat(time[1]) * 3600 + parseFloat(time[2]) * 60 + parseFloat(time[3]);
-                            }
-                            else
-                            {
-                                var time = timePatternSec.exec(rawDuration);
-                                var maxDuration = parseFloat(time[1]);
-                            }
-                            var maxSegmentDuration = '#EXT-X-TARGETDURATION:' + maxDuration + '\n';
-
-                            // #EXT-X-MEDIA-SEQUENCE:
-                            var firstSequence = item[key.indexOf('startNumber', idx)] || 100;   // by default, number starts from 100
-                            var startSequence = '#EXT-X-MEDIA-SEQUENCE:' + firstSequence + '\n';
-
-                            // #EXT-X-PLAYLIST-TYPE:EVENT
-                            switch (item[key.indexOf('type')])
-                            {
-                                case 'static':
-                                    var playlistType = '#EXT-X-PLAYLIST-TYPE:EVENT\n';  // VOD
-                                    break;
-                                case 'live':
-                                    var playlistType = '#EXT-X-PLAYLIST-TYPE:EVENT\n';
-                                    break;
-                                default:
-                                    var playlistType = '#EXT-X-PLAYLIST-TYPE:EVENT\n';
-                                    break;
-                            }
-
-                            // #EXT-X-MAP:URI="tears_of_steel_1080p_1000k_h264_dash_track1_init.mp4"
-                            var mapInit = '#EXT-X-MAP:URI="' + url.substring(0, url.lastIndexOf('/') + 1) + item[key.indexOf('initialization', idx)] + '"\n';
-
-                            // #EXT-X-MLB-INFO:max-bw=999120,duration=4.000
-                            // totalDuration
-                            var rawtotalDuration = item[key.indexOf('mediaPresentationDuration')];
-                            var totalTime = timePatternFull.exec(rawDuration);
-                            if (totalTime)
-                            {
-                                var totalDuration = parseFloat(totalTime[1]) * 3600 + parseFloat(totalTime[2]) * 60 + parseFloat(totalTime[3]);
-                            }
-                            else
-                            {
-                                var totalTime = timePatternSec.exec(rawDuration);
-                                var totalDuration = parseFloat(totalTime[1]);
-                            }
-                            var info = '#EXT-X-MLB-INFO:' + 'max-bw=' + item[key.indexOf('bandwidth', idx)] + ',duration=' + totalDuration + '\n';
-
-                            var segmentsName = item[key.indexOf('media', idx)];
-                            var segmentDuration = parseFloat(item[key.indexOf('duration', idx)] || item[key.indexOf('FBAverageDuration', idx)] || 2000) / parseFloat(item[key.indexOf('timescale', idx)]); // Facebook uses "FBAverageDuration" instead of "duration"
-                            var numSegment = Math.ceil(totalDuration/segmentDuration);    // how many segments of the representation
-                            var segmentUnit = "";
-
-                            if (videoKey.test(segmentType))
-                            {
-                                for (i = firstSequence; i <= numSegment; i++)
-                                {
-                                    if (i === numSegment)
-                                    {
-                                        segmentDuration = totalDuration - segmentDuration * (numSegment - 1);
-                                    }
-                                    // #EXTINF
-                                    inf = '#EXTINF:' + segmentDuration  + '\n';
-                                    // tears_of_steel_1080p_1000k_h264_dash_track1_$Number$.m4s
-                                    segment = url.substring(0, url.lastIndexOf('/') + 1) + segmentsName.replace(/\$.*?\$/,i) + '\n';
-                                    segmentUnit += inf + segment;
-                                }
-
-                               // #EXT-X-MLB-VIDEO-INFO:codecs="avc1.640028",width="1920",height="1080",sar="1:1",frame-duration=12288
-                               var video_info = '#EXT-X-MLB-VIDEO-INFO:' + 'codecs="' + item[key.indexOf('codecs', idx)] + '",' + 'width="' + item[key.indexOf('width', idx)] + '",' + 'height="' + item[key.indexOf('height', idx)] + '",' + 'sar="' + item[key.indexOf('sar', idx)] + '",' + 'frame-duration=' + item[key.indexOf('timescale', idx)] + '\n';	
-
-                               var output = maxSegmentDuration + startSequence + playlistType + mapInit + segmentUnit + video_info + info;
-                            }
-                            else if (audioKey.test(segmentType))
-                            {
-                                for (i = firstSequence; i <= numSegment; i++)
-                                {
-                                    if (i === numSegment)
-                                    {
-                                        segmentDuration = totalDuration - segmentDuration * (numSegment - 1);
-                                    }
-                                    // #EXTINF:2.000
-                                    inf = '#EXTINF:' + segmentDuration  + '\n';
-                                    // tears_of_steel_1080p_1000k_h264_dash_track1_$Number$.m4s
-                                    segment = url.substring(0, url.lastIndexOf('/') + 1) + segmentsName.replace(/\$.*?\$/,i) +'\n';
-                                    segmentUnit += inf + segment;
-                                }
-
-                                // #EXT-X-MLB-AUDIO-INFO:codecs="mp4a.40.2",audioSamplingRate="48000"
-                                var audio_info = '#EXT-X-MLB-AUDIO-INFO:' + 'codecs="' + item[key.indexOf('codecs', idx)] + '",' + 'audioSamplingRate="' + item[key.indexOf('audioSamplingRate', idx)] + '"\n';
-
-                                // #EXT-X-MLB-AUDIO-CHANNEL-INFO:schemeIdUri="urn:mpeg:dash:23003:3:audio_channel_configuration:2011",value="2"
-                                var channel_info = '#EXT-X-MLB-AUDIO-CHANNEL-INFO:schemeIdUri="' + item[key.indexOf('schemeIdUri', idx)] + '",' + 'value="' + item[key.indexOf('value', idx)] + '\n';
-
-                                var output = maxSegmentDuration + startSequence + playlistType + mapInit + segmentUnit + audio_info + channel_info + info;
-                            }
-
-                            idx = key.indexOf('mimeType', idx + 1);
-                            mediaPlaylistBlob.push(saveTextAsBlob(header + output + tail));
-                        }
-                        return mediaPlaylistBlob;
-                    }
-
-                    function createMasterPlaylist(MpdInfo, mediaPlaylistBlob)
-                    {
-                        var header = "#EXTM3U\n" + "#EXT-X-VERSION:6\n";
-                        var output = header;
-
-                        var key = MpdInfo[0];
-                        var item = MpdInfo[1];
-                        // segment type
-                        var videoKey = new RegExp('video');
-                        var audioKey = new RegExp('audio');
-                        var idx = key.indexOf('mimeType');
-                        var j = 0;
-                        while (idx != -1)
-                        {
-                            var segmentType = item[idx];
-
-                            if (videoKey.test(segmentType))
-                            {
-                                // video segments
-                                var videoMasterInfo = '#EXT-X-STREAM-INF:AUDIO="audio",'; // audio name be improved according to audio segments!
-                                videoMasterInfo += 'CODECS="' + item[key.indexOf('codecs', idx)] + '",';
-                                videoMasterInfo += 'RESOLUTION=' + item[key.indexOf('width', idx)] + '*' + item[key.indexOf('height', idx)] + ',';
-                                if (key.indexOf('frameRate', idx) !== -1)
-                                {
-                                videoMasterInfo += 'FRAME_RATE=' + item[key.indexOf('frameRate', idx)] + ',';
-                                }
-                                videoMasterInfo += 'BANDWIDTH=' + item[key.indexOf('bandwidth', idx)];
-
-                                var mediaRep = item[key.indexOf('media', idx)];	// may need improvement
-                                var videoMediaPlaylist = mediaPlaylistBlob[j];
-                                j = j + 1;
-                                output += videoMasterInfo + '\n' + videoMediaPlaylist + '\n';
-                            }
-                            else if (audioKey.test(segmentType))
-                            {
-                                // audio segments
-                                var mediaRep = item[key.indexOf('media', idx)];
-                                var audioMaster = '#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID="audio",URI="' + mediaPlaylistBlob[j] + '"\n';
-                                output += audioMaster;
-                            }	
-                            idx = key.indexOf('mimeType', idx + 1);
-                        }
-                        return saveTextAsBlob(output);
-                    }
-
-                    function saveTextAsBlob(textToSave)
-                    {
-                        var textToSaveAsBlob = new Blob([textToSave], {type:"text/plain"});
-                        return window.URL.createObjectURL(textToSaveAsBlob);
-                    }
-                    // -->
-
-                    // always play the best rendition available (best possible resolution)
-                    // and keep the decoded rendition stable during playback
-                    hls.on(Hls.Events.MANIFEST_PARSED, function() {
-                        const best = getBestHlsLevel();
-                        if (best) {
-                            hls.loadLevel = hls.levels.indexOf(best);
-                        }
-                        hls.startLoad();
+                        hls = playStream(video, streamUrl, {
+                            debug: debug,
+                            log: cLog,
+                            onSegment: (type, data) => { if (keepStreamData) streamData[type].push(data); }
+                        });
                     });
-
-                    hls.loadSource(srcDetails.url);
-                    hls.attachMedia(video);
 
                     video.addEventListener('error', srcFullSizeOnError);
                     video.addEventListener('loadedmetadata', function() {
@@ -2057,6 +1854,9 @@ var hoverZoom = {
         }
 
         function addTimestampTrack(video){
+            // live streams have no end
+            if (!isFinite(video.duration)) return;
+
             var track;
             if (video.textTracks.length) {
                 // reuse previous track: remove all cues
@@ -2100,7 +1900,7 @@ var hoverZoom = {
         function srcFullSizeOnLoad() {
             logger.enterFunc();
             // only the last hovered link gets displayed
-            if (srcDetails.url == $(imgFullSize).prop('src')) {
+            if (imgFullSize && srcDetails.url == imgFullSize.prop('src')) {
                 loading = false;
                 displayFullSizeImage();
             }
@@ -2118,6 +1918,15 @@ var hoverZoom = {
             let msgDiv = $('<div/>', {id:'hzMsg'}).css(msgCss).css(fontSizeCss);
             $('<p/>').text(chrome.i18n.getMessage(msgId)).addClass('blinkWarning').css(msgTextCss).appendTo(msgDiv);
             $(msgDiv).appendTo(hz.hzViewer.hzContainer);
+        }
+
+        // display a short message at the top of the page
+        // an element of the page with the same id is left alone
+        let toast = null;
+        function showToast(msgId, duration = 1500) {
+            if (toast) toast.remove();
+            toast = $('<div/>', {id:'hzToast', role:'status', text:chrome.i18n.getMessage(msgId)}).css(toastCss).appendTo(document.body)
+                .delay(duration).fadeOut(300, function() { $(this).remove(); });
         }
 
         function formatPlaybackTime(seconds) {
@@ -2176,6 +1985,8 @@ var hoverZoom = {
         function displayFullSizeImage() {
             cLog('displayFullSizeImage');
 
+            if (!imgFullSize) return; // closed in the meantime
+
             // check focus
             let focus = document.hasFocus();
 
@@ -2186,16 +1997,16 @@ var hoverZoom = {
             hz.hzViewer.empty();
 
             hz.hzViewer.css('visibility', 'visible');
+            // styles are copied, so they aren't lost if options are modified later
+            const mediaCss = {...imgFullSizeCss};
             if (!options.viewerShadowEnabled)
-                imgFullSizeCss.boxShadow = 'none';
+                mediaCss['box-shadow'] = 'none';
 
             if (options.ambilightEnabled) {
 
-                imgFullSizeCss.boxShadow = 'none';
-                imgFullSizeCss.borderColor = 'none';
-                imgFullSizeCss.borderRadius = 'none';
-                imgFullSizeCss.borderStyle = 'none';
-                imgFullSizeCss.borderWidth = 'none';
+                mediaCss['box-shadow'] = 'none';
+                mediaCss['border-style'] = 'none';
+                mediaCss.borderRadius = 0;
 
                 hz.hzViewer.css('overflow', 'visible');
                 hz.hzViewer.css('border', '0px');
@@ -2222,7 +2033,10 @@ var hoverZoom = {
             }
 
             hz.hzViewer.hzContainer = $('<div id="hzContainer"/>').css(hz.hzContainerCss).appendTo(hz.hzViewer);
-            imgFullSize.css(imgFullSizeCss).appendTo(hz.hzViewer.hzContainer);
+            imgFullSize.css(mediaCss).css('flex-shrink', 0).appendTo(hz.hzViewer.hzContainer);
+            if (rotation || flip) imgFullSize.css('transform', getMediaTransform());
+            // the timestamp of a flipped video stays readable (see 'flipImage')
+            if (flip && imgFullSize.is('video') && options.videoTimestamp) hz.hzViewer.hzContainer.addClass(['', 'flipX', 'flipXY', 'flipXYX'][flip]);
             // when page looses focus all action keys become inactive
             if (options.enableNoFocusMsg && !focus && !noFocusMsgAlreadyDisplayed) {
                 displayMsg("msgClickPageToActivateActionKeys");
@@ -2274,9 +2088,6 @@ var hoverZoom = {
                 if (loading && lowResSrc.indexOf('noimage') === -1) {
                     var ext = srcDetails.url.substring(srcDetails.url.length - 3).toLowerCase();
                     if (ext != 'gif' && ext != 'svg' && ext != 'png') {
-                        var imgRatio = imgFullSize.width() / imgFullSize.height(),
-                            thumbRatio = imgThumb.width() / imgThumb.height();
-
                         imgFullSize.css({'background-image':'url(' + lowResSrc + ')'});
                     }
                 } else {
@@ -2316,6 +2127,7 @@ var hoverZoom = {
 
             // The image size is not yet available in the onload so I have to delay the positioning
             setTimeout(() => {
+                if (!imgFullSize) return; // closed in the meantime
                 posViewer();
                 if (options.autoLockImages) {
                     const zoomFactorDefault = parseInt(options.zoomFactor);
@@ -2343,10 +2155,10 @@ var hoverZoom = {
             cLog('checking for history permission');
             chrome.runtime.sendMessage({action:'getPermissionsContains', permissions: ['history']},
                 function(hasPermission) {
-                    if (hasPermission && !chrome.extension.inIncognitoContext) {
+                    if (hasPermission && srcDetails.url && !chrome.extension.inIncognitoContext) {
                         chrome.runtime.sendMessage({action:'addUrlToHistory', url:srcDetails.url});
                         // #881: add link url to history if available, this is needed to turn hovered links purple
-                        let linkUrl = hz.currentLink.prop('href');
+                        let linkUrl = hz.currentLink?.prop('href');
                         if (linkUrl && linkUrl != srcDetails.url)
                             chrome.runtime.sendMessage({action:'addUrlToHistory', url:linkUrl});
                     }
@@ -2370,11 +2182,6 @@ var hoverZoom = {
             let caption = linkData.hoverZoomCaption;
             let miscellaneous = getTextSelected();
 
-            if (!options.captionDetailShadowEnabled) { //Toggles caption and detail box shadow off if option is disabled
-                hzCaptionCss.boxShadow = 'none';
-                hzMiscellaneousCss.boxShadow = 'none';
-                hzDetailCss.boxShadow = 'none';
-            }
             if (caption || miscellaneous) {
                 if (options.captionLocation === "above")
                     if (hzAbove.find('#hzCaptionMiscellaneous').length == 0)
@@ -2468,7 +2275,7 @@ var hoverZoom = {
                 // if "abortOnFirstError" flag is set to true then:
                 // - do not try to load next possible source(s)
                 // - in case of gallery, do not try to display next images & remove them from list
-                if (hz.currentLink.data().abortOnFirstError) {
+                if (hz.currentLink && hz.currentLink.data().abortOnFirstError) {
                     console.info('[HoverZoom] Failed to load source: ' + srcDetails.url + '\nAborting.');
                     if (hz.currentLink.data().hoverZoomGallerySrc && hz.currentLink.data().hoverZoomGallerySrc.length) {
                         hz.currentLink.data().hoverZoomGallerySrc = hz.currentLink.data().hoverZoomGallerySrc.slice(0, hz.currentLink.data().hoverZoomGalleryIndex);
@@ -2476,10 +2283,17 @@ var hoverZoom = {
                         hz.currentLink.data().hoverZoomSrc = hz.currentLink.data().hoverZoomGallerySrc[0];
                     }
                 } else if (hz.currentLink && hoverZoomSrcIndex < hz.currentLink.data().hoverZoomSrc.length - 1) {
-                    // if the link has several possible sources, try to load the next one
-                    hoverZoomSrcIndex++;
+                    // if the link has several possible sources, try to load the next one that isn't banned
+                    const sources = hz.currentLink.data().hoverZoomSrc;
+                    do {
+                        hoverZoomSrcIndex++;
+                    } while (hoverZoomSrcIndex < sources.length - 1 && isImageBanned(hoverZoom.getFullUrl(sources[hoverZoomSrcIndex])));
                     hz.currentLink.data().hoverZoomSrcIndex = hoverZoomSrcIndex;
-                    let nextSrc = hz.currentLink.data().hoverZoomSrc[hoverZoomSrcIndex];
+                    let nextSrc = hoverZoom.getFullUrl(sources[hoverZoomSrcIndex]);
+                    if (isImageBanned(nextSrc)) {
+                        cancelSourceLoading();
+                        return;
+                    }
                     console.info('[HoverZoom] Failed to load source: ' + srcDetails.url + '\nTrying next one: ' + nextSrc);
                     srcDetails.url = nextSrc;
                     clearTimeout(loadFullSizeImageTimeout);
@@ -2487,13 +2301,22 @@ var hoverZoom = {
                 } else {
                     // no more sources to try
                     loading = false;
+                    failedUrl = srcDetails.requestedUrl || srcDetails.url;
+                    if (hz.hzLoader) {
+                        if (options.displayImageLoader) {
+                            hz.displayImgLoader('error');
+                        } else {
+                            hz.hzLoader.remove();
+                            hz.hzLoader = null;
+                        }
+                    }
                     if (options.useSeparateTabOrWindowForUnloadableUrlsEnabled) {
                         // last attempt to display image in separate tab or window
                         console.info('[HoverZoom] Failed to load source: ' + srcDetails.url + ' in current window.\nTrying to load source in separate window or tab...');
                         if (options.useSeparateTabOrWindowForUnloadableUrls == 'window') {
-                            openImageInWindow();
+                            openInWindow();
                         } else if (options.useSeparateTabOrWindowForUnloadableUrls == 'tab') {
-                            openImageInTab(true); // do not focus tab
+                            openInTab(true); // do not focus tab
                         }
                     } else {
                         console.warn('[HoverZoom] Failed to load source: ' + srcDetails.url);
@@ -2520,6 +2343,7 @@ var hoverZoom = {
                 return;
             }
             loading = false;
+            failedUrl = null;
             hz.currentLink = null;
             clearTimeout(loadFullSizeImageTimeout);
             closeHoverZoomViewer();
@@ -2547,16 +2371,10 @@ var hoverZoom = {
             let duration = (srcDetails.audio && !srcDetails.video ? getDurationFromAudio() : getDurationFromVideo());
             if (duration) details.duration = duration.replace(/ /g, ':');
 
-            let additionaInfos = sessionStorage.getItem('hoverZoomAdditionalInfos');
-            if (additionaInfos) {
-                try {
-                    additionaInfos = JSON.parse(additionaInfos);
-                    let infos = additionaInfos[srcDetails.audio && !srcDetails.video ? srcDetails.audioUrl : srcDetails.url];
-                    if (infos) {
-                        details.contentLength = infos.contentLength;
-                        details.lastModified = infos.lastModified;
-                    }
-                } catch {}
+            const infos = additionalInfos.get(srcDetails.audio && !srcDetails.video ? srcDetails.audioUrl : srcDetails.url);
+            if (infos) {
+                details.contentLength = infos.contentLength;
+                details.lastModified = infos.lastModified;
             }
 
             return details;
@@ -2674,148 +2492,101 @@ var hoverZoom = {
             });
 
             if (options.pageActionEnabled && !pageActionShown && showPageAction) {
-                chrome.runtime.sendMessage({action:'showPageAction'});
+                chrome.runtime.sendMessage({action:'showPageAction', enabled:options.extensionEnabled});
                 pageActionShown = true;
             }
         }
 
         function prepareImgLinks() {
+            clearTimeout(prepareImgLinksTimeout);
+            prepareImgLinksTimeout = null;
+
+            // wait until the page is visible
+            if (document.hidden) {
+                prepareImgLinksPending = true;
+                return;
+            }
+            prepareImgLinksPending = false;
+
             cTime('prepareImgLinks');
-            pageActionShown = false;
+            const startTime = performance.now();
 
             // Commented this out in version 2.9 for better performances. Keep an eye on it for potential side effects.
             //$('.hoverZoomLink').removeClass('hoverZoomLink').removeData('hoverZoomSrc');
 
             for (var i = 0; i < hoverZoomPlugins.length; i++) {
-                if (!options.disabledPlugins.includes(hoverZoomPlugins[i].name.replace(/[^\w\-_]/g, '').toLowerCase()))
-                    hoverZoomPlugins[i].prepareImgLinks(imgLinksPrepared);
+                if (!options.disabledPlugins.includes(hoverZoomPlugins[i].name.replace(/[^\w\-_]/g, '').toLowerCase())) {
+                    // an error in a plugin must not prevent the next ones from running
+                    try {
+                        hoverZoomPlugins[i].prepareImgLinks(imgLinksPrepared);
+                    } catch (e) {
+                        console.warn(`[HoverZoom] Plugin ${hoverZoomPlugins[i].name} failed:`, e);
+                    }
+                }
             }
-            prepareImgLinksTimeout = null;
 
             if (options.alwaysPreload) {
                 clearTimeout(preloadTimeout);
-                preloadTimeout = setTimeout(hz.preloadImages, 800);
-            } else {
-                chrome.runtime.sendMessage({action:'preloadAvailable'});
+                preloadTimeout = setTimeout(() => hz.preloadImages(isImageBanned), 800);
             }
 
-            prepareDownscaledImagesAsync();
+            prepareImgLinksDuration = performance.now() - startTime;
             cTimeEnd('prepareImgLinks');
         }
 
-        var prepareDownscaledImagesDelay = 500, prepareDownscaledImagesTimeout;
+        // Zoom images that are displayed much smaller than their natural size.
+        // They are checked when the mouse enters them, so there is no need to look for them in the whole page.
+        function prepareDownscaledImage(event) {
+            const img = event.target;
+            if (!img || img.nodeName !== 'IMG' || !options.extensionEnabled || isExcludedSite()) return;
 
-        function prepareDownscaledImagesAsync(dontResetDelay) {
-            if (!dontResetDelay) {
-                prepareDownscaledImagesDelay = 500;
-            }
-            clearTimeout(prepareDownscaledImagesTimeout);
-            prepareDownscaledImagesTimeout = setTimeout(prepareDownscaledImages, prepareDownscaledImagesDelay);
-            prepareDownscaledImagesDelay *= 2;
-        }
-
-        function getHostname() {
-            return this.location.hostname;
-        }
-
-        function getHostname(href) {
-            if (!href) { return undefined; }
-            var url = undefined;
-            try {
-                url = new URL(href);
-            } catch {
-                return url;
-            }
-            return url.hostname;
-        }
-
-        function getHref(img) {
-            if (img == undefined) { return undefined; }
-            var href = img.prop('href');
-
-            if (href == undefined) {
-                href = img.parents('[href]').prop('href');
-            }
-
-            // remove invalid hrefs
-            if (href && /mailto/.test(href.toLowerCase())) {
-                href = undefined;
-            }
-
-            // replace useless href (= img url) by something more usefull
-            if (href && href.match(regexImgUrl)) {
-                href = window.location.href;
-            }
-
-            // use location's href in last resort (not very specific)
-            if (!href) {
-                href = window.location.href;
-            }
-
-            return href;
-        }
-        function prepareDownscaledImages() {
             // Excluded sites
-            if (['www.facebook.com'].indexOf(location.host) > -1) {
-                return;
+            if (location.host === 'www.facebook.com') return;
+
+            const link = $(img),
+                data = link.data(),
+                src = img.currentSrc || img.src;
+
+            // Some sites reuse the same elements for other images
+            if (data.hoverZoomDownscaledSrc && data.hoverZoomDownscaledSrc !== src) {
+                const isGeneric = data.hoverZoomSrc?.length === 1 && data.hoverZoomSrc[0] === data.hoverZoomDownscaledSrc;
+                link.removeData('hoverZoomDownscaledSrc');
+                // a plugin may have prepared the image since then: its sources are kept
+                if (isGeneric) {
+                    link.removeClass('hoverZoomLink').removeData(['hoverZoomSrc', 'hoverZoomSrcIndex', 'hoverZoomCaption']);
+                }
             }
 
-            $('img').filter(function () {
-                var _this = $(this);
+            if (data.hoverZoomSrc || link.closest('.hoverZoomLink').length) return;
 
-                // Only zoom jpg images, to prevent zooming on images that are part of the site design
-                if (this.src.toLowerCase().lastIndexOf('.jpg') != this.src.length - 4) {
-                    return false;
-                }
+            // Don't process when the image is the only element on the page
+            if (document.contentType.startsWith('image/') || img === document.body.firstChild) return;
 
-                // Using _this.data('hoverZoomSrc') breaks some multi-frames sites (don't know why...)
-                if (_this.data().hoverZoomSrc) {
-                    return false;
-                }
+            // Only zoom photos, to prevent zooming on images that are part of the site design
+            if (!/^(https?|file):[^?#]+\.(jpe?g|jfif|webp|avif)([?#]|$)/i.test(src)) return;
 
-                // Don't process when the image is the only element on the page (well, first element).
-                if (this == document.body.firstChild) {
-                    return false;
-                }
+            // skip image if displayed size is above 300 x 300 px, or if displayed size * 1.8 > natural size
+            const width = img.clientWidth, height = img.clientHeight;
+            if (!width || !height || width > 300 || height > 300) return;
+            if (img.naturalWidth <= width * 1.8 && img.naturalHeight <= height * 1.8) return;
 
-                // Only images with a specified width, height, max-width or max-weight are processed.
-                var scaled = this.getAttribute('width') || this.getAttribute('height') ||
-                    this.style && (this.style.width || this.style.height || this.style.maxWidth || this.style.maxHeight);
-                if (!scaled) {
-                    scaled = scaled || _this.css('width') != '0px' || _this.css('height') != '0px' || _this.css('max-width') != 'none' || _this.css('max-height') != 'none';
-                }
-                return scaled;
-            }).one('mouseover.hoverZoom', function () {
-                    var img = $(this),
-                        widthAttr = parseInt(this.getAttribute('width') || this.style.width || this.style.maxWidth || img.css('width') || img.css('max-width')),
-                        heightAttr = parseInt(this.getAttribute('height') || this.style.height || this.style.maxHeight || img.css('height') || img.css('max-height'));
-
-                    // skip img if displayed size is above 300 x 300 px
-                    if (widthAttr > 300 || heightAttr > 300) {
-                        return;
-                    }
-
-                    if (document.body.querySelector('#hzDownscaled') !== null)
-                        return;
-                    var hzDownscaled = $('<img id="hzDownscaled" style="position: absolute; top: -10000px;">').appendTo(document.body);
-
-                    hzDownscaled.on('load',function () {
-                        setTimeout(function () {
-                            // skip img if displayed size * 1.8 > natural size
-                            if (hzDownscaled.height() > heightAttr * 1.8 || hzDownscaled.width() > widthAttr * 1.8) {
-                                var srcs = img.data().hoverZoomSrc || [];
-                                srcs.push(img.attr('src'));
-                                img.data().hoverZoomSrc = srcs;
-                                img.addClass('hoverZoomLink');
-                            }
-                            hzDownscaled.remove();
-                        }, 10);
-                    }).attr('src', this.src);
-                });
+            data.hoverZoomDownscaledSrc = src;
+            data.hoverZoomSrc = [src];
+            data.hoverZoomSrcIndex = 0;
+            if (options.captionLocation !== 'none' && !options.ambilightEnabled) {
+                prepareImgCaption(link);
+            }
+            link.addClass('hoverZoomLink');
         }
 
-        var prepareImgLinksDelay = 500, prepareImgLinksTimeout;
+        var prepareImgLinksDelay = 500,
+            prepareImgLinksTimeout = null,
+            prepareImgLinksRequestTime = 0, // when the pending scan was requested for the first time
+            prepareImgLinksDuration = 0, // duration of the last scan
+            prepareImgLinksPending = false; // true if a scan is needed as soon as the page is visible
 
+        // Scan the page after a short delay. Each call postpones the scan, but not indefinitely: some pages never stop changing.
+        // The longer a scan takes, the less often the page is scanned.
         function prepareImgLinksAsync(dontResetDelay) {
             if (!options.extensionEnabled || isExcludedSite()) {
                 return;
@@ -2823,13 +2594,25 @@ var hoverZoom = {
             if (!dontResetDelay) {
                 prepareImgLinksDelay = 500;
             }
+            const now = performance.now();
+            if (prepareImgLinksTimeout === null) {
+                prepareImgLinksRequestTime = now;
+            }
+            const maxDelay = Math.max(2000, 5 * prepareImgLinksDuration) - (now - prepareImgLinksRequestTime);
             clearTimeout(prepareImgLinksTimeout);
-            prepareImgLinksTimeout = setTimeout(prepareImgLinks, prepareImgLinksDelay);
-            prepareImgLinksDelay *= 2;
-            if (prepareImgLinksDelay > 1000) prepareImgLinksDelay = 1000;
+            prepareImgLinksTimeout = setTimeout(prepareImgLinks, Math.max(0, Math.min(maxDelay, Math.max(prepareImgLinksDelay, 2 * prepareImgLinksDuration))));
+            prepareImgLinksDelay = Math.min(2 * prepareImgLinksDelay, 1000);
         }
 
         function deepUnescape(url) {
+            try {
+                return deepUnescapeUtf8(url);
+            } catch {
+                return url; // not encoded in UTF-8
+            }
+        }
+
+        function deepUnescapeUtf8(url) {
             var ueUrl = unescape(encodeURIComponent(url));
             while (url !== ueUrl) {
                 url = ueUrl;
@@ -2838,39 +2621,28 @@ var hoverZoom = {
             return decodeURIComponent(escape(url));
         }
 
+        // called when the page is loaded, then each time the options are modified
         function applyOptions() {
+            webSiteExcluded = null; // list of sites may have changed
+            pageActionShown = false;
             init();
             if (!options.extensionEnabled || isExcludedSite()) {
-                closeHoverZoomViewer();
-                $(document).unbind('mousemove', documentMouseMove);
+                viewerLocked = false;
+                fullZoomKeyDown = false;
+                closeHoverZoomViewer(true);
             }
         }
 
         var webSiteExcluded = null;
+        var webSiteExcludedHref = null;
 
         function isExcludedSite() {
-            // If site exclusion has already been tested
-            if (webSiteExcluded !== null) {
-                return webSiteExcluded;
+            // The result is kept until the url changes (a site can be excluded for some paths only) or the options are modified
+            if (webSiteExcluded === null || webSiteExcludedHref !== location.href) {
+                webSiteExcludedHref = location.href;
+                webSiteExcluded = isExcludedUrl(location.href, options);
             }
-            webSiteExcluded = isExcludedLink(location.href);
             return webSiteExcluded;
-        }
-
-        function isExcludedLink(link) {
-            let linkHostname = new URL(link)['hostname'];
-            let excluded = !options.whiteListMode;
-            for (let i = 0; i < options.excludedSites.length; i++) {
-
-                // check if excluded site is included in link hostname
-                // e.g:
-                // link hostname = www.tiktok.com
-                // excluded site = tiktok
-                // => link excluded
-                let es = options.excludedSites[i];
-                if (linkHostname.indexOf(es) !== -1) return excluded;
-            }
-            return !excluded;
         }
 
         function loadOptions() {
@@ -2880,16 +2652,24 @@ var hoverZoom = {
             })
         }
 
-        // get list of banned image, video or audio track urls
+        // urls of images, videos or audio tracks that must not be zoomed again
+        let bannedUrls = {};
+
+        // get list of banned urls, then keep it up to date: it is shared by all pages
         function loadBannedImages() {
-            chrome.runtime.sendMessage({action:'sendBannedImages'});
+            localStorageGet('HoverZoomBannedUrls').then((result) => {
+                bannedUrls = readBanlist(result.HoverZoomBannedUrls);
+            });
+            chrome.storage.onChanged.addListener((changes, area) => {
+                if (area === 'local' && changes.HoverZoomBannedUrls) {
+                    bannedUrls = readBanlist(changes.HoverZoomBannedUrls.newValue);
+                }
+            });
         }
 
         // check if url of image, video or audio track belongs to ban list
         function isImageBanned(url) {
-            if (!url) return false;
-            // return bannedImages.has(url);
-            return false;
+            return Boolean(url) && Object.hasOwn(bannedUrls, url.replace(/\.audio$/, ''));
         }
 
         // deals with messages sent by background.js
@@ -2897,10 +2677,6 @@ var hoverZoom = {
             if (message.action === 'optionsChanged') {
                 options = message.options;
                 applyOptions();
-            }
-
-            if (message.action === 'bannedImagesChanged') {
-                // bannedImages = message.list;
             }
         }
 
@@ -2914,32 +2690,29 @@ var hoverZoom = {
             observer.disconnect();
         }
 
-        function windowOnDOMMutation(mutations, observer) {
-            for (const mutation of mutations) {
-                if (mutation.type === 'childList' && mutation.addedNodes.length > 0) {
-                    for (const insertedNode of mutation.addedNodes) {
-                        if (insertedNode.nodeType === 1) // ELEMENT_NODE
-                            onNodeInserted(insertedNode);
-                    }
-                }
+        // Some websites remove the viewer from the page when navigating
+        function forgetRemovedViewer() {
+            if (hz.hzViewer && !hz.hzViewer[0].isConnected) {
+                closeViewerNow();
+                hz.hzViewer = null;
             }
         }
 
-        function onNodeInserted(insertedNode) {
-            if (insertedNode.nodeName === 'A' ||
-                insertedNode.nodeName === 'IMG' ||
-                insertedNode.getElementsByTagName('A').length > 0 ||
-                insertedNode.getElementsByTagName('IMG').length > 0) {
-                if (insertedNode.id !== 'hzViewer' &&
-                    insertedNode.id !== 'hzDownscaled' &&
-                    insertedNode.id !== 'hzLoader' &&
-                    (insertedNode.parentNode === null ||
-                       (insertedNode.parentNode.id !== 'hzViewer' &&
-                        insertedNode.parentNode.id !== 'hzContainer'))) {
-                    prepareImgLinksAsync();
+        function windowOnDOMMutation(mutations) {
+            forgetRemovedViewer();
+            let linksAdded = false, jsactionAdded = false;
+            for (const mutation of mutations) {
+                for (const node of mutation.addedNodes) {
+                    if (node.nodeType !== Node.ELEMENT_NODE) continue;
+                    // links or images, except those of the viewer
+                    linksAdded = linksAdded || ((node.nodeName === 'A' || node.nodeName === 'IMG' || node.querySelector('a, img') !== null)
+                        && !node.closest('#hzViewer, #hzLoader'));
+                    jsactionAdded = jsactionAdded || node.hasAttribute('jsaction') || node.querySelector('[jsaction]') !== null;
+                    if (linksAdded && jsactionAdded) break;
                 }
-                bindJsaction();
             }
+            if (linksAdded) prepareImgLinksAsync();
+            if (jsactionAdded) bindJsaction();
         }
 
         function windowOnLoad(event) {
@@ -2948,9 +2721,18 @@ var hoverZoom = {
 
         var lastScrollTop = 0;
         var deltaMin = 1000;
+        var eventsBound = false;
+
+        // Events must be bound only once, otherwise they would be handled several times after the options are modified.
+        // Handlers check by themselves whether the extension is enabled or not.
         function bindEvents() {
+            if (eventsBound) {
+                return;
+            }
+            eventsBound = true;
+
             bindObserver();
-            wnd.on('load',windowOnLoad).scroll(cancelSourceLoading).blur(cancelSourceLoading);
+            wnd.on('load',windowOnLoad).scroll(cancelSourceLoading).blur(releaseHeldKeys).blur(cancelSourceLoading);
 
             // to deal with lazy loading : prepare imgs links when user scrolls down more than deltaMin pixels, even if no node inserted
             // for instance, on TripAdvisor:
@@ -2967,17 +2749,19 @@ var hoverZoom = {
 
             // needed when navigating galleries fullscreen
             $(document).on('click', function() { prepareImgLinksAsync(); });
-            $(document).mouseup(prepareImgLinksAsync);
+            $(document).mouseup(function() { prepareImgLinksAsync(); });
+            $(document).on('mouseover', prepareDownscaledImage);
 
             $(document).contextmenu(documentContextMenu);
             $(document).mousemove(documentMouseMove).mousedown(documentMouseDown).mouseleave(cancelSourceLoading);
             $(document).on('mouseup', function(event) { documentMouseUp(event); })
             $(document).keydown(documentOnKeyDown).keyup(documentOnKeyUp);
             window.addEventListener('wheel', documentOnMouseWheel, {passive: false});
-            if (options.zoomVideos) {
+            $(document).on('visibilitychange', () => {
                 // don't pass the event as 'now': a tab switch must not force-close a locked viewer
-                $(document).on('visibilitychange', () => closeHoverZoomViewer());
-            }
+                if (options.zoomVideos) closeHoverZoomViewer();
+                if (!document.hidden && prepareImgLinksPending) prepareImgLinksAsync();
+            });
 
             bindJsaction();
         }
@@ -3046,7 +2830,8 @@ var hoverZoom = {
             }
         }
 
-        function lockImageKey(event) {
+        // lock the displayed media, or adjust its zoom factor if it is already locked
+        function toggleLock(event) {
             const zoomFactorDefault = parseInt(options.zoomFactor);
             const useZoomFactor = options.lockImageZoomFactorEnabled;
             const width = imgFullSize.width() || imgFullSize[0].width;
@@ -3062,46 +2847,60 @@ var hoverZoom = {
                 zoomFactorSrc = srcDetails.naturalSrc;
                 lockViewer();
             } else {
-                if (zoomFactor !== zoomFactorFit) {
-                    zoomFactor = zoomFactorFit || zoomFactorDefault; // Makes image fits within screen
-                } else {
-                    zoomFactor = useZoomFactor ? zoomFactorDefault : 1; // Makes image zoom to default or 100%
-                }
+                // image is zoomed to default or 100%, then it is fitted on screen
+                const zoomFactorFull = useZoomFactor ? zoomFactorDefault : 1;
+                zoomFactor = zoomFactor === zoomFactorFull ? fitZoomFactor : zoomFactorFull;
 
                 posViewer();
                 panLockedViewer(event);
             }
         }
 
+        // True if the key event comes from an element the user is typing in: form fields, rich text editors
+        // (contenteditable) and fields that live in a shadow DOM, for which event.target is only the host element.
+        function isTypingEvent(event) {
+            const nativeEvent = event.originalEvent || event;
+            const target = (nativeEvent.composedPath && nativeEvent.composedPath()[0]) || event.target;
+            if (!target || target.nodeType !== Node.ELEMENT_NODE) {
+                return false;
+            }
+            return ['INPUT','TEXTAREA','SELECT'].includes(target.tagName) || target.isContentEditable;
+        }
+
+        // True if the key is pressed along with a modifier key, e.g. Ctrl+E.
+        // The modifier key doesn't count if it is the action key, as it is held down to display images.
+        // keys & clicks simulated by the page itself don't trigger the actions of the extension
+        function isUserEvent(event) {
+            return (event.originalEvent || event).isTrusted !== false;
+        }
+
+        function isModifiedKey(event) {
+            return (event.ctrlKey && options.actionKey !== 17)
+                || (event.altKey && options.actionKey !== 18)
+                || (event.metaKey && options.actionKey !== 91);
+        }
+
         function documentOnKeyDown(event) {
-            // Skips if an input controlled is focused
-            if (event.target && ['INPUT','TEXTAREA','SELECT'].indexOf(event.target.tagName) > -1) {
+            if (isExcludedSite() || isTypingEvent(event) || !isUserEvent(event)) {
                 return;
             }
 
             const keyCode = event.which;
+            // keys pressed along with Ctrl, Alt or Meta are left to the browser (Ctrl+Z, Ctrl+X...), unless they are such keys themselves
+            const plainKey = !isModifiedKey(event) || [16, 17, 18, 91].includes(keyCode);
             if (!event.repeat) {
-                pendingKeyUpAction = (imgFullSize && keyCode) ? keyCode : null;
+                pendingKeyUpAction = (imgFullSize && keyCode && plainKey) ? keyCode : null;
             }
 
-            // Toggle key is pressed down
-            if (keyCode === options.toggleKey) {
-                options.extensionEnabled = !options.extensionEnabled;
-                if (!options.extensionEnabled) {
-                    // close zoomed image or video
-                    viewerLocked = false;
-                    if (hz.hzViewer) {
-                        stopMedias();
-                        hz.hzViewer.hide();
-                    }
-                    if (imgFullSize) {
-                        return false;
-                    }
+            // Toggle key is pressed down (auto-repeat is ignored, otherwise the extension would be toggled continuously)
+            if (keyCode === options.toggleKey && (!isModifiedKey(event) || [16, 17, 18, 91].includes(keyCode)) && !event.originalEvent?.repeat) {
+                if (toggleExtension()) {
+                    return false;
                 }
             }
 
             // Action key (zoom image) is pressed down
-            if (keyCode === options.actionKey && !actionKeyDown) {
+            if (keyCode === options.actionKey && plainKey && !actionKeyDown) {
                 actionKeyDown = true;
                 $(this).mousemove();
                 if (loading || imgFullSize) {
@@ -3110,9 +2909,8 @@ var hoverZoom = {
             }
 
             // Full zoom key is pressed down
-            if (keyCode === options.fullZoomKey && !fullZoomKeyDown) {
-                fullZoomKeyDown = true;
-                posViewer();
+            if (keyCode === options.fullZoomKey && plainKey && !fullZoomKeyDown) {
+                startFullZoom();
                 if (imgFullSize) {
                     return false;
                 }
@@ -3120,41 +2918,14 @@ var hoverZoom = {
 
             // close key (close zoomed image) is pressed down
             // => zoomed image is closed immediately
-            if (keyCode === options.closeKey) {
-                viewerLocked = false;
-                if (hz.hzViewer) {
-                    stopMedias();
-                    hz.hzViewer.hide();
-                }
-                if (imgFullSize) {
-                    cancelSourceLoading();
-                    return false;
-                }
+            if (keyCode === options.closeKey && plainKey && closeViewerNow()) {
+                return false;
             }
 
             // hide key (hide zoomed image) is pressed down
             // => zoomed image remains hidden until key is released
-            if (keyCode === options.hideKey && !hideKeyDown) {
-                hideKeyDown = true;
-                if (hz.hzViewer) {
-                    pauseMedias();
-                    hz.hzViewer.hide();
-                }
-                if (imgFullSize) {
-                    return false;
-                }
-            }
-
-            // ban key (close zoomed image + add to page's ban list) is pressed down
-            // => zoomed image is closed immediately
-            // => zoomed image url is added to page's ban list
-            if (event.which === options.banKey) {
-                hz.hzViewerLocked = viewerLocked = false;
-                if (hz.hzViewer) {
-                    stopMedias();
-                    hz.hzViewer.hide();
-                    banImage();
-                }
+            if (keyCode === options.hideKey && plainKey && !hideKeyDown) {
+                startHiding();
                 if (imgFullSize) {
                     return false;
                 }
@@ -3163,48 +2934,14 @@ var hoverZoom = {
             // the following keys are processed only if an image is displayed
             if (imgFullSize) {
                 // Cancels event if an action key is held down (auto-repeat may trigger additional events)
-                if (keyCode === options.actionKey ||
+                if (plainKey && (keyCode === options.actionKey ||
                     keyCode === options.fullZoomKey ||
-                    keyCode === options.hideKey) {
+                    keyCode === options.hideKey)) {
                     return false;
                 }
-                // "Lock image" key
-                if (keyCode === options.lockImageKey) {
-                    lockImageKey(event);
-                    return false;
-                }
-                // "Copy image" key
-                if (keyCode === options.copyImageKey) {
-                    copyImage();
-                    return false;
-                }
-                // "Copy image url" key
-                if (keyCode === options.copyImageUrlKey) {
-                    copyLink();
-                    return false;
-                }
-                // "Previous image" key
-                if (keyCode === options.prevImgKey) {
-                    var linkData = hz.currentLink ? hz.currentLink.data() : null;
-                    if (linkData && linkData.hoverZoomGallerySrc && linkData.hoverZoomGallerySrc.length > 1) rotateGalleryImg(-1);
-                    else changeVideoPosition(-parseInt(options.videoPositionStep));
-                    return false;
-                }
-                // "Next image" key
-                if (keyCode === options.nextImgKey) {
-                    var linkData = hz.currentLink ? hz.currentLink.data() : null;
-                    if (linkData && linkData.hoverZoomGallerySrc && linkData.hoverZoomGallerySrc.length > 1) rotateGalleryImg(1);
-                    else changeVideoPosition(parseInt(options.videoPositionStep));
-                    return false;
-                }
-                // "Flip image" key
-                if (keyCode === options.flipImageKey) {
-                    flipImage();
-                    return false;
-                }
-                // "Rotate image" key
-                if (keyCode === options.rotateImageKey) {
-                    rotateImage();
+                const action = getViewerAction(keyCode);
+                if (action && !actionsOnKeyUp.includes(action) && !isModifiedKey(event)) {
+                    viewerActions[action](event);
                     return false;
                 }
                 // "+" key is pressed
@@ -3245,13 +2982,61 @@ var hoverZoom = {
             }
         }
 
+        // Display the previous (direction = -1) or the next (direction = 1) media of the gallery.
+        // If there is no gallery then change the position of the video.
+        function goToNextMedia(direction) {
+            const gallery = hz.currentLink ? hz.currentLink.data().hoverZoomGallerySrc : null;
+            if (gallery && gallery.length > 1) {
+                rotateGalleryImg(direction);
+            } else {
+                changeVideoPosition(direction * parseInt(options.videoPositionStep));
+            }
+        }
+
+        // keys released in another window are never seen here: they are considered released when the page loses the focus
+        function releaseHeldKeys() {
+            const wasFullZoom = fullZoomKeyDown;
+            actionKeyDown = false;
+            fullZoomKeyDown = false;
+            plusKeyDown = minusKeyDown = arrowUpKeyDown = arrowDownKeyDown = false;
+            zoomSpeedFactor = 1;
+            if (hideKeyDown) stopHiding();
+            // a locked viewer stays open: it gets back its usual size, position & captions
+            if (wasFullZoom && viewerLocked && imgFullSize) posViewer();
+        }
+
         function documentOnKeyUp(event) {
-            // Skips if an input controlled is focused
-            if (event.target && ['INPUT','TEXTAREA','SELECT'].indexOf(event.target.tagName) > -1) {
+            if (isExcludedSite() || !isUserEvent(event)) {
                 return;
             }
 
             const keyCode = event.which;
+            // in a text field, keys that are released only end what they started outside of it
+            if (isTypingEvent(event)) {
+                if (keyCode === options.actionKey && actionKeyDown) {
+                    actionKeyDown = false;
+                    closeHoverZoomViewer();
+                }
+                // the viewer gets back its usual size and position, as when these keys are released outside of the text field
+                if (keyCode === options.fullZoomKey && fullZoomKeyDown) {
+                    fullZoomKeyDown = false;
+                    $(this).mousemove();
+                }
+                if (keyCode === options.hideKey && hideKeyDown) {
+                    stopHiding();
+                    $(this).mousemove();
+                }
+                // keys that change the zoom speed (+, -, Arrow Up & Down) are released too
+                if ([107, 109, 38, 40].includes(keyCode)) {
+                    if (keyCode == 107) plusKeyDown = false;
+                    if (keyCode == 109) minusKeyDown = false;
+                    if (keyCode == 38) arrowUpKeyDown = false;
+                    if (keyCode == 40) arrowDownKeyDown = false;
+                    zoomSpeedFactor = 1;
+                }
+                if (pendingKeyUpAction === keyCode) pendingKeyUpAction = null;
+                return;
+            }
             const isPendingKeyUp = pendingKeyUpAction === keyCode;
             if (isPendingKeyUp) {
                 pendingKeyUpAction = null;
@@ -3267,37 +3052,17 @@ var hoverZoom = {
                 fullZoomKeyDown = false;
                 $(this).mousemove();
             }
-            // Hide key is released
-            if (keyCode === options.hideKey) {
-                hideKeyDown = false;
-                if (imgFullSize) {
-                    hz.hzViewer.show();
-                    playMedias();
-                }
+            // Hide key is released, after it hid the media (not pressed along with Ctrl, for example)
+            if (keyCode === options.hideKey && hideKeyDown) {
+                stopHiding();
                 $(this).mousemove();
             }
             // the following keys are processed only if an image is displayed
             if (imgFullSize) {
-                if (isPendingKeyUp && !event.ctrlKey && !event.altKey && !event.metaKey) {
-                    // "Open image in a new window" key
-                    if (keyCode === options.openImageInWindowKey) {
-                        if (srcDetails.video) openVideoInWindow();
-                        else if (srcDetails.audio) openAudioInWindow();
-                        else openImageInWindow();
-                        return false;
-                    }
-                    // "Open image in a new tab" key
-                    if (keyCode === options.openImageInTabKey) {
-                        if (srcDetails.video) openVideoInTab(event.shiftKey);
-                        else if (srcDetails.audio) openAudioInTab();
-                        else openImageInTab(event.shiftKey);
-                        return false;
-                    }
-                    // "Save image" key
-                    if (keyCode === options.saveImageKey) {
-                        saveImage();
-                        return false;
-                    }
+                const action = getViewerAction(keyCode);
+                if (isPendingKeyUp && !isModifiedKey(event) && actionsOnKeyUp.includes(action)) {
+                    viewerActions[action](event);
+                    return false;
                 }
                 // "+" key is released
                 if (event.which == 107) {
@@ -3370,310 +3135,94 @@ var hoverZoom = {
             return aHost.join('.');
         }
 
-        function openImageInWindow() {
-            chrome.runtime.sendMessage({action:'getItem', id:'popupBorder'}, function (data) {
-                let popupBorder = {width:16, height:39};
+        // Return the url to open in a new tab or window.
+        // Browsers display images & pages by themselves. Other medias are displayed by the viewer of the extension,
+        // as they may have several sources and their volume must be set.
+        // Extension pages can't be displayed in incognito windows, so the browser's own player is used there.
+        function getViewerUrl() {
+            const isAudio = srcDetails.audio && !srcDetails.video;
+            const isFacebookDownload = srcDetails.url.indexOf('facebook.com/photo/download') !== -1; // would be downloaded instead of displayed
+            if (chrome.extension.inIncognitoContext && isFacebookDownload) {
+                // a page that only displays the image is made for it
+                const html = '<img src="' + srcDetails.url.replace(/&/g, '&amp;').replace(/"/g, '&quot;') + '">';
+                return 'data:text/html;charset=utf-8,' + encodeURIComponent(html);
+            }
+            if (chrome.extension.inIncognitoContext || !(srcDetails.video || srcDetails.playlist || isAudio || isFacebookDownload)) {
+                return isAudio ? srcDetails.audioUrl : srcDetails.url;
+            }
+            const params = new URLSearchParams();
+            if (srcDetails.playlist) params.set('stream', srcDetails.url);
+            else if (srcDetails.video) params.set('video', srcDetails.url);
+            else if (!isAudio) params.set('image', srcDetails.url);
+            if (srcDetails.audioUrl) params.set('audio', srcDetails.audioUrl);
+            if (srcDetails.audioMuted) params.set('audiomuted', '1');
+            return chrome.runtime.getURL('html/viewer.html') + '#' + params;
+        }
 
-                if (data) {
-                    try {
-                        popupBorder = JSON.parse(data);
-                    }
-                    catch (e) {
-                    }
+        // Open the displayed media in a new window, centered, whose dimensions match those of the media
+        function openInWindow() {
+            chrome.runtime.sendMessage({action:'getItem', id:'popupBorder'}, function (popupBorder) {
+                popupBorder = popupBorder || {width:16, height:39};
+                let width = srcDetails.naturalWidth;
+                let height = srcDetails.naturalHeight;
+                if (!width || !height) {
+                    // audio alone: dimensions of 'images/spectrogram.png'
+                    width = 640;
+                    height = 360;
                 }
 
-                // If image bigger than screen, adjust window dimensions to match image's aspect ratio
-                let createDataWidth = srcDetails.naturalWidth + popupBorder.width;
-                let createDataHeight = srcDetails.naturalHeight + popupBorder.height;
-                if (createDataHeight > screen.availHeight) {
-                    let imgHeight = screen.availHeight - popupBorder.height;
-                    let imgWidth = Math.round(imgHeight * srcDetails.naturalWidth / srcDetails.naturalHeight);
-                    createDataWidth = imgWidth + popupBorder.width;
-                    createDataHeight = screen.availHeight;
-                } else if (createDataWidth > screen.availWidth) {
-                    let imgWidth = screen.availWidth - popupBorder.width;
-                    let imgHeight = Math.round(imgWidth * srcDetails.naturalHeight / srcDetails.naturalWidth);
-                    createDataWidth = screen.availWidth;
-                    createDataHeight = imgHeight + popupBorder.height;
-                }
-
-                // Center window vertically & horizontally
-                let createDataTop = Math.round(screen.availHeight / 2 - createDataHeight / 2);
-                let createDataLeft = Math.round(screen.availWidth / 2 - createDataWidth / 2);
-
-                let createData = {
-                    url:srcDetails.url,
-                    width:createDataWidth,
-                    height:createDataHeight,
-                    top:createDataTop,
-                    left:createDataLeft,
-                    type:'popup',
-                    incognito:chrome.extension.inIncognitoContext
-                };
+                // If media is bigger than screen, adjust window dimensions to match its aspect ratio
+                const scale = Math.min(1, (screen.availWidth - popupBorder.width) / width, (screen.availHeight - popupBorder.height) / height);
+                const windowWidth = Math.round(width * scale) + popupBorder.width;
+                const windowHeight = Math.round(height * scale) + popupBorder.height;
 
                 chrome.runtime.sendMessage({
                     action:'openViewWindow',
-                    createData:createData
+                    createData:{
+                        url:getViewerUrl(),
+                        width:windowWidth,
+                        height:windowHeight,
+                        // 'availTop' & 'availLeft' aren't 0 if the browser is on the second screen
+                        top:(screen.availTop || 0) + Math.round((screen.availHeight - windowHeight) / 2),
+                        left:(screen.availLeft || 0) + Math.round((screen.availWidth - windowWidth) / 2),
+                        type:'popup',
+                        incognito:chrome.extension.inIncognitoContext
+                    }
                 });
             });
         }
 
-        function openAudioInWindow() {
-            chrome.runtime.sendMessage({action:'getItem', id:'popupBorder'}, function (data) {
-                let popupBorder = {width:16, height:39};
-
-                if (data) {
-                    try {
-                        popupBorder = JSON.parse(data);
-                    }
-                    catch (e) {}
-                }
-
-                let body = '<body/>';
-                body = $(body);
-                body[0].style.margin = 0;
-                body[0].style.backgroundImage = 'url(' + chrome.runtime.getURL('images/spectrogram.png') + ')';
-
-                let audio = '<audio/>';
-                audio = $(audio);
-                audio[0].controls = true;
-                audio[0].src = srcDetails.audioUrl;
-                audio[0].setAttribute('onloadeddata', 'this.volume = ' + options.audioVolume + ';');
-                audio.css(audioControlsCss);
-                body.append(audio);
-
-                let imgDim = hz.getImageDimensions(chrome.runtime.getURL('images/spectrogram.png'));
-                let createDataWidth = imgDim.width + popupBorder.width;
-                let createDataHeight = imgDim.height + popupBorder.height;
-
-                // Center window vertically & horizontally
-                let createDataTop = Math.round(screen.availHeight / 2 - createDataHeight / 2);
-                let createDataLeft = Math.round(screen.availWidth / 2 - createDataWidth / 2);
-
-                let createData = {
-                    url:'data:text/html,' + body[0].outerHTML,
-                    width:createDataWidth,
-                    height:createDataHeight,
-                    top:createDataTop,
-                    left:createDataLeft,
-                    type:'popup',
-                    incognito:chrome.extension.inIncognitoContext
-                };
-
-                chrome.runtime.sendMessage({
-                    action:'openViewWindow',
-                    createData:createData
-                });
-            });
-        }
-
-        function openVideoInWindow() {
-            chrome.runtime.sendMessage({action:'getItem', id:'popupBorder'}, function (data) {
-                var popupBorder = {width:16, height:39};
-
-                if (data) {
-                    try {
-                        popupBorder = JSON.parse(data);
-                    }
-                    catch (e) {}
-                }
-
-                let body = '<body/>';
-                body = $(body);
-                body[0].style.margin = 0;
-                let video = '<video/>';
-                video = $(video);
-                video[0].style.position = 'absolute';
-                video[0].controls = true;
-                video[0].src = srcDetails.url;
-                video[0].setAttribute('onloadeddata', 'this.volume = ' + options.videoVolume + '; this.muted = ' + options.muteVideos + ';');
-                body.append(video);
-
-                if (srcDetails.audioUrl) {
-                    // add audio source if not embedded in video
-                    let audio = '<audio/>';
-                    audio = $(audio);
-                    audio[0].controls = true;
-                    audio[0].src = srcDetails.audioUrl;
-                    audio[0].setAttribute('onloadeddata', 'this.volume = ' + options.videoVolume + '; this.muted = ' + options.muteVideos + ';');
-                    body.append(audio);
-                    // plug audio controls (play, pause...) in video
-                    video[0].setAttribute('onplay', 'document.querySelector(\'audio\').play()');
-                    video[0].setAttribute('onpause', 'document.querySelector(\'audio\').pause()');
-                    video[0].setAttribute('onseeked', 'document.querySelector(\'audio\').currentTime = this.currentTime');
-                    // hide audio controls after 2.5s (same as video controls)
-                    audio.controlsTimeout = undefined;
-                    body[0].setAttribute('onmousemove', 'var audio = document.querySelector("audio"); clearTimeout(audio.controlsTimeout); audio.style = "opacity : 1"; audio.controlsTimeout = setTimeout(function() { audio.style = "transition : all ease 1s; opacity : 0" }, 2500)');
-                }
-
-                // If image bigger than screen, adjust window dimensions to match image's aspect ratio
-                let createDataWidth = srcDetails.naturalWidth + popupBorder.width;
-                let createDataHeight = srcDetails.naturalHeight + popupBorder.height;
-                if (createDataHeight > screen.availHeight) {
-                    let videoHeight = screen.availHeight - popupBorder.height;
-                    let videoWidth = Math.round(videoHeight * srcDetails.naturalWidth / srcDetails.naturalHeight);
-                    video[0].height = videoHeight;
-                    video[0].width = videoWidth;
-                    createDataWidth = videoWidth + popupBorder.width;
-                    createDataHeight = screen.availHeight;
-                } else if (createDataWidth > screen.availWidth) {
-                    let videoWidth = screen.availWidth - popupBorder.width;
-                    let videoHeight = Math.round(videoWidth * srcDetails.naturalHeight / srcDetails.naturalWidth);
-                    video[0].height = videoHeight;
-                    video[0].width = videoWidth;
-                    createDataWidth = screen.availWidth;
-                    createDataHeight = videoHeight + popupBorder.height;
-                }
-
-                // Center window vertically & horizontally
-                let createDataTop = Math.round(screen.availHeight / 2 - createDataHeight / 2);
-                let createDataLeft = Math.round(screen.availWidth / 2 - createDataWidth / 2);
-
-                let createData = {
-                    url:'data:text/html,' + body[0].outerHTML,
-                    width:createDataWidth,
-                    height:createDataHeight,
-                    top:createDataTop,
-                    left:createDataLeft,
-                    type:'popup',
-                    incognito:chrome.extension.inIncognitoContext
-                };
-
-                chrome.runtime.sendMessage({
-                    action:'openViewWindow',
-                    createData:createData
-                });
-            });
-        }
-
-        function openImageInTab(background) {
+        // Open the displayed media in a new tab
+        function openInTab(background) {
             chrome.runtime.sendMessage({
-                action: 'openViewTab',
-                createData: {
-                    url:srcDetails.url,
+                action:'openViewTab',
+                createData:{
+                    url:getViewerUrl(),
                     active:!background
                 }
             });
         }
 
-        function openAudioInTab(background) {
-            let body = '<body/>';
-            body = $(body);
-            body[0].style.backgroundColor = 'rgb(0,0,0)';
+        // infos received from servers, by url
+        const additionalInfos = new Map();
 
-            let audio = '<audio/>';
-            audio = $(audio);
-            audio[0].controls = true;
-            audio[0].src = srcDetails.audioUrl;
-            audio[0].setAttribute('onloadeddata', 'this.volume = ' + options.audioVolume + ';');
-            body.append(audio);
-
-            let createData = {
-                url:'data:text/html,' + body[0].outerHTML,
-                active:!background
-            };
-
-            chrome.runtime.sendMessage({
-                action:'openViewTab',
-                createData:createData
-            });
-        }
-
-        function openVideoInTab(background) {
-            let body = '<body/>';
-            body = $(body);
-            body[0].style.backgroundColor = 'rgb(0,0,0)';
-
-            let video = '<video/>';
-            video = $(video);
-            video[0].style.position = 'absolute';
-            video[0].style.margin = 'auto';
-            video[0].style.top = '0px';
-            video[0].style.right = '0px';
-            video[0].style.bottom = '0px';
-            video[0].style.left = '0px';
-            video[0].style.maxHeight = '100%';
-            video[0].style.maxWidth = '100%';
-            video[0].controls = true;
-            video[0].src = srcDetails.url;
-            video[0].setAttribute('onloadeddata', 'this.volume = ' + options.videoVolume + '; this.muted = ' + options.muteVideos + ';');
-            body.append(video);
-
-            if (srcDetails.audioUrl) {
-                // add audio source if not embedded in video
-                let audio = '<audio/>';
-                audio = $(audio);
-                audio[0].controls = true;
-                audio[0].src = srcDetails.audioUrl;
-                audio[0].setAttribute('onloadeddata', 'this.volume = ' + options.videoVolume + '; this.muted = ' + options.muteVideos + ';');
-                body.append(audio);
-                // plug audio controls (play, pause...) in video
-                video[0].setAttribute('onplay', 'document.querySelector(\'audio\').play()');
-                video[0].setAttribute('onpause', 'document.querySelector(\'audio\').pause()');
-                video[0].setAttribute('onseeked', 'document.querySelector(\'audio\').currentTime = this.currentTime');
-                // hide audio controls after 2.5s (same as video controls)
-                audio.controlsTimeout = undefined;
-                body[0].setAttribute('onmousemove', 'var audio = document.querySelector("audio"); clearTimeout(audio.controlsTimeout); audio.style = "opacity : 1"; audio.controlsTimeout = setTimeout(function() { audio.style = "transition : all ease 1s; opacity : 0" }, 2500)');
-            }
-
-            // If image bigger than screen, adjust window dimensions to match image's aspect ratio
-            let createDataWidth = srcDetails.naturalWidth;
-            let createDataHeight = srcDetails.naturalHeight;
-            if (createDataHeight > screen.availHeight) {
-                let videoHeight = screen.availHeight;
-                let videoWidth = Math.round(videoHeight * srcDetails.naturalWidth / srcDetails.naturalHeight);
-                video[0].height = videoHeight;
-                video[0].width = videoWidth;
-            } else if (createDataWidth > screen.availWidth) {
-                let videoWidth = screen.availWidth;
-                let videoHeight = Math.round(videoWidth * srcDetails.naturalHeight / srcDetails.naturalWidth);
-                video[0].height = videoHeight;
-                video[0].width = videoWidth;
-            }
-
-            let createData = {
-                url:'data:text/html,' + body[0].outerHTML,
-                active:!background
-            };
-
-            chrome.runtime.sendMessage({
-                action:'openViewTab',
-                createData:createData
-            });
-        }
-
-        // get all headers from servers
+        // Get size & modification date from the server of the media, only if they are displayed
         function getAdditionalInfosFromServer(url) {
-
-            // check if additional infos already received
-            let additionaInfos = sessionStorage.getItem('hoverZoomAdditionalInfos');
-            if (additionaInfos) {
-                try {
-                    additionaInfos = JSON.parse(additionaInfos);
-                    let infos = additionaInfos[url];
-                    if (infos) return;
-                } catch {}
-            }
+            if (options.detailsLocation === 'none' || options.ambilightEnabled || !(options.showDetailContentLength || options.showDetailLastModified)) return;
+            if (!/^https?:/.test(url) || additionalInfos.has(url)) return;
+            additionalInfos.set(url, {});
 
             chrome.runtime.sendMessage({
                 action: 'ajaxGetHeaders',
                 url: url
             }, function(response) {
-                if (response == null) return;
-                let infos = parseHeaders(response.headers);
-                if (!$.isEmptyObject(infos)) {
-                    // store infos
-                    let additionalInfos = sessionStorage.getItem('hoverZoomAdditionalInfos') || '{}';
-                    try {
-                        additionalInfos = JSON.parse(additionalInfos);
-                        if (!additionalInfos[response.url]) {
-                            additionalInfos[response.url] = infos;
-                            sessionStorage.setItem('hoverZoomAdditionalInfos', JSON.stringify(additionalInfos));
-                        }
-                    } catch {}
+                if (response == null) {
+                    additionalInfos.delete(url); // asked again the next time the media is displayed
+                    return;
                 }
+                additionalInfos.set(url, parseHeaders(response.headers));
                 posViewer();
-            } );
+            });
         }
 
         // extract content-Length & Last-Modified values from headers
@@ -3700,9 +3249,25 @@ var hoverZoom = {
           a.click();
         }
 
-        function downloadResource(url, filename, callback) {
+        // Return the text copied to the clipboard as a filename, followed by the extension of the original filename.
+        // Return the original filename if the clipboard is empty or can't be read.
+        async function getFilenameFromClipboard(filename) {
+            let name = '';
+            try {
+                name = await navigator.clipboard.readText();
+            } catch (e) {
+                cLog(e);
+            }
+            name = name.replace(regexSpecialChars, ' ').replace(regexForbiddenChars, '_').trim().substring(0, 200);
+            if (!name) return filename;
+            const extension = filename.match(/\.\w{1,5}$/)?.[0] || '';
+            return name.toLowerCase().endsWith(extension.toLowerCase()) ? name : name + extension;
+        }
+
+        async function downloadResource(url, filename) {
             cLog('download: ' + url);
             if (!filename) filename = url.split('\\').pop().split('/').pop();
+            if (options.useClipboardNameWhenSaving) filename = await getFilenameFromClipboard(filename);
             if (filename.startsWith('.')) filename = 'download' + filename;
             // prefix with download folder if needed
             if (options.downloadFolder) {
@@ -3711,9 +3276,6 @@ var hoverZoom = {
                 filename = downloadFolder + filename;
                 cLog('filename: ' + filename);
             }
-
-            if (options.useClipboardNameWhenSaving)
-                filename = navigator.clipboard.readText(); // Copy the clipboard to the filename
 
             // pixiv.net: use "blob" workaround as regular download always fails
             if (url.indexOf('//i.pximg.net/') !== -1) {
@@ -3870,65 +3432,59 @@ var hoverZoom = {
             displayFullSizeImage();
         }
 
+        // true if the media is rotated by a quarter turn, so its width & height are swapped on screen
+        function isSideways() {
+            return rotation % 180 !== 0;
+        }
+
+        // width of the media as displayed on screen
+        function getDisplayedWidth() {
+            return isSideways() ? imgFullSize[0].offsetHeight : imgFullSize[0].clientWidth;
+        }
+
+        // the media is rotated first, then it is flipped as it appears on screen
+        function getMediaTransform() {
+            const scaleX = (flip === 1 || flip === 2) ? -1 : 1;
+            const scaleY = (flip === 2 || flip === 3) ? -1 : 1;
+            return `scale(${scaleX}, ${scaleY}) rotate(${rotation}deg)`;
+        }
+
+        // apply rotation & flip to the displayed media, then adjust size & position of the viewer
+        function updateMediaTransform() {
+            if (!imgFullSize) return;
+            imgFullSize.css('transform', rotation || flip ? getMediaTransform() : '');
+            posViewer();
+            if (viewerLocked) panLockedViewer();
+        }
+
         // alternately flip image or video vertically and horizontally
         function flipImage() {
             if (!imgFullSize) return;
-
-            let flip = '';
-            if (imgFullSize.css('transform') == 'matrix(1, 0, 0, 1, 0, 0)' || imgFullSize.css('transform') == 'none' || imgFullSize.css('transform') == '') {
-                imgFullSize.css('transform', 'matrix(-1, 0, 0, 1, 0, 0)'); // scaleX(-1)
-                flip = 'flipX';
-            }
-            else if (imgFullSize.css('transform') == 'matrix(-1, 0, 0, 1, 0, 0)') {
-                imgFullSize.css('transform', 'matrix(-1, 0, 0, -1, 0, 0)'); // scaleX(-1) scaleY(-1)
-                flip = 'flipXY';
-            }
-            else if (imgFullSize.css('transform') == 'matrix(-1, 0, 0, -1, 0, 0)') {
-                imgFullSize.css('transform', 'matrix(1, 0, 0, -1, 0, 0)'); // scaleX(-1) scaleY(-1) scaleX(-1)
-                flip = 'flipXYX';
-            }
-            else if (imgFullSize.css('transform') == 'matrix(1, 0, 0, -1, 0, 0)')
-                imgFullSize.css('transform', '');
-
-            if (options.ambilightEnabled)
-                updateAmbilight();
+            flip = (flip + 1) % 4;
+            updateMediaTransform();
 
             // flip timestamp on videos
             if (imgFullSize.is('video') && options.videoTimestamp) {
-                $('#hzContainer').removeClass('flipX flipXY flipXYX');
-                $('#hzContainer').addClass(flip);
+                $('#hzContainer').removeClass('flipX flipXY flipXYX').addClass(['', 'flipX', 'flipXY', 'flipXYX'][flip]);
                 addTimestampTrack(imgFullSize[0]);
             }
         }
 
-        // rotates image 90 degrees clockwise. It does not update image border
+        // rotate image or video 90 degrees clockwise
         function rotateImage() {
             if (!imgFullSize) return;
-
-            if (imgFullSize.css('transform') == 'none' && hz.hzViewer.css('transform') == 'none') {
-                imgFullSize.css('transform', 'none');
-                hz.hzViewer.css('transform', 'matrix(0, 1, -1, 0, 0, 0)');
-            } else if (imgFullSize.css('transform') == 'none' && hz.hzViewer.css('transform') == 'matrix(0, 1, -1, 0, 0, 0)') {
-                imgFullSize.css('transform', 'matrix(-1, 0, 0, -1, 0, 0)');
-                hz.hzViewer.css('transform', 'none');
-            } else if (imgFullSize.css('transform') == 'matrix(-1, 0, 0, -1, 0, 0)' && hz.hzViewer.css('transform') == 'none') {
-                imgFullSize.css('transform', 'matrix(-1, 0, 0, -1, 0, 0)');
-                hz.hzViewer.css('transform', 'matrix(0, 1, -1, 0, 0, 0)');
-            } else {
-                imgFullSize.css('transform', 'none');
-                hz.hzViewer.css('transform', 'none');
-            }
-            if (options.ambilightEnabled)
-                updateAmbilight();
+            rotation = (rotation + 90) % 360;
+            updateMediaTransform();
         }
 
-        // store url(s) of image, video or audio track that should not be zoomed again
+        // close the displayed media, and store its url so it won't be zoomed again
         function banImage() {
-            if (srcDetails.audioUrl) {
-                chrome.runtime.sendMessage({action:'banImage', url:srcDetails.audioUrl, location:window.location.href});
-            } else if (srcDetails.url) {
-                chrome.runtime.sendMessage({action:'banImage', url:srcDetails.url, location:window.location.href});
+            const url = (srcDetails.requestedUrl || srcDetails.audioUrl || srcDetails.url)?.replace(/\.audio$/, ''); // see 'isImageBanned'
+            if (url) {
+                bannedUrls[url] = {};
+                chrome.runtime.sendMessage({action:'banImage', url:url, location:window.location.href});
             }
+            closeViewerNow();
         }
 
         function saveImage() {
@@ -3942,7 +3498,7 @@ var hoverZoom = {
                         savePlaylist();
                         saveSubtitles();
                     } else {
-                        alert('Saving media is disabled. To save media, please enable "saving media with action key" on the HoverZoom\'s advanced options page.')
+                        showToast('msgSavingDisabled', 5000);
                     }
                 });
         }
@@ -3950,39 +3506,58 @@ var hoverZoom = {
         function copyLink() {
             const url = (srcDetails.audio && !srcDetails.video ? srcDetails.audioUrl : srcDetails.url);
             if (!url) return;
-            navigator.clipboard.writeText(url);
+            copyText(url).then((copied) => showToast(copied ? 'msgLinkCopied' : 'msgCopyFailed'));
+        }
+
+        // Copy text to the clipboard. Return true if it was copied.
+        async function copyText(text) {
+            try {
+                await navigator.clipboard.writeText(text);
+                return true;
+            } catch {
+                // this API isn't available in pages served over http
+                const textarea = $('<textarea/>').val(text).css({'position':'fixed', 'top':0, 'left':0, 'opacity':0}).appendTo(document.body);
+                textarea[0].select();
+                const copied = document.execCommand('copy');
+                textarea.remove();
+                return copied;
+            }
         }
 
         function copyImage() {
             if (! srcDetails.url) return;
             const url = srcDetails.url.replaceAll(' ', '%20');
-            const img = new Image;
-            const c = document.createElement('canvas');
-            const ctx = c.getContext('2d');
+            const img = new Image();
 
-            // Converts an image into a blob in order to write to the clipboard
-            function setCanvasImage(path,func){
-                img.onload = function(){
-                    c.width = this.naturalWidth;
-                    c.height = this.naturalHeight;
-                    ctx.drawImage(this,0,0)
-                    c.toBlob(blob=>{
-                        func(blob);
-                    },'image/png')
-                }
-                // Cross origin required to be set in order to convert canvas to blob
-                img.setAttribute('crossorigin', 'anonymous')
-                img.src = path;
+            function onCopyFailed(e) {
+                cLog(e);
+                showToast('msgCopyFailed');
             }
 
-            setCanvasImage(url,(imgBlob)=>{
-                cLog('Copying image to clipboard');
-                navigator.clipboard.write([
-                    new ClipboardItem({'image/png': imgBlob})
-                ])
-                .then(e=>{cLog('Image copied to clipboard')})
-                .catch(e=>{cLog(e)})
-            })
+            // Image is converted to png in order to be written to the clipboard
+            img.onload = function() {
+                const canvas = document.createElement('canvas');
+                canvas.width = img.naturalWidth;
+                canvas.height = img.naturalHeight;
+                canvas.getContext('2d').drawImage(img, 0, 0);
+                try {
+                    canvas.toBlob((blob) => {
+                        if (!blob || !navigator.clipboard) {
+                            onCopyFailed('image can\'t be copied');
+                            return;
+                        }
+                        navigator.clipboard.write([new ClipboardItem({'image/png': blob})])
+                            .then(() => showToast('msgImageCopied'))
+                            .catch(onCopyFailed);
+                    }, 'image/png');
+                } catch (e) {
+                    onCopyFailed(e);
+                }
+            };
+            img.onerror = onCopyFailed;
+            // Cross origin required to be set in order to convert canvas to blob
+            img.crossOrigin = 'anonymous';
+            img.src = url;
         }
 
         function saveImg() {
@@ -4011,7 +3586,6 @@ var hoverZoom = {
                 let index = hz.currentLink.data().hoverZoomGalleryIndex;
                 if (gallery) {
                     index++;
-                    let indexLen = index.toString().length;
                     let galleryLen = gallery.length.toString().length
                     let galleryIndex = `[${index.toString().padStart(galleryLen,'0')}-${gallery.length}]`;
                     filename = `${galleryIndex} ${filename}`;
@@ -4156,10 +3730,10 @@ var hoverZoom = {
         function savePlaylistAsMP3MP4(filename) {
             // prefix with download folder if needed
             if (options.downloadFolder) {
-                cLog.log('options.downloadFolder: ' + options.downloadFolder);
+                cLog('options.downloadFolder: ' + options.downloadFolder);
                 let downloadFolder = options.downloadFolder;
                 filename = downloadFolder + filename;
-                cLog.log('filename: ' + filename);
+                cLog('filename: ' + filename);
             }
 
             // audio
@@ -4202,7 +3776,6 @@ var hoverZoom = {
             if (!hz.hzViewer) return;
             let video = hz.hzViewer.find('video').get(0);
             if (!video) return;
-            let src = video.src;
             return hz.secondsToHms(video.duration);
         }
 
@@ -4210,7 +3783,6 @@ var hoverZoom = {
             if (!hz.hzViewer) return;
             let audio = hz.hzViewer.find('audio').get(0);
             if (!audio) return;
-            let src = audio.src;
             return hz.secondsToHms(audio.duration);
         }
 
@@ -4243,17 +3815,25 @@ var hoverZoom = {
             }
 
             var len = data.hoverZoomGallerySrc.length;
-            if ((data.hoverZoomGalleryIndex + rot < 0 || data.hoverZoomGalleryIndex + rot >= len) && !options.galleriesLoopEnabled) {
-                // The user attempted to naviagte past the start/end of an album, but looping is disabled, so we do
-                // nothing.
-                return;
+            // banned items are skipped, as when they are hovered: the first source that isn't banned is displayed
+            const firstAllowedSrc = i => [].concat(data.hoverZoomGallerySrc[i]).findIndex(src => src && !isImageBanned(hoverZoom.getFullUrl(src)));
+            let index = data.hoverZoomGalleryIndex, srcIndex = -1;
+            for (let tries = 1; tries < len && srcIndex === -1; tries++) {
+                if ((index + rot < 0 || index + rot >= len) && !options.galleriesLoopEnabled) {
+                    // The user attempted to naviagte past the start/end of an album, but looping is disabled, so we do
+                    // nothing.
+                    return;
+                }
+                index = (index + rot + len) % len;
+                srcIndex = firstAllowedSrc(index);
             }
-            data.hoverZoomGalleryIndex = (data.hoverZoomGalleryIndex + rot + len) % len;
+            if (srcIndex === -1) return; // all the other items are banned
+            data.hoverZoomGalleryIndex = index;
             updateImageFromGallery(link);
 
-            data.hoverZoomSrcIndex = 0;
+            data.hoverZoomSrcIndex = options.enableGalleries ? srcIndex : 0;
             loading = true;
-            hzGallery.text('.../' + data.hoverZoomGallerySrc.length);
+            hzGallery?.text('.../' + data.hoverZoomGallerySrc.length);
 
             loadNextGalleryImage();
             preloadGalleryImage((data.hoverZoomGalleryIndex + rot + len) % len);
@@ -4261,10 +3841,14 @@ var hoverZoom = {
 
         function loadNextGalleryImage() {
             clearTimeout(loadFullSizeImageTimeout);
+            if (!hz.currentLink || !imgFullSize) return;
             // keep same viewer when switching from image to image
             // recreate viewer when switching to video, audio or playlist
             let isImgLinkPrev = isImageLink(srcDetails.url);
-            srcDetails.url = hz.currentLink.data().hoverZoomSrc[hz.currentLink.data().hoverZoomSrcIndex];
+            // full address, as when the link is hovered: a banned item is recognized whatever the address given by the plug-in
+            srcDetails.url = hoverZoom.getFullUrl(hz.currentLink.data().hoverZoomSrc[hz.currentLink.data().hoverZoomSrcIndex]);
+            srcDetails.audioUrl = undefined;
+            srcDetails.requestedUrl = srcDetails.url;
             let isImgLinkNext = isImageLink(srcDetails.url);
             if (isImgLinkPrev && isImgLinkNext) {
                 imgFullSize.off('load', nextGalleryImageOnLoad).off('error', srcFullSizeOnError);
@@ -4288,7 +3872,7 @@ var hoverZoom = {
 
                 var data = hz.currentLink ? hz.currentLink.data() : null;
                 if (data && data.hoverZoomGallerySrc && data.hoverZoomGallerySrc.length > 0) {
-                    hzGallery.text((data.hoverZoomGalleryIndex + 1) + '/' + data.hoverZoomGallerySrc.length);
+                    hzGallery?.text((data.hoverZoomGalleryIndex + 1) + '/' + data.hoverZoomGallerySrc.length);
                 }
 
                 if (!options.ambilightEnabled) {
@@ -4316,8 +3900,9 @@ var hoverZoom = {
         }
 
         function preloadGalleryImage(index) {
-            var preloadImg = new Image();
-            preloadImg.src = hz.currentLink.data().hoverZoomGallerySrc[index][0];
+            // the source that will be displayed: banned ones are skipped (see 'rotateGalleryImg')
+            const src = [].concat(hz.currentLink.data().hoverZoomGallerySrc[index]).find(src => src && !isImageBanned(hoverZoom.getFullUrl(src)));
+            if (src) new Image().src = src;
         }
 
         function init() {
@@ -4328,10 +3913,10 @@ var hoverZoom = {
             frameBackgroundColor(options.frameBackgroundColor);
             frameThickness(options.frameThickness);
             fontSize(options.fontSize);
+            captionDetailShadow(options.captionDetailShadowEnabled);
             maxWidth(options.maxWidth);
             maxHeight(options.maxHeight);
 
-            webSiteExcluded = null;
             body100pct = (body.css('position') != 'static') || (body.css('padding-left') == '0px' && body.css('padding-right') == '0px' && body.css('margin-left') == '0px' && body.css('margin-right') == '0px' && (body.css('max-width') == 'none' || body.css('max-width') == '100%'));
             hz.pageGenerator = $('meta[name="generator"]').attr('content');
             prepareImgLinks();
@@ -4344,18 +3929,18 @@ var hoverZoom = {
         loadOptions();
         loadBannedImages();
 
-        // In case we are being used on a website that removes us from the DOM, update the internal data structure to reflect this
-        var target = document.getElementsByTagName('html')[0];
-        var obs = new MutationObserver(function(mutations) {
-            mutations.forEach(function(mutation) {
-                if (mutation.removedNodes.length > 0) {
-                    if (mutation.removedNodes[0].querySelector('#hzViewer')) {
-                        hoverZoom.hzViewer = false;
-                    }
+        // Some websites replace the whole page body when navigating
+        new MutationObserver(function() {
+            forgetRemovedViewer();
+            if (document.body && document.body !== body[0]) {
+                body = $(document.body);
+                if (eventsBound) {
+                    unbindObserver();
+                    bindObserver();
+                    prepareImgLinksAsync();
                 }
-            });
-        });
-        obs.observe(target, {attributes: true, childList: true, characterData: true});
+            }
+        }).observe(document.documentElement, {childList: true});
     },
 
     // __________________________________________________________________
@@ -4425,21 +4010,20 @@ var hoverZoom = {
     // an image or a element with a background image.
     // If image and backgroundImage are both present: choose image
     getThumbUrl:function (el) {
-        var compStyle = (el && el.nodeType == 1) ? getComputedStyle(el) : false,
-            backgroundImage = compStyle ? compStyle.backgroundImage : 'none';
+        const src = hoverZoom.isEmbeddedImg(el.src) ? '' : el.src; // discard embedded images
+        if (src) return src;
 
-        var imageSrc = '';
-        var backgroundImageSrc = '';
+        const dataSrc = el.getAttribute('data-src');
+        if (dataSrc) return dataSrc;
 
-        if (backgroundImage.indexOf("url") !== -1) {
-            if (hoverZoom.isEmbeddedImg(backgroundImage)) backgroundImageSrc = ''; // discard embedded images
-            else backgroundImageSrc = backgroundImage.replace(/.*url\s*\(\s*(.*)\s*\).*/i, '$1').replace(/"/g,'');
+        // computing styles is slow, so it is done only if needed
+        const backgroundImage = getComputedStyle(el).backgroundImage;
+        if (backgroundImage.indexOf('url') !== -1 && !hoverZoom.isEmbeddedImg(backgroundImage)) {
+            const backgroundImageSrc = backgroundImage.replace(/.*url\s*\(\s*(.*)\s*\).*/i, '$1').replace(/"/g,'');
+            if (backgroundImageSrc) return backgroundImageSrc;
         }
 
-        if (hoverZoom.isEmbeddedImg(el.src)) imageSrc = ''; // discard embedded images
-        else imageSrc = el.src;
-
-        return imageSrc || el.getAttribute('data-src') || backgroundImageSrc || el.href;
+        return el.href;
     },
 
     // Embedded image url look like:  "data:image/png;base64,Base64 encoded string of the image"
@@ -4528,43 +4112,60 @@ var hoverZoom = {
         if (position) hoverZoom.hzLoader.css({top:position.top, left:position.left});
     },
 
-    // Preloads zoomed images
-    preloadImages:function () {
-        var links = $('.hoverZoomLink'),
-            preloadIndex = 0,
+    // Preloads zoomed images, but not banned ones
+    preloadImages:function (isImageBanned) {
+        const links = $('.hoverZoomLink'),
             preloadDelay = 200;
+        let preloadIndex = 0;
+
+        // links are preloaded one by one: a new call replaces the previous one
+        clearTimeout(hoverZoom.preloadTimeout);
+        const preloadId = hoverZoom.preloadId = (hoverZoom.preloadId || 0) + 1;
 
         function preloadNextImage() {
-            if (preloadIndex >= links.length) {
+            if (preloadId !== hoverZoom.preloadId) return;
+
+            while (preloadIndex < links.length) {
+                const link = links.eq(preloadIndex++),
+                    data = link.data(),
+                    // the list of sources that was preloaded is kept: elements reused for other images are preloaded again,
+                    // but not the same sources given again by the page, after one of them failed
+                    sources = data.hoverZoomSrc?.join('\n'),
+                    src = data.hoverZoomPreloaded === sources ? '' : data.hoverZoomSrc?.[data.hoverZoomSrcIndex || 0];
+                if (!src) continue; // already preloaded, or source isn't known yet
+                if (isImageBanned && isImageBanned(hoverZoom.getFullUrl(src))) continue; // not displayed either when it is hovered
+
+                // a new call ignores the images requested by the previous one
+                // the page may give the element other sources meanwhile: they will be preloaded by a later call
+                const isCurrent = () => data.hoverZoomSrc?.join('\n') === sources;
+                $('<img>').on('load', function () {
+                    if (preloadId !== hoverZoom.preloadId) return;
+                    if (isCurrent()) data.hoverZoomPreloaded = sources;
+                    preloadNextImageAsync();
+                }).on('error', function () {
+                    if (preloadId !== hoverZoom.preloadId) return;
+                    if (isCurrent()) {
+                        if ((data.hoverZoomSrcIndex || 0) < data.hoverZoomSrc.length - 1) {
+                            data.hoverZoomSrcIndex = (data.hoverZoomSrcIndex || 0) + 1;
+                            preloadIndex--;
+                        } else {
+                            // all attempts to pre-load img have failed and there are no more src to try,
+                            // so tag img as preloaded and move to next img
+                            data.hoverZoomPreloaded = sources;
+                        }
+                    }
+                    preloadNextImageAsync();
+                }).attr('src', src);
                 return;
-            }
-            var link = links.eq(preloadIndex++);
-            if (link.data().hoverZoomPreloaded) {
-                preloadNextImage();
-                chrome.runtime.sendMessage({action:'preloadProgress', value:preloadIndex, max:links.length});
-            } else {
-                var hoverZoomSrcIndex = link.data().hoverZoomSrcIndex || 0;
-                var nextSrc = link.data().hoverZoomSrc ? link.data().hoverZoomSrc[hoverZoomSrcIndex] : '';
-                if (nextSrc)
-                    $('<img src="' + nextSrc + '">').on('load', function () {
-                        link.data().hoverZoomPreloaded = true;
-                        setTimeout(preloadNextImage, preloadDelay);
-                        chrome.runtime.sendMessage({action:'preloadProgress', value:preloadIndex, max:links.length});
-                    }).on('error', function () {
-                            if (hoverZoomSrcIndex < link.data().hoverZoomSrc.length - 1) {
-                                link.data().hoverZoomSrcIndex++;
-                                preloadIndex--;
-                            } else {
-                                // all attempts to pre-load img have failed and there are no more src to try,
-                                // so tag img as preloaded and move to next img
-                                link.data().hoverZoomPreloaded = true;
-                            }
-                            setTimeout(preloadNextImage, preloadDelay);
-                        });
             }
         }
 
-        setTimeout(preloadNextImage, preloadDelay);
+        function preloadNextImageAsync() {
+            if (preloadId !== hoverZoom.preloadId) return;
+            hoverZoom.preloadTimeout = setTimeout(preloadNextImage, preloadDelay);
+        }
+
+        hoverZoom.preloadTimeout = setTimeout(preloadNextImage, preloadDelay);
     },
 
     prepareOEmbedLink:function (link, apiEndpoint, linkUrl) {
@@ -4630,38 +4231,12 @@ var hoverZoom = {
 
     getFullUrl:function (url) {
         url = url.trim();
-        if (url.indexOf('http:') !== 0 && url.indexOf('https:') !== 0 && url.indexOf('file:') !== 0 && url.indexOf('blob:http:') !== 0 && url.indexOf('blob:https:') !== 0) {
-            if (url.indexOf('//') !== 0) {
-                if (url.indexOf('/') === 0) {
-                    // image has absolute path (starts with '/')
-                    url = url.substr(1);
-                }
-                else {
-                    // image has relative path (doesn't start with '/')
-                    var path = window.location.pathname;
-                    // use pathname iff valid
-                    if (path.startsWith('/') && path.endsWith('/')) {
-                        url = path + url;
-                    }
-                }
-                // replace // by /
-                url = window.location.host + '/' + url;
-                url = url.replace(/\/\//g, '\/');
-                url = '//' + url;
-            }
-            url = window.location.protocol + url;
+        if (/^(https?|file|blob|data):/i.test(url)) return url;
+        try {
+            return new URL(url, document.baseURI).href;
+        } catch {
+            return url;
         }
-        return url;
-    },
-
-    // https://github.com/carlosascari/chrome-cache-reader/blob/master/index.js
-    getImageDimensions:function (url, width, height) {
-        let img = new Image;
-        img.src = url;
-        let imgDim = {};
-        imgDim.width = img.width;
-        imgDim.height = img.height;
-        return imgDim;
     },
 
     // https://dev.to/alexparra/js-seconds-to-hh-mm-ss-22o6
@@ -4671,7 +4246,7 @@ var hoverZoom = {
     // * @param {number} seconds
     // * @returns {string}
     secondsToHms:function (seconds) {
-        if (isNaN(seconds)) return '';
+        if (!isFinite(seconds)) return ''; // unknown duration or live stream
         const SECONDS_PER_DAY = 86400;
         const HOURS_PER_DAY = 24;
         const days = Math.floor(seconds / SECONDS_PER_DAY);
