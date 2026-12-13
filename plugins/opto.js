@@ -7,10 +7,18 @@ hoverZoomPlugins.push({
         // Posters are already loaded at full size (width/0/height/0) and shrunk with CSS. callback() skips links
         // whose url is the same as the thumbnail, so images are attached when they are hovered.
         $(document).off('mouseover.hzOpto').on('mouseover.hzOpto', 'img[src*="kaltura.com/"]', function () {
-            if (this.complete && this.naturalWidth < this.clientWidth * 1.2) return;
-
             const img = $(this), data = img.data();
-            if (data.hoverZoomSrc && data.hoverZoomSrc[0] === this.src) return;
+            const attached = data.hoverZoomSrc && data.hoverZoomSrc[0] === this.src;
+
+            // Only zoom posters that have loaded and are shown smaller than their real size.
+            if (!this.complete || this.naturalWidth < this.clientWidth * 1.2) {
+                if (attached) {
+                    delete data.hoverZoomSrc;
+                    img.removeClass('hoverZoomLink');
+                }
+                return;
+            }
+            if (attached) return;
 
             data.hoverZoomSrc = [this.src];
             data.hoverZoomSrcIndex = 0;
