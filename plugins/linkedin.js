@@ -250,7 +250,7 @@ hoverZoomPlugins.push({
                     hoverZoom.displayPicFromElement(link);
                 }
             } catch (e) {
-                cLog("Dash API parse error:", e);
+                cLog(`Dash API parse error: ${e}`);
             }
         }
 
@@ -283,7 +283,7 @@ hoverZoomPlugins.push({
                     hoverZoom.displayPicFromElement(link);
                 }
             } catch (e) {
-                cLog("Legacy API parse error:", e);
+                cLog(`Legacy API parse error: ${e}`);
             }
         }
 

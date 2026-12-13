@@ -14,23 +14,22 @@ hoverZoomPlugins.push({
         // thumbnail url: https://clips.kick.com/clips/7d/clip_01M9ASPZVJ159MECD61GCZ7H06/thumbnail.webp
         //   => clip url: https://clips.kick.com/clips/7d/clip_01M9ASPZVJ159MECD61GCZ7H06/playlist.m3u8
         // the thumbnail is covered by the player controls, so its parent has to be used
-        $('img[src*="clips.kick.com/clips/"]').parent().one('mouseover', function() {
-            var link = $(this);
-            const src = link.children('img[src*="clips.kick.com/clips/"]').prop('src');
-            if (!src) return;
-            if (link.data().hoverZoomMouseOver) return;
-            link.data().hoverZoomMouseOver = true;
+        $('img[src*="clips.kick.com/clips/"]').each(function() {
+            const img = $(this);
+            const parent = img.parent();
+            const target = parent.children('img[src*="clips.kick.com/clips/"]').length === 1 ? parent : img;
+            if (target.hasClass('hoverZoomMouseover')) return;
+            target.addClass('hoverZoomMouseover').one('mouseover', function() {
+                const link = $(this);
+                const src = link.is('img') ? link.prop('src') : link.children('img[src*="clips.kick.com/clips/"]').prop('src');
+                if (!src) return;
 
-            const clipUrl = src.replace('-thumbnail.jpeg', '.mp4').replace(/\/thumbnail\.(png|jpe?g|webp)/, '/playlist.m3u8');
-            if (clipUrl == src) return;
-            link.data().hoverZoomSrc = [clipUrl];
-            callback(link, name);
-            // Image is displayed if the cursor is still over the link
-            if (link.data().hoverZoomMouseOver)
+                const clipUrl = src.replace('-thumbnail.jpeg', '.mp4').replace(/\/thumbnail\.(png|jpe?g|webp)/i, '/playlist.m3u8');
+                if (clipUrl == src) return;
+                link.data().hoverZoomSrc = [clipUrl];
+                callback(link, name);
                 hoverZoom.displayPicFromElement(link);
-        }).one('mouseleave', function () {
-            const link = $(this);
-            link.data().hoverZoomMouseOver = false;
+            });
         });
 
         // videos
