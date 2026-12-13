@@ -25,7 +25,7 @@ hoverZoomPlugins.push({
                 src = this.src;
             } else {
                 let backgroundImage = this.style.backgroundImage;
-                reUrl = /.*url\s*\(\s*(.*)\s*\).*/i
+                const reUrl = /.*url\s*\(\s*(.*)\s*\).*/i
                 backgroundImage = backgroundImage.replace(reUrl, '$1');
                 src = backgroundImage.replace(/^['"]/, '').replace(/['"]+$/, ''); // remove leading & trailing quotes
             }
@@ -65,7 +65,7 @@ hoverZoomPlugins.push({
                 src = this.src;
             } else {
                 let backgroundImage = this.style.backgroundImage;
-                reUrl = /.*url\s*\(\s*(.*)\s*\).*/i
+                const reUrl = /.*url\s*\(\s*(.*)\s*\).*/i
                 backgroundImage = backgroundImage.replace(reUrl, '$1');
                 src = backgroundImage.replace(/^['"]/, '').replace(/['"]+$/, ''); // remove leading & trailing quotes
             }

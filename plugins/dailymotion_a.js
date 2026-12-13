@@ -14,7 +14,7 @@ hoverZoomPlugins.push( {
             link.data().hoverZoomMouseOver = true;
 
             const re = /dailymotion\.com\/([^\/\?]{1,})$/;   // user (e.g. CanalplusSport)
-            m = href.match(re);
+            const m = href.match(re);
             if (m == undefined) return;
             let user = m[1];
 
@@ -67,7 +67,7 @@ hoverZoomPlugins.push( {
             link.data().hoverZoomMouseOver = true;
 
             const re = /dailymotion\.com\/playlist\/([^\/\?]{1,})/;   // playlist id (e.g. x7292h)
-            m = href.match(re);
+            const m = href.match(re);
             if (m == undefined) return;
             let playlistId = m[1];
 

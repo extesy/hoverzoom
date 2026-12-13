@@ -38,7 +38,7 @@ hoverZoomPlugins.push({
             link.data().hoverZoomMouseOver = true;
 
             const re = /vimeo\.com\/.*?(\d+)/;   // video id (e.g. 693687508)
-            m = href.match(re);
+            const m = href.match(re);
             if (m == undefined) return;
             let videoId = m[1];
 

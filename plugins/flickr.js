@@ -182,7 +182,7 @@ hoverZoomPlugins.push({
 
         // Find node with good id
         function FindNode(nodes, id) {
-            node = null;
+            let node = null;
             $(nodes).each(function() { if (this.value.id == id) { node = this.value; return false; } });
             return node;
         }

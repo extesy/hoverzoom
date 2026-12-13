@@ -24,8 +24,6 @@ hoverZoomPlugins.push({
                 let sp = JSON.parse(spJson);
                 return sp;
             } catch { return undefined }
-
-            return undefined;
         }
 
         $('img[src*="proxy-image"]').one('mouseover', function() {

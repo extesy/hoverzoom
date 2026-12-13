@@ -14,7 +14,7 @@ hoverZoomPlugins.push({
             var link = $(this);
 
             const re = /itaku\.ee\/images\/(\d+)/;
-            m = href.match(re);
+            const m = href.match(re);
             if (m == undefined) return;
             const itakuId = m[1];
 
@@ -55,7 +55,7 @@ hoverZoomPlugins.push({
             var link = $(this);
 
             const re = /itaku\.ee\/commissions\/(\d+)/;
-            m = href.match(re);
+            const m = href.match(re);
             if (m == undefined) return;
             const itakuId = m[1];
 

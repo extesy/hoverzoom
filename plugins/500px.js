@@ -24,6 +24,7 @@ hoverZoomPlugins.push({
 
             // extract url from link, it might be an image or a background-image
             var link = $(this);
+            let url;
             var tmp = $(this).children('img[src]')[0];
             if (tmp != undefined) {
                 tmp = $(tmp);
@@ -31,8 +32,8 @@ hoverZoomPlugins.push({
             } else {
                 tmp = $(this).children('[style*=url]')[0];
                 tmp = $(tmp);
-                backgroundImage = tmp[0].style.backgroundImage;
-                reUrl = /.*url\s*\(\s*(.*)\s*\).*/i
+                let backgroundImage = tmp[0].style.backgroundImage;
+                const reUrl = /.*url\s*\(\s*(.*)\s*\).*/i
                 backgroundImage = backgroundImage.replace(reUrl, '$1');
                 url = backgroundImage.replace(/^['"]/,"").replace(/['"]+$/,""); // remove leading & trailing quotes
             }
@@ -48,7 +49,7 @@ hoverZoomPlugins.push({
             let backgroundImage = $(link.children('div')[0]).css('background-image');
             let reUrl = /.*url\s*\(\s*(.*)\s*\).*/i
             backgroundImage = backgroundImage.replace(reUrl, '$1');
-            url = backgroundImage.replace(/^['"]/,"").replace(/['"]+$/,""); // remove leading & trailing quotes
+            const url = backgroundImage.replace(/^['"]/,"").replace(/['"]+$/,""); // remove leading & trailing quotes
 
             findFullsizePhoto(url, link);
             findFullsizeAvatar(url, link);

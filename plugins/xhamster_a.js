@@ -223,7 +223,7 @@ hoverZoomPlugins.push( {
                             gallery = j["profileDatingPhotos"].photosList;
                         }
                         if (gallery) {
-                            gallerySrc = [];
+                            const gallerySrc = [];
                             gallery.forEach(i => gallerySrc.push([i.detailURL]));
                             let data = link.data();
                             data.hoverZoomSrc = undefined;
@@ -389,7 +389,7 @@ hoverZoomPlugins.push( {
                         link.data().hoverZoomSrc = [videoUrl];
                         callback(link, name);
                         // Image is displayed iff the cursor is still over the link
-                        if (data.hoverZoomMouseOver)
+                        if (link.data().hoverZoomMouseOver)
                             hoverZoom.displayPicFromElement(link);
                     }
                 } catch {}

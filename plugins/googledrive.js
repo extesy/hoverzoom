@@ -9,7 +9,7 @@ hoverZoomPlugins.push({
 
         $('div[data-id]').one('mouseover', function() {
 
-            link = $(this);
+            const link = $(this);
 
             if (link.data().hoverZoomMouseOver) return;
             link.data().hoverZoomMouseOver = true;

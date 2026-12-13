@@ -1,7 +1,7 @@
 var hoverZoomPlugins = hoverZoomPlugins || [];
 hoverZoomPlugins.push({
     name:'Yahoo',
-    version:'1.3',
+    version:'1.4',
     prepareImgLinks:function (callback) {
 
         var res = [];
@@ -20,7 +20,7 @@ hoverZoomPlugins.push({
         injectPageHook(this, 'yahoo');
 
         // get init data (before user first scroll)
-        chrome.runtime.sendMessage({action:'ajaxRequest',
+        if ($('img[src*="/th?id="]').length) chrome.runtime.sendMessage({action:'ajaxRequest',
                                     method:'GET',
                                     url:window.location.href},
                                     function (response) {
@@ -41,9 +41,9 @@ hoverZoomPlugins.push({
                                                 link.data().hoverZoomSrc = [fullsize.replace(/\\/g, '')];
                                                 res.push(link);
                                             } else if (hzOpenData) {
-                                                hzOpenData.find(data => {
+                                                hzOpenData.some(data => {
                                                     fullsize = findFullsizeUrl(id, data);
-                                                    if (fullsize) return true;
+                                                    return Boolean(fullsize);
                                                 });
                                                 if (fullsize) {
                                                     link.data().hoverZoomSrc = [fullsize.replace(/\\/g, '').replace(/"/g, '')];
@@ -65,12 +65,12 @@ hoverZoomPlugins.push({
             if (idIdx != -1) {
                 const ourlIdx = data.lastIndexOf('ourl', idIdx);
                 if (ourlIdx != -1) {
-                    urlIdx = ourlIdx + 4 + 2;
+                    const urlIdx = ourlIdx + 4 + 2;
                     url = data.substring(urlIdx + 1, data.indexOf('",', urlIdx));
                 } else {
                     const iurlIdx = data.lastIndexOf('iurl', idIdx);
                     if (iurlIdx != -1) {
-                        urlIdx = iurlIdx + 4 + 2;
+                        const urlIdx = iurlIdx + 4 + 2;
                         url = data.substring(urlIdx + 1, data.indexOf('",', urlIdx));
                     }
                 }
@@ -83,6 +83,16 @@ hoverZoomPlugins.push({
             [/.*\/(http.*)(\.cf\..*)/, /.*\/(http.*)(?!(\.cf\..*))/],
             ['$1', '$1']
         );
+
+        // sample: <a href="https://r.search.yahoo.com/..." data-origurl="https://lisbonlisboaportugal.com/images/og-images/lisbon-og-tram.jpg">
+        $('a[data-origurl]').each(function() {
+            const link = $(this);
+            const thumbnail = link.find('img')[0];
+            link.data().hoverZoomSrc = [this.dataset.origurl];
+            // displayed if the website of the original doesn't allow other websites to load it
+            if (thumbnail) link.data().hoverZoomSrc.push(thumbnail.src.replace(/&h=\d+/, ''));
+            res.push(link);
+        });
 
         $('a[href*=imgurl]').each(function() {
 
@@ -129,7 +139,7 @@ hoverZoomPlugins.push({
             var link = $(this),
                 href = this.getAttribute('href');
 
-            imgUrlIndex = href.indexOf('rurl=');
+            const imgUrlIndex = href.indexOf('rurl=');
             href = href.substring(imgUrlIndex + 5, href.indexOf('&', imgUrlIndex));
             link.data().href = unescape(href);
             res.push(link);

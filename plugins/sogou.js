@@ -208,7 +208,7 @@ hoverZoomPlugins.push({
                 thumbnail = _this.attr('drag-img');
             } else {
                 let backgroundImage = this.style.backgroundImage;
-                reUrl = /.*url\s*\(\s*(.*)\s*\).*/i
+                const reUrl = /.*url\s*\(\s*(.*)\s*\).*/i
                 backgroundImage = backgroundImage.replace(reUrl, '$1');
                 thumbnail = backgroundImage.replace(/^['"]/,"").replace(/['"]+$/,""); // remove leading & trailing quotes
             }

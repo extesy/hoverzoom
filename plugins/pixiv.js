@@ -165,7 +165,7 @@ hoverZoomPlugins.push({
                                         // Thee jpg doesn't exist either?
                                         // Weird, but OK. Remove it, too.
                                         galleryUrls[index].shift()
-                                        console.log(`Full-size JPG doesn't exist. Removing it for image #${index + 1}.`);
+                                        cLog(`Full-size JPG doesn't exist. Removing it for image #${index + 1}.`);
                                     }
                                     // The above code updated galleryUrls, so we can now replace
                                     // hoverZoomGallerySrc with the updated version.
@@ -394,7 +394,7 @@ hoverZoomPlugins.push({
                 url: url,
                 success: function(response) {
                     try {
-                        urlPlaylist = JSON.parse(response).data.owner.hls_movie.url;
+                        const urlPlaylist = JSON.parse(response).data.owner.hls_movie.url;
                         let data = link.data();
                         data.hoverZoomSrc = [urlPlaylist];
                         callback(link, name);
