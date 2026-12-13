@@ -1,0 +1,23 @@
+var hoverZoomPlugins = hoverZoomPlugins || [];
+hoverZoomPlugins.push({
+    name:'Worten',
+    version:'1.0',
+    prepareImgLinks:function () {
+        // sample: https://www.worten.pt/i/375083c8537e19cf68e8322d452b6d44617a4620
+        // Images are already loaded at full size and shrunk with CSS. callback() skips links
+        // whose url is the same as the thumbnail, so images are attached when they are hovered.
+        // In product lists the image is covered by a link, so the whole card is used.
+        const images = 'img[src*="/i/"], img[src*="/i2/"]';
+        $(document).off('mouseover.hzWorten').on('mouseover.hzWorten', '.product-card__content, ' + images, function () {
+            const link = $(this), data = link.data();
+            const img = link.is('img') ? this : link.find(images)[0];
+            if (!img || (img.complete && img.naturalWidth < img.clientWidth * 1.2)) return;
+            if (data.hoverZoomSrc && data.hoverZoomSrc[0] === img.src) return;
+
+            data.hoverZoomSrc = [img.src];
+            data.hoverZoomSrcIndex = 0;
+            link.addClass('hoverZoomLink');
+            hoverZoom.displayPicFromElement(link);
+        });
+    }
+});

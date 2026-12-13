@@ -3252,6 +3252,84 @@
         },
         {
             "js": [
+                "plugins/olx.js"
+            ],
+            "matches": [
+                "*://*.olx.pt/*",
+                "*://*.olx.bg/*",
+                "*://*.olx.pl/*",
+                "*://*.olx.ro/*",
+                "*://*.olx.ua/*",
+                "*://*.standvirtual.com/*",
+                "*://*.imovirtual.com/*",
+                "*://*.otomoto.pl/*",
+                "*://*.otodom.pl/*",
+                "*://*.autovit.ro/*",
+                "*://*.storia.ro/*"
+            ]
+        },
+        {
+            "js": [
+                "plugins/custojusto.js"
+            ],
+            "matches": [
+                "*://*.custojusto.pt/*"
+            ]
+        },
+        {
+            "js": [
+                "plugins/casasapo.js"
+            ],
+            "matches": [
+                "*://casa.sapo.pt/*",
+                "*://*.supercasa.pt/*"
+            ]
+        },
+        {
+            "js": [
+                "plugins/idealista.js"
+            ],
+            "matches": [
+                "*://*.idealista.com/*",
+                "*://*.idealista.pt/*"
+            ]
+        },
+        {
+            "js": [
+                "plugins/worten.js"
+            ],
+            "matches": [
+                "*://*.worten.pt/*"
+            ]
+        },
+        {
+            "js": [
+                "plugins/continente.js"
+            ],
+            "matches": [
+                "*://*.continente.pt/*",
+                "*://*.auchan.pt/*"
+            ]
+        },
+        {
+            "js": [
+                "plugins/wook.js"
+            ],
+            "matches": [
+                "*://*.wook.pt/*",
+                "*://*.bertrand.pt/*"
+            ]
+        },
+        {
+            "js": [
+                "plugins/bol.js"
+            ],
+            "matches": [
+                "*://*.bol.pt/*"
+            ]
+        },
+        {
+            "js": [
                 "plugins/gemini.js"
             ],
             "matches": [
