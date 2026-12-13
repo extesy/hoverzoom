@@ -33,12 +33,10 @@ hoverZoomPlugins.push({
             link.data().hoverZoomGallerySrc = [];
             link.data().hoverZoomGalleryCaption = [];
             hoverZoom.prepareFromDocument($(this), this.href, function(doc, callback) {
-                console.log(link);
                 let imgs = doc.querySelectorAll('img[src*="photos/"]');
                 if (imgs) {
                     var gallery = [];
                     $(imgs).each(function() {
-                        console.log(this.src);
                         gallery.push([this.src.replace(/_\d+x\d+/, '').replace(/_\d+XX\d+/, '')]);
                         link.data().hoverZoomGalleryCaption.push([this.alt]);
                     });

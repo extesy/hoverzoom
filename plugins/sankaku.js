@@ -73,7 +73,14 @@ hoverZoomPlugins.push({
         handleSankakuLink('books', id => `https://sankakuapi.com/pools/${id}`, (link, j) => {
             let gallery = [];
             let captions = [];
-            j?.posts.map(p => { gallery.push([p?.file_url || p?.sample_url || p?.preview_url]); captions.push(j?.name || j?.name_en || j?.name_ja); });
+            j?.posts?.forEach(p => {
+                const url = p?.file_url || p?.sample_url || p?.preview_url;
+                if (url) {
+                    gallery.push([url]);
+                    captions.push(j?.name || j?.name_en || j?.name_ja);
+                }
+            });
+            if (!gallery.length) return;
             link.data().hoverZoomGallerySrc = gallery;
             link.data().hoverZoomGalleryCaption = captions;
         });
@@ -83,7 +90,14 @@ hoverZoomPlugins.push({
         handleSankakuLink('collections', id => `https://sankakuapi.com/collections/${id}`, (link, j) => {
             let gallery = [];
             let captions = [];
-            j?.previews.map(p => { gallery.push([...new Set([p?.file_url, p?.sample_url, p?.preview_url])]); captions.push(`${j?.name} - ${j?.description}`); });
+            j?.previews?.forEach(p => {
+                const urls = [...new Set([p?.file_url, p?.sample_url, p?.preview_url].filter(Boolean))];
+                if (urls.length) {
+                    gallery.push(urls);
+                    captions.push(`${j?.name} - ${j?.description}`);
+                }
+            });
+            if (!gallery.length) return;
             link.data().hoverZoomGallerySrc = gallery;
             link.data().hoverZoomGalleryCaption = captions;
         });
@@ -93,6 +107,7 @@ hoverZoomPlugins.push({
         //         https://sankaku.app/fr/series/Be8M5QJMzvJ?volumeIndex=1
         $('a[href*="/series/"]').one('mouseover', function() {
             const link = $(this);
+            const origHref = this.href;
             if (link.data().hoverZoomMouseOver) return;
             link.data().hoverZoomMouseOver = true;
 
@@ -119,14 +134,8 @@ hoverZoomPlugins.push({
 
                     // extract book id from series
                     const bookId = j?.data?.seriesV2?.pools[volumeId]?.id;
-                    if (bookId == null) { return; }
-                    handleSankakuLink('books', bookId => `https://sankakuapi.com/pools/${bookId}`, (link, j) => {
-                        let gallery = [];
-                        let captions = [];
-                        j?.posts.map(p => { gallery.push([p?.file_url || p?.sample_url || p?.preview_url]); captions.push(j?.name || j?.name_en || j?.name_ja); });
-                        link.data().hoverZoomGallerySrc = gallery;
-                        link.data().hoverZoomGalleryCaption = captions;
-                    });
+                    if (bookId == null || link.prop('href') !== origHref) { return; }
+                    getBook(link, bookId, origHref);
                 } catch (error) {
                      cLog(`Error processing Sankaku series link: ${error}`);
                      return;
@@ -138,7 +147,7 @@ hoverZoomPlugins.push({
             link.data().hoverZoomMouseOver = false;
         });
 
-        function getBook(link, id) {
+        function getBook(link, id, origHref) {
 
             const apiCall = `https://sankakuapi.com/pools/${id}`;
             const accessToken = hoverZoom.getCookie("accessToken").replace(/"/g, '');
@@ -148,21 +157,27 @@ hoverZoomPlugins.push({
                                         headers:[{"header":"authorization", "value":"Bearer " + accessToken},{"header":"Content-Type","value":"application/json"}]}, function (response) {
 
                 if (response == null) { return; }
+                if (origHref && link.prop('href') !== origHref) { return; }
                 try {
                     const j = JSON.parse(response);
 
                     let gallery = [];
                     let captions = [];
 
-                    j?.posts.map(p => { gallery.push([...new Set([p?.file_url, p?.sample_url, p?.preview_url])]); captions.push(j?.name || j?.name_en || j?.name_ja); });
+                    j?.posts?.forEach(p => {
+                        const urls = [...new Set([p?.file_url, p?.sample_url, p?.preview_url].filter(Boolean))];
+                        if (urls.length) {
+                            gallery.push(urls);
+                            captions.push(j?.name || j?.name_en || j?.name_ja);
+                        }
+                    });
+                    if (!gallery.length) { return; }
                     link.data().hoverZoomGallerySrc = gallery;
                     link.data().hoverZoomGalleryCaption = captions;
+                    link.data().hoverZoomGalleryIndex = 0;
 
-                    res = [link];
-                    callback($(res), pluginName);
-                    // Image is displayed iff cursor is still over the image
-                    if (link.data().hoverZoomMouseOver)
-                        hoverZoom.displayPicFromElement(link);
+                    callback(link, pluginName);
+                    hoverZoom.displayPicFromElement(link);
                 } catch (error) {
                     cLog(`Error processing Sankaku books link: ${error}`);
                     return;

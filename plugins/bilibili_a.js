@@ -68,7 +68,7 @@ hoverZoomPlugins.push({
             link.data().hoverZoomMouseOver = true;
 
             const re = /bilibili\.com\/video\/([^\/\?]{1,})/;   // video id (e.g. BV1u3411M7Ur)
-            m = href.match(re);
+            let m = href.match(re);
             if (m == undefined) {
                 href = link.data().targetUrl;
                 m = href.match(re);
@@ -126,8 +126,8 @@ hoverZoomPlugins.push({
                 token1 = 'window.__INITIAL_STATE__={';
                 index1 = innerHTML.indexOf(token1);
                 if (index1 == -1) callback('');
-                token2 = '};';
-                index2 = innerHTML.indexOf(token2, index1);
+                const token2 = '};';
+                const index2 = innerHTML.indexOf(token2, index1);
                 let initialState = innerHTML.substring(index1 + token1.length - 1, index2 + 1);
                 try {
                     let j = JSON.parse(initialState);
@@ -185,7 +185,7 @@ hoverZoomPlugins.push({
             link.data().hoverZoomMouseOver = true;
 
             const re = /bilibili\.com\/.*\/play\/ep(\d+)/;   // episode id (e.g. 508694)
-            m = href.match(re);
+            const m = href.match(re);
             if (m == undefined) return;
             let episodeId = m[1];
 
@@ -253,7 +253,7 @@ hoverZoomPlugins.push({
             link.data().hoverZoomMouseOver = true;
 
             const re = /bilibili\.tv.*\/play\/\d+\/(\d+)/;   // episode id (e.g. 11165556)
-            m = href.match(re);
+            const m = href.match(re);
             if (m == undefined) return;
             let episodeId = m[1];
 
@@ -288,7 +288,7 @@ hoverZoomPlugins.push({
             link.data().hoverZoomMouseOver = true;
 
             const re = /bilibili\.tv.*\/video\/(\d+)/;   // video id (e.g. 2010871582)
-            m = href.match(re);
+            const m = href.match(re);
             if (m == undefined) return;
             let videoId = m[1];
 

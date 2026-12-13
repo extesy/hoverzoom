@@ -131,7 +131,7 @@ hoverZoomPlugins.push({
                 }
             }
 
-            links = $(this).find('a');
+            const links = $(this).find('a');
             if (links.length > 0) {
                 // update image link (1st link) with url
                 imageLink = links.eq(0);

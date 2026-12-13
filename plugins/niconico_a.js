@@ -53,7 +53,7 @@ hoverZoomPlugins.push({
             link.data().hoverZoomMouseOver = true;
 
             var episodeLink = this.href;
-            console.log(`niconico episode: ${episodeLink}`);
+            cLog(`niconico episode: ${episodeLink}`);
 
             // clean previous result
             link.data().hoverZoomSrc = [];
@@ -85,7 +85,7 @@ hoverZoomPlugins.push({
             link.data().hoverZoomMouseOver = true;
 
             var videoLink = this.href;
-            console.log(`niconico video: ${videoLink}`);
+            cLog(`niconico video: ${videoLink}`);
 
             const re = /\/watch\/(sm|so|nm)(\d+)/;   // video id (e.g. 38456939)
             const m = videoLink.match(re);

@@ -53,8 +53,8 @@ hoverZoomPlugins.push({
 
         function extractOpenData(imgId) {
             const openData = sessionStorage.getItem('HZOpenData');
+            let fullsize = null;
             try {
-                var fullssize = null;
                 const o = JSON.parse(openData);
                 o.every(oo => {
                     oo = JSON.parse(oo);

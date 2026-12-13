@@ -83,6 +83,7 @@ hoverZoomPlugins.push({
             // This relies on the fact we're currently only getting three types of links here.
             // I don't feel like finding out how to check for data-login-wall-blog-name.
             // Also let's hope there are no blogs called "post" or "image".
+            let blog_name;
             if (aHref[3] != "post" && aHref[3] != "image") {
                 blog_name = aHref[3];
                 

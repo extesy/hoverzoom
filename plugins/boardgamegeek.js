@@ -29,6 +29,7 @@ hoverZoomPlugins.push({
         $('img[src]:not(.hoverZoomMouseover),[style*=url]:not(.hoverZoomMouseover)').addClass('hoverZoomMouseover').parent().one('mouseover', function() {
 
             // extract url from link, it might be an image or a background-image
+            let url;
             var link = $(this).children('img[src]')[0];
             if (link != undefined) {
                 link = $(link);
@@ -36,8 +37,8 @@ hoverZoomPlugins.push({
             } else {
                 link = $(this).children('[style*=url]')[0];
                 link = $(link);
-                backgroundImage = link[0].style.backgroundImage;
-                reUrl = /.*url\s*\(\s*(.*)\s*\).*/i
+                let backgroundImage = link[0].style.backgroundImage;
+                const reUrl = /.*url\s*\(\s*(.*)\s*\).*/i
                 backgroundImage = backgroundImage.replace(reUrl, '$1');
                 url = backgroundImage.replace(/^['"]/,"").replace(/['"]+$/,""); // remove leading & trailing quotes
             }

@@ -33,14 +33,14 @@ hoverZoomPlugins.push({
         // Extract data in window.__INITIAL_STATE__
         function parseScripts() {
             if (document.scripts == undefined) return [];
-            scripts = Array.from(document.scripts);
-            goodScript = scripts.filter(script => /__INITIAL_STATE__/.test(script.text));
+            const scripts = Array.from(document.scripts);
+            const goodScript = scripts.filter(script => /__INITIAL_STATE__/.test(script.text));
             if (goodScript.length != 1) return [];
-            dataFromScript = goodScript[0].text;
-            idxInitialState = dataFromScript.indexOf('__INITIAL_STATE__');
-            idxJsonBegin = dataFromScript.indexOf('JSON.parse(', idxInitialState);
-            idxJsonEnd = dataFromScript.indexOf(');', idxJsonBegin);
-            json2parse = dataFromScript.substring(dataFromScript.indexOf('(', idxJsonBegin) + 2, idxJsonEnd - 1);
+            const dataFromScript = goodScript[0].text;
+            const idxInitialState = dataFromScript.indexOf('__INITIAL_STATE__');
+            const idxJsonBegin = dataFromScript.indexOf('JSON.parse(', idxInitialState);
+            const idxJsonEnd = dataFromScript.indexOf(');', idxJsonBegin);
+            let json2parse = dataFromScript.substring(dataFromScript.indexOf('(', idxJsonBegin) + 2, idxJsonEnd - 1);
             //json2parse = json2parse.replace(/\\/g, '').replace(/u002F/ig, '/').replace(/u003C/ig, '<').replace(/u003E/ig, '>').replace(/\"\[{/g, '[{').replace(/}]"/g, '}]').replace(/\"\{/g, '{').replace(/}"/g, '}');
             json2parse = hoverZoom.decodeUnicode(json2parse);
             var j = {};
@@ -53,13 +53,13 @@ hoverZoomPlugins.push({
         // Extract csrf_token from scripts
         function getCsrfToken() {
             if (document.scripts == undefined) return [];
-            scripts = Array.from(document.scripts);
-            goodScript = scripts.filter(script => /csrfToken/.test(script.text));
+            const scripts = Array.from(document.scripts);
+            const goodScript = scripts.filter(script => /csrfToken/.test(script.text));
             if (goodScript.length != 1) return [];
-            dataFromScript = goodScript[0].text;
-            idxCsrfToken = dataFromScript.indexOf('csrfToken');
-            idxBegin = dataFromScript.indexOf(':', idxCsrfToken);
-            idxEnd = dataFromScript.indexOf(',', idxBegin);
+            const dataFromScript = goodScript[0].text;
+            const idxCsrfToken = dataFromScript.indexOf('csrfToken');
+            const idxBegin = dataFromScript.indexOf(':', idxCsrfToken);
+            const idxEnd = dataFromScript.indexOf(',', idxBegin);
             let csrfToken = dataFromScript.substring(idxBegin + 1, idxEnd);
             csrfToken = csrfToken.replace(/[\"\\]/g, '');
             return csrfToken;

@@ -20,7 +20,6 @@ hoverZoomPlugins.push({
             if (url && url.match(search)) {
                 url = url.replace(search, replace);
                 img.data().hoverZoomSrc = [url + 'jpg', url + 'png'];
-                console.log(img.data().hoverZoomSrc);
                 img.addClass('hoverZoomLink');
                 hoverZoom.displayPicFromElement(img);
             }

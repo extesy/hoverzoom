@@ -17,8 +17,8 @@ hoverZoomPlugins.push({
             var link = $(this);
             var url = link[0].src;
             if (url == undefined) {
-                backgroundImage = link[0].style.backgroundImage;
-                reUrl = /.*url\s*\(\s*(.*)\s*\).*/i
+                let backgroundImage = link[0].style.backgroundImage;
+                const reUrl = /.*url\s*\(\s*(.*)\s*\).*/i
                 backgroundImage = backgroundImage.replace(reUrl, '$1');
                 url = backgroundImage.replace(/^['"]/,"").replace(/['"]+$/,""); // remove leading & trailing quotes
             }

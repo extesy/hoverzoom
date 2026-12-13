@@ -113,13 +113,13 @@ hoverZoomPlugins.push( {
             const href = this.href;
             const link = $(this);
 
-            console.log('href=' + href);
+            cLog('href=' + href);
 
             const re1 = /douyin.com\/video\/(\d+)/;   // video id (e.g. 7214731107336457509)
             const m = href.match(re1);
             if (m == undefined) return;
             const videoId = m[1];
-            console.log('videoId=' + videoId);
+            cLog('videoId=' + videoId);
 
             // reuse previous result
             if (link.data().hoverZoomDouyinVideoId == videoId) {
@@ -142,13 +142,13 @@ hoverZoomPlugins.push( {
             const href = this.href;
             const link = $(this);
 
-            console.log('href=' + href);
+            cLog('href=' + href);
 
             const re1 = /douyin.com\/lvdetail\/(\d+)/;   // video id (e.g. 7184703931178549819)
             const m = href.match(re1);
             if (m == undefined) return;
             const videoId = m[1];
-            console.log('videoId=' + videoId);
+            cLog('videoId=' + videoId);
 
             // reuse previous result
             if (link.data().hoverZoomDouyinVideoId == videoId) {
@@ -171,13 +171,13 @@ hoverZoomPlugins.push( {
             const href = this.href;
             const link = $(this);
 
-            console.log('href=' + href);
+            cLog('href=' + href);
 
             const re1 = /live.douyin.com\/(\d+)/;   // live id (e.g. 224043262556)
             const m = href.match(re1);
             if (m == undefined) return;
             const liveId = m[1];
-            console.log('liveId=' + liveId);
+            cLog('liveId=' + liveId);
 
             // reuse previous result
             if (link.data().hoverZoomDouyinLiveId == liveId) {

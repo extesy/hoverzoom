@@ -191,8 +191,6 @@ hoverZoomPlugins.push({
                         let vi = null;
                         if (item.profilePicture && item.profilePicture.displayImageReference) {
                             vi = item.profilePicture.displayImageReference.vectorImage;
-                        } else if (item.$type && item.$type.includes("Profile") && item.profilePicture && item.profilePicture.displayImageReference) {
-                            vi = item.profilePicture.displayImageReference.vectorImage;
                         }
 
                         if (vi && vi.rootUrl && vi.artifacts) {
@@ -252,7 +250,7 @@ hoverZoomPlugins.push({
                     hoverZoom.displayPicFromElement(link);
                 }
             } catch (e) {
-                console.log("Dash API parse error:", e);
+                cLog(`Dash API parse error: ${e}`);
             }
         }
 
@@ -285,7 +283,7 @@ hoverZoomPlugins.push({
                     hoverZoom.displayPicFromElement(link);
                 }
             } catch (e) {
-                console.log("Legacy API parse error:", e);
+                cLog(`Legacy API parse error: ${e}`);
             }
         }
 

@@ -38,7 +38,7 @@ hoverZoomPlugins.push({
             var link = $(this),
                 href = this.getAttribute('href') || '';
                 
-            imgUrlIndex = href.indexOf('imgrefurl=');
+            const imgUrlIndex = href.indexOf('imgrefurl=');
             href = href.substring(imgUrlIndex + 10, href.indexOf('&', imgUrlIndex));
             link.data().href = unescape(href);
             res.push(link);
