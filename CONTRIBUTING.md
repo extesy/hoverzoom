@@ -1,53 +1,57 @@
-## Welcome to the HoverZoom Contributor's Guide! 🎉
+# Contributing to Hover Zoom+
 
-First off, we're thrilled that you're interested in contributing to HoverZoom! 🌟 We're constantly looking for talented individuals like you to help us make HoverZoom even better. 😄
+Hover Zoom+ has over 300,000 active users across Chrome, Firefox, and Edge. There is no automated test suite, and every pull request is reviewed and verified manually. Because regressions directly affect hundreds of thousands of users, pull requests must be **small, focused, manually tested by you, and practical to review by hand**.
 
-### How to Contribute 🤝
+> **PRs that ignore these guidelines — especially large, unfocused, untested, or unreviewed AI-generated PRs — will be closed without a line-by-line review.**
 
-It's super easy to start contributing to HoverZoom. Just follow these simple steps:
+## Pull Request Rules
 
-1. **Fork this Repository** 🍴
+- **Keep PRs small and focused (one logical change per PR):**
+  - One bug fix per PR.
+  - One new site plugin per PR (do not bundle multiple unrelated site plugins into one PR).
+  - One existing site plugin fix per PR (do not submit bulk sweeps touching dozens of plugins at once).
+  - Do not mix unrelated refactoring, reformatting, or cleanup into bug fixes or plugin changes.
+- **Discuss big changes first:**
+  - Before working on new features, UI/Options/popup redesigns, or core (`js/hoverzoom.js`, `js/background.js`) refactors, open an issue or comment on an existing one to confirm the approach is wanted. Unsolicited large rewrites will be closed.
+- **Do not flood the PR queue:**
+  - Open one PR at a time and wait for review or feedback before submitting additional PRs, especially for core changes.
+- **No speculative or automated scanner PRs:**
+  - Do not submit drive-by static-analysis or security-scanner fixes (such as theoretical CWE patches) without a real, reproducible bug in the extension.
 
-   Fork this repository to your own GitHub account. This creates a copy of HoverZoom under your account, which you can freely experiment with.
+## AI / LLM-Assisted Contributions
 
-2. **Clone your Fork** 💻
+Using AI tools (Claude, Codex, Gemini, Copilot, etc.) is not prohibited, **but submitting unreviewed "vibe-coded" output is**.
 
-   Clone your forked repository to your local machine. Use `git clone` followed by your repository URL.
+- **Maintainers will not spend more time reviewing a PR than you spent writing and testing it.**
+- You are personally responsible for every line in your diff. Before opening a PR, you must read and understand every change, manually test it in a real browser, and be able to answer questions about why each change is necessary.
+- Honestly disclose any AI assistance in the pull request template.
 
-3. **Create a New Branch** 🌿
+## Manual Testing & Verification
 
-   Create a new branch for your work. Make sure the branch name describes what you're working on.
+Every PR must be manually tested by loading the unpacked extension in a browser before submission:
 
-4. **Work on Your Contribution** 🛠️
+- **Chrome / Edge:** Open `chrome://extensions` (or `edge://extensions`), enable **Developer mode**, click **Load unpacked**, and select the repository root.
+- **Firefox:** Open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on…**, and select `manifest.json`.
 
-   Make your awesome contributions to HoverZoom on your branch. Write code, fix bugs, add features, or improve documentation.
+Additional verification requirements:
 
-5. **Commit Your Changes** ✅
+- Test **both** Chromium and Firefox if your change touches `manifest.json`, `ruleset.json`, `js/background.js`, or browser-specific APIs.
+- Syntax-check every modified JavaScript file with `node --check <path>` and verify any edited JSON files (`manifest.json`, `ruleset.json`, `_locales/en/messages.json`) parse cleanly.
+- Include concrete, public **test URLs** and **exact verification steps** in your PR description so the maintainer can reproduce the problem before your change and verify the fix afterward.
 
-   Commit your changes with clear and concise commit messages. Be descriptive and concise, so everyone knows what you did.
+## Technical Guidelines
 
-6. **Push Your Changes** 🚀
+- **Plain classic-script JavaScript only:** No build step, no `npm`/`node_modules`, no ES modules (`import`/`export`), and no new third-party libraries. Content scripts share classic global scope.
+- **Cross-browser MV3 compatibility (Chrome, Firefox, Edge):** Keep both `background.service_worker` and `background.scripts` in `manifest.json`. Do not rely unconditionally on Chrome-only APIs (guard with `isChromiumBased` from `js/tools.js`).
+- **Match existing style:** Follow the conventions of the file you are editing; do not reformat untouched lines.
+- **Do not hand-edit generated or vendored files:** Never edit `CHANGELOG.md` (auto-generated on release) or vendored libraries (`js/hls.js`, `js/jszip.js`, `js/jquery-3.7.1.js`, `js/gumby.js`, `js/spectrum.js`, `js/plugins.js`).
+- **Localization:** Translations are managed via [Crowdin](https://crowdin.com/project/hoverzoom). Only edit `_locales/en/messages.json` when adding or changing English UI strings needed by your PR; do not edit other locale files in PRs.
 
-   Push your changes to your forked repository on GitHub.
+## How to Submit
 
-7. **Create a Pull Request** 🚧
+1. Fork the repository and create a branch from `master`.
+2. Make a small, focused change.
+3. Load the unpacked extension in your browser, test it thoroughly, and run `node --check` on every modified `.js` file.
+4. Open a pull request against `master` and fill out every section of the pull request template completely.
 
-   Create a Pull Request (PR) to the main HoverZoom repository. We'll review your PR and provide feedback if needed.
-
-8. **Get Your PR Merged!** 🎉
-
-   Once your PR is approved and any conflicts are resolved, it will be merged into the main repository. 🙌
-
-9. **Celebrate!** 🎉
-
-   Congratulations! You've just made HoverZoom better. 🚁
-
-### Code Style and Guidelines 💅
-
-We want to keep HoverZoom's code clean and consistent. Please follow our coding style and guidelines. We use [PEP 8](https://pep8.org/) for Python code and [Airbnb JavaScript Style Guide](https://github.com/airbnb/javascript) for JavaScript.
-
-### Contributors 💪
-
-We appreciate every contribution, big or small!
-
-Thank you for being a part of HoverZoom! We can't wait to see what amazing things we can build together. Happy coding! 🚁💻🌟
+To report a bug or request support for a new website without submitting code, please use the [GitHub issue templates](https://github.com/extesy/hoverzoom/issues/new/choose).
