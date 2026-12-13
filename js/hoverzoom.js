@@ -1779,6 +1779,7 @@ var hoverZoom = {
                     hls.on(Hls.Events.BUFFER_APPENDING, function(event, data) {
                         fmp4Data[data.type].push(data.data);
                     });
+                    let mpdConverted = false;
                     hls.on('hlsError', function(event, data) {
                         cLog(`event: ${event}`);
                         cLog(`type: ${data.type}`);
@@ -1786,205 +1787,179 @@ var hoverZoom = {
                         cLog(`details: ${data.details}`);
                         if (data.response) {
                             cLog(`response.data: ${data.response.data}`);
-                            // retry in case of DASH-MPD
-                            if (data.response.data && data.response.data.indexOf('MPD') != -1) {
-                                // convert MPD to M3U8 playlist then feed it to HLS
-                                const mpdRaw = data.response.data;
-                                var MpdInfo = extractMpdInfo(mpdRaw);
-                                cLog(`MpdInfo: ${MpdInfo}`);
+                            // retry in case of DASH-MPD, only once: the converted playlists are not converted again
+                            if (!mpdConverted && typeof data.response.data === 'string' && data.response.data.indexOf('MPD') != -1) {
+                                mpdConverted = true;
                                 // extract base url
                                 // e.g: https://scontent-cdg4-3.xx.fbcdn.net/hvideo-odn-cln/_nc_cat-111/_nc_sr_t-4/v/rASdx8eImJZyLhAH2flcBQSRy4PYoZZVMdadGC0-MOxAyBA/_nc_ohc-xn2oxj7yZsQAX-2l08Z/live-dash/dash-abr3/794256226039541.mpd?ccb=2-4&ms=m_CTPAL&sc_t=1&oh=00_AfDEa7gEh5wVOsGUdnpotv4Pt7rA_YNQN6BvbjgxQ0oYPA&oe=651B3A07
                                 // => https://scontent-cdg4-3.xx.fbcdn.net/hvideo-odn-cln/_nc_cat-111/_nc_sr_t-4/v/rASdx8eImJZyLhAH2flcBQSRy4PYoZZVMdadGC0-MOxAyBA/_nc_ohc-xn2oxj7yZsQAX-2l08Z/live-dash/dash-abr3/
                                 var url = data.url.split('?')[0];
                                 url = url.substr(0, url.lastIndexOf('/') + 1);
                                 url = url.replace('/live-dash/', '/live-dash/ID/'); // needed for Facebook live
-                                var masterAddress = createMasterPlaylist(MpdInfo, createMediaPlaylist(MpdInfo, url));
-                                hls.loadSource(masterAddress);
-                                hls.attachMedia(video);
+                                // convert MPD to M3U8 playlists then feed them to HLS
+                                let masterAddress;
+                                try {
+                                    masterAddress = convertMpdToHls(data.response.data, url);
+                                } catch (error) {
+                                    cLog(`MPD conversion failed: ${error}`);
+                                    return;
+                                }
+                                hls.loadSource(masterAddress); // the video stays attached
                             }
                         }
                     });
 
-                    // <-- original code from : https://github.com/huzhlei/DASH-to-HLS-Playback/blob/master/conversion.js
-                    function extractMpdInfo(textToDec)
+                    // <-- DASH to HLS conversion, after: https://github.com/huzhlei/DASH-to-HLS-Playback/blob/master/conversion.js
+                    // only segment templates are supported, with a segment duration or a segment timeline
+                    function convertMpdToHls(mpdText, baseUrl)
                     {
-                        var reg = /(\w+)=\"(.*?)\"/g; // find the pattern [xxx="yyy"], remember xxx and yyy
-                        var key = [];
-                        var item = [];
-                        while(array = reg.exec(textToDec))
-                        {
-                            key.push(array[1]);	// push into array
-                            item.push(array[2]);
-                        }
-                        return [key,item];
-                    }
+                        const maxSegments = 100000; // for all representations: a huge or malformed manifest must not freeze the page
+                        let segmentCount = 0;
 
-                    function createMediaPlaylist(MpdInfo, url)
-                    {
-                        var header = "#EXTM3U\n" + "#EXT-X-VERSION:6\n";
-                        var tail = "#EXT-X-ENDLIST\n";
-                        var mediaPlaylistBlob = [];
+                        const doc = new DOMParser().parseFromString(mpdText, 'application/xml'), mpd = doc.documentElement;
+                        if (mpd.localName !== 'MPD' || doc.getElementsByTagName('parsererror').length) throw new Error('not a valid MPD');
+                        const child = (element, name) => element ? [...element.children].find(e => e.localName === name) : undefined;
+                        const resolveBaseUrl = (base, element) => {
+                            const baseUrlElement = child(element, 'BaseURL');
+                            return baseUrlElement ? new URL(baseUrlElement.textContent.trim(), base).href : base;
+                        };
+                        const period = child(mpd, 'Period');
+                        if (!period) throw new Error('no period');
+                        // the duration of a live stream may be unknown: an upper bound is used then
+                        const totalDuration = parseDashDuration(mpd.getAttribute('mediaPresentationDuration') || period.getAttribute('duration') || (mpd.getAttribute('type') === 'dynamic' ? 'PT30000S' : ''));
 
-                        var key = MpdInfo[0];
-                        var item = MpdInfo[1];
+                        // one record per representation: attributes may be set on the adaptation set or the representation,
+                        // segment templates on the period, the adaptation set or the representation (the closest wins)
+                        const representations = [];
+                        for (const set of [...period.children].filter(e => e.localName === 'AdaptationSet')) {
+                            for (const rep of [...set.children].filter(e => e.localName === 'Representation')) {
+                                const attr = name => rep.getAttribute(name) || set.getAttribute(name);
+                                const type = (attr('mimeType') || attr('contentType') || '').split('/')[0];
+                                if (type !== 'video' && type !== 'audio') continue; // e.g. subtitles or thumbnails
 
-                        var videoKey = new RegExp('video');
-                        var audioKey = new RegExp('audio');
-                        var idx = key.indexOf('mimeType');
-                        while (idx != -1)
-                        {
-                            var segmentType = item[idx];
+                                const templates = [period, set, rep].map(e => child(e, 'SegmentTemplate')).filter(Boolean);
+                                if (!templates.length) continue; // other kinds of segment addressing
+                                const templateAttr = name => templates.reduce((value, t) => t.hasAttribute(name) ? t.getAttribute(name) : value, null);
+                                const values = { RepresentationID: rep.getAttribute('id'), Bandwidth: rep.getAttribute('bandwidth') };
+                                const base = [mpd, period, set, rep].reduce(resolveBaseUrl, baseUrl);
+                                const segmentUrl = (template, number, time) => new URL(fillTemplate(template, Object.assign({ Number: number, Time: time }, values)), base).href;
 
-                            // #EXT-X-TARGETDURATION:
-                            var rawDuration = item[key.indexOf('duration')] || '30000S';   // use period's total duration as upper bound of media segments, default duration: 30000s
-                            var timePatternFull = /(\d*)H(\d*)M(.*)S/;
-                            var timePatternSec = /(\d*)S/;
-                            var time = timePatternFull.exec(rawDuration);
-                            if (time)
-                            {
-                                var maxDuration = parseFloat(time[1]) * 3600 + parseFloat(time[2]) * 60 + parseFloat(time[3]);
-                            }
-                            else
-                            {
-                                var time = timePatternSec.exec(rawDuration);
-                                var maxDuration = parseFloat(time[1]);
-                            }
-                            var maxSegmentDuration = '#EXT-X-TARGETDURATION:' + maxDuration + '\n';
+                                const media = templateAttr('media');
+                                if (!media) continue;
+                                const timescale = Number(templateAttr('timescale') || 1);
+                                const startNumber = Number(templateAttr('startNumber') || 1); // DASH default
+                                if (!(timescale > 0) || !Number.isInteger(startNumber)) throw new Error('invalid segment template');
 
-                            // #EXT-X-MEDIA-SEQUENCE:
-                            var firstSequence = item[key.indexOf('startNumber', idx)] || 100;   // by default, number starts from 100
-                            var startSequence = '#EXT-X-MEDIA-SEQUENCE:' + firstSequence + '\n';
-
-                            // #EXT-X-PLAYLIST-TYPE:EVENT
-                            switch (item[key.indexOf('type')])
-                            {
-                                case 'static':
-                                    var playlistType = '#EXT-X-PLAYLIST-TYPE:EVENT\n';  // VOD
-                                    break;
-                                case 'live':
-                                    var playlistType = '#EXT-X-PLAYLIST-TYPE:EVENT\n';
-                                    break;
-                                default:
-                                    var playlistType = '#EXT-X-PLAYLIST-TYPE:EVENT\n';
-                                    break;
-                            }
-
-                            // #EXT-X-MAP:URI="tears_of_steel_1080p_1000k_h264_dash_track1_init.mp4"
-                            var mapInit = '#EXT-X-MAP:URI="' + url.substring(0, url.lastIndexOf('/') + 1) + item[key.indexOf('initialization', idx)] + '"\n';
-
-                            // #EXT-X-MLB-INFO:max-bw=999120,duration=4.000
-                            // totalDuration
-                            var rawtotalDuration = item[key.indexOf('mediaPresentationDuration')];
-                            var totalTime = timePatternFull.exec(rawDuration);
-                            if (totalTime)
-                            {
-                                var totalDuration = parseFloat(totalTime[1]) * 3600 + parseFloat(totalTime[2]) * 60 + parseFloat(totalTime[3]);
-                            }
-                            else
-                            {
-                                var totalTime = timePatternSec.exec(rawDuration);
-                                var totalDuration = parseFloat(totalTime[1]);
-                            }
-                            var info = '#EXT-X-MLB-INFO:' + 'max-bw=' + item[key.indexOf('bandwidth', idx)] + ',duration=' + totalDuration + '\n';
-
-                            var segmentsName = item[key.indexOf('media', idx)];
-                            var segmentDuration = parseFloat(item[key.indexOf('duration', idx)] || item[key.indexOf('FBAverageDuration', idx)] || 2000) / parseFloat(item[key.indexOf('timescale', idx)]); // Facebook uses "FBAverageDuration" instead of "duration"
-                            var numSegment = Math.ceil(totalDuration/segmentDuration);    // how many segments of the representation
-                            var segmentUnit = "";
-
-                            if (videoKey.test(segmentType))
-                            {
-                                for (i = firstSequence; i <= numSegment; i++)
-                                {
-                                    if (i === numSegment)
-                                    {
-                                        segmentDuration = totalDuration - segmentDuration * (numSegment - 1);
+                                // segments are counted from the first one, and numbered from the start number
+                                const segments = [];
+                                const addSegment = (number, time, duration) => {
+                                    if (++segmentCount > maxSegments) throw new Error('too many segments');
+                                    segments.push({ url: segmentUrl(media, number, time), duration });
+                                };
+                                const timeline = templates.map(t => child(t, 'SegmentTimeline')).filter(Boolean).pop();
+                                if (timeline) {
+                                    const entries = [...timeline.children].filter(e => e.localName === 'S');
+                                    const end = Number(templateAttr('presentationTimeOffset') || 0) + totalDuration * timescale;
+                                    let time = 0, number = startNumber;
+                                    entries.forEach((s, i) => {
+                                        if (s.hasAttribute('t')) time = Number(s.getAttribute('t'));
+                                        const d = Number(s.getAttribute('d'));
+                                        let repeat = Number(s.getAttribute('r') || 0);
+                                        if (repeat < 0) {
+                                            // repeated until the next segment or the end of the period
+                                            const next = entries[i + 1];
+                                            repeat = Math.ceil(((next && next.hasAttribute('t') ? Number(next.getAttribute('t')) : end) - time) / d) - 1;
+                                        }
+                                        if (!(d > 0) || !Number.isFinite(time) || !Number.isFinite(repeat)) throw new Error('invalid segment timeline');
+                                        if (segmentCount + repeat >= maxSegments) throw new Error('too many segments');
+                                        for (let k = 0; k <= repeat; k++, number++, time += d) addSegment(number, time, d / timescale);
+                                    });
+                                } else {
+                                    // Facebook uses "FBAverageDuration" instead of "duration"
+                                    const d = Number(templateAttr('duration') || templateAttr('FBAverageDuration')), segmentDuration = d / timescale;
+                                    if (!(segmentDuration > 0) || !Number.isFinite(totalDuration / segmentDuration)) throw new Error('invalid segment duration');
+                                    const count = Math.ceil(totalDuration / segmentDuration - 0.001); // ignores rounding errors
+                                    if (segmentCount + count > maxSegments) throw new Error('too many segments');
+                                    for (let i = 0; i < count; i++) {
+                                        addSegment(startNumber + i, i * d, i < count - 1 ? segmentDuration : totalDuration - segmentDuration * i);
                                     }
-                                    // #EXTINF
-                                    inf = '#EXTINF:' + segmentDuration  + '\n';
-                                    // tears_of_steel_1080p_1000k_h264_dash_track1_$Number$.m4s
-                                    segment = url.substring(0, url.lastIndexOf('/') + 1) + segmentsName.replace(/\$.*?\$/,i) + '\n';
-                                    segmentUnit += inf + segment;
+                                }
+                                if (!segments.length) continue;
+
+                                let init = templateAttr('initialization');
+                                if (!init) {
+                                    const initElement = templates.map(t => child(t, 'Initialization')).filter(Boolean).pop();
+                                    init = initElement && initElement.getAttribute('sourceURL');
                                 }
 
-                               // #EXT-X-MLB-VIDEO-INFO:codecs="avc1.640028",width="1920",height="1080",sar="1:1",frame-duration=12288
-                               var video_info = '#EXT-X-MLB-VIDEO-INFO:' + 'codecs="' + item[key.indexOf('codecs', idx)] + '",' + 'width="' + item[key.indexOf('width', idx)] + '",' + 'height="' + item[key.indexOf('height', idx)] + '",' + 'sar="' + item[key.indexOf('sar', idx)] + '",' + 'frame-duration=' + item[key.indexOf('timescale', idx)] + '\n';	
-
-                               var output = maxSegmentDuration + startSequence + playlistType + mapInit + segmentUnit + video_info + info;
+                                representations.push({
+                                    type, segments, startNumber,
+                                    init: init ? segmentUrl(init) : '',
+                                    bandwidth: rep.getAttribute('bandwidth'),
+                                    codecs: attr('codecs'),
+                                    width: attr('width'),
+                                    height: attr('height'),
+                                    frameRate: attr('frameRate'),
+                                });
                             }
-                            else if (audioKey.test(segmentType))
-                            {
-                                for (i = firstSequence; i <= numSegment; i++)
-                                {
-                                    if (i === numSegment)
-                                    {
-                                        segmentDuration = totalDuration - segmentDuration * (numSegment - 1);
-                                    }
-                                    // #EXTINF:2.000
-                                    inf = '#EXTINF:' + segmentDuration  + '\n';
-                                    // tears_of_steel_1080p_1000k_h264_dash_track1_$Number$.m4s
-                                    segment = url.substring(0, url.lastIndexOf('/') + 1) + segmentsName.replace(/\$.*?\$/,i) +'\n';
-                                    segmentUnit += inf + segment;
-                                }
-
-                                // #EXT-X-MLB-AUDIO-INFO:codecs="mp4a.40.2",audioSamplingRate="48000"
-                                var audio_info = '#EXT-X-MLB-AUDIO-INFO:' + 'codecs="' + item[key.indexOf('codecs', idx)] + '",' + 'audioSamplingRate="' + item[key.indexOf('audioSamplingRate', idx)] + '"\n';
-
-                                // #EXT-X-MLB-AUDIO-CHANNEL-INFO:schemeIdUri="urn:mpeg:dash:23003:3:audio_channel_configuration:2011",value="2"
-                                var channel_info = '#EXT-X-MLB-AUDIO-CHANNEL-INFO:schemeIdUri="' + item[key.indexOf('schemeIdUri', idx)] + '",' + 'value="' + item[key.indexOf('value', idx)] + '\n';
-
-                                var output = maxSegmentDuration + startSequence + playlistType + mapInit + segmentUnit + audio_info + channel_info + info;
-                            }
-
-                            idx = key.indexOf('mimeType', idx + 1);
-                            mediaPlaylistBlob.push(saveTextAsBlob(header + output + tail));
                         }
-                        return mediaPlaylistBlob;
-                    }
 
-                    function createMasterPlaylist(MpdInfo, mediaPlaylistBlob)
-                    {
-                        var header = "#EXTM3U\n" + "#EXT-X-VERSION:6\n";
-                        var output = header;
+                        // media playlists
+                        for (const rep of representations) {
+                            const targetDuration = Math.ceil(rep.segments.reduce((max, s) => Math.max(max, s.duration), 0));
+                            let output = '#EXTM3U\n#EXT-X-VERSION:6\n';
+                            output += '#EXT-X-TARGETDURATION:' + targetDuration + '\n';
+                            output += '#EXT-X-MEDIA-SEQUENCE:' + rep.startNumber + '\n';
+                            output += '#EXT-X-PLAYLIST-TYPE:VOD\n';
+                            if (rep.init) output += '#EXT-X-MAP:URI="' + rep.init + '"\n';
+                            output += rep.segments.map(s => '#EXTINF:' + +s.duration.toFixed(6) + ',\n' + s.url + '\n').join('');
+                            output += '#EXT-X-ENDLIST\n';
+                            rep.playlist = saveTextAsBlob(output);
+                        }
 
-                        var key = MpdInfo[0];
-                        var item = MpdInfo[1];
-                        // segment type
-                        var videoKey = new RegExp('video');
-                        var audioKey = new RegExp('audio');
-                        var idx = key.indexOf('mimeType');
-                        var j = 0;
-                        while (idx != -1)
-                        {
-                            var segmentType = item[idx];
-
-                            if (videoKey.test(segmentType))
-                            {
-                                // video segments
-                                var videoMasterInfo = '#EXT-X-STREAM-INF:AUDIO="audio",'; // audio name be improved according to audio segments!
-                                videoMasterInfo += 'CODECS="' + item[key.indexOf('codecs', idx)] + '",';
-                                videoMasterInfo += 'RESOLUTION=' + item[key.indexOf('width', idx)] + '*' + item[key.indexOf('height', idx)] + ',';
-                                if (key.indexOf('frameRate', idx) !== -1)
-                                {
-                                videoMasterInfo += 'FRAME_RATE=' + item[key.indexOf('frameRate', idx)] + ',';
-                                }
-                                videoMasterInfo += 'BANDWIDTH=' + item[key.indexOf('bandwidth', idx)];
-
-                                var mediaRep = item[key.indexOf('media', idx)];	// may need improvement
-                                var videoMediaPlaylist = mediaPlaylistBlob[j];
-                                j = j + 1;
-                                output += videoMasterInfo + '\n' + videoMediaPlaylist + '\n';
+                        // master playlist
+                        const videos = representations.filter(rep => rep.type === 'video');
+                        const audios = representations.filter(rep => rep.type === 'audio');
+                        if (!videos.length && !audios.length) throw new Error('no playable representation');
+                        let output = '#EXTM3U\n#EXT-X-VERSION:6\n';
+                        if (videos.length) {
+                            audios.forEach((rep, i) => {
+                                output += '#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID="audio",NAME="audio' + (i + 1) + '",AUTOSELECT=YES,DEFAULT=' + (i ? 'NO' : 'YES') + ',URI="' + rep.playlist + '"\n';
+                            });
+                        }
+                        // audio-only streams: each audio representation is a variant
+                        for (const rep of videos.length ? videos : audios) {
+                            const info = ['BANDWIDTH=' + (parseInt(rep.bandwidth) || 1)];
+                            if (rep.codecs) info.push('CODECS="' + rep.codecs + '"');
+                            if (rep.width && rep.height) info.push('RESOLUTION=' + rep.width + 'x' + rep.height);
+                            if (rep.frameRate) {
+                                const [numerator, denominator = 1] = rep.frameRate.split('/').map(Number);
+                                if (numerator > 0 && denominator > 0) info.push('FRAME-RATE=' + (numerator / denominator).toFixed(3));
                             }
-                            else if (audioKey.test(segmentType))
-                            {
-                                // audio segments
-                                var mediaRep = item[key.indexOf('media', idx)];
-                                var audioMaster = '#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID="audio",URI="' + mediaPlaylistBlob[j] + '"\n';
-                                output += audioMaster;
-                            }	
-                            idx = key.indexOf('mimeType', idx + 1);
+                            if (videos.length && audios.length) info.push('AUDIO="audio"');
+                            output += '#EXT-X-STREAM-INF:' + info.join(',') + '\n' + rep.playlist + '\n';
                         }
                         return saveTextAsBlob(output);
+                    }
+
+                    // e.g. PT1H2M3.5S or P0Y0M0DT0H3M30.000S (a year counts 365 days, a month 30)
+                    function parseDashDuration(text)
+                    {
+                        const number = '(\\d+(?:\\.\\d+)?)';
+                        const match = new RegExp(`^P(?:${number}Y)?(?:${number}M)?(?:${number}D)?(?:T(?:${number}H)?(?:${number}M)?(?:${number}S)?)?$`).exec(text.trim());
+                        const duration = match ? [31536000, 2592000, 86400, 3600, 60, 1].reduce((sum, seconds, i) => sum + (match[i + 1] || 0) * seconds, 0) : NaN;
+                        if (!(duration > 0) || !Number.isFinite(duration)) throw new Error('invalid duration: ' + text);
+                        return duration;
+                    }
+
+                    // e.g. chunk-$RepresentationID$-$Number%05d$.m4s
+                    function fillTemplate(template, values)
+                    {
+                        return template.replace(/\$(\w*)(?:%0(\d+)d)?\$/g, (match, name, width) => {
+                            if (!name) return '$'; // $$
+                            if (values[name] === undefined || values[name] === null) return match;
+                            return width ? String(values[name]).padStart(width, '0') : String(values[name]);
+                        });
                     }
 
                     function saveTextAsBlob(textToSave)
