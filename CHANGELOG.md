@@ -1,6 +1,35 @@
 # Changelog
 
-## [1.1.19](https://github.com/extesy/hoverzoom/tree/1.1.19) (2026-11-05)
+## [1.1.20](https://github.com/extesy/hoverzoom/tree/1.1.20) (2026-12-12)
+
+[Full Changelog](https://github.com/extesy/hoverzoom/compare/1.1.19...1.1.20)
+
+**Fixed bugs:**
+
+- \[Bug\]: Inline script XHR/fetch hooks fail under nonce CSP and Trusted Types [\#1840](https://github.com/extesy/hoverzoom/issues/1840)
+- \[Bug\]: Don't Zoom When Opening Instagram Post [\#1839](https://github.com/extesy/hoverzoom/issues/1839)
+- \[Bug\]: Reddit gallery hovers being blocked [\#1836](https://github.com/extesy/hoverzoom/issues/1836)
+- \[Bug\]: Hover Zoom+ 1.1.7 freezes TikTok videos even when whitelisted [\#1703](https://github.com/extesy/hoverzoom/issues/1703)
+- \[Bug\]: Twitter/X album scrolling not working on media search results [\#1664](https://github.com/extesy/hoverzoom/issues/1664)
+
+**Closed issues:**
+
+- \[Website\]: facebook [\#1841](https://github.com/extesy/hoverzoom/issues/1841)
+- \[Website\]: Gemini Images Gallery [\#1769](https://github.com/extesy/hoverzoom/issues/1769)
+- \[Website\]: ChatGPT Images Gallery [\#1768](https://github.com/extesy/hoverzoom/issues/1768)
+- \[Bug\]: Error: Promised response from onMessage listener went out of scope [\#1765](https://github.com/extesy/hoverzoom/issues/1765)
+- \[Bug\]: pinterest: some images are not enlarged [\#1592](https://github.com/extesy/hoverzoom/issues/1592)
+- Instagram - Profile pictures [\#1512](https://github.com/extesy/hoverzoom/issues/1512)
+- Doesn't work on the reddit.com in Compact View [\#1390](https://github.com/extesy/hoverzoom/issues/1390)
+
+**Merged pull requests:**
+
+- Add TheTVDB plugin [\#1843](https://github.com/extesy/hoverzoom/pull/1843) ([Blackspirits](https://github.com/Blackspirits))
+- New Crowdin updates [\#1842](https://github.com/extesy/hoverzoom/pull/1842) ([extesy](https://github.com/extesy))
+- New Crowdin updates [\#1837](https://github.com/extesy/hoverzoom/pull/1837) ([extesy](https://github.com/extesy))
+- Fix for new style of pixiv image URL [\#1835](https://github.com/extesy/hoverzoom/pull/1835) ([coredumperror](https://github.com/coredumperror))
+
+## [1.1.19](https://github.com/extesy/hoverzoom/tree/1.1.19) (2026-11-06)
 
 [Full Changelog](https://github.com/extesy/hoverzoom/compare/1.1.18...1.1.19)
 
@@ -45,6 +74,7 @@
 - Threads: zoom t39 photos and videos attached to text posts [\#1815](https://github.com/extesy/hoverzoom/pull/1815) ([nick322](https://github.com/nick322))
 - Threads: zoom MSE \(blob:\) videos to their stream instead of the poster image [\#1812](https://github.com/extesy/hoverzoom/pull/1812) ([nick322](https://github.com/nick322))
 - Fix instagram saved collection grid zooming the first post only [\#1810](https://github.com/extesy/hoverzoom/pull/1810) ([nick322](https://github.com/nick322))
+- Instagram: zoom photos served from fbcdn.net [\#1808](https://github.com/extesy/hoverzoom/pull/1808) ([nick322](https://github.com/nick322))
 - Fix Vinted galleries after site changes [\#1806](https://github.com/extesy/hoverzoom/pull/1806) ([kikoosvk](https://github.com/kikoosvk))
 
 ## [1.1.16](https://github.com/extesy/hoverzoom/tree/1.1.16) (2026-09-08)
@@ -73,7 +103,6 @@
 
 **Merged pull requests:**
 
-- Instagram: zoom photos served from fbcdn.net [\#1808](https://github.com/extesy/hoverzoom/pull/1808) ([nick322](https://github.com/nick322))
 - New Crowdin updates [\#1796](https://github.com/extesy/hoverzoom/pull/1796) ([extesy](https://github.com/extesy))
 - Add xxx domain for motherless.com [\#1793](https://github.com/extesy/hoverzoom/pull/1793) ([anatoidea](https://github.com/anatoidea))
 - Add video playback progress overlay [\#1790](https://github.com/extesy/hoverzoom/pull/1790) ([kanihal](https://github.com/kanihal))
@@ -145,7 +174,6 @@
 
 **Merged pull requests:**
 
-- docs: update Chrome Web Store URLs to new format [\#1749](https://github.com/extesy/hoverzoom/pull/1749) ([theluckystrike](https://github.com/theluckystrike))
 - New Crowdin updates [\#1747](https://github.com/extesy/hoverzoom/pull/1747) ([extesy](https://github.com/extesy))
 - New Crowdin updates [\#1745](https://github.com/extesy/hoverzoom/pull/1745) ([extesy](https://github.com/extesy))
 - New Crowdin updates [\#1744](https://github.com/extesy/hoverzoom/pull/1744) ([extesy](https://github.com/extesy))
@@ -269,7 +297,6 @@
 - New plug-in for: pokellector.com \(\#1680\) [\#1687](https://github.com/extesy/hoverzoom/pull/1687) ([GrosPoulet](https://github.com/GrosPoulet))
 - Fix for plug-in: behance \(\#1667\) [\#1684](https://github.com/extesy/hoverzoom/pull/1684) ([GrosPoulet](https://github.com/GrosPoulet))
 - Fix for plug-in: kleinanzeigen.de \(\#1533\) [\#1675](https://github.com/extesy/hoverzoom/pull/1675) ([GrosPoulet](https://github.com/GrosPoulet))
-- New Crowdin updates [\#1642](https://github.com/extesy/hoverzoom/pull/1642) ([extesy](https://github.com/extesy))
 
 ## [1.1.6](https://github.com/extesy/hoverzoom/tree/1.1.6) (2025-07-21)
 
@@ -323,11 +350,11 @@
 **Merged pull requests:**
 
 - New Crowdin updates [\#1643](https://github.com/extesy/hoverzoom/pull/1643) ([extesy](https://github.com/extesy))
+- New Crowdin updates [\#1642](https://github.com/extesy/hoverzoom/pull/1642) ([extesy](https://github.com/extesy))
 - Fix dimensions details [\#1636](https://github.com/extesy/hoverzoom/pull/1636) ([runer112](https://github.com/runer112))
 - New Crowdin updates [\#1634](https://github.com/extesy/hoverzoom/pull/1634) ([extesy](https://github.com/extesy))
 - New Crowdin updates [\#1629](https://github.com/extesy/hoverzoom/pull/1629) ([extesy](https://github.com/extesy))
 - New plug-in for: bidspotter.com \(\#1611\) [\#1628](https://github.com/extesy/hoverzoom/pull/1628) ([GrosPoulet](https://github.com/GrosPoulet))
-- New Crowdin updates [\#1615](https://github.com/extesy/hoverzoom/pull/1615) ([extesy](https://github.com/extesy))
 
 ## [1.1.4](https://github.com/extesy/hoverzoom/tree/1.1.4) (2025-05-10)
 
@@ -344,6 +371,7 @@
 - New Crowdin updates [\#1621](https://github.com/extesy/hoverzoom/pull/1621) ([extesy](https://github.com/extesy))
 - Added an option to disable looping albums [\#1620](https://github.com/extesy/hoverzoom/pull/1620) ([coredumperror](https://github.com/coredumperror))
 - New plug-in for: ui.cn & jike.ui.cn \(\#1576\) [\#1616](https://github.com/extesy/hoverzoom/pull/1616) ([GrosPoulet](https://github.com/GrosPoulet))
+- New Crowdin updates [\#1615](https://github.com/extesy/hoverzoom/pull/1615) ([extesy](https://github.com/extesy))
 - Fix for \#1604 [\#1612](https://github.com/extesy/hoverzoom/pull/1612) ([GrosPoulet](https://github.com/GrosPoulet))
 
 ## [1.1.3](https://github.com/extesy/hoverzoom/tree/1.1.3) (2025-04-20)
@@ -374,6 +402,7 @@
 
 - New Crowdin updates [\#1602](https://github.com/extesy/hoverzoom/pull/1602) ([extesy](https://github.com/extesy))
 - New Crowdin updates [\#1601](https://github.com/extesy/hoverzoom/pull/1601) ([extesy](https://github.com/extesy))
+- Add permissions checking function to background [\#1600](https://github.com/extesy/hoverzoom/pull/1600) ([LiliaDoe](https://github.com/LiliaDoe))
 - Make downloads permission optional [\#1599](https://github.com/extesy/hoverzoom/pull/1599) ([LiliaDoe](https://github.com/LiliaDoe))
 - Fix BlobUrl not downloading in Firefox [\#1598](https://github.com/extesy/hoverzoom/pull/1598) ([LiliaDoe](https://github.com/LiliaDoe))
 
@@ -398,7 +427,6 @@
 
 **Merged pull requests:**
 
-- Add permissions checking function to background [\#1600](https://github.com/extesy/hoverzoom/pull/1600) ([LiliaDoe](https://github.com/LiliaDoe))
 - New Crowdin updates [\#1596](https://github.com/extesy/hoverzoom/pull/1596) ([extesy](https://github.com/extesy))
 - Fix auto lock [\#1594](https://github.com/extesy/hoverzoom/pull/1594) ([LiliaDoe](https://github.com/LiliaDoe))
 - New Crowdin updates [\#1593](https://github.com/extesy/hoverzoom/pull/1593) ([extesy](https://github.com/extesy))
