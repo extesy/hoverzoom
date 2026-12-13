@@ -3353,6 +3353,57 @@
                 "*://chatgpt.com/*",
                 "*://chat.openai.com/*"
             ]
+        },
+        {
+            "js": [
+                "plugins/rtp.js"
+            ],
+            "matches": [
+                "*://*.rtp.pt/*"
+            ]
+        },
+        {
+            "js": [
+                "plugins/impresa.js"
+            ],
+            "matches": [
+                "*://*.sic.pt/*",
+                "*://*.sicnoticias.pt/*",
+                "*://*.expresso.pt/*"
+            ]
+        },
+        {
+            "js": [
+                "plugins/opto.js"
+            ],
+            "matches": [
+                "*://opto.sic.pt/*"
+            ]
+        },
+        {
+            "js": [
+                "plugins/iol.js"
+            ],
+            "matches": [
+                "*://*.iol.pt/*"
+            ]
+        },
+        {
+            "js": [
+                "plugins/filmin.js"
+            ],
+            "matches": [
+                "*://*.filmin.pt/*",
+                "*://*.filmin.es/*"
+            ]
+        },
+        {
+            "js": [
+                "plugins/filmtwist.js"
+            ],
+            "matches": [
+                "*://*.filmtwist.pt/*"
+            ]
         }
     ]
 }
