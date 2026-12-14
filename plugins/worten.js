@@ -11,17 +11,16 @@ hoverZoomPlugins.push({
         $(document).off('mouseover.hzWorten').on('mouseover.hzWorten', '.product-card__content, ' + images, function () {
             const link = $(this), data = link.data();
             const img = link.is('img') ? this : link.find(images)[0];
-            const attached = img && data.hoverZoomSrc && data.hoverZoomSrc[0] === img.src;
 
             // Only zoom images that have loaded and are shown smaller than their real size.
             if (!img || !img.complete || img.naturalWidth < img.clientWidth * 1.2) {
-                if (attached) {
+                if (data.hoverZoomSrc) {
                     delete data.hoverZoomSrc;
                     link.removeClass('hoverZoomLink');
                 }
                 return;
             }
-            if (attached) return;
+            if (data.hoverZoomSrc && data.hoverZoomSrc[0] === img.src) return;
 
             data.hoverZoomSrc = [img.src];
             data.hoverZoomSrcIndex = 0;
