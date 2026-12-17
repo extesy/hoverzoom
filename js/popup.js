@@ -224,8 +224,18 @@ function setTabHook(options) {
         siteHostname = new URL(tab.url)['hostname'];
         if (siteHostname.substr(0, 4) === 'www.')
             siteHostname = siteHostname.substr(4);
-        $('#lblToggle').text(chrome.i18n.getMessage(options.whiteListMode ? 'popEnableForSite' : 'popDisableForSite'));
-        $('#lblSite').removeClass().addClass(options.whiteListMode ? 'enableForSite' : 'disableForSite').text(siteHostname);
+        const siteMarker = '__HZ_SITE__';
+        const msg = chrome.i18n.getMessage(options.whiteListMode ? 'popEnableForSite' : 'popDisableForSite', [siteMarker]);
+        const siteElem = $('<div id="lblSite" style="display:inline"></div>')
+            .addClass(options.whiteListMode ? 'enableForSite' : 'disableForSite')
+            .text(siteHostname);
+        const toggle = $('#lblToggle').empty();
+        const idx = msg.indexOf(siteMarker);
+        if (idx !== -1) {
+            toggle.append(document.createTextNode(msg.slice(0, idx)), siteElem, document.createTextNode(msg.slice(idx + siteMarker.length)));
+        } else {
+            toggle.append(document.createTextNode(msg ? msg + ' ' : ''), siteElem);
+        }
         $('#chkExcludeSite')[0].checked = (options.whiteListMode ? !isExcludedSite(tab.url) : isExcludedSite(tab.url));
         $('input:checked').trigger('gumby.check');
     });
