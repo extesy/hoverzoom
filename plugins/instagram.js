@@ -1,7 +1,7 @@
 var hoverZoomPlugins = hoverZoomPlugins || [];
 hoverZoomPlugins.push({
     name: 'Instagram',
-    version: '1.1',
+    version: '1.2',
     favicon: 'instagram.svg',
     api: new Map(),          // url -> promise of the picked api payload (bounded, failures dropped)
     pausedVideos: [],        // [video, container] pairs paused behind a preview
@@ -18,34 +18,28 @@ hoverZoomPlugins.push({
         // resolution file — it is only scaled down with CSS — in the feed as well as in
         // profile, reel and collection grids. The rest of a post, i.e. the other album
         // items, the video stream and the stories, is delivered to Instagram's own player
-        // alone, so it is resolved on hover: stories from the items the stories viewer page
-        // embeds in its html, posts from the media api (retired: /api/v1 answers 404 and
-        // posts fall back to the page's own photo). The media api takes the media id, which
-        // is the first 11 characters of the post code in base64.
-        const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
-        const webAppId = '936619743392459';   // identifies Instagram's web client to its api
-        const apiQuery = '__a=1&__d=dis';     // client display params of the remaining /api/v1 calls
+        // alone, so it is resolved on hover from the JSON <script> blocks embedded in
+        // /p/<shortcode>/ and /stories/.../ HTML documents.
         const shortcodeRe = /\/(?:p|reel|reels)\/([A-Za-z0-9_-]+)\/?(?:[?#]|$)/;
         const postPageRe = /^\/(?:[^/?#]+\/)?(?:p|reel|reels)\/([A-Za-z0-9_-]+)(?:\/|$)/;
+        const reelsFeedRe = /^\/reels\/?$/;
+        const reservedPaths = /^(p|reel|reels|stories|explore|direct|accounts)$/i;
+        const usernameRe = /^[A-Za-z0-9._]{1,30}$/;
+        const htmlHeaders = { accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8' };
+        const postKey = 'xdt_api__v1__media__shortcode__web_info';
+        const reelsKey = 'xdt_api__v1__feed__reels_media';
         const cacheLimit = 200;               // entries kept, the oldest are dropped first
         let observedHref = location.href;     // the page the resolved cache belongs to
 
-        function mediaId(shortcode) {
-            let id = 0n;
-            for (const char of shortcode)
-                id = id * 64n + BigInt(alphabet.indexOf(char));
-            return id;
-        }
-
-        // Instagram's media apis, memoized per url. The calls are plain same-origin
+        // Instagram's HTML documents, memoized per url. The calls are plain same-origin
         // fetches from the page: requests relayed through the extension background come
         // from a foreign origin, and Instagram's session cookies ("Lax") aren't sent to
-        // those, so the api answers with the login page instead of the media.
-        function apiMedia(url, pick, headers) {
+        // those, so the server answers with the login page instead of the media.
+        function apiMedia(url, pick) {
             if (!self.api.has(url)) {
                 if (self.api.size >= cacheLimit) self.api.delete(self.api.keys().next().value);
                 self.api.set(url, fetch(url, {
-                        headers: headers || { 'x-ig-app-id': webAppId }, credentials: 'include'
+                        headers: htmlHeaders, credentials: 'include'
                     })
                     .then(response => response.ok ? response.text().then(pick) : null)
                     .catch(() => null)
@@ -57,46 +51,55 @@ hoverZoomPlugins.push({
             return self.api.get(url);
         }
 
-        function apiJson(url, pick) {
-            return apiMedia(url, text => {
-                let data;
-                try { data = JSON.parse(text); } catch { return null; }
-                return pick(data);
+        function fetchScriptData(path, key, extract) {
+            return apiMedia(path, text => {
+                if (!text.includes(key)) return null;
+                let fallback = null;
+                for (const block of text.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)) {
+                    if (!block[1].includes(key)) continue;
+                    let payload;
+                    try { payload = JSON.parse(block[1]); } catch { continue; }
+                    const found = extract(payload);
+                    if (found.exact) return found.exact;
+                    fallback = fallback || found.fallback;
+                }
+                return fallback;
             });
         }
 
-        // The media code is the first 11 characters of a post code whatever its length:
-        // posts of private accounts are linked with long signed codes whose tail is only the
-        // signature (and the post page's meta no longer names the post at all).
+        // Always fetch /p/<shortcode>/ — it embeds xdt_api__v1__media__shortcode__web_info
+        // for photos, carousels, and reels alike (/reel/<shortcode>/ does not).
         function postMedia(shortcode) {
-            return apiJson(`/api/v1/media/${mediaId(shortcode.slice(0, 11))}/info/?${apiQuery}`, data => data.items ? data.items[0] : null);
+            const target = shortcode.slice(0, 11);
+            return fetchScriptData(`/p/${encodeURIComponent(shortcode)}/`, postKey, payload => {
+                let fallback = null;
+                const stack = [payload];
+                while (stack.length) {
+                    const current = stack.pop();
+                    if (!current || typeof current !== 'object') continue;
+                    const info = current[postKey];
+                    if (info && Array.isArray(info.items) && info.items.length) {
+                        const exact = info.items.find(item => item && item.code && item.code.slice(0, 11) === target);
+                        if (exact) return { exact, fallback };
+                        if (!fallback) fallback = info.items[0];
+                    }
+                    for (const value of Object.values(current))
+                        if (value && typeof value === 'object' && value !== info) stack.push(value);
+                }
+                return { exact: null, fallback };
+            });
         }
-
-        const reelsKey = 'xdt_api__v1__feed__reels_media';
 
         // The stories of a reel: a highlight, or a user's active stories.
         // Instagram retired the /api/v1/feed/reels_media/ REST endpoint — it answers 404
         // even for the web client's own calls — but the stories viewer document embeds
-        // the same items in its JSON script blocks. The document must be fetched with an
-        // HTML Accept header: Instagram serves a lighter shell without media otherwise.
+        // the same items in its JSON script blocks.
         function reelMedia(id) {
             const target = String(id);
             const path = target.startsWith('highlight:')
                 ? `/stories/highlights/${encodeURIComponent(target.slice('highlight:'.length))}/`
                 : `/stories/${encodeURIComponent(target)}/`;
-            return apiMedia(path, text => {
-                if (!text.includes(reelsKey)) return null;
-                let fallback = null;
-                for (const block of text.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)) {
-                    if (!block[1].includes(reelsKey)) continue;
-                    let payload;
-                    try { payload = JSON.parse(block[1]); } catch { continue; }
-                    const found = reelItems(payload, target);
-                    if (found.exact) return found.exact;
-                    fallback = fallback || found.fallback;
-                }
-                return fallback;
-            }, { accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8' });
+            return fetchScriptData(path, reelsKey, payload => reelItems(payload, target));
         }
 
         // Extract one reel's items from embedded xdt_api__v1__feed__reels_media[__connection]
@@ -134,19 +137,26 @@ hoverZoomPlugins.push({
             return { exact: null, fallback };
         }
 
-        // the stories of a name: the tray carries the user ids of the names it shows
-        function trayStories(names) {
-            return apiJson(`/api/v1/feed/reels_tray/?${apiQuery}`, data => data.tray || []).then(tray => {
-                const reel = (tray || []).find(entry => entry.user && names.some(name =>
-                    name && name.toLowerCase() === String(entry.user.username).toLowerCase()));
-                return reel && (reel.items && reel.items.length ? reel.items : reelMedia(reel.user.username || reel.user.pk || reel.user.id));
-            });
+        function avatarUsername(circle, face, usernameHint) {
+            if (usernameHint) return usernameHint;
+            const link = circle.matches('a[href]') ? circle : circle.closest('a[href]');
+            const hrefMatch = link && (link.getAttribute('href') || '').match(/^\/([A-Za-z0-9._]+)\/?(?:[?#]|$)/);
+            if (hrefMatch && !reservedPaths.test(hrefMatch[1])) return hrefMatch[1];
+            const label = (circle.innerText || '').trim().split(/\r?\n/)[0].trim();
+            if (usernameRe.test(label) && !reservedPaths.test(label)) return label;
+            const alt = face && face.alt || '';
+            const possessive = alt.match(/^([A-Za-z0-9._]{1,30})['’]s\b/);
+            if (possessive) return possessive[1];
+            const viewed = profileUsername();
+            const names = namesIn(alt);
+            if (viewed && names.some(n => n.toLowerCase() === viewed.toLowerCase())) return viewed;
+            return names.find(n => usernameRe.test(n) && !reservedPaths.test(n)) || null;
         }
 
         // the user name of the profile being viewed, if any
         function profileUsername() {
             const match = location.pathname.match(/^\/([^/?#]+)(?:\/(?:reels|tagged|saved))?\/?$/);
-            return match && !/^(p|reel|reels|stories|explore|direct|accounts)$/i.test(match[1]) ? match[1] : null;
+            return match && !reservedPaths.test(match[1]) ? match[1] : null;
         }
 
         // the words of a picture's description: a user name is one of them, whatever the
@@ -207,20 +217,40 @@ hoverZoomPlugins.push({
             }
 
             if (hit.closest('.hoverZoomLink')) return;   // already zoomable
+            if (hit.closest('[role="dialog"]')) return;
+            const onPostPage = postPageRe.test(location.pathname) || reelsFeedRe.test(location.pathname);
 
             const highlight = hit.closest('a[href*="/stories/highlights/"]');
             if (highlight) return showHighlight(highlight);
-            const inDialog = Boolean(hit.closest('[role="dialog"]'));
-            const reel = !inDialog && profileReelLink(hit, event);
+            const reel = !onPostPage && profileReelLink(hit, event);
             if (reel) return showPostMedia(hit, event, reel);
-            const avatar = !inDialog && profileAvatar(event);
+            const avatar = !onPostPage && profileAvatar(event);
             if (avatar) return showStories(avatar.closest('[role="button"]') || avatar.closest('[role="link"]') || avatar, avatar, profileUsername());
-            const circle = hit.closest('[role="button"], [role="link"]');
-            const face = circle && !circle.querySelector('article, [role="dialog"]') &&
-                circle.querySelector('img[src*="-19/"], img[src*="profile_pic"]');
-            const isAvatarCircle = face && !Array.from(circle.querySelectorAll(photoSelector + ', video')).some(el => el !== face);
-            if (isAvatarCircle) showStories(circle, face);
+            const rawCircle = !onPostPage && hit.closest('[role="button"], [role="link"]');
+            const circle = rawCircle && normalizeAvatarCircle(rawCircle);
+            if (circle) showStories(circle.el, circle.face);
             else showPostMedia(hit, event);
+        }
+
+        const avatarSelector = 'img[src*="-19/"], img[src*="profile_pic"]';
+
+        function isCompactAvatar(el) {
+            if (!el || el.querySelector('article, [role="dialog"], li')) return null;
+            const faces = el.querySelectorAll(avatarSelector);
+            if (faces.length !== 1) return null;
+            const face = faces[0];
+            if (Array.from(el.querySelectorAll(photoSelector + ', video')).some(media => media !== face)) return null;
+            const rect = el.getBoundingClientRect();
+            if (rect.width <= 0 || rect.height <= 0 || rect.width > 120 || rect.height > 140) return null;
+            return face;
+        }
+
+        function normalizeAvatarCircle(rawCircle) {
+            const face = isCompactAvatar(rawCircle);
+            if (!face) return null;
+            const outer = rawCircle.parentElement && rawCircle.parentElement.closest('[role="button"]');
+            if (outer && isCompactAvatar(outer) === face) return { el: outer, face };
+            return { el: rawCircle, face };
         }
 
         // whether the pointer sits inside an element's box
@@ -270,10 +300,8 @@ hoverZoomPlugins.push({
         function showStories(circle, face, usernameHint) {
             if (self.resolved.has(circle)) return;
             self.resolved.add(circle);
-            const names = namesIn(face.alt);
-            const viewed = usernameHint || profileUsername();
-            const own = viewed && (usernameHint || names.some(name => name.toLowerCase() === viewed.toLowerCase()));
-            const stories = own ? reelMedia(viewed) : trayStories(names);
+            const username = avatarUsername(circle, face, usernameHint);
+            const stories = username ? reelMedia(username) : Promise.resolve(null);
             const retry = () => self.resolved.delete(circle);   // a failed call: allow another hover
             stories.then(items => {
                 const srcs = items && mediaSrcs(items);
@@ -332,7 +360,9 @@ hoverZoomPlugins.push({
             const shortcode = link && ((link.getAttribute('href') || '').match(shortcodeRe) || [])[1];
             // media_type: 1 = photo, 2 = video, 8 = album
             if (shortcode) postMedia(shortcode).then(item => {
-                const srcs = item && (item.media_type === 8 ? mediaSrcs(item.carousel_media) : mediaSrc(item)[0]);
+                const srcs = item && (Array.isArray(item.carousel_media) && item.carousel_media.length
+                    ? mediaSrcs(item.carousel_media)
+                    : mediaSrc(item)[0]);
                 show(srcs && srcs.length ? srcs : null);
             }).catch(fallback);
             else fallback();                          // no post to resolve (e.g. an ad creative)
