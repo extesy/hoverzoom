@@ -770,6 +770,7 @@
             "matches": [
                 "*://*.ebay.at/*",
                 "*://*.ebay.be/*",
+                "*://*.ebay.ca/*",
                 "*://*.ebay.ch/*",
                 "*://*.ebay.co.th/*",
                 "*://*.ebay.co.uk/*",
@@ -777,6 +778,7 @@
                 "*://*.ebay.com.hk/*",
                 "*://*.ebay.com.my/*",
                 "*://*.ebay.com.sg/*",
+                "*://*.ebay.com.tw/*",
                 "*://*.ebay.com/*",
                 "*://*.ebay.de/*",
                 "*://*.ebay.es/*",
