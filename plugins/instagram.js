@@ -183,34 +183,6 @@ hoverZoomPlugins.push({
             return items.map(mediaSrc).filter(srcs => srcs.length);
         }
 
-        // the file name of a CDN url, the same at every size Instagram serves the file in
-        function fileName(url) {
-            return (url || '').split(/[?#]/)[0].split('/').pop();
-        }
-
-        // the position of a feed slide in its album: a slide shows the photo, or the video
-        // cover, of its item. Instagram only renders the slides around the current one, in
-        // order, so a slide without a known photo counts from the nearest one with it.
-        function albumIndex(album, slide) {
-            const slides = Array.from(slide.parentElement.children);
-            const itemOf = li => {
-                const photo = li.querySelector(photoSelector);
-                const name = photo && fileName(photo.currentSrc || photo.src);
-                return name ? album.findIndex(media => media.image_versions2 && Array.isArray(media.image_versions2.candidates) &&
-                    media.image_versions2.candidates.some(candidate => fileName(candidate.url) === name)) : -1;
-            };
-            const own = slides.indexOf(slide);
-            for (let distance = 0; distance < slides.length; distance++) {
-                for (const position of [own - distance, own + distance]) {
-                    const index = slides[position] ? itemOf(slides[position]) : -1;
-                    if (index < 0) continue;
-                    const guess = index + own - position;
-                    return guess >= 0 && guess < album.length ? guess : 0;
-                }
-            }
-            return 0;
-        }
-
         // an opened post (the modal viewer or a standalone /p/ or /reel/ page) already
         // displays its media in Instagram's own viewer, so don't overlap it with a preview.
         // Thumbnail tiles linking to other posts (e.g. "More posts from ...") still zoom.
@@ -365,7 +337,7 @@ hoverZoomPlugins.push({
             // list: the frame never grows past one slide, so the arrows don't zoom
             let frame = isLink ? post : null;
             for (let el = hit; !frame && el && el !== post; el = el.parentElement) {
-                if (el.querySelector('header, section, ul')) break;
+                if (el.tagName === 'UL' || el.querySelector('header, section, ul')) break;
                 if (media && el.contains(media)) frame = el;
             }
             if (!media || !frame) return;                 // the pointer is not on the media
@@ -373,20 +345,26 @@ hoverZoomPlugins.push({
             if (self.resolved.has(frame)) return;
 
             self.resolved.add(frame);
+            // a feed album lays out each virtualized slide <li> at translateX(k * width)
+            // shortcut: relies on Instagram keeping translateX positioning on carousel slides, falls back to 0 if removed
+            const slide = !isLink && frame.closest('li');
+            const slideWidth = slide && post.contains(slide) ? slide.getBoundingClientRect().width : 0;
+            const slideIndex = slideWidth > 0
+                ? Math.round(Math.abs(new DOMMatrix(getComputedStyle(slide).transform).m41) / slideWidth)
+                : 0;
             const zoom = (srcs, index) => {
                 // nothing usable on the page: leave the frame unresolved so a later hover retries
                 if (Array.isArray(srcs) ? !srcs.length : !srcs) {
                     self.resolved.delete(frame);
                     return;
                 }
-                if (!index) return hoverZoom.prepareLink($(frame), srcs);
-                // prepareLink always opens a gallery at its first item
+                if (!index || !Array.isArray(srcs)) return hoverZoom.prepareLink($(frame), srcs);
+                // prepareLink always opens a gallery at index 0
                 const link = $(frame), data = link.data();
                 data.hoverZoomGallerySrc = srcs;
-                data.hoverZoomGalleryIndex = index;
-                data.hoverZoomSrc = srcs[index];
+                data.hoverZoomGalleryIndex = Math.min(index, srcs.length - 1);
+                data.hoverZoomSrc = srcs[data.hoverZoomGalleryIndex];
                 data.hoverZoomSrcIndex = 0;
-                if (!data.hoverZoomCaption && link.attr('alt')) data.hoverZoomCaption = link.attr('alt');
                 link.addClass('hoverZoomLink hoverZoomLinkFromPlugIn');
                 hoverZoom.displayPicFromElement(link);
             };
@@ -401,16 +379,10 @@ hoverZoomPlugins.push({
             const shortcode = link && ((link.getAttribute('href') || '').match(shortcodeRe) || [])[1];
             // media_type: 1 = photo, 2 = video, 8 = album
             if (shortcode) postMedia(shortcode).then(item => {
-                if (item && Array.isArray(item.carousel_media) && item.carousel_media.length) {
-                    const album = item.carousel_media;
-                    // a grid tile shows the album's cover; a feed slide shows any of its items
-                    const slide = !isLink && frame.closest('li');
-                    const position = slide && post.contains(slide) ? albumIndex(album, slide) : 0;
-                    // the page renders a slide for every item, the gallery only takes the items that carry media
-                    const srcs = mediaSrcs(album);
-                    return show(srcs.length ? srcs : null, Math.min(mediaSrcs(album.slice(0, position)).length, srcs.length - 1));
-                }
-                show(item && mediaSrc(item)[0] || null);
+                const srcs = item && (Array.isArray(item.carousel_media) && item.carousel_media.length
+                    ? mediaSrcs(item.carousel_media)
+                    : mediaSrc(item)[0]);
+                show(srcs && srcs.length ? srcs : null, slideIndex);
             }).catch(fallback);
             else fallback();                          // no post to resolve (e.g. an ad creative)
         }
