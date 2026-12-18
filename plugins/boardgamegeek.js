@@ -1,7 +1,7 @@
 var hoverZoomPlugins = hoverZoomPlugins || [];
 hoverZoomPlugins.push({
     name:'BoardGameGeek',
-    version:'0.5',
+    version:'0.6',
     prepareImgLinks:function (callback) {
 
         var name = this.name;
@@ -24,7 +24,7 @@ hoverZoomPlugins.push({
         //
         //      sample url : https://cf.geekdo-images.com/tinysquare/img/_tWFnVEWmngUa5tzPMV9baJFa1A=/fit-in/30x30/pic2119260.jpg
         // ->     image id : 2119260
-        // ->     API call : https://api.geekdo.com/api/images/2119260
+        // ->     API call : https://api.geekdo.com/api/image/2119260
         // -> fullsize url : data.images.original.url = https://cf.geekdo-images.com/original/img/lWyxk2AH3g29lS-kmDQjkWlOOhc=/0x0/pic2119260.jpg
         $('img[src]:not(.hoverZoomMouseover),[style*=url]:not(.hoverZoomMouseover)').addClass('hoverZoomMouseover').parent().one('mouseover', function() {
 
@@ -58,7 +58,7 @@ hoverZoomPlugins.push({
                     // WARNING: CORB error (Cross-Origin Read Blocking) when calling the API from the content script.
                     // cf https://www.chromium.org/Home/chromium-security/extension-content-script-fetches
                     // Workaround: call the API from background page.
-                    var requestUrl = 'https://api.geekdo.com/api/images/' + id;
+                    var requestUrl = 'https://api.geekdo.com/api/image/' + id;
 
                     chrome.runtime.sendMessage({action:'ajaxGet', url:requestUrl}, function (response) {
 
