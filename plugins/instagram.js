@@ -6,7 +6,7 @@ hoverZoomPlugins.push({
     api: new Map(),          // url -> promise of the picked api payload (bounded, failures dropped)
     pausedVideos: [],        // [video, container] pairs paused behind a preview
     viewerObserver: null,
-    resolved: new WeakSet(), // media already resolved (or being resolved): posts and story circles
+    resolved: new WeakSet(), // media already resolved (or being resolved): post frames and story circles
     hoverBound: false,
 
     prepareImgLinks: function () {
@@ -321,7 +321,7 @@ hoverZoomPlugins.push({
             // the saved collection grid wraps all of its tiles in a single <article>, and
             // taking that would resolve every tile to the first post of the grid.
             const post = forcedPostLink || hit.closest('a[href*="/p/"], a[href*="/reel/"], article');
-            if (!post || isOpenedPost(post) || self.resolved.has(post)) return;
+            if (!post || isOpenedPost(post)) return;
             const isLink = post.matches('a[href]');
             // a grid tile can hold its media as a plain image or as a background;
             // in a feed <article>, only match media under the pointer (not comments/captions)
@@ -332,29 +332,48 @@ hoverZoomPlugins.push({
                     .find(el => pointerIn(el.getBoundingClientRect(), event));
 
             // the zoom hangs on the post link, or — where the media sits in a plain
-            // wrapper, as in the feed — on the element holding both the pointer and the media
+            // wrapper, as in the feed — on the element holding both the pointer and the media.
+            // An album's slides are the items of a list, its arrow buttons sit next to that
+            // list: the frame never grows past one slide, so the arrows don't zoom
             let frame = isLink ? post : null;
             for (let el = hit; !frame && el && el !== post; el = el.parentElement) {
-                if (el.querySelector('header, section')) break;
+                if (el.tagName === 'UL' || el.querySelector('header, section, ul')) break;
                 if (media && el.contains(media)) frame = el;
             }
             if (!media || !frame) return;                 // the pointer is not on the media
+            // each slide of an album is a frame of its own, resolved when it is first hovered
+            if (self.resolved.has(frame)) return;
 
-            self.resolved.add(post);
-            const zoom = srcs => {
-                // nothing usable on the page: leave the post unresolved so a later hover retries
+            self.resolved.add(frame);
+            // a feed album lays out each virtualized slide <li> at translateX(k * width)
+            // shortcut: relies on Instagram keeping translateX positioning on carousel slides, falls back to 0 if removed
+            const slide = !isLink && frame.closest('li');
+            const slideWidth = slide && post.contains(slide) ? slide.getBoundingClientRect().width : 0;
+            const slideIndex = slideWidth > 0
+                ? Math.round(Math.abs(new DOMMatrix(getComputedStyle(slide).transform).m41) / slideWidth)
+                : 0;
+            const zoom = (srcs, index) => {
+                // nothing usable on the page: leave the frame unresolved so a later hover retries
                 if (Array.isArray(srcs) ? !srcs.length : !srcs) {
-                    self.resolved.delete(post);
+                    self.resolved.delete(frame);
                     return;
                 }
-                hoverZoom.prepareLink($(frame), srcs);
+                if (!index || !Array.isArray(srcs)) return hoverZoom.prepareLink($(frame), srcs);
+                // prepareLink always opens a gallery at index 0
+                const link = $(frame), data = link.data();
+                data.hoverZoomGallerySrc = srcs;
+                data.hoverZoomGalleryIndex = Math.min(index, srcs.length - 1);
+                data.hoverZoomSrc = srcs[data.hoverZoomGalleryIndex];
+                data.hoverZoomSrcIndex = 0;
+                link.addClass('hoverZoomLink hoverZoomLinkFromPlugIn');
+                hoverZoom.displayPicFromElement(link);
             };
             const fallback = () => {                      // the page's own full size photo
                 const cover = media.matches(photoSelector) ? media : post.querySelector(photoSelector);
                 const background = getComputedStyle(media).backgroundImage.match(/^url\(["']?(.*?)["']?\)$/);
                 zoom(cover ? cover.src : media.currentSrc || media.src || (background && background[1]));
             };
-            const show = srcs => srcs ? zoom(srcs) : fallback();
+            const show = (srcs, index) => srcs ? zoom(srcs, index) : fallback();
 
             const link = forcedPostLink || (isLink ? post : post.querySelector('a[href*="/p/"], a[href*="/reel/"]'));
             const shortcode = link && ((link.getAttribute('href') || '').match(shortcodeRe) || [])[1];
@@ -363,7 +382,7 @@ hoverZoomPlugins.push({
                 const srcs = item && (Array.isArray(item.carousel_media) && item.carousel_media.length
                     ? mediaSrcs(item.carousel_media)
                     : mediaSrc(item)[0]);
-                show(srcs && srcs.length ? srcs : null);
+                show(srcs && srcs.length ? srcs : null, slideIndex);
             }).catch(fallback);
             else fallback();                          // no post to resolve (e.g. an ad creative)
         }
