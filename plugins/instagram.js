@@ -386,6 +386,7 @@ hoverZoomPlugins.push({
                 data.hoverZoomGalleryIndex = index;
                 data.hoverZoomSrc = srcs[index];
                 data.hoverZoomSrcIndex = 0;
+                if (!data.hoverZoomCaption && link.attr('alt')) data.hoverZoomCaption = link.attr('alt');
                 link.addClass('hoverZoomLink hoverZoomLinkFromPlugIn');
                 hoverZoom.displayPicFromElement(link);
             };
@@ -401,12 +402,13 @@ hoverZoomPlugins.push({
             // media_type: 1 = photo, 2 = video, 8 = album
             if (shortcode) postMedia(shortcode).then(item => {
                 if (item && Array.isArray(item.carousel_media) && item.carousel_media.length) {
-                    // the items that carry media, so that positions match the gallery's
-                    const album = item.carousel_media.filter(media => mediaSrc(media).length);
+                    const album = item.carousel_media;
                     // a grid tile shows the album's cover; a feed slide shows any of its items
                     const slide = !isLink && frame.closest('li');
-                    return show(album.length ? album.map(mediaSrc) : null,
-                        slide && post.contains(slide) ? albumIndex(album, slide) : 0);
+                    const position = slide && post.contains(slide) ? albumIndex(album, slide) : 0;
+                    // the page renders a slide for every item, the gallery only takes the items that carry media
+                    const srcs = mediaSrcs(album);
+                    return show(srcs.length ? srcs : null, Math.min(mediaSrcs(album.slice(0, position)).length, srcs.length - 1));
                 }
                 show(item && mediaSrc(item)[0] || null);
             }).catch(fallback);
