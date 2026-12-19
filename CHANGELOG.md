@@ -1,6 +1,35 @@
 # Changelog
 
-## [1.1.20](https://github.com/extesy/hoverzoom/tree/1.1.20) (2026-12-12)
+## [1.1.21](https://github.com/extesy/hoverzoom/tree/1.1.21) (2026-12-19)
+
+[Full Changelog](https://github.com/extesy/hoverzoom/compare/1.1.20...1.1.21)
+
+**Fixed bugs:**
+
+- \[Bug\]: BoardGameGeek image zoom fails due to outdated API endpoint [\#1861](https://github.com/extesy/hoverzoom/issues/1861)
+- \[Bug\]: Instagram Gallery Scrolling Fail \(Update: Videos Also Not Opening\) [\#1859](https://github.com/extesy/hoverzoom/issues/1859)
+- \[Bug\]: Popup shows "Disable for null twitch.tv" in Firefox [\#1858](https://github.com/extesy/hoverzoom/issues/1858)
+- \[Bug\]: Instagram [\#1857](https://github.com/extesy/hoverzoom/issues/1857)
+- \[Bug\]: Ebay plugin not working on seller hub "awaiting Payment" page [\#1855](https://github.com/extesy/hoverzoom/issues/1855)
+
+**Closed issues:**
+
+- \[Bug\]: Extension missing from Firefox [\#1819](https://github.com/extesy/hoverzoom/issues/1819)
+
+**Merged pull requests:**
+
+- New Crowdin updates [\#1864](https://github.com/extesy/hoverzoom/pull/1864) ([extesy](https://github.com/extesy))
+- Fix Instagram plugin: carousel arrows zoom, slides open at item 1 [\#1863](https://github.com/extesy/hoverzoom/pull/1863) ([FaridSharaf](https://github.com/FaridSharaf))
+- Fix BoardGameGeek plugin: use the new geekdo image API endpoint [\#1862](https://github.com/extesy/hoverzoom/pull/1862) ([priyanshuraj27](https://github.com/priyanshuraj27))
+- Ignore shortcut keys while typing in rich text editors [\#1854](https://github.com/extesy/hoverzoom/pull/1854) ([Blackspirits](https://github.com/Blackspirits))
+- Clear OPTO and Worten zoom when the image is rejected [\#1853](https://github.com/extesy/hoverzoom/pull/1853) ([Blackspirits](https://github.com/Blackspirits))
+- New Crowdin updates [\#1852](https://github.com/extesy/hoverzoom/pull/1852) ([extesy](https://github.com/extesy))
+- Add plugins for Portuguese TV and streaming sites [\#1850](https://github.com/extesy/hoverzoom/pull/1850) ([Blackspirits](https://github.com/Blackspirits))
+- Add plugins for Portuguese shops and classifieds [\#1849](https://github.com/extesy/hoverzoom/pull/1849) ([Blackspirits](https://github.com/Blackspirits))
+- Add plugins for Portuguese news sites [\#1848](https://github.com/extesy/hoverzoom/pull/1848) ([Blackspirits](https://github.com/Blackspirits))
+- Fix site plugins [\#1844](https://github.com/extesy/hoverzoom/pull/1844) ([Blackspirits](https://github.com/Blackspirits))
+
+## [1.1.20](https://github.com/extesy/hoverzoom/tree/1.1.20) (2026-12-13)
 
 [Full Changelog](https://github.com/extesy/hoverzoom/compare/1.1.19...1.1.20)
 
