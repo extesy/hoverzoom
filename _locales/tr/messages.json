@@ -296,11 +296,11 @@
         "description": "[options] Tooltip for video length countdown on videos"
     },
     "optVideoPlaybackProgress": {
-        "message": "Show playback progress on videos",
+        "message": "Videolarda oynatma ilerlemesini göster",
         "description": "[options] Enable playback progress overlay on videos"
     },
     "optVideoPlaybackProgressTooltip": {
-        "message": "Show elapsed time, total duration, and a progress bar on videos",
+        "message": "Videolarda geçen süreyi, toplam süreyi ve bir ilerleme çubuğunu göster",
         "description": "[options] Tooltip for video playback progress overlay"
     },
     "optVideoVolume": {
