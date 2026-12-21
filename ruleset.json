@@ -203,21 +203,6 @@
         }
     },
     {
-        "id": 110,
-        "priority": 1,
-        "action": {
-            "type": "modifyHeaders",
-            "requestHeaders": [
-                {"header": "referer", "operation": "set", "value": "https://spotifydown.com/"},
-                {"header": "origin", "operation": "set", "value": "https://spotifydown.com/"}
-            ]
-        },
-        "condition": {
-            "urlFilter": "||spotifydown.com/",
-            "resourceTypes": ["image", "media"]
-        }
-    },
-    {
         "id": 111,
         "priority": 1,
         "action": {

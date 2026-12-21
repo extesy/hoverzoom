@@ -8,7 +8,6 @@ hoverZoomPlugins.push({
         var access_token = undefined;
 
         // cache for images urls
-        // tracks urls have a short TTL and can not be cached
         var HZspotify = sessionStorage.getItem('HZspotify');
         if (HZspotify == null) {
             HZspotify = {};
@@ -20,76 +19,6 @@ hoverZoomPlugins.push({
             HZspotify.episodes = {};
         } else {
             HZspotify = JSON.parse(HZspotify);
-        }
-
-        // call spotifydown API to get urls for audio tracks
-        // track sample: https://open.spotify.com/intl-fr/track/7fj36UASAJfRL4pdD00OPV?si=077b59604f0c4ec0
-        //  -> track id: 7fj36UASAJfRL4pdD00OPV
-        // note: podcasts (= episodes) not supported
-        $('a[href*="/track/"]').one('mouseover', function() {
-
-            const link = $(this);
-            const href = this.href;
-            let data = link.data();
-
-            if (data.hoverZoomMouseOver) return;
-            data.hoverZoomMouseOver = true;
-
-            const re = /\/(track)\/([^\/\?]{1,})/;
-            const m = href.match(re);
-            if (m == null) return;
-            const trackId = m[2];
-
-            chrome.runtime.sendMessage({action:'ajaxGet',
-                                        url:'https://api.spotifydown.com/download/' + trackId
-                                       }, function (response) {
-                                            if (response == null) { return; }
-
-                                            var j = undefined;
-                                            try {
-                                                j = JSON.parse(response);
-                                            } catch (e) { return; }
-
-                                            const audioUrl = j.link;
-                                            const album = j.metadata?.album;
-                                            const artists = j.metadata?.artists;
-                                            const title = j.metadata?.title;
-                                            const caption = `${title} - ${album} - ${artists}`;
-                                            handleAudio(link, audioUrl, caption);
-                                        }
-            );
-        }).one('mouseleave', function () {
-            const link = $(this);
-            link.data().hoverZoomMouseOver = false;
-        });
-
-        // download audio file & create blob
-        function handleAudio(link, audioUrl, caption) {
-
-            fetch(audioUrl)
-                .then(handleResponse)
-                .catch(function(error) {
-                    cLog(error);
-                });
-
-            function handleResponse(response) {
-                if (response.ok) {
-                    cLog(response);
-                    response.blob()
-                    .then(blob => blob.arrayBuffer())
-                    .then(buffer => {
-                        // convert audio file to Blob
-                        const blobBin = new Blob([buffer], {type:'audio/mpeg'});
-                        const blobUrl = URL.createObjectURL(blobBin);
-                        link.data().hoverZoomSrc = [blobUrl + '.audio'];
-                        link.data().hoverZoomCaption = caption;
-                        callback(link, pluginName);
-                        // Track is displayed iff the cursor is still over the track
-                        if (link.data().hoverZoomMouseOver)
-                            hoverZoom.displayPicFromElement(link);
-                    })
-                }
-            }
         }
 
         // tracks images
