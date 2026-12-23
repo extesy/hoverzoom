@@ -351,37 +351,30 @@ var hoverZoom = {
                 'text-shadow':'1px 1px 2px black'
             };
 
-        // needed to flip text tracks on videos
-        var styleFlip = document.createElement('style');
-        styleFlip.innerHTML = `
-            .flipX video::-webkit-media-text-track-display {
-                transform: matrix(-1, 0, 0, 1, 0, 0) !important;
-            }
-            .flipXY video::-webkit-media-text-track-display {
-                transform: matrix(-1, 0, 0, -1, 0, 0) !important;
-            }
-            .flipXYX video::-webkit-media-text-track-display {
-                transform: matrix(1, 0, 0, -1, 0, 0) !important;
-            }`;
-        document.head.appendChild(styleFlip);
-
-        // blinker
-        var styleBlink = document.createElement('style');
-        styleBlink.innerHTML = `
-            @keyframes blinkWarning {
-                0% { color: red; }
-                100% { color: white; }
-            }
-            @-webkit-keyframes blinkWarning {
-                0% { color: red; }
-                100% { color: white; }
-            }
-            .blinkWarning {
-                -webkit-animation: blinkWarning 1s linear infinite;
-                -moz-animation: blinkWarning 1s linear infinite;
-                animation: blinkWarning 1s linear infinite;
-            }`;
-        document.head.appendChild(styleBlink);
+        // needed to flip text tracks on videos and blink warning text
+        try {
+            const hzStyleSheet = new CSSStyleSheet();
+            hzStyleSheet.replaceSync(`
+                .flipX video::-webkit-media-text-track-display {
+                    transform: matrix(-1, 0, 0, 1, 0, 0) !important;
+                }
+                .flipXY video::-webkit-media-text-track-display {
+                    transform: matrix(-1, 0, 0, -1, 0, 0) !important;
+                }
+                .flipXYX video::-webkit-media-text-track-display {
+                    transform: matrix(1, 0, 0, -1, 0, 0) !important;
+                }
+                @keyframes blinkWarning {
+                    0% { color: red; }
+                    100% { color: white; }
+                }
+                .blinkWarning {
+                    animation: blinkWarning 1s linear infinite;
+                }`);
+            document.adoptedStyleSheets = [...document.adoptedStyleSheets, hzStyleSheet];
+        } catch (err) {
+            cLog('adoptedStyleSheets failed: ' + err);
+        }
 
         // calculate optimal viewer position and size
         function posViewer(position) {
@@ -4492,10 +4485,21 @@ var hoverZoom = {
                 // Locked video clicks control playback, don't forward them to the page.
                 if (event.target.tagName === 'VIDEO') { return; }
                 if (hoverZoom.currentLink && hoverZoom.currentLink.length) {
-                    var simEvent = document.createEvent('MouseEvents');
-                    simEvent.initMouseEvent('click', event.bubbles, event.cancelable, event.view, event.detail,
-                        event.screenX, event.screenY, event.clientX, event.clientY,
-                        event.ctrlKey, event.altKey, event.shiftKey, event.metaKey, event.button, null);
+                    var simEvent = new MouseEvent('click', {
+                        bubbles: event.bubbles,
+                        cancelable: event.cancelable,
+                        view: event.view,
+                        detail: event.detail,
+                        screenX: event.screenX,
+                        screenY: event.screenY,
+                        clientX: event.clientX,
+                        clientY: event.clientY,
+                        ctrlKey: event.ctrlKey,
+                        altKey: event.altKey,
+                        shiftKey: event.shiftKey,
+                        metaKey: event.metaKey,
+                        button: event.button
+                    });
                     hoverZoom.currentLink[0].dispatchEvent(simEvent);
                 }
             });

@@ -1,8 +1,7 @@
 var options,
     hoverZoomPlugins = hoverZoomPlugins || [],
     saveTimer = null,
-    toastTimer = null,
-    resetConfirmTimer = null;
+    toastTimer = null;
 
 const actionKeys = [
     'actionKey', 'toggleKey', 'closeKey', 'hideKey', 'banKey',
@@ -158,10 +157,8 @@ function readControlsToOptions() {
         options.darkMode = themeSel.value === 'dark';
     }
 
-    options.excludedSites = Array.from(
-        document.querySelectorAll('#selExcludedSites li span'),
-        span => span.textContent
-    );
+    options.excludedSites = document.querySelectorAll('#selExcludedSites li span')
+        .values().map(span => span.textContent).toArray();
 
     const pluginCheckboxes = document.querySelectorAll('#tblPlugins input.chkPlugin');
     if (pluginCheckboxes.length > 0) {
@@ -356,7 +353,7 @@ function createRemoveIcon() {
 
 function appendExcludedSite(site) {
     const list = document.getElementById('selExcludedSites');
-    const exists = Array.from(list.querySelectorAll('span')).some(s => s.textContent === site);
+    const exists = list.querySelectorAll('span').values().some(s => s.textContent === site);
     if (exists) return false;
 
     const li = document.createElement('li');
@@ -498,10 +495,7 @@ function updatePluginCount() {
     const all = document.querySelectorAll('#tblPlugins input.chkPlugin');
     const label = document.getElementById('lblPluginCount');
     if (!label || all.length === 0) return;
-    let enabled = 0;
-    all.forEach(chk => {
-        if (chk.checked) enabled++;
-    });
+    const enabled = all.values().filter(chk => chk.checked).reduce(n => n + 1, 0);
     const msg = chrome.i18n.getMessage('optPluginCount', [String(enabled), String(all.length)]);
     label.textContent = msg || `${enabled} of ${all.length} enabled`;
 }
@@ -630,24 +624,12 @@ function bindDeclarativeControls() {
 }
 
 function setupResetButton() {
-    const btn = document.getElementById('btnReset');
-    const label = btn.querySelector('span');
+    const dialog = document.getElementById('dlgResetConfirm');
+    const confirmBtn = document.getElementById('btnResetConfirm');
+    if (!dialog || !confirmBtn) return;
 
-    function revert() {
-        clearTimeout(resetConfirmTimer);
-        resetConfirmTimer = null;
-        btn.classList.remove('is-confirming');
-        label.textContent = chrome.i18n.getMessage('optButtonReset');
-    }
-
-    btn.addEventListener('click', async () => {
-        if (!btn.classList.contains('is-confirming')) {
-            btn.classList.add('is-confirming');
-            label.textContent = chrome.i18n.getMessage('optButtonResetConfirm');
-            resetConfirmTimer = setTimeout(revert, 4000);
-            return;
-        }
-        revert();
+    confirmBtn.addEventListener('click', async () => {
+        dialog.close();
         options = Object.assign({}, factorySettings);
         writeOptionsToControls();
         await optionsStorageSet(options);
@@ -660,7 +642,7 @@ async function importSettings() {
     const box = document.getElementById('txtBoxImportExportSettings');
     let jsonImport;
     try {
-        jsonImport = JSON.parse(box.value);
+        jsonImport = await Promise.try(() => JSON.parse(box.value));
         const required = [jsonImport.centerImages, jsonImport.fullZoomKey, jsonImport.hideMouseCursor];
         if (required.some(v => typeof v === 'undefined')) {
             throw new Error('Not a valid HZ+ import JSON');

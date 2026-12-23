@@ -11,7 +11,7 @@ const actionKeys = [
 ];
 
 // Options that are only enabled for Chromium-based browsers
-const chromiumOnly = ['copyImageKey', 'copyImageUrlKey'];
+const chromiumOnly = [];
 
 function showToast(msgKey, kind = 'success') {
     const el = document.getElementById('msgtxt');
@@ -31,6 +31,7 @@ function initActionKeys() {
     const frag = document.createDocumentFragment();
 
     actionKeys
+        .values()
         .filter(key => isChromiumBased || !chromiumOnly.includes(key))
         .forEach(key => {
             const id = key[0].toUpperCase() + key.substring(1);

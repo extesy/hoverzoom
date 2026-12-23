@@ -1,13 +1,16 @@
-// Shared page-world XHR/fetch/state hooks loaded via web_accessible_resources
-// (avoids inline <script> injection, which fails under nonce CSP and Trusted Types).
+// Shared page-world XHR/fetch/state hooks loaded declaratively via manifest.json
+// ("world": "MAIN") and activated lazily by content scripts via hzActivatePageHook.
 (function () {
-    const scriptEl = document.currentScript || document.querySelector('script[data-hz-hook]');
-    const hookName = scriptEl && scriptEl.getAttribute('data-hz-hook');
-    if (!hookName) return;
-
+    if (window.__hzPageHookListener) return;
+    window.__hzPageHookListener = true;
     window.__hzPageHooks = window.__hzPageHooks || {};
-    if (window.__hzPageHooks[hookName]) return;
-    window.__hzPageHooks[hookName] = true;
+
+    function activateHook(hookName) {
+        if (!hookName || window.__hzPageHooks[hookName]) return;
+        if (!hooks[hookName]) return;
+        window.__hzPageHooks[hookName] = true;
+        hooks[hookName]();
+    }
 
     function triggerHZ() {
         const fakeA = document.createElement('a');
@@ -211,7 +214,9 @@
         }
     };
 
-    if (hooks[hookName]) {
-        hooks[hookName]();
-    }
+    document.addEventListener('hzActivatePageHook', function () {
+        const hookName = document.documentElement.getAttribute('data-hz-hook');
+        document.documentElement.removeAttribute('data-hz-hook');
+        activateHook(hookName);
+    });
 })();

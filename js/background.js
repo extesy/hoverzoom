@@ -6,7 +6,7 @@
 let options;
 
 function cLog(msg) {
-    if (options.debug && msg) {
+    if (options?.debug && msg) {
         console.log(msg);
     }
 }
@@ -56,10 +56,11 @@ async function ajaxRequest(request, sendResponse) {
                     case 'DOWNLOAD':
                         const arrayBuffer = await fetchResponse.arrayBuffer();
                         const contentType = fetchResponse.headers.get('content-type') || 'application/octet-stream';
-                        const blobBin = new Blob([arrayBuffer], { type: contentType }); 
-                        
+
                         // For ajax-based image loading, Firefox needs an Object URL, Chrome needs a Data URI
-                        const blobUrl = isChromiumBased ? await blobToDataURI(blobBin) : URL.createObjectURL(blobBin);
+                        const blobUrl = isChromiumBased
+                            ? `data:${contentType};base64,${new Uint8Array(arrayBuffer).toBase64()}`
+                            : URL.createObjectURL(new Blob([arrayBuffer], { type: contentType }));
                         downloadFile(blobUrl, filename, conflictAction, sendResponse);
                         break;
                     case 'URL':
@@ -79,19 +80,11 @@ async function ajaxRequest(request, sendResponse) {
     }
 }
 
-function blobToDataURI(blob) {
-    return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => {
-            resolve(reader.result); // reader.result contains the Data URI
-        };
-        reader.onerror = (error) => {
-            reject(error);
-        };
-        // Read the Blob as a Data URI (Base64 encoded)
-        reader.readAsDataURL(blob);
-    });
-}
+const activeTopDocuments = new Map();
+
+chrome.tabs.onRemoved.addListener(tabId => {
+    activeTopDocuments.delete(tabId);
+});
 
 function downloadFile(url, filename, conflictAction, sendResponse) {
     cLog('downloadFile: ' + url);
@@ -164,6 +157,18 @@ async function onMessage(message, sender, sendResponse) {
             await ajaxRequest(message, sendResponse);
             break;
         case 'showPageAction':
+            if (!sender.tab) {
+                sendResponse();
+                break;
+            }
+            // Ignore subframes / superseded documents when documentId is available
+            if (sender.documentId) {
+                if (sender.frameId && sender.frameId !== 0) {
+                    sendResponse();
+                    break;
+                }
+                activeTopDocuments.set(sender.tab.id, sender.documentId);
+            }
             // Firefox url is located at sender.url, copy sender.url to sender.tab.url
             if (!sender.tab.url && sender.url)
                 sender.tab.url = sender.url
@@ -290,7 +295,7 @@ async function isImageBanned(message) {
 
 // Bind events, has to be a top-level command in service worker
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
-    onMessage(request, sender, sendResponse);
+    Promise.try(() => onMessage(request, sender, sendResponse)).catch(cLog);
     return true;
 });
 

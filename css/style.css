@@ -159,10 +159,16 @@ button, input, select, textarea {
 }
 
 .btn.is-confirming,
-.btn.is-confirming:hover {
+.btn.is-confirming:hover,
+.btn-danger,
+.btn-danger:hover {
     background: var(--danger);
     border-color: var(--danger);
     color: #ffffff;
+}
+
+.btn-danger:hover {
+    filter: brightness(0.92);
 }
 
 .btn-sm {
@@ -247,6 +253,12 @@ textarea {
     padding: 8px 10px;
 }
 
+#txtBoxImportExportSettings {
+    field-sizing: content;
+    min-height: 96px;
+    max-height: 320px;
+}
+
 .input-group {
     display: inline-flex;
     align-items: center;
@@ -272,7 +284,9 @@ textarea {
     border-radius: 0;
     box-shadow: none;
     background: transparent;
-    width: 58px;
+    field-sizing: content;
+    min-width: 48px;
+    max-width: 110px;
     text-align: right;
     font-variant-numeric: tabular-nums;
     min-height: 28px;
@@ -1084,6 +1098,42 @@ body.popup .toast.is-visible {
     line-height: 1.4;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
     pointer-events: none;
+}
+
+/* ---------- Modal Confirmation Dialog ---------- */
+
+dialog.confirm-dialog {
+    padding: 20px 22px;
+    max-width: 380px;
+    width: calc(100% - 32px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--bg-surface);
+    color: var(--text);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.24);
+}
+
+dialog.confirm-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.45);
+}
+
+dialog.confirm-dialog h3 {
+    margin: 0 0 8px;
+    font-size: 15px;
+    font-weight: 650;
+}
+
+dialog.confirm-dialog p {
+    margin: 0 0 18px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--text-muted);
+}
+
+.dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
 }
 
 /* ---------- Responsive (Options) ---------- */

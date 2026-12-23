@@ -31,16 +31,11 @@ hoverZoomPlugins.push({
             '$1s0'
         );
 
-        // Hook 'Open' XMLHttpRequests to catch data & metadata associated with pictures
-        // Hooked data is stored in sessionStorage for later use by plug-in
+        // Activate the page-world XHR hook (declared in manifest.json with world: "MAIN")
+        // so hooked data is stored in sessionStorage for later use by plug-in
         if (!this._hookInjected) {
             this._hookInjected = true;
-            const injectedScript = document.createElement('script');
-            injectedScript.src = chrome.runtime.getURL('js/hoverZoomXHROpen.js');
-            injectedScript.onload = injectedScript.onerror = function () {
-                this.remove();
-            };
-            (document.head || document.documentElement).appendChild(injectedScript);
+            document.dispatchEvent(new Event('hzActivateXHROpen'));
         }
 
         function cleanUrl(url) {

@@ -29,7 +29,7 @@
                         <option value="dark" data-i18n="optThemeDark"></option>
                     </select>
                 </div>
-                <button type="button" id="btnReset" class="btn btn-danger-ghost btn-sm">
+                <button type="button" id="btnReset" class="btn btn-danger-ghost btn-sm" command="show-modal" commandfor="dlgResetConfirm">
                     <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M2.5 8a5.5 5.5 0 1 0 1.6-3.9L2.5 5.7"/>
                         <path d="M2.5 2.5v3.2h3.2"/>
@@ -821,6 +821,15 @@
             </section>
         </main>
     </div>
+
+    <dialog id="dlgResetConfirm" class="confirm-dialog" aria-labelledby="dlgResetConfirmTitle">
+        <h3 id="dlgResetConfirmTitle" data-i18n="optButtonReset"></h3>
+        <p data-i18n="optResetConfirmMessage"></p>
+        <div class="dialog-actions">
+            <button type="button" class="btn btn-secondary" command="close" commandfor="dlgResetConfirm" data-i18n="optButtonCancel"></button>
+            <button type="button" id="btnResetConfirm" class="btn btn-danger" data-i18n="optButtonReset"></button>
+        </div>
+    </dialog>
 
     <div id="msgtxt" class="toast" role="status" aria-live="polite"></div>
     <script src="../js/tools.js"></script>

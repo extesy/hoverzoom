@@ -1179,6 +1179,10 @@
         "message": "Click again to confirm",
         "description": "[options] Confirmation prompt shown on first click of Reset button"
     },
+    "optResetConfirmMessage": {
+        "message": "Reset all Hover Zoom+ options to factory defaults?",
+        "description": "[options] Confirmation dialog text before resetting all options to factory defaults"
+    },
     "optResetDone": {
         "message": "Options reset to factory settings.",
         "description": "[options] Notification after resetting options to factory settings"

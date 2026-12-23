@@ -19,14 +19,10 @@ hoverZoomPlugins.push({
             'figure.item-photo img[src*="vinted.net"], ' +
             'button.item-thumbnail img[src*="vinted.net"]';
 
-        // Inject the page-world fetch/XHR hook once so we can read Vinted's
-        // listing responses and replay wardrobe requests with first-party cookies.
+        // Listen to the page-world fetch/XHR hook (declared in manifest.json with world: "MAIN")
+        // so we can read Vinted's listing responses and replay wardrobe requests with first-party cookies.
         if (!plug._hookInjected) {
             plug._hookInjected = true;
-
-            var script = document.createElement('script');
-            script.src = chrome.runtime.getURL('js/hoverZoomVintedFetch.js');
-            (document.head || document.documentElement).appendChild(script);
 
             document.addEventListener('hzVintedApiData', function () {
                 cLog('[vinted] API data received via fetch hook');
