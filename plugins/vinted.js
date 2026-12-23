@@ -19,10 +19,12 @@ hoverZoomPlugins.push({
             'figure.item-photo img[src*="vinted.net"], ' +
             'button.item-thumbnail img[src*="vinted.net"]';
 
-        // Listen to the page-world fetch/XHR hook (declared in manifest.json with world: "MAIN")
+        // Activate and listen to the page-world fetch/XHR hook (declared in manifest.json with world: "MAIN")
         // so we can read Vinted's listing responses and replay wardrobe requests with first-party cookies.
         if (!plug._hookInjected) {
             plug._hookInjected = true;
+
+            document.dispatchEvent(new Event('hzActivateVintedFetch'));
 
             document.addEventListener('hzVintedApiData', function () {
                 cLog('[vinted] API data received via fetch hook');

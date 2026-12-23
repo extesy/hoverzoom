@@ -80,12 +80,6 @@ async function ajaxRequest(request, sendResponse) {
     }
 }
 
-const activeTopDocuments = new Map();
-
-chrome.tabs.onRemoved.addListener(tabId => {
-    activeTopDocuments.delete(tabId);
-});
-
 function downloadFile(url, filename, conflictAction, sendResponse) {
     cLog('downloadFile: ' + url);
     let currentId;
@@ -161,16 +155,8 @@ async function onMessage(message, sender, sendResponse) {
                 sendResponse();
                 break;
             }
-            // Ignore subframes / superseded documents when documentId is available
-            if (sender.documentId) {
-                if (sender.frameId && sender.frameId !== 0) {
-                    sendResponse();
-                    break;
-                }
-                activeTopDocuments.set(sender.tab.id, sender.documentId);
-            }
-            // Firefox url is located at sender.url, copy sender.url to sender.tab.url
-            if (!sender.tab.url && sender.url)
+            // Firefox url is located at sender.url; only copy from the top frame
+            if (!sender.tab.url && sender.url && !sender.frameId)
                 sender.tab.url = sender.url
             showPageAction(sender.tab);
             sendResponse();

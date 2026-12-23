@@ -352,28 +352,32 @@ var hoverZoom = {
             };
 
         // needed to flip text tracks on videos and blink warning text
+        const hzCss = `
+            .flipX video::-webkit-media-text-track-display {
+                transform: matrix(-1, 0, 0, 1, 0, 0) !important;
+            }
+            .flipXY video::-webkit-media-text-track-display {
+                transform: matrix(-1, 0, 0, -1, 0, 0) !important;
+            }
+            .flipXYX video::-webkit-media-text-track-display {
+                transform: matrix(1, 0, 0, -1, 0, 0) !important;
+            }
+            @keyframes blinkWarning {
+                0% { color: red; }
+                100% { color: white; }
+            }
+            .blinkWarning {
+                animation: blinkWarning 1s linear infinite;
+            }`;
         try {
             const hzStyleSheet = new CSSStyleSheet();
-            hzStyleSheet.replaceSync(`
-                .flipX video::-webkit-media-text-track-display {
-                    transform: matrix(-1, 0, 0, 1, 0, 0) !important;
-                }
-                .flipXY video::-webkit-media-text-track-display {
-                    transform: matrix(-1, 0, 0, -1, 0, 0) !important;
-                }
-                .flipXYX video::-webkit-media-text-track-display {
-                    transform: matrix(1, 0, 0, -1, 0, 0) !important;
-                }
-                @keyframes blinkWarning {
-                    0% { color: red; }
-                    100% { color: white; }
-                }
-                .blinkWarning {
-                    animation: blinkWarning 1s linear infinite;
-                }`);
+            hzStyleSheet.replaceSync(hzCss);
             document.adoptedStyleSheets = [...document.adoptedStyleSheets, hzStyleSheet];
         } catch (err) {
-            cLog('adoptedStyleSheets failed: ' + err);
+            cLog('adoptedStyleSheets failed, falling back to <style>: ' + err);
+            const styleEl = document.createElement('style');
+            styleEl.textContent = hzCss;
+            (document.head || document.documentElement).appendChild(styleEl);
         }
 
         // calculate optimal viewer position and size

@@ -1,8 +1,13 @@
 // Vinted page-world fetch/XHR bridge.
 // Captures listing API payloads and replays wardrobe requests from the page
 // so Vinted sees the same first-party cookies and request headers as the site.
-if (typeof window.__hzVintedHooked === 'undefined') {
-    window.__hzVintedHooked = true;
+(function () {
+    if (window.__hzVintedFetchListener) return;
+    window.__hzVintedFetchListener = true;
+
+    function activateVintedFetch() {
+        if (typeof window.__hzVintedHooked !== 'undefined') return;
+        window.__hzVintedHooked = true;
 
     function __hzVintedLog(message, error) {
         var fullMessage = '[vinted] ' + message + (error ? ': ' + error : '');
@@ -142,4 +147,7 @@ if (typeof window.__hzVintedHooked === 'undefined') {
         }
         return _origXHROpen.apply(this, arguments);
     };
-}
+    }
+
+    document.addEventListener('hzActivateVintedFetch', activateVintedFetch, { once: true });
+})();
