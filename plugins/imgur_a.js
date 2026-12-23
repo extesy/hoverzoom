@@ -22,8 +22,11 @@ hoverZoomPlugins.push({
         }
 
         function htmlDecode(input){
-            // Parse in a separate document, so that markup in the text is not loaded or run in the page
-            return new DOMParser().parseFromString(input, 'text/html').documentElement.textContent;
+            // Parse in an element of a new document, without inserting it there: markup in the text
+            // is not loaded or run, and a <meta> in it has no effect on the page
+            var e = document.implementation.createHTMLDocument('').createElement('div');
+            e.innerHTML = input;
+            return e.textContent.trim();
         }
 
         function prepareImgLink() {
