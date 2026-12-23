@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Operational guide for fixing bugs and updating plugins in **Hover Zoom+** (Chrome, Firefox, and Edge MV3 browser extension, min v130).
+Operational guide for fixing bugs and updating plugins in **Hover Zoom+** (Chrome, Firefox, and Edge MV3 browser extension, min Chrome/Edge 156, Firefox 153.0).
 
 ## Hard rules (read first)
 
