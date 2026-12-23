@@ -2839,11 +2839,13 @@ var hoverZoom = {
         }
 
         function applyOptions() {
-            init();
+            webSiteExcluded = null;
             if (!options.extensionEnabled || isExcludedSite()) {
-                closeHoverZoomViewer();
-                $(document).off('mousemove', documentMouseMove);
+                closeHoverZoomViewer(true);
+                unbindEvents();
+                return;
             }
+            init();
         }
 
         var webSiteExcluded = null;
@@ -2948,14 +2950,22 @@ var hoverZoom = {
 
         var lastScrollTop = 0;
         var deltaMin = 1000;
+        function unbindEvents() {
+            unbindObserver();
+            wnd.off('.hzCore');
+            $(document).off('.hzCore');
+            window.removeEventListener('wheel', documentOnMouseWheel);
+        }
+
         function bindEvents() {
+            unbindEvents();
             bindObserver();
-            wnd.on('load', windowOnLoad).on('scroll', cancelSourceLoading).on('blur', cancelSourceLoading);
+            wnd.on('load.hzCore', windowOnLoad).on('scroll.hzCore', cancelSourceLoading).on('blur.hzCore', cancelSourceLoading);
 
             // to deal with lazy loading : prepare imgs links when user scrolls down more than deltaMin pixels, even if no node inserted
             // for instance, on TripAdvisor:
             // img's src placeholder is replaced by real img url stored in data-lazyurl as user scrolls down
-            $(document).on('scroll mousewheel', function() {
+            $(document).on('scroll.hzCore mousewheel.hzCore', function() {
                 let scrollTop = window.scrollY || document.documentElement.scrollTop; // Credits: "https://github.com/qeremy/so/blob/master/so.dom.js#L426"
                 if (scrollTop < lastScrollTop) {
                     lastScrollTop = scrollTop < 0 ? 0 : scrollTop; // For Mobile or negative scrolling
@@ -2966,17 +2976,17 @@ var hoverZoom = {
             });
 
             // needed when navigating galleries fullscreen
-            $(document).on('click', function() { prepareImgLinksAsync(); });
-            $(document).on('mouseup', prepareImgLinksAsync);
+            $(document).on('click.hzCore', function() { prepareImgLinksAsync(); });
+            $(document).on('mouseup.hzCore', prepareImgLinksAsync);
 
-            $(document).on('contextmenu', documentContextMenu);
-            $(document).on('mousemove', documentMouseMove).on('mousedown', documentMouseDown).on('mouseleave', cancelSourceLoading);
-            $(document).on('mouseup', function(event) { documentMouseUp(event); })
-            $(document).on('keydown', documentOnKeyDown).on('keyup', documentOnKeyUp);
+            $(document).on('contextmenu.hzCore', documentContextMenu);
+            $(document).on('mousemove.hzCore', documentMouseMove).on('mousedown.hzCore', documentMouseDown).on('mouseleave.hzCore', cancelSourceLoading);
+            $(document).on('mouseup.hzCore', function(event) { documentMouseUp(event); });
+            $(document).on('keydown.hzCore', documentOnKeyDown).on('keyup.hzCore', documentOnKeyUp);
             window.addEventListener('wheel', documentOnMouseWheel, {passive: false});
             if (options.zoomVideos) {
                 // don't pass the event as 'now': a tab switch must not force-close a locked viewer
-                $(document).on('visibilitychange', () => closeHoverZoomViewer());
+                $(document).on('visibilitychange.hzCore', () => closeHoverZoomViewer());
             }
 
             bindJsaction();
@@ -4346,7 +4356,6 @@ var hoverZoom = {
             maxWidth(options.maxWidth);
             maxHeight(options.maxHeight);
 
-            webSiteExcluded = null;
             body100pct = (body.css('position') != 'static') || (body.css('padding-left') == '0px' && body.css('padding-right') == '0px' && body.css('margin-left') == '0px' && body.css('margin-right') == '0px' && (body.css('max-width') == 'none' || body.css('max-width') == '100%'));
             hz.pageGenerator = $('meta[name="generator"]').attr('content');
             prepareImgLinks();

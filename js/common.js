@@ -1,6 +1,7 @@
 const factorySettings = {
     extensionEnabled: true,
     darkMode: false,
+    theme: '',
     zoomFactor: 1,
     maxWidth: 0,
     maxHeight: 0,
@@ -109,18 +110,9 @@ const factorySettings = {
     debug: false
 }
 
-async function migrateOptions() {
-    const result = await optionsStorageGet('extensionEnabled');
-    if (result !== undefined && result !== null)
-        return;
-    const options = localStorage && localStorage.options ? JSON.parse(localStorage.options) : factorySettings;
-    await optionsStorageSet(options);
-}
-
-// Load options from local storage
+// Load options from synced storage
 // Return default values if none exist
 async function loadOptions() {
-    await migrateOptions();
     return await optionsStorageGet(factorySettings);
 }
 
@@ -166,59 +158,163 @@ function isExcludedSite(link) {
     return !excluded;
 }
 
+function resolveTheme(opts) {
+    const theme = opts && opts.theme;
+    if (theme === 'system' || theme === 'light' || theme === 'dark') return theme;
+    return opts && opts.darkMode ? 'dark' : 'system';
+}
+
+function applyTheme(opts) {
+    const theme = resolveTheme(opts);
+    if (theme === 'light' || theme === 'dark') {
+        document.documentElement.dataset.theme = theme;
+    } else {
+        delete document.documentElement.dataset.theme;
+    }
+}
+
 function i18n() {
-    $('[data-i18n]').each(function(index, element) {
-        var elem = $(element);
-        elem.text(chrome.i18n.getMessage(elem.attr('data-i18n')));
+    document.querySelectorAll('[data-i18n]').forEach(elem => {
+        const msg = chrome.i18n.getMessage(elem.getAttribute('data-i18n'));
+        if (msg) elem.textContent = msg;
     });
-    $('[data-i18n-placeholder]').each(function(index, element) {
-        var elem = $(element);
-        elem.attr('placeholder', chrome.i18n.getMessage(elem.attr('data-i18n-placeholder')));
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(elem => {
+        const msg = chrome.i18n.getMessage(elem.getAttribute('data-i18n-placeholder'));
+        if (msg) elem.setAttribute('placeholder', msg);
     });
-    $('[data-i18n-tooltip]').each(function(index, element) {
-        var elem = $(element);
-        elem.attr('data-tooltip', chrome.i18n.getMessage(elem.attr('data-i18n-tooltip')));
+    document.querySelectorAll('[data-i18n-tooltip]').forEach(elem => {
+        const msg = chrome.i18n.getMessage(elem.getAttribute('data-i18n-tooltip'));
+        if (msg) elem.setAttribute('data-tooltip', msg);
     });
 }
 
-// enable/disable dark mode for Options & Popup
+// Viewport-clamped floating tooltip for [data-tooltip] elements (never clips inside overflow containers)
+function initTooltips() {
+    if (document.getElementById('hzTooltip')) return;
+    const tip = document.createElement('div');
+    tip.id = 'hzTooltip';
+    tip.className = 'hz-tooltip';
+    tip.setAttribute('role', 'tooltip');
+    tip.hidden = true;
+    document.body.appendChild(tip);
+
+    let activeEl = null;
+    let showTimer = null;
+
+    function hide() {
+        clearTimeout(showTimer);
+        showTimer = null;
+        activeEl = null;
+        tip.hidden = true;
+    }
+
+    function show(el) {
+        const text = el.getAttribute('data-tooltip');
+        if (!text) return;
+        activeEl = el;
+        tip.textContent = text;
+        tip.style.left = '0px';
+        tip.style.top = '0px';
+        tip.hidden = false;
+
+        const rect = el.getBoundingClientRect();
+        const tipRect = tip.getBoundingClientRect();
+        const margin = 8;
+
+        let top = rect.top - tipRect.height - margin;
+        if (top < margin) {
+            top = rect.bottom + margin;
+        }
+        if (top + tipRect.height > window.innerHeight - margin) {
+            top = Math.max(margin, window.innerHeight - tipRect.height - margin);
+        }
+
+        let left = rect.left + (rect.width - tipRect.width) / 2;
+        left = Math.max(margin, Math.min(left, window.innerWidth - tipRect.width - margin));
+
+        tip.style.top = `${Math.round(top)}px`;
+        tip.style.left = `${Math.round(left)}px`;
+    }
+
+    document.addEventListener('mouseover', event => {
+        const target = event.target.closest?.('[data-tooltip]');
+        if (!target || target === activeEl) return;
+        clearTimeout(showTimer);
+        showTimer = setTimeout(() => show(target), 160);
+    });
+
+    document.addEventListener('mouseout', event => {
+        const target = event.target.closest?.('[data-tooltip]');
+        if (!target) return;
+        const related = event.relatedTarget?.closest?.('[data-tooltip]');
+        if (related !== target) hide();
+    });
+
+    document.addEventListener('focusin', event => {
+        const target = event.target.closest?.('[data-tooltip]');
+        if (!target) return;
+        clearTimeout(showTimer);
+        show(target);
+    });
+
+    document.addEventListener('focusout', event => {
+        if (event.target.closest?.('[data-tooltip]')) hide();
+    });
+
+    document.addEventListener('scroll', hide, true);
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape') hide();
+    });
+}
+
+// enable/disable dark mode for Options & Popup (legacy wrapper)
 function chkDarkMode() {
-    if (options.darkMode) $('body').addClass('darkmode');
-    else $('body').removeClass('darkmode');
+    applyTheme(typeof options !== 'undefined' ? options : null);
 }
 
 function loadKeys(sel) {
-    $('<option value="0">None</option>').appendTo(sel);
-    $('<option value="-1">Right Click (Hold)</option>').appendTo(sel);
-    $('<option value="-2">Middle Click (Hold)</option>').appendTo(sel);
-    if (sel.attr('id') != 'selHideKey' && sel.attr('id') != 'selFullZoomKey' && sel.attr('id') != 'selActionKey' && sel.attr('id') != 'selToggleKey') {
-        $('<option value="-3">Right Click</option>').appendTo(sel);
-        $('<option value="-4">Middle Click</option>').appendTo(sel);
+    if (sel && !sel.nodeType && sel[0]) sel = sel[0];
+    if (!sel) return;
+
+    const id = sel.id;
+    const isMac = /Mac/i.test(navigator.userAgentData?.platform || navigator.platform || '');
+    const frag = document.createDocumentFragment();
+    const add = (label, value) => frag.appendChild(new Option(label, value));
+
+    add('None', '0');
+    add('Right Click (Hold)', '-1');
+    add('Middle Click (Hold)', '-2');
+    if (id !== 'selHideKey' && id !== 'selFullZoomKey' && id !== 'selActionKey' && id !== 'selToggleKey') {
+        add('Right Click', '-3');
+        add('Middle Click', '-4');
     }
-    if (sel.attr('id') != 'selOpenImageInTabKey')
-        $('<option value="16">Shift</option>').appendTo(sel);
-    $('<option value="17">Ctrl</option>').appendTo(sel);
-    $('<option value="18">Alt</option>').appendTo(sel);
-    $('<option value="13">Enter</option>').appendTo(sel);
-    if (navigator.appVersion.indexOf('Macintosh') > -1) {
-        $('<option value="91">Command</option>').appendTo(sel);
+    if (id !== 'selOpenImageInTabKey') {
+        add('Shift', '16');
     }
-    for (var i = 65; i < 91; i++) {
-        $('<option value="' + i + '">&#' + i + ';</option>').appendTo(sel);
+    add('Ctrl', '17');
+    add('Alt', '18');
+    add('Enter', '13');
+    if (isMac) {
+        add('Command', '91');
     }
-    $('<option value="220">\\</option>').appendTo(sel);
-    for (var i = 112; i < 124; i++) {
-        $('<option value="' + i + '">F' + (i - 111) + '</option>').appendTo(sel);
+    for (let i = 65; i < 91; i++) {
+        add(String.fromCharCode(i), String(i));
     }
-    $('<option value="27">Escape</option>').appendTo(sel);
-    $('<option value="33">Page Up</option>').appendTo(sel);
-    $('<option value="34">Page Down</option>').appendTo(sel);
-    $('<option value="35">End</option>').appendTo(sel);
-    $('<option value="36">Home</option>').appendTo(sel);
-    $('<option value="37">Left</option>').appendTo(sel);
-    $('<option value="38">Up</option>').appendTo(sel);
-    $('<option value="39">Right</option>').appendTo(sel);
-    $('<option value="40">Down</option>').appendTo(sel);
-    $('<option value="45">Insert</option>').appendTo(sel);
-    $('<option value="46">Delete</option>').appendTo(sel);
+    add('\\', '220');
+    for (let i = 112; i < 124; i++) {
+        add('F' + (i - 111), String(i));
+    }
+    add('Escape', '27');
+    add('Page Up', '33');
+    add('Page Down', '34');
+    add('End', '35');
+    add('Home', '36');
+    add('Left', '37');
+    add('Up', '38');
+    add('Right', '39');
+    add('Down', '40');
+    add('Insert', '45');
+    add('Delete', '46');
+
+    sel.appendChild(frag);
 }

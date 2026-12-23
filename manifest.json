@@ -68,7 +68,6 @@
                 "images/loading.gif",
                 "images/spectrogram.png",
                 "js/jquery-4.1.0.js",
-                "js/gumby.js",
                 "js/tools.js",
                 "js/common.js",
                 "js/options.js"
@@ -378,7 +377,6 @@
                 "js/jquery-4.1.0.js",
                 "js/tools.js",
                 "js/common.js",
-                "js/plugins.js",
                 "plugins/default.js",
                 "js/hoverzoom.js",
                 "js/hls.js",

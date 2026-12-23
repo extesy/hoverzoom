@@ -18,7 +18,7 @@ from typing import Any
 
 
 ROOT = Path(__file__).resolve().parent
-PACKAGE_DIRECTORIES = ("_locales", "css", "fonts", "html", "images", "js", "plugins")
+PACKAGE_DIRECTORIES = ("_locales", "css", "html", "images", "js", "plugins")
 PACKAGE_FILES = ("LICENSE", "manifest.json", "ruleset.json")
 BROWSERS = ("chrome", "firefox", "edge")
 FORBIDDEN_FIREFOX_HEADERS = {

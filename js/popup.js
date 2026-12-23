@@ -1,40 +1,63 @@
-var options,
-    siteHostname,
-    actionKeys = ['actionKey', 'toggleKey', 'closeKey', 'hideKey', 'banKey', 'openImageInWindowKey', 'openImageInTabKey', 'lockImageKey', 'saveImageKey', 'fullZoomKey', 'prevImgKey', 'nextImgKey', 'flipImageKey', 'rotateImageKey', 'copyImageKey', 'copyImageUrlKey'];
+let options,
+    siteHostname = null,
+    toastTimer = null,
+    resetConfirmTimer = null;
+
+const actionKeys = [
+    'actionKey', 'toggleKey', 'closeKey', 'hideKey', 'banKey',
+    'openImageInWindowKey', 'openImageInTabKey', 'lockImageKey',
+    'saveImageKey', 'fullZoomKey', 'prevImgKey', 'nextImgKey',
+    'flipImageKey', 'rotateImageKey', 'copyImageKey', 'copyImageUrlKey'
+];
 
 // Options that are only enabled for Chromium-based browsers
 const chromiumOnly = ['copyImageKey', 'copyImageUrlKey'];
 
-function initActionKeys() {
-    actionKeys
-    .filter(key => isChromiumBased || !chromiumOnly.includes(key))
-    .forEach(key => {
-        var id = key[0].toUpperCase() + key.substr(1);
-        var title = chrome.i18n.getMessage("opt" + id + "Title");
-        var description = "opt" + id + "Description";
-        $('<tr><td class="ttip" data-i18n-tooltip="' + description + '">' + title + '</td>' + '<td><select id="sel' + id + '" class="actionKey picker"></select></td></tr>').appendTo($('#tableActionKeys'));
-        loadKeys($('#sel' + id));
-    });
+function showToast(msgKey, kind = 'success') {
+    const el = document.getElementById('msgtxt');
+    if (!el) return;
+    const text = chrome.i18n.getMessage(msgKey);
+    if (!text) return;
+    clearTimeout(toastTimer);
+    el.className = `toast ${kind} is-visible`;
+    el.textContent = text;
+    toastTimer = setTimeout(() => {
+        el.classList.remove('is-visible');
+    }, 2200);
 }
 
-async function saveOptions() {
-    // Get the excluded site index if it has already been added
-    var excludedSiteIndex = -1;
-    for (var i = 0; i < options.excludedSites.length; i++) {
-        if (options.excludedSites[i] == siteHostname) {
-            excludedSiteIndex = i;
-            break;
-        }
-    }
+function initActionKeys() {
+    const table = document.getElementById('tableActionKeys');
+    const frag = document.createDocumentFragment();
 
-    if ($('#chkExcludeSite')[0].checked) {
-        if (excludedSiteIndex == -1)
-            options.excludedSites.push(siteHostname);
-    } else {
-        if (excludedSiteIndex > -1)
-            options.excludedSites.splice(excludedSiteIndex, 1);
-    }
+    actionKeys
+        .filter(key => isChromiumBased || !chromiumOnly.includes(key))
+        .forEach(key => {
+            const id = key[0].toUpperCase() + key.substring(1);
+            const title = chrome.i18n.getMessage('opt' + id + 'Title');
+            const description = chrome.i18n.getMessage('opt' + id + 'Description');
 
+            const tr = document.createElement('tr');
+            const tdLabel = document.createElement('td');
+            tdLabel.textContent = title;
+            if (description) tdLabel.setAttribute('data-tooltip', description);
+
+            const tdSelect = document.createElement('td');
+            const sel = document.createElement('select');
+            sel.id = 'sel' + id;
+            sel.className = 'actionKey';
+            loadKeys(sel);
+            sel.addEventListener('change', selKeyOnChange);
+
+            tdSelect.appendChild(sel);
+            tr.append(tdLabel, tdSelect);
+            frag.appendChild(tr);
+        });
+
+    table.appendChild(frag);
+}
+
+function syncActionKeyFlags() {
     let rightButtonActive = false;
     let middleButtonActive = false;
     options.rightShortClickAndHold = false;
@@ -42,240 +65,170 @@ async function saveOptions() {
     options.rightShortClick = false;
     options.middleShortClick = false;
 
-    actionKeys.forEach(function(key) {
-        var id = key[0].toUpperCase() + key.substring(1);
-        options[key] = parseInt($('#sel' + id).val());
-
-        switch (options[key]) {
+    actionKeys.forEach(key => {
+        const val = options[key];
+        switch (val) {
             case -3:
                 options.rightShortClick = true;
             case -1:
-                if (rightButtonActive) // if both selected
-                    options.rightShortClickAndHold = true;
-                else
-                    rightButtonActive = true;
+                if (rightButtonActive) options.rightShortClickAndHold = true;
+                else rightButtonActive = true;
                 break;
             case -4:
                 options.middleShortClick = true;
             case -2:
-                if (middleButtonActive) // if both selected
-                    options.middleShortClickAndHold = true;
-                else
-                    middleButtonActive = true;
+                if (middleButtonActive) options.middleShortClickAndHold = true;
+                else middleButtonActive = true;
                 break;
             default:
         }
     });
+}
+
+async function saveOptions(msgKey = 'optSaved') {
+    if (siteHostname) {
+        const idx = options.excludedSites.indexOf(siteHostname);
+        const checked = document.getElementById('chkExcludeSite').checked;
+        if (checked && idx === -1) {
+            options.excludedSites.push(siteHostname);
+        } else if (!checked && idx > -1) {
+            options.excludedSites.splice(idx, 1);
+        }
+    }
+
+    actionKeys.forEach(key => {
+        const id = key[0].toUpperCase() + key.substring(1);
+        const sel = document.getElementById('sel' + id);
+        if (sel) options[key] = parseInt(sel.value, 10);
+    });
+    syncActionKeyFlags();
 
     await optionsStorageSet(options);
     sendOptions(options);
-    // await restoreOptions();
-    return false;
+    showToast(msgKey, 'success');
 }
 
-// Restores options from factory settings
-async function restoreOptionsFromFactorySettings() {
-    await restoreOptions(Object.assign({}, factorySettings));
-}
+function renderSiteToggle(tab) {
+    const siteBar = document.getElementById('siteBar');
+    const chk = document.getElementById('chkExcludeSite');
+    const toggle = document.getElementById('lblToggle');
+    toggle.textContent = '';
 
-// Restores options from localStorage.
-async function restoreOptions(optionsFromFactorySettings) {
-    if (optionsFromFactorySettings) {
-        // only reset popup settings (actions keys & excluded site)
-        // other settings are not reset
-        let excludedSiteIndex = -1;
-        for (var i = 0; i < options.excludedSites.length; i++) {
-            if (options.excludedSites[i] == siteHostname) {
-                excludedSiteIndex = i;
-                break;
-            }
-        }
-        if (excludedSiteIndex > -1)
-            options.excludedSites.splice(excludedSiteIndex, 1);
+    const isHttp = tab && tab.url && (tab.url.startsWith('http://') || tab.url.startsWith('https://'));
+    if (!isHttp) {
+        siteHostname = null;
+        chk.checked = false;
+        chk.disabled = true;
+        siteBar.classList.add('is-disabled');
+        toggle.textContent = chrome.i18n.getMessage('popUnavailableSite') || 'Not available on this page';
+        return;
+    }
 
-        actionKeys.forEach(function(key) {
-            options[key] = optionsFromFactorySettings[key];
-        });
+    siteBar.classList.remove('is-disabled');
+    chk.disabled = false;
+    siteHostname = new URL(tab.url).hostname;
+    if (siteHostname.startsWith('www.')) {
+        siteHostname = siteHostname.slice(4);
+    }
 
+    const siteMarker = '__HZ_SITE__';
+    const msg = chrome.i18n.getMessage(options.whiteListMode ? 'popEnableForSite' : 'popDisableForSite', [siteMarker]);
+    const siteElem = document.createElement('span');
+    siteElem.id = 'lblSite';
+    siteElem.className = options.whiteListMode ? 'enableForSite' : 'disableForSite';
+    siteElem.textContent = siteHostname;
+
+    const idx = msg.indexOf(siteMarker);
+    if (idx !== -1) {
+        toggle.append(
+            document.createTextNode(msg.slice(0, idx)),
+            siteElem,
+            document.createTextNode(msg.slice(idx + siteMarker.length))
+        );
     } else {
-        options = await loadOptions();
+        toggle.append(document.createTextNode(msg ? msg + ' ' : ''), siteElem);
     }
 
-    // update display
-    chrome.tabs.query({active: true, currentWindow: true}, function (tabArr) {
-        var tab = tabArr[0];
-        if (options.whiteListMode) {
-            $('#chkExcludeSite').trigger(isExcludedSite(tab.url) ? 'gumby.uncheck' : 'gumby.check');
-            if ($('#chkExcludeSite')[0].dataset.val0 == undefined) $('#chkExcludeSite')[0].dataset.val0 = (isExcludedSite(tab.url) ? 'unchecked' : 'checked');
-            else $('#chkExcludeSite')[0].dataset.val1 = (isExcludedSite(tab.url) ? 'unchecked' : 'checked');
-        }
-        else {
-            $('#chkExcludeSite').trigger(isExcludedSite(tab.url) ? 'gumby.check' : 'gumby.uncheck');
-            if ($('#chkExcludeSite')[0].dataset.val0 == undefined) $('#chkExcludeSite')[0].dataset.val0 = (isExcludedSite(tab.url) ? 'checked' : 'unchecked');
-            else $('#chkExcludeSite')[0].dataset.val1 = (isExcludedSite(tab.url) ? 'checked' : 'unchecked');
-        }
-    });
-
-    let rightButtonActive = false;
-    let middleButtonActive = false;
-    options.rightShortClickAndHold = false;
-    options.middleShortClickAndHold = false;
-    options.rightShortClick = false;
-    options.middleShortClick = false;
-
-    actionKeys.forEach(function(key) {
-        var id = key[0].toUpperCase() + key.substring(1);
-        $('#sel' + id).val(options[key]);
-        if ($('#sel' + id)[0].dataset.val0 == undefined) $('#sel' + id)[0].dataset.val0 = options[key];
-        else $('#sel' + id)[0].dataset.val1 = options[key];
-
-        switch (options[key]) {
-            case -3:
-                options.rightShortClick = true;
-            case -1:
-                if (rightButtonActive) { // if both selected
-                    options.rightShortClickAndHold = true;
-                } else {
-                    rightButtonActive = true;
-                }
-                break;
-            case -4:
-                options.middleShortClick = true;
-            case -2:
-                if (middleButtonActive) { // if both selected
-                    options.middleShortClickAndHold = true;
-                } else {
-                    middleButtonActive = true;
-                }
-                break;
-            default:
-        }
-    });
-
-    checkModifications();
-    return false;
+    chk.checked = options.whiteListMode ? !isExcludedSite(tab.url) : isExcludedSite(tab.url);
 }
 
-function selKeyOnChange(event) {
-    const noneKey = '0'; // sel key code for 'none'
-    let currSel = $(event.target);
-    if (currSel[0].dataset.val0 == undefined) return; // event fired before init
-    currSel[0].dataset.val1 = currSel.val();
-    checkModification(currSel);
-    if (currSel.val() != noneKey) {
-        $('.actionKey').each(function () {
-            if (!$(this).is(currSel) && $(this).val() == currSel.val()) {
-                $(this).val(noneKey);
-                $(this)[0].dataset.val1 = $(this).val();
-                checkModification($(this));
+function applyOptionsToUI() {
+    applyTheme(options);
+
+    chrome.tabs.query({ active: true, currentWindow: true }, tabArr => {
+        renderSiteToggle(tabArr && tabArr[0]);
+    });
+
+    actionKeys.forEach(key => {
+        const id = key[0].toUpperCase() + key.substring(1);
+        const sel = document.getElementById('sel' + id);
+        if (sel) sel.value = String(options[key]);
+    });
+    syncActionKeyFlags();
+}
+
+async function selKeyOnChange(event) {
+    const noneKey = '0';
+    const currSel = event.target;
+    if (currSel.value !== noneKey) {
+        document.querySelectorAll('.actionKey').forEach(sel => {
+            if (sel !== currSel && sel.value === currSel.value) {
+                sel.value = noneKey;
             }
         });
     }
+    await saveOptions();
 }
 
-function chkExcludeSiteOnChange(event) {
-    let checkbox = $(event.target).find('input')[0];
-    if (checkbox.dataset.val0 == undefined) return; // event fired before init
-    checkbox.dataset.val1 = (checkbox.checked ? 'checked' : 'unchecked');
-    checkModification($(checkbox));
+function setupResetButton() {
+    const btn = document.getElementById('btnReset');
+    const label = btn.querySelector('span');
+
+    function revert() {
+        clearTimeout(resetConfirmTimer);
+        resetConfirmTimer = null;
+        btn.classList.remove('is-confirming');
+        label.textContent = chrome.i18n.getMessage('optButtonReset');
+    }
+
+    btn.addEventListener('click', async () => {
+        if (!btn.classList.contains('is-confirming')) {
+            btn.classList.add('is-confirming');
+            label.textContent = chrome.i18n.getMessage('optButtonResetConfirm');
+            resetConfirmTimer = setTimeout(revert, 4000);
+            return;
+        }
+        revert();
+        if (siteHostname) {
+            const idx = options.excludedSites.indexOf(siteHostname);
+            if (idx > -1) options.excludedSites.splice(idx, 1);
+        }
+        actionKeys.forEach(key => {
+            options[key] = factorySettings[key];
+        });
+        applyOptionsToUI();
+        syncActionKeyFlags();
+        await optionsStorageSet(options);
+        sendOptions(options);
+        showToast('optResetDone', 'info');
+    });
 }
 
-const Saved = Symbol("saved");
-const Cancel = Symbol("cancel");
-const Reset = Symbol("reset");
-function displayMsg(msg) {
-    switch (msg)  {
-        case Saved:
-            $('#msgtxt').removeClass().addClass('centered text-center alert success').text(chrome.i18n.getMessage('optSaved')).clearQueue().animate({opacity:1}, 500).delay(5000).animate({opacity:0}, 500);
-            break;
-        case Cancel:
-            $('#msgtxt').removeClass().addClass('centered text-center alert warning').text(chrome.i18n.getMessage('optCancel')).clearQueue().animate({opacity:1}, 500).delay(5000).animate({opacity:0}, 500);
-            break;
-        case Reset:
-            $('#msgtxt').removeClass().addClass('centered text-center alert info').text(chrome.i18n.getMessage('optReset')).clearQueue().animate({opacity:1}, 500).delay(5000).animate({opacity:0}, 500);
-            break;
-        default:
-            break;
+function onMessage(message) {
+    if (message.action === 'optionsChanged' && message.options) {
+        options = message.options;
+        applyOptionsToUI();
     }
 }
 
-$(async function () {
+document.addEventListener('DOMContentLoaded', async () => {
+    initTooltips();
     initActionKeys();
     i18n();
     options = await loadOptions();
-    chkDarkMode();
+    applyOptionsToUI();
 
-    $('#btnSave').on('click', function() { removeModifications(); saveOptions().then(() => displayMsg(Saved)); return false; }); // "return false" needed to prevent page scroll
-    $('#btnCancel').on('click', function() { removeModifications(); restoreOptions().then(() => displayMsg(Cancel)); return false; });
-    $('#btnReset').on('click', function() { restoreOptionsFromFactorySettings().then(() => displayMsg(Reset)); return false; });
-
-    $('.actionKey').on('change', selKeyOnChange);
-
-    setTabHook(options);
-    $('#chkExcludeSite').parent().on('gumby.onChange', chkExcludeSiteOnChange);
-
-    await restoreOptions();
+    document.getElementById('chkExcludeSite').addEventListener('change', () => saveOptions());
+    setupResetButton();
     chrome.runtime.onMessage.addListener(onMessage);
 });
-
-function setTabHook(options) {
-    chrome.tabs.query({active: true, currentWindow: true}, function (tabArr) {
-        var tab = tabArr[0];
-        siteHostname = new URL(tab.url)['hostname'];
-        if (siteHostname.substr(0, 4) === 'www.')
-            siteHostname = siteHostname.substr(4);
-        const siteMarker = '__HZ_SITE__';
-        const msg = chrome.i18n.getMessage(options.whiteListMode ? 'popEnableForSite' : 'popDisableForSite', [siteMarker]);
-        const siteElem = $('<div id="lblSite" style="display:inline"></div>')
-            .addClass(options.whiteListMode ? 'enableForSite' : 'disableForSite')
-            .text(siteHostname);
-        const toggle = $('#lblToggle').empty();
-        const idx = msg.indexOf(siteMarker);
-        if (idx !== -1) {
-            toggle.append(document.createTextNode(msg.slice(0, idx)), siteElem, document.createTextNode(msg.slice(idx + siteMarker.length)));
-        } else {
-            toggle.append(document.createTextNode(msg ? msg + ' ' : ''), siteElem);
-        }
-        $('#chkExcludeSite')[0].checked = (options.whiteListMode ? !isExcludedSite(tab.url) : isExcludedSite(tab.url));
-        $('input:checked').trigger('gumby.check');
-    });
-}
-
-function onMessage(message, sender, callback) {
-    switch (message.action) {
-        case 'optionsChanged':
-            restoreOptions();
-            break;
-    }
-}
-
-// highlight item if modified, unhighlight if not modified
-function checkModification(item) {
-    if (item[0].dataset.val1 == undefined) return;
-    let highlight = (item[0].dataset.val0 != item[0].dataset.val1 ? true : false);
-
-    // choose which control to highlight/unhighlight depending on item's type
-    switch (item[0].type) {
-        case 'checkbox':
-            if (highlight) item.siblings('span').addClass('modified');
-            else item.siblings('span').removeClass('modified');
-            break;
-        case 'select-one':
-            if (highlight) item.addClass('modified');
-            else item.removeClass('modified');
-            break;
-        default:
-            break;
-    }
-}
-
-// highlight/unhighlight all items
-function checkModifications() {
-    $('[data-val0]').each(function() { checkModification($(this)); });
-}
-
-function removeModifications() {
-    $('.modified').removeClass('modified');
-    $('[data-val0]').each(function() { delete $(this)[0].dataset.val0; });
-    $('[data-val1]').each(function() { delete $(this)[0].dataset.val1; });
-}

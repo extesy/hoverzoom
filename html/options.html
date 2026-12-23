@@ -3,952 +3,827 @@
 <head>
     <meta charset="utf-8" />
     <title data-i18n="optTitle"></title>
-    <link rel="stylesheet" href="../css/gumby.css" />
-    <link rel="stylesheet" href="../css/spectrum.css" />
     <link rel="stylesheet" href="../css/style.css" />
 </head>
 <body class="options">
-    <div class="pretty container">
-        <div class="row">
-            <div class="two columns text-center"><img src="../images/icon128.png"></div>
-            <h1 class="ten columns text-center" data-i18n="optTitle"></h1>
-        </div>
-        <div class="row">
-            <section class="tabs pill">
-                <ul class="tab-nav">
-                    <li class="active"><a href="#" data-i18n="optPageGeneral"></a></li>
-                    <li><a href="#" data-i18n="optPagePlugins"></a></li>
-                    <li><a href="#" data-i18n="optPageSites"></a></li>
-                    <li><a href="#" data-i18n="optPageActionKeys"></a></li>
-                    <li><a href="#" data-i18n="optPageAdvanced"></a></li>
-                    <li><a href="#" data-i18n="optPageFAQ"></a></li>
-                </ul>
-                <div class="tab-content active">
-                    <form>
-                        <div class="field" style="display:flex; justify-content:space-between;">
-                            <label class="checkbox" for="chkExtensionEnabled">
-                                <input type="checkbox" id="chkExtensionEnabled"><span></span>
-                                <div style="display:inline" data-i18n="optExtensionEnabled"></div>
-                            </label>
-                            <label class="checkbox" for="chkDarkMode">
-                                <input type="checkbox" id="chkDarkMode"><span></span>
-                                <div style="display:inline" data-i18n="optDarkMode"></div>
-                            </label>
-                        </div>
-                        <fieldset>
-                            <legend data-i18n="optSectionView"></legend>
-                            <ul>
-                                <div class="ttip" data-i18n-tooltip="optZoomFactorTooltip">
-                                    <li class="append field">
-                                        <label class="inline" for="txtZoomFactor">
-                                            <div style="display:inline" data-i18n="optZoomFactor"></div>
-                                            <input class="xnarrow text input" type="text" id="txtZoomFactor"><span class="adjoined xnarrow" data-i18n="optZoomFactorUnitName"></span>
-                                        </label>
-                                    </li>
-                                </div>
-                                <div id="divSizeSettings" style="display:flex">
-                                    <div class="ttip" data-i18n-tooltip="optMaxWidthTooltip">
-                                        <li class="append field">
-                                            <label class="inline" for="txtMaxWidth">
-                                                <div style="display:inline" data-i18n="optMaxWidth"></div>
-                                                <input class="xnarrow text input" type="text" id="txtMaxWidth"><span class="adjoined xnarrow" data-i18n="optMaxSizeUnitName"></span>
-                                            </label>
-                                        </li>
-                                    </div>
-                                    <div class="ttip" data-i18n-tooltip="optMaxHeightTooltip">
-                                        <li class="append field">
-                                            <label class="inline" for="txtMaxHeight">
-                                                <div style="display:inline" data-i18n="optMaxHeight"></div>
-                                                <input class="xnarrow text input" type="text" id="txtMaxHeight"><span class="adjoined xnarrow" data-i18n="optMaxSizeUnitName"></span>
-                                            </label>
-                                        </li>
-                                    </div>
-                                </div>
-                                <div id="divCaptionDetails" style="display:flex">
-                                   <div class="ttip" data-i18n-tooltip="optCaptionLocationTooltip">
-                                        <li class="field">
-                                            <div style="display:inline" data-i18n="optCaptionLocation"></div>
-                                            <select id="selectCaptionLocation" class="picker">
-                                                <option value="above" data-i18n="optCaptionLocationAbove"></option>
-                                                <option value="below" data-i18n="optCaptionLocationBelow"></option>
-                                                <option value="none" data-i18n="optCaptionLocationNone"></option>
-                                            </select>
-                                        </li>
-                                    </div>
-                                    <div class="ttip" data-i18n-tooltip="optDetailsLocationTooltip">
-                                        <li class="field" style="margin-left:10px">
-                                            <div style="display:inline" data-i18n="optDetailsLocation"></div>
-                                            <select id="selectDetailsLocation" class="picker">
-                                                <option value="above" data-i18n="optDetailsLocationAbove"></option>
-                                                <option value="below" data-i18n="optDetailsLocationBelow"></option>
-                                                <option value="none" data-i18n="optDetailsLocationNone"></option>
-                                            </select>
-                                        </li>
-                                    </div>
-                                    <div class="ttip" data-i18n-tooltip="optFontSizeTooltip">
-                                        <div class="append field" style="margin-left:10px">
-                                            <label class="inline" for="txtFontSize">
-                                                <div style="display:inline" data-i18n="optFontSize"></div>
-                                                <input class="xnarrow input" type="range" name="points" min="8" max="20" step="1" id="rngFontSize">
-                                                <input class="xnarrow text input" type="text" id="txtFontSize"><span class="adjoined xnarrow" data-i18n="optFontSizeUnitName"></span>
-                                            </label>
-                                        </div>
-                                    </div>
-                                    <div class="ttip" data-i18n-tooltip="optFontOutlineTooltip">
-                                        <div class="append field" style="margin-left:10px; margin-top:3.5px">
-                                            <label class="checkbox" for="chkFontOutline">
-                                                <input type="checkbox" id="chkFontOutline"><span></span>
-                                                <div style="display:inline" data-i18n="optFontOutline"></div>
-                                            </label>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="ttip" data-i18n-tooltip="optMouseUnderlapTooltip">
-                                    <li class="field">
-                                        <label class="checkbox" for="chkMouseUnderlap">
-                                            <input type="checkbox" id="chkMouseUnderlap"><span></span>
-                                            <div style="display:inline" data-i18n="optMouseUnderlap"></div>
-                                        </label>
-                                    </li>
-                                </div>
-                                <div class="ttip" data-i18n-tooltip="optPageActionEnabledTooltip">
-                                    <li class="field">
-                                        <label class="checkbox" for="chkPageActionEnabled">
-                                            <input class="input" type="checkbox" id="chkPageActionEnabled"><span></span>
-                                            <div style="display:inline" data-i18n="optPageActionEnabled"></div>
-                                        </label>
-                                    </li>
-                                </div>
-                                <div class="ttip" data-i18n-tooltip="optShowWhileLoadingTooltip">
-                                    <li class="field">
-                                        <label class="checkbox" for="chkShowWhileLoading">
-                                            <input type="checkbox" id="chkShowWhileLoading"><span></span>
-                                            <div style="display:inline" data-i18n="optShowWhileLoading"></div>
-                                        </label>
-                                    </li>
-                                </div>
-                                <div class="ttip" data-i18n-tooltip="optShowHighResTooltip">
-                                    <li class="field">
-                                        <label class="checkbox" for="chkShowHighRes">
-                                            <input type="checkbox" id="chkShowHighRes"><span></span>
-                                            <div style="display:inline" data-i18n="optShowHighRes"></div>
-                                        </label>
-                                    </li>
-                                </div>
-                                <div class="ttip" data-i18n-tooltip="optGalleriesMouseWheelTooltip">
-                                    <li class="field">
-                                        <label class="checkbox" for="chkGalleriesMouseWheel">
-                                            <input type="checkbox" id="chkGalleriesMouseWheel"><span></span>
-                                            <div style="display:inline" data-i18n="optGalleriesMouseWheel"></div>
-                                        </label>
-                                    </li>
-                                </div>
-                                <div class="ttip" data-i18n-tooltip="optGalleriesLoopEnabledTooltip">
-                                    <li class="field">
-                                        <label class="checkbox" for="chkGalleriesLoopEnabled">
-                                            <input type="checkbox" id="chkGalleriesLoopEnabled"><span></span>
-                                            <div style="display:inline" data-i18n="optGalleriesLoopEnabled"></div>
-                                        </label>
-                                    </li>
-                                </div>
-                                <div class="ttip" data-i18n-tooltip="optEnableViewerShadowTooltip">
-                                    <li class="field">
-                                        <label class="checkbox" for="chkViewerShadowEnabled" style="margin-bottom:0px;">
-                                            <input type="checkbox" id="chkViewerShadowEnabled"><span></span>
-                                            <div style="display:inline" data-i18n="optEnableViewerShadow"></div>
-                                        </label>
-                                    </li>
-                                </div>
-                                <div class="ttip" data-i18n-tooltip="optEnableCaptionDetailShadowTooltip">
-                                    <li class="field">
-                                        <label class="checkbox" for="chkCaptionDetailShadowEnabled" style="margin-bottom:0px;">
-                                            <input type="checkbox" id="chkCaptionDetailShadowEnabled"><span></span>
-                                            <div style="display:inline" data-i18n="optEnableCaptionDetailShadow"></div>
-                                        </label>
-                                    </li>
-                                </div>
-                                <div class="ttip" data-i18n-tooltip="optEnableAmbilightTooltip">
-                                    <li class="field" style="margin-bottom:0px;">
-                                        <label class="checkbox" for="chkAmbilightEnabled" style="margin-bottom:0px;">
-                                            <input type="checkbox" id="chkAmbilightEnabled"><span></span>
-                                            <div style="display:inline" data-i18n="optEnableAmbilight"></div>
-                                        </label>
-                                    </li>
-                                </div>
-                                <div id="divAmbilight" style="display:flex">
-                                    <div class="ttip" data-i18n-tooltip="optAmbilightHaloSizeTooltip">
-                                        <div class="append field" style="margin-left:22px">
-                                            <label class="inline" for="txtAmbilightHaloSize">
-                                                <div style="display:inline" data-i18n="optAmbilightHaloSize"></div>
-                                                <input class="xnarrow input" type="range" name="points" min="0" max="100" step="1" id="rngAmbilightHaloSize">
-                                                <input class="xnarrow text input" type="text" id="txtAmbilightHaloSize"><span class="adjoined xnarrow" data-i18n="optAmbilightHaloSizeUnitName"></span>
-                                            </label>
-                                        </div>
-                                    </div>
-                                    <div class="ttip" data-i18n-tooltip="optAmbilightBackgroundOpacityTooltip">
-                                        <div class="append field" style="margin-left:22px">
-                                            <label class="inline" for="txtAmbilightBackgroundOpacity">
-                                                <div style="display:inline" data-i18n="optAmbilightBackgroundOpacity"></div>
-                                                <input class="xnarrow input" type="range" name="points" min="0" max="100" step="1" id="rngAmbilightBackgroundOpacity">
-                                                <input class="xnarrow text input" type="text" id="txtAmbilightBackgroundOpacity"><span class="adjoined xnarrow" data-i18n="optAmbilightBackgroundOpacityUnitName"></span>
-                                            </label>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="ttip" data-i18n-tooltip="optImagePaddingSizeTooltip">
-                                    <li class="append field">
-                                        <label class="inline" for="txtImagePaddingSize">
-                                            <div style="display:inline" data-i18n="optImagePaddingSize"></div>
-                                            <input class="xnarrow input" type="range" name="points" min="0" max="12" step="1" id="rngImagePaddingSize">
-                                            <input class="xnarrow text input" type="text" id="txtImagePaddingSize"><span class="adjoined xnarrow" data-i18n="optImagePaddingSizeUnitName"></span>
-                                        </label>
-                                    </li>
-                                </div>
-                                <div class="ttip" data-i18n-tooltip="optFullZoomHidesDetailsCaptionsTooltip">
-                                    <li class="field">
-                                        <label class="checkbox" for="chkFullZoomHidesDetailsCaptions">
-                                            <input type="checkbox" id="chkFullZoomHidesDetailsCaptions"><span></span>
-                                            <div style="display:inline" data-i18n="optFullZoomHidesDetailsCaptions"></div>
-                                        </label>
-                                    </li>
-                                </div>
-                                <div class="ttip" data-i18n-tooltip="optStatusBarOverlapTooltip">
-                                    <li class="field">
-                                        <label class="checkbox" for="chkStatusBarOverlap">
-                                            <input type="checkbox" id="chkStatusBarOverlap"><span></span>
-                                            <div style="display:inline" data-i18n="optStatusBarOverlap"></div>
-                                        </label>
-                                    </li>
-                                </div>
-                                <div class="ttip" data-i18n-tooltip="optHScrollBarOverlapTooltip">
-                                    <li class="field">
-                                        <label class="checkbox" for="chkHScrollBarOverlap">
-                                            <input type="checkbox" id="chkHScrollBarOverlap"><span></span>
-                                            <div style="display:inline" data-i18n="optHScrollBarOverlap"></div>
-                                        </label>
-                                    </li>
-                                </div>
-                                <div class="ttip" data-i18n-tooltip="optCenterImagesTooltip">
-                                    <li class="field">
-                                        <label class="checkbox" for="chkCenterImages">
-                                            <input type="checkbox" id="chkCenterImages"><span></span>
-                                            <div style="display:inline" data-i18n="optCenterImages"></div>
-                                        </label>
-                                    </li>
-                                </div>
-                                <div class="ttip" data-i18n-tooltip="optAutoLockImagesTooltip">
-                                    <li class="field">
-                                        <label class="checkbox" for="chkAutoLockImages">
-                                            <input type="checkbox" id="chkAutoLockImages"><span></span>
-                                            <div style="display:inline" data-i18n="optAutoLockImages"></div>
-                                        </label>
-                                    </li>
-                                </div>
-                                <div id="divFrame" style="display:flex">
-                                    <div class="ttip" data-i18n-tooltip="optFrameBackgroundColorTooltip">
-                                        <li class="field">
-                                            <label class="inline" for="pickerFrameBackgroundColor">
-                                                <div style="display:inline" data-i18n="optFrameBackgroundColor"></div>
-                                                <input type="text" id="pickerFrameBackgroundColor" value="">
-                                            </label>
-                                        </li>
-                                    </div>
-                                    <div class="ttip" data-i18n-tooltip="optFrameThicknessTooltip">
-                                        <div class="append field" style="margin-left:22px">
-                                            <label class="inline" for="txtFrameThickness">
-                                                <div style="display:inline" data-i18n="optFrameThickness"></div>
-                                                <input class="xnarrow input" type="range" name="points" min="0" max="10" step="1" id="rngFrameThickness">
-                                                <input class="xnarrow text input" type="text" id="txtFrameThickness"><span class="adjoined xnarrow" data-i18n="optFrameThicknessUnitName"></span>
-                                            </label>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="ttip" data-i18n-tooltip="optUseSeparateTabOrWindowForUnloadableUrlsTooltip">
-                                    <li class="field">
-                                        <label class="checkbox inline" style="padding-right:0px" for="chkUseSeparateTabOrWindowForUnloadableUrlsEnabled">
-                                            <input type="checkbox" id="chkUseSeparateTabOrWindowForUnloadableUrlsEnabled"><span></span>
-                                            <div style="display:inline" data-i18n="optUseSeparateTabOrWindowForUnloadableUrls"></div>
-                                        </label>
-                                        <div id="divUseSeparateTabOrWindowForUnloadableUrls" style="display:inline">
-                                            <select id="selectUseSeparateTabOrWindowForUnloadableUrls" class="picker">
-                                                <option value="tab" data-i18n="optUseSeparateTabForUnloadableUrls"></option>
-                                                <option value="window" data-i18n="optUseSeparateWindowForUnloadableUrls"></option>
-                                            </select>
-                                        </div>
-                                    </li>
-                                </div>
-                            </ul>
-                        </fieldset>
-                        <fieldset>
-                            <legend data-i18n="optSectionVideo"></legend>
-                            <ul>
-                                <div class="ttip" data-i18n-tooltip="optZoomVideosTooltip">
-                                    <li class="field">
-                                        <label class="checkbox" for="chkZoomVideos">
-                                            <input type="checkbox" id="chkZoomVideos"><span></span>
-                                            <div style="display:inline" data-i18n="optZoomVideos"></div>
-                                        </label>
-                                    </li>
-                                </div>
-                                <div class="ttip" data-i18n-tooltip="optVideoPositionStepTooltip">
-                                    <li class="append field">
-                                        <label class="inline" for="txtVideoPositionStep">
-                                            <div style="display:inline" data-i18n="optVideoPositionStep"></div>
-                                            <input class="xnarrow text input" type="text" id="txtVideoPositionStep"><span class="adjoined xnarrow" data-i18n="optVideoPositionStepUnitName"></span>
-                                        </label>
-                                    </li>
-                                </div>
-                                <div class="ttip" data-i18n-tooltip="optDisableMouseWheelForVideoTooltip">
-                                    <li class="field">
-                                        <label class="checkbox" for="chkDisableMouseWheelForVideo">
-                                            <input type="checkbox" id="chkDisableMouseWheelForVideo"><span></span>
-                                            <div style="display:inline" data-i18n="optDisableMouseWheelForVideo"></div>
-                                        </label>
-                                    </li>
-                                </div>
-                                <div class="ttip" data-i18n-tooltip="optMuteVideosTooltip">
-                                    <li class="field">
-                                        <label class="checkbox" for="chkMuteVideos">
-                                            <input type="checkbox" id="chkMuteVideos"><span></span>
-                                            <div style="display:inline" data-i18n="optMuteVideos"></div>
-                                        </label>
-                                    </li>
-                                </div>
-                                <div class="ttip" data-i18n-tooltip="optVideoTimestampTooltip">
-                                    <li class="field">
-                                        <label class="checkbox" for="chkVideoTimestamp">
-                                            <input type="checkbox" id="chkVideoTimestamp"><span></span>
-                                            <div style="display:inline" data-i18n="optVideoTimestamp"></div>
-                                        </label>
-                                    </li>
-                                </div>
-                                <div class="ttip" data-i18n-tooltip="optVideoPlaybackProgressTooltip">
-                                    <li class="field">
-                                        <label class="checkbox" for="chkVideoPlaybackProgress">
-                                            <input type="checkbox" id="chkVideoPlaybackProgress"><span></span>
-                                            <div style="display:inline" data-i18n="optVideoPlaybackProgress"></div>
-                                        </label>
-                                    </li>
-                                </div>
-                                <div class="ttip" data-i18n-tooltip="optVideoVolumeTooltip">
-                                    <li class="append field">
-                                        <label class="inline" for="txtVideoVolume">
-                                            <div style="display:inline" data-i18n="optVideoVolume"></div>
-                                            <input class="xnarrow input" type="range" name="points" min="0" max="100" step="1" id="rngVideoVolume">
-                                            <input class="xnarrow text input" type="text" id="txtVideoVolume"><span class="adjoined xnarrow" data-i18n="optVideoVolumeUnitName"></span>
-                                        </label>
-                                    </li>
-                                </div>
-                            </ul>
-                        </fieldset>
-                        <fieldset>
-                            <legend data-i18n="optSectionAudio"></legend>
-                            <ul>
-                                <div class="ttip" data-i18n-tooltip="optPlayAudioTooltip">
-                                    <li class="field">
-                                        <label class="checkbox" for="chkPlayAudio">
-                                            <input type="checkbox" id="chkPlayAudio"><span></span>
-                                            <div style="display:inline" data-i18n="optPlayAudio"></div>
-                                        </label>
-                                    </li>
-                                </div>
-                                <div class="ttip" data-i18n-tooltip="optAudioVolumeTooltip">
-                                    <li class="append field">
-                                        <label class="inline" for="txtAudioVolume">
-                                            <div style="display:inline" data-i18n="optAudioVolume"></div>
-                                            <input class="xnarrow input" type="range" name="points" min="0" max="100" step="1" id="rngAudioVolume">
-                                            <input class="xnarrow text input" type="text" id="txtAudioVolume"><span class="adjoined xnarrow" data-i18n="optAudioVolumeUnitName"></span>
-                                        </label>
-                                    </li>
-                                </div>
-                            </ul>
-                        </fieldset>
-                        <fieldset>
-                            <legend data-i18n="optSectionDelays"></legend>
-                            <ul>
-                                <li class="append field">
-                                    <label class="inline" for="txtDisplayDelay">
-                                        <div style="display:inline" data-i18n="optDisplayDelay"></div>
-                                        <input class="xnarrow text input" type="text" id="txtDisplayDelay"><span class="adjoined xnarrow" data-i18n="optDurationUnitName"></span>
-                                    </label>
-                                </li>
-                                <li class="append field">
-                                    <label class="inline" for="txtDisplayDelayVideo">
-                                        <div style="display:inline" data-i18n="optDisplayDelayVideo"></div>
-                                        <input class="xnarrow text input" type="text" id="txtDisplayDelayVideo"><span class="adjoined xnarrow" data-i18n="optDurationUnitName"></span>
-                                    </label>
-                                </li>
-                                <li class="append field">
-                                    <label class="inline" for="txtFadeDuration">
-                                        <div style="display:inline" data-i18n="optFadeDuration"></div>
-                                        <input class="xnarrow text input" type="text" id="txtFadeDuration"><span class="adjoined xnarrow" data-i18n="optDurationUnitName"></span>
-                                    </label>
-                                </li>
-                                <div class="ttip" data-i18n-tooltip="optHideMouseCursorTooltip">
-                                    <li class="append field">
-                                        <label class="checkbox inline" style="padding-right:10px" for="chkHideMouseCursor">
-                                            <input type="checkbox" id="chkHideMouseCursor"><span></span>
-                                            <div style="display:inline" data-i18n="optHideMouseCursor"></div>
-                                        </label>
-                                        <div id="divHideMouseCursor" style="display:inline"><input class="xnarrow text input" type="text" id="txtHideMouseCursor" style="margin-top:3px"><span class="adjoined xnarrow" data-i18n="optDurationUnitName"></span></div>
-                                    </li>
-                                </div>
-                                <div class="ttip" data-i18n-tooltip="optMouseClickHoldTimeTooltip">
-                                    <li class="append field">
-                                        <label class="inline" for="txtMouseClickHoldTime">
-                                            <div style="display:inline" data-i18n="optMouseClickHoldTime"></div>
-                                            <input class="xnarrow input" type="range" name="points" min="150" max="500" step="10" id="rngMouseClickHoldTime">
-                                            <input class="xnarrow text input" type="text" id="txtMouseClickHoldTime"><span class="adjoined xnarrow" data-i18n="optClickHoldTimeUnit"></span>
-                                        </label>
-                                    </li>
-                                </div>
+    <div class="options-shell">
+        <aside class="sidebar">
+            <div class="brand">
+                <img src="../images/icon128.png" alt="">
+                <h1 class="brand-title" data-i18n="optTitle"></h1>
+            </div>
+            <nav class="tab-nav" role="tablist" aria-orientation="vertical">
+                <button type="button" class="tab-btn" role="tab" id="tab-general" aria-controls="panel-general" aria-selected="true" data-tab="general" data-i18n="optPageGeneral"></button>
+                <button type="button" class="tab-btn" role="tab" id="tab-plugins" aria-controls="panel-plugins" aria-selected="false" data-tab="plugins" data-i18n="optPagePlugins"></button>
+                <button type="button" class="tab-btn" role="tab" id="tab-sites" aria-controls="panel-sites" aria-selected="false" data-tab="sites" data-i18n="optPageSites"></button>
+                <button type="button" class="tab-btn" role="tab" id="tab-keys" aria-controls="panel-keys" aria-selected="false" data-tab="keys" data-i18n="optPageActionKeys"></button>
+                <button type="button" class="tab-btn" role="tab" id="tab-advanced" aria-controls="panel-advanced" aria-selected="false" data-tab="advanced" data-i18n="optPageAdvanced"></button>
+                <button type="button" class="tab-btn" role="tab" id="tab-faq" aria-controls="panel-faq" aria-selected="false" data-tab="faq" data-i18n="optPageFAQ"></button>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="theme-row">
+                    <label for="selTheme" data-i18n="optTheme"></label>
+                    <select id="selTheme">
+                        <option value="system" data-i18n="optThemeSystem"></option>
+                        <option value="light" data-i18n="optThemeLight"></option>
+                        <option value="dark" data-i18n="optThemeDark"></option>
+                    </select>
+                </div>
+                <button type="button" id="btnReset" class="btn btn-danger-ghost btn-sm">
+                    <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M2.5 8a5.5 5.5 0 1 0 1.6-3.9L2.5 5.7"/>
+                        <path d="M2.5 2.5v3.2h3.2"/>
+                    </svg>
+                    <span data-i18n="optButtonReset"></span>
+                </button>
+                <div class="footer-links">
+                    <a target="_blank" rel="noopener noreferrer" href="https://github.com/extesy/hoverzoom/" data-i18n="optFooterSourceCode"></a>
+                    <a target="_blank" rel="noopener noreferrer" href="https://github.com/extesy/hoverzoom/blob/master/CHANGELOG.md" data-i18n="optFooterChangelog"></a>
+                    <a target="_blank" rel="noopener noreferrer" href="https://github.com/extesy/hoverzoom/issues" data-i18n="optFooterReportIssue"></a>
+                </div>
+                <p id="version" class="footer-version"></p>
+            </div>
+        </aside>
 
-                                <div class="ttip" data-i18n-tooltip="optScrollWheelCooldownTooltip">
-                                    <li class="append field">
-                                        <label class="inline" for="txtScrollWheelCooldown">
-                                            <div style="display:inline" data-i18n="optScrollWheelCooldown"></div>
-                                            <input class="xnarrow input" type="range" name="points" min="0" max="1000" step="50" id="rngScrollWheelCooldown">
-                                            <input class="xnarrow text input" type="text" id="txtScrollWheelCooldown"><span class="adjoined xnarrow" data-i18n="optScrollWheelCooldownUnit"></span>
-                                        </label>
-                                    </li>
-                                </div>
-                            </ul>
-                        </fieldset>
-                        <fieldset>
-                            <legend data-i18n="optSectionZoomSpeed"></legend>
-                            <ul>
-                                <div data-i18n="optZoomSpeed_P1" class="faq question"></div>
-                                <ol>
-                                    <li style="list-style-type:disc">
-                                        <div class="faq answer">
-                                            <div data-i18n="optZoomSpeed_P2"></div>
-                                            <div class="btn default"><a>&#43;</a></div>
-                                            <div data-i18n="optZoomSpeed_P3"></div>
-                                            <div class="btn default"><a>&#8593;</a></div>
-                                            <div data-i18n="optZoomSpeed_P4"></div>
-                                            <strong><div data-i18n="optZoomSpeed_P41"></div></strong>
-                                        </div>
-                                    </li>
-                                    <li style="list-style-type:disc">
-                                        <div class="faq answer">
-                                            <div data-i18n="optZoomSpeed_P2"></div>
-                                            <div class="btn default"><a>&#8722;</a></div>
-                                            <div data-i18n="optZoomSpeed_P3"></div>
-                                            <div class="btn default"><a>&#8595;</a></div>
-                                            <div data-i18n="optZoomSpeed_P4"></div>
-                                            <strong><div data-i18n="optZoomSpeed_P42"></div></strong>
-                                        </div>
-                                    </li>
-                                </ol>
-                            </ul>
-                        </fieldset>
-                    </form>
+        <main class="main-content">
+            <!-- General Tab -->
+            <section role="tabpanel" id="panel-general" aria-labelledby="tab-general">
+                <div class="panel-header">
+                    <h2 class="panel-title" data-i18n="optPageGeneral"></h2>
+                    <label class="toggle-row" for="chkExtensionEnabled">
+                        <input type="checkbox" class="toggle" id="chkExtensionEnabled" data-option="extensionEnabled">
+                        <span data-i18n="optExtensionEnabled"></span>
+                    </label>
                 </div>
-                <div class="tab-content">
-                    <form>
-                        <div style="display:flex; justify-content:flex-end; gap:10px;">
-                            <div class="btn default"><a href="#" id="btnDisableAllPlugins" data-i18n="optButtonDisableAllPlugins"></a></div>
-                            <div class="btn default"><a href="#" id="btnEnableAllPlugins" data-i18n="optButtonEnableAllPlugins"></a></div>
+
+                <div class="settings-section">
+                    <h3 class="section-title" data-i18n="optSectionView"></h3>
+                    <div class="setting-list">
+                        <div class="setting-row">
+                            <label for="txtZoomFactor" data-i18n="optZoomFactor" data-i18n-tooltip="optZoomFactorTooltip"></label>
+                            <span class="input-group">
+                                <input type="text" id="txtZoomFactor" data-option="zoomFactor" data-type="float" data-min="0">
+                                <span class="input-unit" data-i18n="optZoomFactorUnitName"></span>
+                            </span>
                         </div>
-                        <fieldset>
-                            <legend data-i18n="optPlugins"></legend>
-                            <div id="tblPlugins" style="display:grid; grid-template-columns: 1fr 1fr 1fr 1fr"></div>
-                        </fieldset>
-                    </form>
-                </div>
-                <div class="tab-content">
-                    <form>
-                        <div class="ttip" data-i18n-tooltip="optWhitelistModeTooltip">
-                            <div class="field">
-                                <label class="checkbox" for="chkWhiteListMode">
-                                    <input type="checkbox" id="chkWhiteListMode"><span></span>
-                                    <div style="display:inline" data-i18n="optWhitelistMode"></div>
+
+                        <div class="setting-grid-2" id="divSizeSettings">
+                            <div class="setting-row">
+                                <label for="txtMaxWidth" data-i18n="optMaxWidth" data-i18n-tooltip="optMaxWidthTooltip"></label>
+                                <span class="input-group">
+                                    <input type="text" id="txtMaxWidth" data-option="maxWidth" data-type="int" data-min="0">
+                                    <span class="input-unit" data-i18n="optMaxSizeUnitName"></span>
+                                </span>
+                            </div>
+                            <div class="setting-row">
+                                <label for="txtMaxHeight" data-i18n="optMaxHeight" data-i18n-tooltip="optMaxHeightTooltip"></label>
+                                <span class="input-group">
+                                    <input type="text" id="txtMaxHeight" data-option="maxHeight" data-type="int" data-min="0">
+                                    <span class="input-unit" data-i18n="optMaxSizeUnitName"></span>
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="setting-grid-2" id="divCaptionDetails">
+                            <div class="setting-row">
+                                <label for="selectCaptionLocation" data-i18n="optCaptionLocation" data-i18n-tooltip="optCaptionLocationTooltip"></label>
+                                <select id="selectCaptionLocation" data-option="captionLocation">
+                                    <option value="above" data-i18n="optCaptionLocationAbove"></option>
+                                    <option value="below" data-i18n="optCaptionLocationBelow"></option>
+                                    <option value="none" data-i18n="optCaptionLocationNone"></option>
+                                </select>
+                            </div>
+                            <div class="setting-row">
+                                <label for="selectDetailsLocation" data-i18n="optDetailsLocation" data-i18n-tooltip="optDetailsLocationTooltip"></label>
+                                <select id="selectDetailsLocation" data-option="detailsLocation">
+                                    <option value="above" data-i18n="optDetailsLocationAbove"></option>
+                                    <option value="below" data-i18n="optDetailsLocationBelow"></option>
+                                    <option value="none" data-i18n="optDetailsLocationNone"></option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="setting-row">
+                            <label for="txtFontSize" data-i18n="optFontSize" data-i18n-tooltip="optFontSizeTooltip"></label>
+                            <div class="setting-control">
+                                <input type="range" id="rngFontSize" min="8" max="20" step="1" data-text-pair="txtFontSize">
+                                <span class="input-group">
+                                    <input type="text" id="txtFontSize" data-option="fontSize" data-type="int" data-range-pair="rngFontSize">
+                                    <span class="input-unit" data-i18n="optFontSizeUnitName"></span>
+                                </span>
+                                <label class="check-row" for="chkFontOutline" data-i18n-tooltip="optFontOutlineTooltip">
+                                    <input type="checkbox" id="chkFontOutline" data-option="fontOutline">
+                                    <span data-i18n="optFontOutline"></span>
                                 </label>
                             </div>
                         </div>
-                        <fieldset>
-                            <legend id="lblToggle"></legend>
-                            <div class="field">
-                                <label for="txtAddExcludedSite">
-                                    <input class="wide text input" type="text" id="txtAddExcludedSite" data-i18n-placeholder="optSitePlaceholder">
-                                    <div class="medium primary btn"><a href="#" id="btnAddExcludedSite" data-i18n="optButtonAddSite"></a></div>
-                                </label>
+
+                        <div class="setting-row">
+                            <label class="toggle-row" for="chkMouseUnderlap" data-i18n-tooltip="optMouseUnderlapTooltip">
+                                <input type="checkbox" class="toggle" id="chkMouseUnderlap" data-option="mouseUnderlap">
+                                <span data-i18n="optMouseUnderlap"></span>
+                            </label>
+                        </div>
+                        <div class="setting-row">
+                            <label class="toggle-row" for="chkPageActionEnabled" data-i18n-tooltip="optPageActionEnabledTooltip">
+                                <input type="checkbox" class="toggle" id="chkPageActionEnabled" data-option="pageActionEnabled">
+                                <span data-i18n="optPageActionEnabled"></span>
+                            </label>
+                        </div>
+                        <div class="setting-row">
+                            <label class="toggle-row" for="chkShowWhileLoading" data-i18n-tooltip="optShowWhileLoadingTooltip">
+                                <input type="checkbox" class="toggle" id="chkShowWhileLoading" data-option="showWhileLoading">
+                                <span data-i18n="optShowWhileLoading"></span>
+                            </label>
+                        </div>
+                        <div class="setting-row">
+                            <label class="toggle-row" for="chkShowHighRes" data-i18n-tooltip="optShowHighResTooltip">
+                                <input type="checkbox" class="toggle" id="chkShowHighRes" data-option="showHighRes">
+                                <span data-i18n="optShowHighRes"></span>
+                            </label>
+                        </div>
+                        <div class="setting-row">
+                            <label class="toggle-row" for="chkGalleriesMouseWheel" data-i18n-tooltip="optGalleriesMouseWheelTooltip">
+                                <input type="checkbox" class="toggle" id="chkGalleriesMouseWheel" data-option="galleriesMouseWheel">
+                                <span data-i18n="optGalleriesMouseWheel"></span>
+                            </label>
+                        </div>
+                        <div class="setting-row">
+                            <label class="toggle-row" for="chkGalleriesLoopEnabled" data-i18n-tooltip="optGalleriesLoopEnabledTooltip">
+                                <input type="checkbox" class="toggle" id="chkGalleriesLoopEnabled" data-option="galleriesLoopEnabled">
+                                <span data-i18n="optGalleriesLoopEnabled"></span>
+                            </label>
+                        </div>
+                        <div class="setting-row">
+                            <label class="toggle-row" for="chkViewerShadowEnabled" data-i18n-tooltip="optEnableViewerShadowTooltip">
+                                <input type="checkbox" class="toggle" id="chkViewerShadowEnabled" data-option="viewerShadowEnabled">
+                                <span data-i18n="optEnableViewerShadow"></span>
+                            </label>
+                        </div>
+                        <div class="setting-row">
+                            <label class="toggle-row" for="chkCaptionDetailShadowEnabled" data-i18n-tooltip="optEnableCaptionDetailShadowTooltip">
+                                <input type="checkbox" class="toggle" id="chkCaptionDetailShadowEnabled" data-option="captionDetailShadowEnabled">
+                                <span data-i18n="optEnableCaptionDetailShadow"></span>
+                            </label>
+                        </div>
+                        <div class="setting-row">
+                            <label class="toggle-row" for="chkAmbilightEnabled" data-i18n-tooltip="optEnableAmbilightTooltip">
+                                <input type="checkbox" class="toggle" id="chkAmbilightEnabled" data-option="ambilightEnabled">
+                                <span data-i18n="optEnableAmbilight"></span>
+                            </label>
+                        </div>
+                        <div class="sub-settings" id="divAmbilight">
+                            <div class="setting-row">
+                                <label for="txtAmbilightHaloSize" data-i18n="optAmbilightHaloSize" data-i18n-tooltip="optAmbilightHaloSizeTooltip"></label>
+                                <div class="setting-control">
+                                    <input type="range" id="rngAmbilightHaloSize" min="0" max="100" step="1" data-text-pair="txtAmbilightHaloSize">
+                                    <span class="input-group">
+                                        <input type="text" id="txtAmbilightHaloSize" data-option="ambilightHaloSize" data-scale="100" data-type="int" data-range-pair="rngAmbilightHaloSize">
+                                        <span class="input-unit" data-i18n="optAmbilightHaloSizeUnitName"></span>
+                                    </span>
+                                </div>
                             </div>
-                            <ul id="selExcludedSites"></ul>
-                            <p data-i18n="optSiteDisclaimer"></p>
-                        </fieldset>
-                    </form>
+                            <div class="setting-row">
+                                <label for="txtAmbilightBackgroundOpacity" data-i18n="optAmbilightBackgroundOpacity" data-i18n-tooltip="optAmbilightBackgroundOpacityTooltip"></label>
+                                <div class="setting-control">
+                                    <input type="range" id="rngAmbilightBackgroundOpacity" min="0" max="100" step="1" data-text-pair="txtAmbilightBackgroundOpacity">
+                                    <span class="input-group">
+                                        <input type="text" id="txtAmbilightBackgroundOpacity" data-option="ambilightBackgroundOpacity" data-scale="100" data-type="int" data-range-pair="rngAmbilightBackgroundOpacity">
+                                        <span class="input-unit" data-i18n="optAmbilightBackgroundOpacityUnitName"></span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="setting-row">
+                            <label for="txtImagePaddingSize" data-i18n="optImagePaddingSize" data-i18n-tooltip="optImagePaddingSizeTooltip"></label>
+                            <div class="setting-control">
+                                <input type="range" id="rngImagePaddingSize" min="0" max="12" step="1" data-text-pair="txtImagePaddingSize">
+                                <span class="input-group">
+                                    <input type="text" id="txtImagePaddingSize" data-option="imagePaddingSize" data-type="int" data-range-pair="rngImagePaddingSize">
+                                    <span class="input-unit" data-i18n="optImagePaddingSizeUnitName"></span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="setting-row">
+                            <label class="toggle-row" for="chkFullZoomHidesDetailsCaptions" data-i18n-tooltip="optFullZoomHidesDetailsCaptionsTooltip">
+                                <input type="checkbox" class="toggle" id="chkFullZoomHidesDetailsCaptions" data-option="fullZoomHidesDetailsCaptions">
+                                <span data-i18n="optFullZoomHidesDetailsCaptions"></span>
+                            </label>
+                        </div>
+                        <div class="setting-row">
+                            <label class="toggle-row" for="chkStatusBarOverlap" data-i18n-tooltip="optStatusBarOverlapTooltip">
+                                <input type="checkbox" class="toggle" id="chkStatusBarOverlap" data-option="statusBarOverlap">
+                                <span data-i18n="optStatusBarOverlap"></span>
+                            </label>
+                        </div>
+                        <div class="setting-row">
+                            <label class="toggle-row" for="chkHScrollBarOverlap" data-i18n-tooltip="optHScrollBarOverlapTooltip">
+                                <input type="checkbox" class="toggle" id="chkHScrollBarOverlap" data-option="hScrollBarOverlap">
+                                <span data-i18n="optHScrollBarOverlap"></span>
+                            </label>
+                        </div>
+                        <div class="setting-row">
+                            <label class="toggle-row" for="chkCenterImages" data-i18n-tooltip="optCenterImagesTooltip">
+                                <input type="checkbox" class="toggle" id="chkCenterImages" data-option="centerImages">
+                                <span data-i18n="optCenterImages"></span>
+                            </label>
+                        </div>
+                        <div class="setting-row">
+                            <label class="toggle-row" for="chkAutoLockImages" data-i18n-tooltip="optAutoLockImagesTooltip">
+                                <input type="checkbox" class="toggle" id="chkAutoLockImages" data-option="autoLockImages">
+                                <span data-i18n="optAutoLockImages"></span>
+                            </label>
+                        </div>
+
+                        <div class="setting-grid-2" id="divFrame">
+                            <div class="setting-row">
+                                <label for="pickerFrameBackgroundColor" data-i18n="optFrameBackgroundColor" data-i18n-tooltip="optFrameBackgroundColorTooltip"></label>
+                                <span class="color-control">
+                                    <input type="color" id="pickerFrameBackgroundColor" data-option="frameBackgroundColor">
+                                    <code class="color-hex" id="lblFrameBackgroundColor">#ffffff</code>
+                                </span>
+                            </div>
+                            <div class="setting-row">
+                                <label for="txtFrameThickness" data-i18n="optFrameThickness" data-i18n-tooltip="optFrameThicknessTooltip"></label>
+                                <div class="setting-control">
+                                    <input type="range" id="rngFrameThickness" min="0" max="10" step="1" data-text-pair="txtFrameThickness">
+                                    <span class="input-group">
+                                        <input type="text" id="txtFrameThickness" data-option="frameThickness" data-type="int" data-range-pair="rngFrameThickness">
+                                        <span class="input-unit" data-i18n="optFrameThicknessUnitName"></span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="setting-row">
+                            <label class="toggle-row" for="chkUseSeparateTabOrWindowForUnloadableUrlsEnabled" data-i18n-tooltip="optUseSeparateTabOrWindowForUnloadableUrlsTooltip">
+                                <input type="checkbox" class="toggle" id="chkUseSeparateTabOrWindowForUnloadableUrlsEnabled" data-option="useSeparateTabOrWindowForUnloadableUrlsEnabled">
+                                <span data-i18n="optUseSeparateTabOrWindowForUnloadableUrls"></span>
+                            </label>
+                            <div id="divUseSeparateTabOrWindowForUnloadableUrls">
+                                <select id="selectUseSeparateTabOrWindowForUnloadableUrls" data-option="useSeparateTabOrWindowForUnloadableUrls">
+                                    <option value="tab" data-i18n="optUseSeparateTabForUnloadableUrls"></option>
+                                    <option value="window" data-i18n="optUseSeparateWindowForUnloadableUrls"></option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                <div class="tab-content">
-                    <table id="tableActionKeys"></table>
+
+                <div class="settings-section">
+                    <h3 class="section-title" data-i18n="optSectionVideo"></h3>
+                    <div class="setting-list">
+                        <div class="setting-row">
+                            <label class="toggle-row" for="chkZoomVideos" data-i18n-tooltip="optZoomVideosTooltip">
+                                <input type="checkbox" class="toggle" id="chkZoomVideos" data-option="zoomVideos">
+                                <span data-i18n="optZoomVideos"></span>
+                            </label>
+                        </div>
+                        <div class="setting-row">
+                            <label for="txtVideoPositionStep" data-i18n="optVideoPositionStep" data-i18n-tooltip="optVideoPositionStepTooltip"></label>
+                            <span class="input-group">
+                                <input type="text" id="txtVideoPositionStep" data-option="videoPositionStep" data-type="int" data-min="0" data-max="100">
+                                <span class="input-unit" data-i18n="optVideoPositionStepUnitName"></span>
+                            </span>
+                        </div>
+                        <div class="setting-row">
+                            <label class="toggle-row" for="chkDisableMouseWheelForVideo" data-i18n-tooltip="optDisableMouseWheelForVideoTooltip">
+                                <input type="checkbox" class="toggle" id="chkDisableMouseWheelForVideo" data-option="disableMouseWheelForVideo">
+                                <span data-i18n="optDisableMouseWheelForVideo"></span>
+                            </label>
+                        </div>
+                        <div class="setting-row">
+                            <label class="toggle-row" for="chkMuteVideos" data-i18n-tooltip="optMuteVideosTooltip">
+                                <input type="checkbox" class="toggle" id="chkMuteVideos" data-option="muteVideos">
+                                <span data-i18n="optMuteVideos"></span>
+                            </label>
+                        </div>
+                        <div class="setting-row">
+                            <label class="toggle-row" for="chkVideoTimestamp" data-i18n-tooltip="optVideoTimestampTooltip">
+                                <input type="checkbox" class="toggle" id="chkVideoTimestamp" data-option="videoTimestamp">
+                                <span data-i18n="optVideoTimestamp"></span>
+                            </label>
+                        </div>
+                        <div class="setting-row">
+                            <label class="toggle-row" for="chkVideoPlaybackProgress" data-i18n-tooltip="optVideoPlaybackProgressTooltip">
+                                <input type="checkbox" class="toggle" id="chkVideoPlaybackProgress" data-option="videoPlaybackProgress">
+                                <span data-i18n="optVideoPlaybackProgress"></span>
+                            </label>
+                        </div>
+                        <div class="setting-row">
+                            <label for="txtVideoVolume" data-i18n="optVideoVolume" data-i18n-tooltip="optVideoVolumeTooltip"></label>
+                            <div class="setting-control">
+                                <input type="range" id="rngVideoVolume" min="0" max="100" step="1" data-text-pair="txtVideoVolume">
+                                <span class="input-group">
+                                    <input type="text" id="txtVideoVolume" data-option="videoVolume" data-scale="100" data-type="int" data-range-pair="rngVideoVolume">
+                                    <span class="input-unit" data-i18n="optVideoVolumeUnitName"></span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                <div class="tab-content">
-                    <form>
-                        <fieldset>
-                            <legend data-i18n="optSectionAdvanced"></legend>
-                            <ul>
-                                <li class="field">
-                                    <label class="checkbox" for="chkAddToHistory">
-                                        <input type="checkbox" id="chkAddToHistory"><span></span>
-                                        <div style="display:inline" data-i18n="optAddToHistory"></div>
-                                    </label>
-                                </li>
-                                <li class="field">
-                                    <label class="checkbox" for="chkAllowMediaSaving">
-                                        <input type="checkbox" id="chkAllowMediaSaving"><span></span>
-                                        <div style="display:inline" data-i18n="optAllowMediaSaving"></div>
-                                    </label>
-                                </li>
-                                <li class="field">
-                                    <label class="checkbox" for="chkFilterNSFW">
-                                        <input type="checkbox" id="chkFilterNSFW"><span></span>
-                                        <div style="display:inline" data-i18n="optFilterNSFW"></div>
-                                    </label>
-                                </li>
-                                <li class="field">
-                                    <label class="checkbox" for="chkAlwaysPreload">
-                                        <input type="checkbox" id="chkAlwaysPreload"><span></span>
-                                        <div style="display:inline" data-i18n="optAlwaysPreload"></div>
-                                    </label>
-                                </li>
-                                <li class="field">
-                                    <label class="checkbox" for="chkEnableGalleries">
-                                        <input type="checkbox" id="chkEnableGalleries"><span></span>
-                                        <div style="display:inline" data-i18n="optEnableGalleries"></div>
-                                    </label>
-                                </li>
-                                <div class="ttip" data-i18n-tooltip="optEnableNoFocusMsgTooltip">
-                                    <li class="field">
-                                      <label class="checkbox" for="chkEnableNoFocusMsg">
-                                          <input type="checkbox" id="chkEnableNoFocusMsg"><span></span>
-                                          <div style="display:inline" data-i18n="optEnableNoFocusMsg"></div>
-                                      </label>
-                                    </li>
-                                </div>
-                                <div class="ttip" data-i18n-tooltip="optLockImageZoomFactorEnabledTooltip">
-                                    <li class="field">
-                                        <label class="checkbox" for="chkLockImageZoomFactorEnabled">
-                                            <input class="input" type="checkbox" id="chkLockImageZoomFactorEnabled"><span></span>
-                                            <div style="display:inline" data-i18n="optLockImageZoomFactorEnabled"></div>
-                                        </label>
-                                    </li>
-                                </div>
-                                <div class="ttip" data-i18n-tooltip="optLockImageZoomDefaultEnabledTooltip">
-                                    <li class="field">
-                                        <label class="checkbox" for="chkLockImageZoomDefaultEnabled">
-                                            <input class="input" type="checkbox" id="chkLockImageZoomDefaultEnabled"><span></span>
-                                            <div style="display:inline" data-i18n="optLockImageZoomDefaultEnabled"></div>
-                                        </label>
-                                    </li>
-                                </div>
-                                <li class="append field">
-                                    <label class="inline" for="txtPicturesOpacity">
-                                        <div style="display:inline" data-i18n="optPicturesOpacity"></div>
-                                        <input class="xnarrow text input" type="text" id="txtPicturesOpacity"><span class="adjoined xnarrow" data-i18n="optOpacityUnitName"></span>
-                                    </label>
-                                </li>
-                                <li class="append field">
-                                    <label class="inline" for="txtCaptionOpacity">
-                                        <div style="display:inline" data-i18n="optCaptionOpacity"></div>
-                                        <input class="xnarrow text input" type="text" id="txtCaptionOpacity"><span class="adjoined xnarrow" data-i18n="optOpacityUnitName"></span>
-                                    </label>
-                                </li>
-                                <li class="append field">
-                                    <label class="inline" for="txtDetailsOpacity">
-                                        <div style="display:inline" data-i18n="optDetailsOpacity"></div>
-                                        <input class="xnarrow text input" type="text" id="txtDetailsOpacity"><span class="adjoined xnarrow" data-i18n="optOpacityUnitName"></span>
-                                    </label>
-                                </li>                                    
-                                <div class="append-grid ttip" data-i18n-tooltip="optDetailsSelectorTooltip">
-                                    <div class="title-box" data-i18n="optTitleBoxDetails"></div>
-                                    <li class="field">
-                                        <label class="checkbox" for="chkShowDetailFilename">
-                                            <input type="checkbox" id="chkShowDetailFilename"><span></span>
-                                            <div style="display:inline" data-i18n="optShowDetailFilename"></div>
-                                        </label>
-                                    </li>
-                                    <li class="field">
-                                        <label class="checkbox" for="chkShowDetailHost">
-                                            <input type="checkbox" id="chkShowDetailHost"><span></span>
-                                            <div style="display:inline" data-i18n="optShowDetailHost"></div>
-                                        </label>
-                                    </li>
-                                    <li class="field">
-                                        <label class="checkbox" for="chkShowDetailLastModified">
-                                            <input type="checkbox" id="chkShowDetailLastModified"><span></span>
-                                            <div style="display:inline" data-i18n="optShowDetailLastModified"></div>
-                                        </label>
-                                    </li>
-                                    <li class="field">
-                                        <label class="checkbox" for="chkShowDetailExtension">
-                                            <input type="checkbox" id="chkShowDetailExtension"><span></span>
-                                            <div style="display:inline" data-i18n="optShowDetailExtension"></div>
-                                        </label>
-                                    </li>
-                                    <li class="field">
-                                        <label class="checkbox" for="chkShowDetailContentLength">
-                                            <input type="checkbox" id="chkShowDetailContentLength"><span></span>
-                                            <div style="display:inline" data-i18n="optShowDetailContentLength"></div>
-                                        </label>
-                                    </li>
-                                    <li class="field">
-                                        <label class="checkbox" for="chkShowDetailDuration">
-                                            <input type="checkbox" id="chkShowDetailDuration"><span></span>
-                                            <div style="display:inline" data-i18n="optShowDetailDuration"></div>
-                                        </label>
-                                    </li>
-                                    <li class="field">
-                                        <label class="checkbox" for="chkShowDetailScale">
-                                            <input type="checkbox" id="chkShowDetailScale"><span></span>
-                                            <div style="display:inline" data-i18n="optShowDetailScale"></div>
-                                        </label>
-                                    </li>
-                                    <li class="field">
-                                        <label class="checkbox" for="chkShowDetailRatio">
-                                            <input type="checkbox" id="chkShowDetailRatio"><span></span>
-                                            <div style="display:inline" data-i18n="optShowDetailRatio"></div>
-                                        </label>
-                                    </li>
-                                    <li class="field">
-                                        <label class="checkbox" for="chkShowDetailDimensions">
-                                            <input type="checkbox" id="chkShowDetailDimensions"><span></span>
-                                            <div style="display:inline" data-i18n="optShowDetailDimensions"></div>
-                                        </label>
-                                    </li>
-                                </div>
-                                <div id="divBelowOffsetDetails" style="display:flex">
-                                    <div class="ttip" data-i18n-tooltip="optBelowPositionOffsetTooltip">
-                                        <li class="append field">
-                                            <label class="inline" for="txtBelowPositionOffset">
-                                                <div style="display:inline" data-i18n="optBelowPositionOffset"></div>
-                                                <input class="xnarrow text input" type="text" id="txtBelowPositionOffset" style="width: 60px"><span class="adjoined xnarrow" data-i18n="optOffsetUnitName"></span>
-                                            </label>
-                                        </li>
-                                    </div>
-                                    <div class="ttip" data-i18n-tooltip="optBelowPositionOffsetUnitTooltip">
-                                        <li class="field" style="margin-left:10px">
-                                            <div style="display:inline" data-i18n="optBelowPositionOffsetUnit"></div>
-                                            <select id="selectBelowUnitType" class="picker">
-                                                <option value="pixel" data-i18n="optBelowPositionOffsetUnitPixel"></option>
-                                                <option value="percent" data-i18n="optBelowPositionOffsetUnitPercent"></option>
-                                            </select>
-                                        </li>
-                                    </div>
-                                </div>
-                                <div id="divAboveOffsetDetails" style="display:flex">
-                                    <div class="ttip" data-i18n-tooltip="optAbovePositionOffsetTooltip">
-                                        <li class="append field" >
-                                            <label class="inline" for="txtAbovePositionOffset">
-                                                <div style="display:inline" data-i18n="optAbovePositionOffset"></div>
-                                                <input class="xnarrow text input" type="text" id="txtAbovePositionOffset" style="width: 60px"><span class="adjoined xnarrow" data-i18n="optOffsetUnitName"></span>
-                                            </label>
-                                        </li>
-                                    </div>
-                                    <div class="ttip" data-i18n-tooltip="optAbovePositionOffsetUnitTooltip">
-                                        <li class="field" style="margin-left:10px">
-                                            <div style="display:inline" data-i18n="optAbovePositionOffsetUnit"></div>
-                                            <select id="selectAboveUnitType" class="picker">
-                                                <option value="pixel" data-i18n="optAbovePositionOffsetUnitPixel"></option>
-                                                <option value="percent" data-i18n="optAbovePositionOffsetUnitPercent"></option>
-                                            </select>
-                                        </li>
-                                    </div>
-                                </div>
-                                <div class="ttip" data-i18n-tooltip="optUseClipboardNameWhenSavingTooltip">
-                                    <li class="field">
-                                        <label class="checkbox" for="chkUseClipboardNameWhenSaving">
-                                            <input type="checkbox" id="chkUseClipboardNameWhenSaving"><span></span>
-                                            <div style="display:inline" data-i18n="optUseClipboardNameWhenSaving"></div>
-                                        </label>
-                                    </li>
-                                </div>
-                                <div class="ttip" data-i18n-tooltip="optDisplayImageLoaderTooltip">
-                                    <li class="field">
-                                        <label class="checkbox" for="chkDisplayImageLoader">
-                                            <input type="checkbox" id="chkDisplayImageLoader"><span></span>
-                                            <div style="display:inline" data-i18n="optDisplayImageLoader"></div>
-                                        </label>
-                                    </li>
-                                </div>
-                                <div class="ttip" data-i18n-tooltip="optDownloadFolderTooltip">
-                                    <li class="append field">
-                                        <label class="inline" style="padding-right:10px">
-                                            <div style="display:inline" data-i18n="optDownloadFolder"></div>
-                                        </label>
-                                        <input class="normal text input" type="text" id="txtDownloadFolder" data-i18n-placeholder="optDownloadFolderPlaceholder">
-                                    </li>
-                                </div>
-                                <div style="display:flex">
-                                    <div class="ttip" data-i18n-tooltip="optRenameDownloadsTooltip">
-                                        <label class="inline" for="txtRenameDownloads">
-                                            <div style="display:inline" id="txtRenameDownloads" data-i18n="optRenameDownloads"></div>
-                                        </label>
-                                    </div>
-                                    <div class="ttip" data-i18n-tooltip="optAddDownloadOriginTooltip">
-                                        <div class="field">
-                                            <label class="checkbox" style="padding-right:10px" for="chkAddDownloadOrigin">
-                                                <input type="checkbox" id="chkAddDownloadOrigin"><span></span>
-                                                <div style="display:inline" data-i18n="optAddDownloadOrigin"></div>
-                                            </label>
-                                        </div>
-                                    </div>
-                                   <div class="ttip" data-i18n-tooltip="optAddDownloadSizeTooltip">
-                                        <div class="field">
-                                            <label class="checkbox" style="padding-right:10px" for="chkAddDownloadSize">
-                                                <input type="checkbox" id="chkAddDownloadSize"><span></span>
-                                                <div style="display:inline" data-i18n="optAddDownloadSize"></div>
-                                            </label>
-                                        </div>
-                                    </div>
-                                    <div class="ttip" data-i18n-tooltip="optAddDownloadDurationTooltip">
-                                        <div class="field">
-                                            <label class="checkbox" style="padding-right:10px" for="chkAddDownloadDuration">
-                                                <input type="checkbox" id="chkAddDownloadDuration"><span></span>
-                                                <div style="display:inline" data-i18n="optAddDownloadDuration"></div>
-                                            </label>
-                                        </div>
-                                    </div>
-                                    <div class="ttip" data-i18n-tooltip="optAddDownloadIndexTooltip">
-                                        <div class="field">
-                                            <label class="checkbox" style="padding-right:10px" for="chkAddDownloadIndex">
-                                                <input type="checkbox" id="chkAddDownloadIndex"><span></span>
-                                                <div style="display:inline" data-i18n="optAddDownloadIndex"></div>
-                                            </label>
-                                        </div>
-                                    </div>
-                                    <div class="ttip" data-i18n-tooltip="optAddDownloadCaptionTooltip">
-                                        <div class="field">
-                                            <label class="checkbox" for="chkAddDownloadCaption">
-                                                <input type="checkbox" id="chkAddDownloadCaption"><span></span>
-                                                <div style="display:inline" data-i18n="optAddDownloadCaption"></div>
-                                            </label>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="ttip" data-i18n-tooltip="optDownloadReplaceOriginalFilenameTooltip">
-                                    <li class="append field">
-                                        <label class="checkbox inline" style="padding-right:10px" for="chkDownloadReplaceOriginalFilename">
-                                            <input type="checkbox" id="chkDownloadReplaceOriginalFilename"><span></span>
-                                            <div style="display:inline" data-i18n="optDownloadReplaceOriginalFilename"></div>
-                                        </label>
-                                        <input class="normal text input" type="text" id="txtDownloadReplaceOriginalFilename" data-i18n-placeholder="optDownloadReplaceOriginalFilenamePlaceholder">
-                                    </li>
-                                </div>
-                                <div class="ttip" data-i18n-tooltip="optResetAllBannedImagesTooltip">
-                                    <li class="field" style="display:flex">
-                                        <div data-i18n="optResetAllBannedImages" style="padding-right:10px"></div>
-                                        <div class="btn default"><a id="btnResetAllBannedImages" data-i18n="optButtonResetAllBannedImages"></a></div> 
-                                    </li>
-                                </div>
-                            </ul>
-                        </fieldset>
-                        <fieldset>
-                            <legend data-i18n="optSectionTroubleshooting"></legend>
-                            <ul>
-                                <div class="ttip" data-i18n-tooltip="optEnableDebugTooltip">
-                                    <li class="field">
-                                        <label class="checkbox" for="chkEnableDebug">
-                                            <input type="checkbox" id="chkEnableDebug"><span></span>
-                                            <div style="display:inline" data-i18n="optEnableDebug"></div>
-                                        </label>
-                                    </li>
-                                </div>
-                                <div class="ttip" data-i18n-tooltip="optMigrateOldSettingsTooltip">
-                                    <li class="field" style="display:flex">
-                                        <div data-i18n="optMigrateOldSettings" style="padding-right:10px"></div>
-                                        <div class="btn default"><a id="btnMigrateOldSettings" data-i18n="optButtonMigrateOldSettings"></a></div> 
-                                    </li>
-                                </div>
-                            </ul>
-                        </fieldset>
-                        <fieldset>
-                            <legend data-i18n="optSectionSupportedFormats"></legend>
-                            <ul>
-                                <li class="field">
-                                    <div class="formats">
-                                        <div data-i18n="optSupportedImageFormats"></div>
-                                        <div class="btn default badge format"><a href="https://wikipedia.org/wiki/AVIF" target="_blank" rel="noopener noreferrer">AVIF</a></div>
-                                        <div class="btn default badge format"><a href="https://wikipedia.org/wiki/BMP_file_format" target="_blank" rel="noopener noreferrer">BMP</a></div>
-                                        <div class="btn default badge format"><a href="https://wikipedia.org/wiki/GIF" target="_blank" rel="noopener noreferrer">GIF</a></div>
-                                        <div class="btn default badge format"><a href="https://wikipedia.org/wiki/GIF#Animation_formats" target="_blank" rel="noopener noreferrer">GIFV</a></div>
-                                        <div class="btn default badge format"><a href="https://wikipedia.org/wiki/ICO_(file_format)" target="_blank" rel="noopener noreferrer">ICO</a></div>
-                                        <div class="btn default badge format"><a href="https://wikipedia.org/wiki/JPEG_File_Interchange_Format" target="_blank" rel="noopener noreferrer">JFIF</a></div>
-                                        <div class="btn default badge format"><a href="https://wikipedia.org/wiki/JPEG" target="_blank" rel="noopener noreferrer">JPE</a></div>
-                                        <div class="btn default badge format"><a href="https://wikipedia.org/wiki/JPEG" target="_blank" rel="noopener noreferrer">JPEG</a></div>
-                                        <div class="btn default badge format"><a href="https://wikipedia.org/wiki/JPG" target="_blank" rel="noopener noreferrer">JPG</a></div>
-                                        <div class="btn default badge format"><a href="https://wikipedia.org/wiki/Portable_Network_Graphics" target="_blank" rel="noopener noreferrer">PNG</a></div>
-                                        <div class="btn default badge format"><a href="https://wikipedia.org/wiki/Scalable_Vector_Graphics" target="_blank" rel="noopener noreferrer">SVG</a></div>
-                                        <div class="btn default badge format"><a href="https://wikipedia.org/wiki/WebP" target="_blank" rel="noopener noreferrer">WEBP</a></div>
-                                        <div class="btn default badge format"><a href="https://wikipedia.org/wiki/X_BitMap" target="_blank" rel="noopener noreferrer">XBM</a></div>
-                                    </div>
-                                </li>
-                                <li class="field">
-                                    <div class="formats">
-                                        <div data-i18n="optSupportedVideoFormats"></div>
-                                        <div class="btn default badge format"><a href="https://wikipedia.org/wiki/3GP" target="_blank" rel="noopener noreferrer">3GPP</a></div>
-                                        <div class="btn default badge format"><a href="https://wikipedia.org/wiki/M4V" target="_blank" rel="noopener noreferrer">M4V</a></div>
-                                        <div class="btn default badge format"><a href="https://wikipedia.org/wiki/Matroska" target="_blank" rel="noopener noreferrer">MKV</a></div>
-                                        <div class="btn default badge format"><a href="https://wikipedia.org/wiki/MPEG-4_Part_14" target="_blank" rel="noopener noreferrer">MP4</a></div>
-                                        <div class="btn default badge format"><a href="https://wikipedia.org/wiki/Dynamic_Adaptive_Streaming_over_HTTP" target="_blank" rel="noopener noreferrer">MPEG-DASH</a></div>
-                                        <div class="btn default badge format"><a href="https://wikipedia.org/wiki/Theora" target="_blank" rel="noopener noreferrer">OGV</a></div>
-                                        <div class="btn default badge format"><a href="https://wikipedia.org/wiki/WebM" target="_blank" rel="noopener noreferrer">WEBM</a></div>
-                                    </div>
-                                </li>
-                                <li class="field">
-                                    <div class="formats">
-                                        <div data-i18n="optSupportedAudioFormats"></div>
-                                        <div class="btn default badge format"><a href="https://wikipedia.org/wiki/FLAC" target="_blank" rel="noopener noreferrer">FLAC</a></div>
-                                        <div class="btn default badge format"><a href="https://wikipedia.org/wiki/MPEG-4_Part_14" target="_blank" rel="noopener noreferrer">M4A</a></div>
-                                        <div class="btn default badge format"><a href="https://wikipedia.org/wiki/MP3" target="_blank" rel="noopener noreferrer">MP3</a></div>
-                                        <div class="btn default badge format"><a href="https://wikipedia.org/wiki/Ogg" target="_blank" rel="noopener noreferrer">OGA</a></div>
-                                        <div class="btn default badge format"><a href="https://wikipedia.org/wiki/Ogg" target="_blank" rel="noopener noreferrer">OGG</a></div>
-                                        <div class="btn default badge format"><a href="https://wikipedia.org/wiki/Opus_(audio_format)" target="_blank" rel="noopener noreferrer">OPUS</a></div>
-                                        <div class="btn default badge format"><a href="https://wikipedia.org/wiki/WAV" target="_blank" rel="noopener noreferrer">WAV</a></div>
-                                    </div>
-                                </li>
-                            </ul>
-                        </fieldset>
-                        <fieldset>
-                            <legend data-i18n="optSectionImportExportSettings"></legend>
-                            <ul>
-                                <div class="ttip" data-i18n-tooltip="optSectionImportExportSettingsTooltip">
-                                    <div class="field">
-                                        <textarea class="input textarea" rows="5" id="txtBoxImportExportSettings" data-i18n-placeholder="optImportExportTextArea"></textarea>
-                                        <div style="display:block; justify-content:flex-start; gap:10px;">
-                                            <div class="btn default"><a href="#" id="btnImportSettings" data-i18n="optButtonImportSettings"></a></div>
-                                            <div class="btn default"><a href="#" id="btnExportSettings" data-i18n="optButtonExportSettings"></a></div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </ul>
-                        </fieldset>
-                    </form>
+
+                <div class="settings-section">
+                    <h3 class="section-title" data-i18n="optSectionAudio"></h3>
+                    <div class="setting-list">
+                        <div class="setting-row">
+                            <label class="toggle-row" for="chkPlayAudio" data-i18n-tooltip="optPlayAudioTooltip">
+                                <input type="checkbox" class="toggle" id="chkPlayAudio" data-option="playAudio">
+                                <span data-i18n="optPlayAudio"></span>
+                            </label>
+                        </div>
+                        <div class="setting-row">
+                            <label for="txtAudioVolume" data-i18n="optAudioVolume" data-i18n-tooltip="optAudioVolumeTooltip"></label>
+                            <div class="setting-control">
+                                <input type="range" id="rngAudioVolume" min="0" max="100" step="1" data-text-pair="txtAudioVolume">
+                                <span class="input-group">
+                                    <input type="text" id="txtAudioVolume" data-option="audioVolume" data-scale="100" data-type="int" data-range-pair="rngAudioVolume">
+                                    <span class="input-unit" data-i18n="optAudioVolumeUnitName"></span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                <div class="tab-content">
-                    <form>
-                        <fieldset>
-                            <legend data-i18n="optSectionFAQ"></legend>
-                            <ul>
-                                <div data-i18n="optFAQ_Q1" class="faq question"></div>
-                                <ol>
-                                    <li style="list-style-type:decimal">
-                                        <div class="faq answer">
-                                            <div data-i18n="optFAQ_A1_1"></div>
-                                            <img src="../images/faq1.png" style="height:35px"/>
-                                            <div data-i18n="optFAQ_A1_2"></div>
-                                        </div>
-                                    </li>
-                                    <li style="list-style-type:decimal">
-                                        <div class="faq answer">
-                                            <div data-i18n="optFAQ_A1_3"></div>
-                                        </div>
-                                    </li>
-                                </ol>
-                                <div data-i18n="optFAQ_Q2" class="faq question"></div>
-                                <ol>
-                                    <li style="list-style-type:decimal">
-                                        <div class="faq answer">
-                                            <div data-i18n="optFAQ_A2_1"></div>
-                                            <img src="../images/faq2.png" style="height:35px"/>
-                                        </div>
-                                    </li>
-                                    <li style="list-style-type:decimal">
-                                        <div class="faq answer">
-                                            <div data-i18n="optFAQ_SaveAndReload"></div>
-                                        </div>
-                                    </li>
-                                </ol>
-                                <div data-i18n="optFAQ_Q3" class="faq question"></div>
-                                <div data-i18n="optFAQ_A3_1"></div>
-                                <ol>
-                                    <li style="list-style-type:decimal">
-                                        <div class="faq answer">
-                                            <div data-i18n="optFAQ_A3_2"></div>
-                                            <img src="../images/faq3a.png" style="height:30px"/>
-                                        </div>
-                                    </li>
-                                    <li style="list-style-type:decimal">
-                                        <div class="faq answer">
-                                            <div data-i18n="optFAQ_A3_3"></div>
-                                            <img src="../images/faq3b.png" style="height:40px"/>
-                                        </div>
-                                    </li>
-                                    <li style="list-style-type:decimal">
-                                        <div class="faq answer">
-                                            <div data-i18n="optFAQ_SaveAndReload"></div>
-                                        </div>
-                                    </li>
-                                </ol>
-                                <div data-i18n="optFAQ_Q4" class="faq question"></div>
-                                <ol>
-                                    <li style="list-style-type:decimal">
-                                        <div class="faq answer">
-                                            <div data-i18n="optFAQ_A4_1"></div>
-                                        </div>
-                                    </li>
-                                    <li style="list-style-type:decimal">
-                                        <div class="faq answer">
-                                            <div data-i18n="optFAQ_A4_2"></div>
-                                        </div>
-                                    </li>
-                                </ol>
-                                <div data-i18n="optFAQ_Q5" class="faq question"></div>
-                                <div data-i18n="optFAQ_A5_1"></div>
-                                <div data-i18n="optFAQ_A5_2"></div>
-                                <div class="faq answer">
-                                    <div data-i18n="optFAQ_A5_3"></div>
-                                    <img src="../images/faq5.png" style="height:35px"/>
-                                </div>
-                                <div data-i18n="optFAQ_Q6" class="faq question"></div>
-                                <div data-i18n="optFAQ_A6_1"></div>
-                                <div data-i18n="optFAQ_A6_2"></div>
-                                <ol>
-                                    <li style="list-style-type:decimal">
-                                        <div class="faq answer">
-                                            <div data-i18n="optFAQ_A6_3"></div>
-                                            <img src="../images/faq6.png" style="height:35px"/>
-                                        </div>
-                                    </li>
-                                    <li style="list-style-type:decimal">
-                                        <div class="faq answer">
-                                            <div data-i18n="optFAQ_SaveAndReload"></div>
-                                        </div>
-                                    </li>
-                                </ol>
-                                <div data-i18n="optFAQ_Q7" class="faq question"></div>
-                                <div data-i18n="optFAQ_A7"></div>
-                            </ul>
-                        </fieldset>
-                    </form>
+
+                <div class="settings-section">
+                    <h3 class="section-title" data-i18n="optSectionDelays"></h3>
+                    <div class="setting-list">
+                        <div class="setting-row">
+                            <label for="txtDisplayDelay" data-i18n="optDisplayDelay"></label>
+                            <span class="input-group">
+                                <input type="text" id="txtDisplayDelay" data-option="displayDelay" data-unit="ms" data-min="0">
+                                <span class="input-unit" data-i18n="optDurationUnitName"></span>
+                            </span>
+                        </div>
+                        <div class="setting-row">
+                            <label for="txtDisplayDelayVideo" data-i18n="optDisplayDelayVideo"></label>
+                            <span class="input-group">
+                                <input type="text" id="txtDisplayDelayVideo" data-option="displayDelayVideo" data-unit="ms" data-min="0">
+                                <span class="input-unit" data-i18n="optDurationUnitName"></span>
+                            </span>
+                        </div>
+                        <div class="setting-row">
+                            <label for="txtFadeDuration" data-i18n="optFadeDuration"></label>
+                            <span class="input-group">
+                                <input type="text" id="txtFadeDuration" data-option="fadeDuration" data-unit="ms" data-min="0">
+                                <span class="input-unit" data-i18n="optDurationUnitName"></span>
+                            </span>
+                        </div>
+                        <div class="setting-row">
+                            <label class="toggle-row" for="chkHideMouseCursor" data-i18n-tooltip="optHideMouseCursorTooltip">
+                                <input type="checkbox" class="toggle" id="chkHideMouseCursor" data-option="hideMouseCursor">
+                                <span data-i18n="optHideMouseCursor"></span>
+                            </label>
+                            <div id="divHideMouseCursor">
+                                <span class="input-group">
+                                    <input type="text" id="txtHideMouseCursor" data-option="hideMouseCursorDelay" data-unit="ms" data-min="0">
+                                    <span class="input-unit" data-i18n="optDurationUnitName"></span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="setting-row">
+                            <label for="txtMouseClickHoldTime" data-i18n="optMouseClickHoldTime" data-i18n-tooltip="optMouseClickHoldTimeTooltip"></label>
+                            <div class="setting-control">
+                                <input type="range" id="rngMouseClickHoldTime" min="150" max="500" step="10" data-text-pair="txtMouseClickHoldTime">
+                                <span class="input-group">
+                                    <input type="text" id="txtMouseClickHoldTime" data-option="mouseClickHoldTime" data-type="int" data-range-pair="rngMouseClickHoldTime">
+                                    <span class="input-unit" data-i18n="optClickHoldTimeUnit"></span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="setting-row">
+                            <label for="txtScrollWheelCooldown" data-i18n="optScrollWheelCooldown" data-i18n-tooltip="optScrollWheelCooldownTooltip"></label>
+                            <div class="setting-control">
+                                <input type="range" id="rngScrollWheelCooldown" min="0" max="1000" step="50" data-text-pair="txtScrollWheelCooldown">
+                                <span class="input-group">
+                                    <input type="text" id="txtScrollWheelCooldown" data-option="scrollWheelCooldown" data-type="int" data-range-pair="rngScrollWheelCooldown">
+                                    <span class="input-unit" data-i18n="optScrollWheelCooldownUnit"></span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3 class="section-title" data-i18n="optSectionZoomSpeed"></h3>
+                    <p class="muted-note" data-i18n="optZoomSpeed_P1"></p>
+                    <ul class="zoom-speed-list">
+                        <li>
+                            <span class="answer-line">
+                                <span data-i18n="optZoomSpeed_P2"></span>
+                                <kbd>+</kbd>
+                                <span data-i18n="optZoomSpeed_P3"></span>
+                                <kbd>&#8593;</kbd>
+                                <span data-i18n="optZoomSpeed_P4"></span>
+                                <strong data-i18n="optZoomSpeed_P41"></strong>
+                            </span>
+                        </li>
+                        <li>
+                            <span class="answer-line">
+                                <span data-i18n="optZoomSpeed_P2"></span>
+                                <kbd>&#8722;</kbd>
+                                <span data-i18n="optZoomSpeed_P3"></span>
+                                <kbd>&#8595;</kbd>
+                                <span data-i18n="optZoomSpeed_P4"></span>
+                                <strong data-i18n="optZoomSpeed_P42"></strong>
+                            </span>
+                        </li>
+                    </ul>
                 </div>
             </section>
-        </div>
-        <div class="row">
-            <div class="four columns text-center">
-                <div class="medium success btn icon-left entypo icon-floppy"><a href="#" id="btnSave" data-i18n="optButtonSave"></a></div>
-            </div>
-            <div class="four columns text-center">
-                <div class="medium warning btn icon-left entypo icon-cancel"><a href="#" id="btnCancel" data-i18n="optButtonCancel"></a></div>
-            </div>
-            <div class="four columns text-center">
-                <div class="medium info btn icon-left entypo icon-arrows-ccw"><a href="#" id="btnReset" data-i18n="optButtonReset"></a></div>
-            </div>
-        </div>
-        <div id="messages" class="row">
-            <div id="msgtxt" class="alert" style="opacity:0">placeholder</div>
-        </div>
-        <div class="row">
-            <div class="twelve columns centered text-center">
-                <p><a target="_blank" href="https://github.com/extesy/hoverzoom/" data-i18n="optFooterSourceCode"></a> | <a target="_blank" href="https://github.com/extesy/hoverzoom/blob/master/CHANGELOG.md" data-i18n="optFooterChangelog"></a> | <a target="_blank" href="https://github.com/extesy/hoverzoom/issues" data-i18n="optFooterReportIssue"></a></p>
-                <p id="version"></p>
-            </div>
-        </div>
+
+            <!-- Plugins Tab -->
+            <section role="tabpanel" id="panel-plugins" aria-labelledby="tab-plugins" hidden>
+                <div class="panel-header">
+                    <h2 class="panel-title" data-i18n="optPlugins"></h2>
+                </div>
+                <div class="plugins-toolbar">
+                    <input type="search" id="txtFilterPlugins" data-i18n-placeholder="optFilterPluginsPlaceholder">
+                    <span class="plugin-count" id="lblPluginCount"></span>
+                    <button type="button" id="btnDisableAllPlugins" class="btn btn-secondary btn-sm" data-i18n="optButtonDisableAllPlugins"></button>
+                    <button type="button" id="btnEnableAllPlugins" class="btn btn-secondary btn-sm" data-i18n="optButtonEnableAllPlugins"></button>
+                </div>
+                <div id="tblPlugins" class="plugins-grid"></div>
+            </section>
+
+            <!-- Sites Tab -->
+            <section role="tabpanel" id="panel-sites" aria-labelledby="tab-sites" hidden>
+                <div class="panel-header">
+                    <h2 class="panel-title" data-i18n="optPageSites"></h2>
+                </div>
+                <div class="settings-section">
+                    <div class="setting-row">
+                        <label class="toggle-row" for="chkWhiteListMode" data-i18n-tooltip="optWhitelistModeTooltip">
+                            <input type="checkbox" class="toggle" id="chkWhiteListMode" data-option="whiteListMode">
+                            <span data-i18n="optWhitelistMode"></span>
+                        </label>
+                    </div>
+                </div>
+                <div class="settings-section">
+                    <h3 class="section-title" id="lblToggle"></h3>
+                    <div class="site-add-row">
+                        <input type="text" class="input-wide" id="txtAddExcludedSite" data-i18n-placeholder="optSitePlaceholder">
+                        <button type="button" id="btnAddExcludedSite" class="btn btn-primary" data-i18n="optButtonAddSite"></button>
+                    </div>
+                    <ul id="selExcludedSites" class="site-list"></ul>
+                    <p class="muted-note" data-i18n="optSiteDisclaimer"></p>
+                </div>
+            </section>
+
+            <!-- Action Keys Tab -->
+            <section role="tabpanel" id="panel-keys" aria-labelledby="tab-keys" hidden>
+                <div class="panel-header">
+                    <h2 class="panel-title" data-i18n="optPageActionKeys"></h2>
+                </div>
+                <table id="tableActionKeys" class="action-keys-table"></table>
+            </section>
+
+            <!-- Advanced Tab -->
+            <section role="tabpanel" id="panel-advanced" aria-labelledby="tab-advanced" hidden>
+                <div class="panel-header">
+                    <h2 class="panel-title" data-i18n="optPageAdvanced"></h2>
+                </div>
+
+                <div class="settings-section">
+                    <h3 class="section-title" data-i18n="optSectionAdvanced"></h3>
+                    <div class="setting-list">
+                        <div class="setting-row">
+                            <label class="toggle-row" for="chkAddToHistory">
+                                <input type="checkbox" class="toggle" id="chkAddToHistory">
+                                <span data-i18n="optAddToHistory"></span>
+                            </label>
+                        </div>
+                        <div class="setting-row">
+                            <label class="toggle-row" for="chkAllowMediaSaving">
+                                <input type="checkbox" class="toggle" id="chkAllowMediaSaving">
+                                <span data-i18n="optAllowMediaSaving"></span>
+                            </label>
+                        </div>
+                        <div class="setting-row">
+                            <label class="toggle-row" for="chkFilterNSFW">
+                                <input type="checkbox" class="toggle" id="chkFilterNSFW" data-option="filterNSFW">
+                                <span data-i18n="optFilterNSFW"></span>
+                            </label>
+                        </div>
+                        <div class="setting-row">
+                            <label class="toggle-row" for="chkAlwaysPreload">
+                                <input type="checkbox" class="toggle" id="chkAlwaysPreload" data-option="alwaysPreload">
+                                <span data-i18n="optAlwaysPreload"></span>
+                            </label>
+                        </div>
+                        <div class="setting-row">
+                            <label class="toggle-row" for="chkEnableGalleries">
+                                <input type="checkbox" class="toggle" id="chkEnableGalleries" data-option="enableGalleries">
+                                <span data-i18n="optEnableGalleries"></span>
+                            </label>
+                        </div>
+                        <div class="setting-row">
+                            <label class="toggle-row" for="chkEnableNoFocusMsg" data-i18n-tooltip="optEnableNoFocusMsgTooltip">
+                                <input type="checkbox" class="toggle" id="chkEnableNoFocusMsg" data-option="enableNoFocusMsg">
+                                <span data-i18n="optEnableNoFocusMsg"></span>
+                            </label>
+                        </div>
+                        <div class="setting-row">
+                            <label class="toggle-row" for="chkLockImageZoomFactorEnabled" data-i18n-tooltip="optLockImageZoomFactorEnabledTooltip">
+                                <input type="checkbox" class="toggle" id="chkLockImageZoomFactorEnabled" data-option="lockImageZoomFactorEnabled">
+                                <span data-i18n="optLockImageZoomFactorEnabled"></span>
+                            </label>
+                        </div>
+                        <div class="setting-row">
+                            <label class="toggle-row" for="chkLockImageZoomDefaultEnabled" data-i18n-tooltip="optLockImageZoomDefaultEnabledTooltip">
+                                <input type="checkbox" class="toggle" id="chkLockImageZoomDefaultEnabled" data-option="lockImageZoomDefaultEnabled">
+                                <span data-i18n="optLockImageZoomDefaultEnabled"></span>
+                            </label>
+                        </div>
+
+                        <div class="setting-row">
+                            <label for="txtPicturesOpacity" data-i18n="optPicturesOpacity"></label>
+                            <span class="input-group">
+                                <input type="text" id="txtPicturesOpacity" data-option="picturesOpacity" data-scale="100" data-type="int" data-min="0" data-max="100">
+                                <span class="input-unit" data-i18n="optOpacityUnitName"></span>
+                            </span>
+                        </div>
+                        <div class="setting-row">
+                            <label for="txtCaptionOpacity" data-i18n="optCaptionOpacity"></label>
+                            <span class="input-group">
+                                <input type="text" id="txtCaptionOpacity" data-option="captionOpacity" data-scale="100" data-type="int" data-min="0" data-max="100">
+                                <span class="input-unit" data-i18n="optOpacityUnitName"></span>
+                            </span>
+                        </div>
+                        <div class="setting-row">
+                            <label for="txtDetailsOpacity" data-i18n="optDetailsOpacity"></label>
+                            <span class="input-group">
+                                <input type="text" id="txtDetailsOpacity" data-option="detailsOpacity" data-scale="100" data-type="int" data-min="0" data-max="100">
+                                <span class="input-unit" data-i18n="optOpacityUnitName"></span>
+                            </span>
+                        </div>
+
+                        <div>
+                            <div class="muted-note" style="margin-bottom:6px" data-i18n="optTitleBoxDetails" data-i18n-tooltip="optDetailsSelectorTooltip"></div>
+                            <div class="detail-grid" data-i18n-tooltip="optDetailsSelectorTooltip">
+                                <label class="check-row" for="chkShowDetailFilename">
+                                    <input type="checkbox" id="chkShowDetailFilename" data-option="showDetailFilename">
+                                    <span data-i18n="optShowDetailFilename"></span>
+                                </label>
+                                <label class="check-row" for="chkShowDetailHost">
+                                    <input type="checkbox" id="chkShowDetailHost" data-option="showDetailHost">
+                                    <span data-i18n="optShowDetailHost"></span>
+                                </label>
+                                <label class="check-row" for="chkShowDetailLastModified">
+                                    <input type="checkbox" id="chkShowDetailLastModified" data-option="showDetailLastModified">
+                                    <span data-i18n="optShowDetailLastModified"></span>
+                                </label>
+                                <label class="check-row" for="chkShowDetailExtension">
+                                    <input type="checkbox" id="chkShowDetailExtension" data-option="showDetailExtension">
+                                    <span data-i18n="optShowDetailExtension"></span>
+                                </label>
+                                <label class="check-row" for="chkShowDetailContentLength">
+                                    <input type="checkbox" id="chkShowDetailContentLength" data-option="showDetailContentLength">
+                                    <span data-i18n="optShowDetailContentLength"></span>
+                                </label>
+                                <label class="check-row" for="chkShowDetailDuration">
+                                    <input type="checkbox" id="chkShowDetailDuration" data-option="showDetailDuration">
+                                    <span data-i18n="optShowDetailDuration"></span>
+                                </label>
+                                <label class="check-row" for="chkShowDetailScale">
+                                    <input type="checkbox" id="chkShowDetailScale" data-option="showDetailScale">
+                                    <span data-i18n="optShowDetailScale"></span>
+                                </label>
+                                <label class="check-row" for="chkShowDetailRatio">
+                                    <input type="checkbox" id="chkShowDetailRatio" data-option="showDetailRatio">
+                                    <span data-i18n="optShowDetailRatio"></span>
+                                </label>
+                                <label class="check-row" for="chkShowDetailDimensions">
+                                    <input type="checkbox" id="chkShowDetailDimensions" data-option="showDetailDimensions">
+                                    <span data-i18n="optShowDetailDimensions"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="setting-row" id="divBelowOffsetDetails">
+                            <label for="txtBelowPositionOffset" data-i18n="optBelowPositionOffset" data-i18n-tooltip="optBelowPositionOffsetTooltip"></label>
+                            <div class="setting-control">
+                                <span class="input-group">
+                                    <input type="text" id="txtBelowPositionOffset" data-option="belowPositionOffset" data-type="float">
+                                    <span class="input-unit" data-i18n="optOffsetUnitName"></span>
+                                </span>
+                                <select id="selectBelowUnitType" data-option="belowPositionOffsetUnit" data-i18n-tooltip="optBelowPositionOffsetUnitTooltip">
+                                    <option value="pixel" data-i18n="optBelowPositionOffsetUnitPixel"></option>
+                                    <option value="percent" data-i18n="optBelowPositionOffsetUnitPercent"></option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="setting-row" id="divAboveOffsetDetails">
+                            <label for="txtAbovePositionOffset" data-i18n="optAbovePositionOffset" data-i18n-tooltip="optAbovePositionOffsetTooltip"></label>
+                            <div class="setting-control">
+                                <span class="input-group">
+                                    <input type="text" id="txtAbovePositionOffset" data-option="abovePositionOffset" data-type="float">
+                                    <span class="input-unit" data-i18n="optOffsetUnitName"></span>
+                                </span>
+                                <select id="selectAboveUnitType" data-option="abovePositionOffsetUnit" data-i18n-tooltip="optAbovePositionOffsetUnitTooltip">
+                                    <option value="pixel" data-i18n="optAbovePositionOffsetUnitPixel"></option>
+                                    <option value="percent" data-i18n="optAbovePositionOffsetUnitPercent"></option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="setting-row">
+                            <label class="toggle-row" for="chkUseClipboardNameWhenSaving" data-i18n-tooltip="optUseClipboardNameWhenSavingTooltip">
+                                <input type="checkbox" class="toggle" id="chkUseClipboardNameWhenSaving" data-option="useClipboardNameWhenSaving">
+                                <span data-i18n="optUseClipboardNameWhenSaving"></span>
+                            </label>
+                        </div>
+                        <div class="setting-row">
+                            <label class="toggle-row" for="chkDisplayImageLoader" data-i18n-tooltip="optDisplayImageLoaderTooltip">
+                                <input type="checkbox" class="toggle" id="chkDisplayImageLoader" data-option="displayImageLoader">
+                                <span data-i18n="optDisplayImageLoader"></span>
+                            </label>
+                        </div>
+
+                        <div class="setting-row">
+                            <label for="txtDownloadFolder" data-i18n="optDownloadFolder" data-i18n-tooltip="optDownloadFolderTooltip"></label>
+                            <input type="text" class="input-normal" id="txtDownloadFolder" data-option="downloadFolder" data-sanitize="folder" data-i18n-placeholder="optDownloadFolderPlaceholder">
+                        </div>
+
+                        <div class="setting-row">
+                            <span data-i18n="optRenameDownloads" data-i18n-tooltip="optRenameDownloadsTooltip"></span>
+                            <div class="inline-chips-row">
+                                <label class="check-row" for="chkAddDownloadOrigin" data-i18n-tooltip="optAddDownloadOriginTooltip">
+                                    <input type="checkbox" id="chkAddDownloadOrigin" data-option="addDownloadOrigin">
+                                    <span data-i18n="optAddDownloadOrigin"></span>
+                                </label>
+                                <label class="check-row" for="chkAddDownloadSize" data-i18n-tooltip="optAddDownloadSizeTooltip">
+                                    <input type="checkbox" id="chkAddDownloadSize" data-option="addDownloadSize">
+                                    <span data-i18n="optAddDownloadSize"></span>
+                                </label>
+                                <label class="check-row" for="chkAddDownloadDuration" data-i18n-tooltip="optAddDownloadDurationTooltip">
+                                    <input type="checkbox" id="chkAddDownloadDuration" data-option="addDownloadDuration">
+                                    <span data-i18n="optAddDownloadDuration"></span>
+                                </label>
+                                <label class="check-row" for="chkAddDownloadIndex" data-i18n-tooltip="optAddDownloadIndexTooltip">
+                                    <input type="checkbox" id="chkAddDownloadIndex" data-option="addDownloadIndex">
+                                    <span data-i18n="optAddDownloadIndex"></span>
+                                </label>
+                                <label class="check-row" for="chkAddDownloadCaption" data-i18n-tooltip="optAddDownloadCaptionTooltip">
+                                    <input type="checkbox" id="chkAddDownloadCaption" data-option="addDownloadCaption">
+                                    <span data-i18n="optAddDownloadCaption"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="setting-row">
+                            <label class="toggle-row" for="chkDownloadReplaceOriginalFilename" data-i18n-tooltip="optDownloadReplaceOriginalFilenameTooltip">
+                                <input type="checkbox" class="toggle" id="chkDownloadReplaceOriginalFilename" data-option="replaceOriginalFilename">
+                                <span data-i18n="optDownloadReplaceOriginalFilename"></span>
+                            </label>
+                            <input type="text" class="input-normal" id="txtDownloadReplaceOriginalFilename" data-option="downloadFilename" data-sanitize="filename" data-i18n-placeholder="optDownloadReplaceOriginalFilenamePlaceholder">
+                        </div>
+
+                        <div class="setting-row">
+                            <span data-i18n="optResetAllBannedImages" data-i18n-tooltip="optResetAllBannedImagesTooltip"></span>
+                            <button type="button" id="btnResetAllBannedImages" class="btn btn-secondary btn-sm" data-i18n="optButtonResetAllBannedImages"></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3 class="section-title" data-i18n="optSectionTroubleshooting"></h3>
+                    <div class="setting-list">
+                        <div class="setting-row">
+                            <label class="toggle-row" for="chkEnableDebug" data-i18n-tooltip="optEnableDebugTooltip">
+                                <input type="checkbox" class="toggle" id="chkEnableDebug" data-option="debug">
+                                <span data-i18n="optEnableDebug"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3 class="section-title" data-i18n="optSectionSupportedFormats"></h3>
+                    <div class="setting-list">
+                        <div class="format-group">
+                            <span class="format-label" data-i18n="optSupportedImageFormats"></span>
+                            <a class="format-chip" href="https://wikipedia.org/wiki/AVIF" target="_blank" rel="noopener noreferrer">AVIF</a>
+                            <a class="format-chip" href="https://wikipedia.org/wiki/BMP_file_format" target="_blank" rel="noopener noreferrer">BMP</a>
+                            <a class="format-chip" href="https://wikipedia.org/wiki/GIF" target="_blank" rel="noopener noreferrer">GIF</a>
+                            <a class="format-chip" href="https://wikipedia.org/wiki/GIF#Animation_formats" target="_blank" rel="noopener noreferrer">GIFV</a>
+                            <a class="format-chip" href="https://wikipedia.org/wiki/ICO_(file_format)" target="_blank" rel="noopener noreferrer">ICO</a>
+                            <a class="format-chip" href="https://wikipedia.org/wiki/JPEG_File_Interchange_Format" target="_blank" rel="noopener noreferrer">JFIF</a>
+                            <a class="format-chip" href="https://wikipedia.org/wiki/JPEG" target="_blank" rel="noopener noreferrer">JPE</a>
+                            <a class="format-chip" href="https://wikipedia.org/wiki/JPEG" target="_blank" rel="noopener noreferrer">JPEG</a>
+                            <a class="format-chip" href="https://wikipedia.org/wiki/JPG" target="_blank" rel="noopener noreferrer">JPG</a>
+                            <a class="format-chip" href="https://wikipedia.org/wiki/Portable_Network_Graphics" target="_blank" rel="noopener noreferrer">PNG</a>
+                            <a class="format-chip" href="https://wikipedia.org/wiki/Scalable_Vector_Graphics" target="_blank" rel="noopener noreferrer">SVG</a>
+                            <a class="format-chip" href="https://wikipedia.org/wiki/WebP" target="_blank" rel="noopener noreferrer">WEBP</a>
+                            <a class="format-chip" href="https://wikipedia.org/wiki/X_BitMap" target="_blank" rel="noopener noreferrer">XBM</a>
+                        </div>
+                        <div class="format-group">
+                            <span class="format-label" data-i18n="optSupportedVideoFormats"></span>
+                            <a class="format-chip" href="https://wikipedia.org/wiki/3GP" target="_blank" rel="noopener noreferrer">3GPP</a>
+                            <a class="format-chip" href="https://wikipedia.org/wiki/M4V" target="_blank" rel="noopener noreferrer">M4V</a>
+                            <a class="format-chip" href="https://wikipedia.org/wiki/Matroska" target="_blank" rel="noopener noreferrer">MKV</a>
+                            <a class="format-chip" href="https://wikipedia.org/wiki/MPEG-4_Part_14" target="_blank" rel="noopener noreferrer">MP4</a>
+                            <a class="format-chip" href="https://wikipedia.org/wiki/Dynamic_Adaptive_Streaming_over_HTTP" target="_blank" rel="noopener noreferrer">MPEG-DASH</a>
+                            <a class="format-chip" href="https://wikipedia.org/wiki/Theora" target="_blank" rel="noopener noreferrer">OGV</a>
+                            <a class="format-chip" href="https://wikipedia.org/wiki/WebM" target="_blank" rel="noopener noreferrer">WEBM</a>
+                        </div>
+                        <div class="format-group">
+                            <span class="format-label" data-i18n="optSupportedAudioFormats"></span>
+                            <a class="format-chip" href="https://wikipedia.org/wiki/FLAC" target="_blank" rel="noopener noreferrer">FLAC</a>
+                            <a class="format-chip" href="https://wikipedia.org/wiki/MPEG-4_Part_14" target="_blank" rel="noopener noreferrer">M4A</a>
+                            <a class="format-chip" href="https://wikipedia.org/wiki/MP3" target="_blank" rel="noopener noreferrer">MP3</a>
+                            <a class="format-chip" href="https://wikipedia.org/wiki/Ogg" target="_blank" rel="noopener noreferrer">OGA</a>
+                            <a class="format-chip" href="https://wikipedia.org/wiki/Ogg" target="_blank" rel="noopener noreferrer">OGG</a>
+                            <a class="format-chip" href="https://wikipedia.org/wiki/Opus_(audio_format)" target="_blank" rel="noopener noreferrer">OPUS</a>
+                            <a class="format-chip" href="https://wikipedia.org/wiki/WAV" target="_blank" rel="noopener noreferrer">WAV</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3 class="section-title" data-i18n="optSectionImportExportSettings" data-i18n-tooltip="optSectionImportExportSettingsTooltip"></h3>
+                    <div data-i18n-tooltip="optSectionImportExportSettingsTooltip">
+                        <textarea rows="6" id="txtBoxImportExportSettings" data-i18n-placeholder="optImportExportTextArea"></textarea>
+                    </div>
+                    <div class="import-export-actions">
+                        <button type="button" id="btnImportSettings" class="btn btn-secondary" data-i18n="optButtonImportSettings"></button>
+                        <button type="button" id="btnExportSettings" class="btn btn-secondary" data-i18n="optButtonExportSettings"></button>
+                        <button type="button" id="btnCopyExportSettings" class="btn btn-ghost" data-i18n="optButtonCopy"></button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FAQ Tab -->
+            <section role="tabpanel" id="panel-faq" aria-labelledby="tab-faq" hidden>
+                <div class="panel-header">
+                    <h2 class="panel-title" data-i18n="optSectionFAQ"></h2>
+                </div>
+                <div class="faq-list">
+                    <div class="faq-item">
+                        <p class="faq-question" data-i18n="optFAQ_Q1"></p>
+                        <ol>
+                            <li><span data-i18n="optFAQ_A1_AutoSave"></span></li>
+                            <li><span data-i18n="optFAQ_Reload"></span></li>
+                        </ol>
+                    </div>
+                    <div class="faq-item">
+                        <p class="faq-question" data-i18n="optFAQ_Q2"></p>
+                        <ol>
+                            <li>
+                                <div class="faq-answer">
+                                    <span data-i18n="optFAQ_A2_1"></span>
+                                    <a class="faq-jump" href="#general" data-focus="chkHideMouseCursor" data-i18n="optFAQ_OpenSetting"></a>
+                                </div>
+                            </li>
+                            <li><span data-i18n="optFAQ_Reload"></span></li>
+                        </ol>
+                    </div>
+                    <div class="faq-item">
+                        <p class="faq-question" data-i18n="optFAQ_Q3"></p>
+                        <p class="muted-note" data-i18n="optFAQ_A3_1"></p>
+                        <ol>
+                            <li>
+                                <div class="faq-answer">
+                                    <span data-i18n="optFAQ_A3_2"></span>
+                                    <a class="faq-jump" href="#sites" data-focus="chkWhiteListMode" data-i18n="optFAQ_OpenSetting"></a>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="faq-answer">
+                                    <span data-i18n="optFAQ_A3_3"></span>
+                                    <a class="faq-jump" href="#sites" data-focus="txtAddExcludedSite" data-i18n="optFAQ_OpenSetting"></a>
+                                </div>
+                            </li>
+                        </ol>
+                    </div>
+                    <div class="faq-item">
+                        <p class="faq-question" data-i18n="optFAQ_Q4"></p>
+                        <ol>
+                            <li><span data-i18n="optFAQ_A4_1"></span></li>
+                            <li><span data-i18n="optFAQ_A4_2"></span></li>
+                        </ol>
+                    </div>
+                    <div class="faq-item">
+                        <p class="faq-question" data-i18n="optFAQ_Q5"></p>
+                        <p class="faq-answer" data-i18n="optFAQ_A5_1"></p>
+                        <p class="faq-answer" data-i18n="optFAQ_A5_2"></p>
+                        <div class="faq-answer">
+                            <span data-i18n="optFAQ_A5_3"></span>
+                            <a class="faq-jump" href="#advanced" data-focus="chkEnableNoFocusMsg" data-i18n="optFAQ_OpenSetting"></a>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <p class="faq-question" data-i18n="optFAQ_Q7"></p>
+                        <p class="faq-answer" data-i18n="optFAQ_A7"></p>
+                    </div>
+                </div>
+            </section>
+        </main>
     </div>
-    <script src="../js/jquery-4.1.0.js"></script>
-    <script src="../js/gumby.js"></script>
-    <script src="../js/spectrum.js"></script>
+
+    <div id="msgtxt" class="toast" role="status" aria-live="polite"></div>
     <script src="../js/tools.js"></script>
-    <script src="../js/plugins.js"></script>
     <script src="../js/common.js"></script>
     <script src="../js/options.js"></script>
 </body>

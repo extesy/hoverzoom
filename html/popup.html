@@ -2,51 +2,34 @@
 <html>
 <head>
     <meta charset="utf-8" />
-    <link rel="stylesheet" href="../css/gumby.css" />
     <link rel="stylesheet" href="../css/style.css" />
-    <style>
-        /* max size allowed for default popup: 800w x 600h */
-        body {
-            height: 600px;
-        }
-    </style>
 </head>
 <body class="popup">
-    <div class="pretty container noscrollbars">
-        <div class="header">
-            <div><img src="../images/icon48.png"></div>
-            <h5 id="lblTitle" data-i18n="optTitle"></h5>
-        </div>
-        <div class="field">
-            <label class="checkbox" for="chkExcludeSite">
-                <input type="checkbox" id="chkExcludeSite"><span></span>
-                <div id="lblToggle" style="display:inline"></div>
-            </label>
-        </div>
-        <div>
-            <section>
-                <div class="tab-content active">
-                    <table id="tableActionKeys"></table>
-                </div>
-            </section>
-        </div>
-        <div class="buttons">
-            <div class="small success btn icon-left entypo icon-floppy"><a href="#" id="btnSave" data-i18n="optButtonSave"></a></div>
-            <div class="small warning btn icon-left entypo icon-cancel"><a href="#" id="btnCancel" data-i18n="optButtonCancel"></a></div>
-            <div class="small info btn icon-left entypo icon-arrows-ccw"><a href="#" id="btnReset" data-i18n="optButtonReset"></a></div>
-        </div>
-        <div id="messages" class="row">
-            <div id="msgtxt" class="alert" style="opacity:0">placeholder</div>
-        </div>
-        <div class="footer">
-            <a id="aMoreOptions" href="options.html" target="_blank" data-i18n="popMoreOptions"></a>
-        </div>
+    <header class="popup-header">
+        <img src="../images/icon48.png" alt="">
+        <h1 class="popup-title" id="lblTitle" data-i18n="optTitle"></h1>
+    </header>
+    <div class="popup-site-bar" id="siteBar">
+        <label class="toggle-row" for="chkExcludeSite">
+            <input type="checkbox" class="toggle" id="chkExcludeSite">
+            <span id="lblToggle"></span>
+        </label>
     </div>
-    <script src="../js/jquery-4.1.0.js"></script>
-    <script src="../js/gumby.js"></script>
-    <script src="../js/spectrum.js"></script>
+    <main class="popup-body">
+        <table id="tableActionKeys" class="action-keys-table popup-keys"></table>
+    </main>
+    <footer class="popup-footer">
+        <button type="button" id="btnReset" class="btn btn-danger-ghost btn-sm">
+            <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2.5 8a5.5 5.5 0 1 0 1.6-3.9L2.5 5.7"/>
+                <path d="M2.5 2.5v3.2h3.2"/>
+            </svg>
+            <span data-i18n="optButtonReset"></span>
+        </button>
+        <a id="aMoreOptions" href="options.html" target="_blank" data-i18n="popMoreOptions"></a>
+    </footer>
+    <div id="msgtxt" class="toast" role="status" aria-live="polite"></div>
     <script src="../js/tools.js"></script>
-    <script src="../js/plugins.js"></script>
     <script src="../js/common.js"></script>
     <script src="../js/popup.js"></script>
 </body>

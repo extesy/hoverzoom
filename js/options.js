@@ -1,86 +1,78 @@
 var options,
     hoverZoomPlugins = hoverZoomPlugins || [],
-    actionKeys = ['actionKey', 'toggleKey', 'closeKey', 'hideKey', 'banKey', 'openImageInWindowKey', 'openImageInTabKey', 'lockImageKey', 'saveImageKey', 'fullZoomKey', 'prevImgKey', 'nextImgKey', 'flipImageKey', 'rotateImageKey', 'copyImageKey', 'copyImageUrlKey'];
+    saveTimer = null,
+    toastTimer = null,
+    resetConfirmTimer = null;
 
-function getMilliseconds(ctrl) {
-    var value = parseFloat(ctrl.val());
-    value = isNaN(value) ? 0 : value * 1000;
-    ctrl.val(value / 1000);
-    return value;
-}
+const actionKeys = [
+    'actionKey', 'toggleKey', 'closeKey', 'hideKey', 'banKey',
+    'openImageInWindowKey', 'openImageInTabKey', 'lockImageKey',
+    'saveImageKey', 'fullZoomKey', 'prevImgKey', 'nextImgKey',
+    'flipImageKey', 'rotateImageKey', 'copyImageKey', 'copyImageUrlKey'
+];
 
 // Options that are only enabled for Chromium-based browsers
 const chromiumOnly = [];
 
-function initActionKeys() {
-    actionKeys
-    .filter(key => isChromiumBased || !chromiumOnly.includes(key))
-    .forEach(key => {
-        var id = key[0].toUpperCase() + key.substr(1);
-        var title = chrome.i18n.getMessage("opt" + id + "Title");
-        var description = chrome.i18n.getMessage("opt" + id + "Description");
-        $('<tr><td>' + title + '<p>' + description + '</p></td>' +
-            '<td><select id="sel' + id + '" class="actionKey picker"/></td></tr>').appendTo($('#tableActionKeys'));
-        loadKeys($('#sel' + id));
-    });
+function showToast(msgKey, kind = 'success') {
+    const el = document.getElementById('msgtxt');
+    if (!el) return;
+    const text = chrome.i18n.getMessage(msgKey);
+    if (!text) return;
+    clearTimeout(toastTimer);
+    el.className = `toast ${kind} is-visible`;
+    el.textContent = text;
+    toastTimer = setTimeout(() => {
+        el.classList.remove('is-visible');
+    }, 2400);
 }
 
-async function saveOptions(exportSettings = false) {
-    options.extensionEnabled = $('#chkExtensionEnabled')[0].checked;
-    options.darkMode = $('#chkDarkMode')[0].checked;
-    options.zoomFactor = $('#txtZoomFactor')[0].value;
-    options.maxWidth = $('#txtMaxWidth')[0].value;
-    options.maxHeight = $('#txtMaxHeight')[0].value;
-    options.zoomVideos = $('#chkZoomVideos')[0].checked;
-    options.videoPositionStep = $('#txtVideoPositionStep')[0].value;
-    options.muteVideos = $('#chkMuteVideos')[0].checked;
-    options.videoTimestamp = $('#chkVideoTimestamp')[0].checked;
-    options.videoPlaybackProgress = $('#chkVideoPlaybackProgress')[0].checked;
-    options.videoVolume = $('#txtVideoVolume')[0].value / 100;
-    options.playAudio = $('#chkPlayAudio')[0].checked;
-    options.audioVolume = $('#txtAudioVolume')[0].value / 100;
-    options.mouseClickHoldTime = $('#txtMouseClickHoldTime')[0].value;
-    options.scrollWheelCooldown = $('#txtScrollWheelCooldown')[0].value;
-    options.mouseUnderlap = $('#chkMouseUnderlap')[0].checked;
-    options.lockImageZoomFactorEnabled = $('#chkLockImageZoomFactorEnabled')[0].checked;
-    options.lockImageZoomDefaultEnabled = $('#chkLockImageZoomDefaultEnabled')[0].checked;
-    options.pageActionEnabled = $('#chkPageActionEnabled')[0].checked;
-    options.showWhileLoading = $('#chkShowWhileLoading')[0].checked;
-    options.showHighRes = $('#chkShowHighRes')[0].checked;
-    options.galleriesMouseWheel = $('#chkGalleriesMouseWheel')[0].checked;
-    options.galleriesLoopEnabled = $('#chkGalleriesLoopEnabled')[0].checked;
-    options.disableMouseWheelForVideo = $('#chkDisableMouseWheelForVideo')[0].checked;
-    options.displayDelay = getMilliseconds($('#txtDisplayDelay'));
-    options.displayDelayVideo = getMilliseconds($('#txtDisplayDelayVideo'));
-    options.fadeDuration = getMilliseconds($('#txtFadeDuration'));
-    options.hideMouseCursor = $('#chkHideMouseCursor')[0].checked;
-    options.hideMouseCursorDelay = getMilliseconds($('#txtHideMouseCursor'));
-    options.viewerShadowEnabled = $('#chkViewerShadowEnabled')[0].checked;
-    options.captionDetailShadowEnabled = $('#chkCaptionDetailShadowEnabled')[0].checked;
-    options.ambilightEnabled = $('#chkAmbilightEnabled')[0].checked;
-    options.ambilightHaloSize = $('#txtAmbilightHaloSize')[0].value / 100;
-    options.ambilightBackgroundOpacity = $('#txtAmbilightBackgroundOpacity')[0].value / 100;
-    options.imagePaddingSize = $('#txtImagePaddingSize')[0].value;
-    options.fullZoomHidesDetailsCaptions = $('#chkFullZoomHidesDetailsCaptions')[0].checked;
-    options.statusBarOverlap = $('#chkStatusBarOverlap')[0].checked;
-    options.hScrollBarOverlap = $('#chkHScrollBarOverlap')[0].checked;
-    options.centerImages = $('#chkCenterImages')[0].checked;
-    options.autoLockImages = $('#chkAutoLockImages')[0].checked;
-    options.frameBackgroundColor = $('#pickerFrameBackgroundColor')[0].value;
-    options.frameThickness = $('#txtFrameThickness')[0].value;
+function normalizeHexColor(value) {
+    if (typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value.trim())) {
+        return value.trim().toLowerCase();
+    }
+    return '#ffffff';
+}
 
-    options.whiteListMode = $('#chkWhiteListMode')[0].checked;
-    options.excludedSites = [];
-    $('#selExcludedSites').find('span').each(function () {
-        options.excludedSites.push($(this).text());
-    });
+function sanitizeDownloadFolder(value) {
+    let v = (value || '').trim();
+    if (!v) return '';
+    v = v.replace(/[!*:?"<>|]/g, '').replace(/[\/\\]+/g, '/').replace(/\/ +\//, '/');
+    v = v.replace(/ *\/ */g, '/');
+    v = v.replace(/^\//, '');
+    if (v && !v.endsWith('/')) v += '/';
+    return v;
+}
 
-    options.disabledPlugins = [];
-    $('.chkPlugin').each(function () {
-        var self = $(this);
-        if (!self.is(':checked')) options.disabledPlugins.push(self.attr('id').substr('chkPlugin'.length));
-    });
+function sanitizeDownloadFilename(value) {
+    return (value || '').trim().replace(/[!*:?"<>|\/\\]/g, '');
+}
 
+function getNumericBounds(el) {
+    const pair = el.dataset.rangePair ? document.getElementById(el.dataset.rangePair) : null;
+    const minStr = pair ? pair.min : el.dataset.min;
+    const maxStr = pair ? pair.max : el.dataset.max;
+    return {
+        pair,
+        min: minStr !== undefined && minStr !== '' ? parseFloat(minStr) : null,
+        max: maxStr !== undefined && maxStr !== '' ? parseFloat(maxStr) : null
+    };
+}
+
+function clampNumeric(value, min, max, isInt) {
+    let num = isInt ? parseInt(value, 10) : parseFloat(value);
+    if (Number.isNaN(num)) num = min !== null ? min : 0;
+    if (min !== null && num < min) num = min;
+    if (max !== null && num > max) num = max;
+    return num;
+}
+
+function syncColorReadout(hex) {
+    const label = document.getElementById('lblFrameBackgroundColor');
+    if (label) label.textContent = hex;
+}
+
+function syncActionKeyFlags() {
     let rightButtonActive = false;
     let middleButtonActive = false;
     options.rightShortClickAndHold = false;
@@ -88,816 +80,672 @@ async function saveOptions(exportSettings = false) {
     options.rightShortClick = false;
     options.middleShortClick = false;
 
-    actionKeys.forEach(function(key) {
-        var id = key[0].toUpperCase() + key.substring(1);
-        options[key] = parseInt($('#sel' + id).val());
-
-        switch (options[key]) {
+    actionKeys.forEach(key => {
+        const val = options[key];
+        switch (val) {
             case -3:
                 options.rightShortClick = true;
             case -1:
-                if (rightButtonActive) // if both selected
-                    options.rightShortClickAndHold = true;
-                else
-                    rightButtonActive = true;
+                if (rightButtonActive) options.rightShortClickAndHold = true;
+                else rightButtonActive = true;
                 break;
             case -4:
                 options.middleShortClick = true;
             case -2:
-                if (middleButtonActive) // if both selected
-                    options.middleShortClickAndHold = true;
-                else
-                    middleButtonActive = true;
+                if (middleButtonActive) options.middleShortClickAndHold = true;
+                else middleButtonActive = true;
                 break;
             default:
         }
     });
-
-    options.showDetailFilename = $('#chkShowDetailFilename')[0].checked;
-    options.showDetailHost = $('#chkShowDetailHost')[0].checked;
-    options.showDetailLastModified = $('#chkShowDetailLastModified')[0].checked;
-    options.showDetailExtension = $('#chkShowDetailExtension')[0].checked;
-    options.showDetailContentLength = $('#chkShowDetailContentLength')[0].checked;
-    options.showDetailDuration = $('#chkShowDetailDuration')[0].checked;
-    options.showDetailScale = $('#chkShowDetailScale')[0].checked;
-    options.showDetailRatio = $('#chkShowDetailRatio')[0].checked;
-    options.showDetailDimensions = $('#chkShowDetailDimensions')[0].checked;
-    
-    options.filterNSFW = $('#chkFilterNSFW')[0].checked;
-    options.alwaysPreload = $('#chkAlwaysPreload')[0].checked;
-    options.enableGalleries = $('#chkEnableGalleries')[0].checked;
-    options.enableNoFocusMsg = $('#chkEnableNoFocusMsg')[0].checked;
-    options.picturesOpacity = $('#txtPicturesOpacity')[0].value / 100;
-    options.captionLocation = $('#selectCaptionLocation').val();
-    options.detailsLocation = $('#selectDetailsLocation').val();
-    options.fontSize = $('#txtFontSize')[0].value;
-    options.fontOutline = $('#chkFontOutline')[0].checked;
-    options.belowPositionOffset = $('#txtBelowPositionOffset')[0].value;
-    options.belowPositionOffsetUnit = $('#selectBelowUnitType').val();
-    options.abovePositionOffset = $('#txtAbovePositionOffset')[0].value;
-    options.abovePositionOffsetUnit = $('#selectAboveUnitType').val();
-    options.captionOpacity = $('#txtCaptionOpacity')[0].value / 100;
-    options.detailsOpacity = $('#txtDetailsOpacity')[0].value / 100;
-    options.displayImageLoader = $('#chkDisplayImageLoader')[0].checked;
-    options.useClipboardNameWhenSaving = $('#chkUseClipboardNameWhenSaving')[0].checked;
-    options.downloadFolder = $('#txtDownloadFolder')[0].value;
-    options.addDownloadOrigin = $('#chkAddDownloadOrigin')[0].checked;
-    options.addDownloadSize = $('#chkAddDownloadSize')[0].checked;
-    options.addDownloadDuration = $('#chkAddDownloadDuration')[0].checked;
-    options.addDownloadIndex = $('#chkAddDownloadIndex')[0].checked;
-    options.addDownloadCaption = $('#chkAddDownloadCaption')[0].checked;
-    options.replaceOriginalFilename = $('#chkDownloadReplaceOriginalFilename')[0].checked;
-    options.downloadFilename = $('#txtDownloadReplaceOriginalFilename')[0].value;
-    options.debug = $('#chkEnableDebug')[0].checked;
-    options.useSeparateTabOrWindowForUnloadableUrlsEnabled = $('#chkUseSeparateTabOrWindowForUnloadableUrlsEnabled')[0].checked;
-    options.useSeparateTabOrWindowForUnloadableUrls = $('#selectUseSeparateTabOrWindowForUnloadableUrls').val();
-
-    if (exportSettings) { 
-        $('#txtBoxImportExportSettings').val(JSON.stringify(options));
-    } else {
-        await optionsStorageSet(options);
-        sendOptions(options);
-        // await restoreOptions();
-    }
-    return false;
 }
 
-async function savePermissionOptions() {
+function readControlsToOptions() {
+    document.querySelectorAll('[data-option]').forEach(el => {
+        const key = el.dataset.option;
+        if (el.type === 'checkbox') {
+            options[key] = el.checked;
+            return;
+        }
+        if (el.tagName === 'SELECT') {
+            options[key] = el.value;
+            return;
+        }
+        if (el.type === 'color') {
+            const hex = normalizeHexColor(el.value);
+            el.value = hex;
+            syncColorReadout(hex);
+            options[key] = hex;
+            return;
+        }
+
+        if (el.dataset.sanitize === 'folder') {
+            el.value = sanitizeDownloadFolder(el.value);
+            options[key] = el.value;
+            return;
+        }
+        if (el.dataset.sanitize === 'filename') {
+            el.value = sanitizeDownloadFilename(el.value);
+            options[key] = el.value;
+            return;
+        }
+
+        if (el.dataset.unit === 'ms') {
+            const sec = clampNumeric(el.value, 0, null, false);
+            el.value = String(sec);
+            options[key] = Math.round(sec * 1000);
+            return;
+        }
+
+        const scale = el.dataset.scale ? parseFloat(el.dataset.scale) : 1;
+        const isInt = el.dataset.type === 'int';
+        const { pair, min, max } = getNumericBounds(el);
+
+        if (isInt || el.dataset.type === 'float') {
+            const num = clampNumeric(el.value, min, max, isInt);
+            el.value = String(num);
+            if (pair) pair.value = String(num);
+            options[key] = scale !== 1 ? num / scale : num;
+            return;
+        }
+
+        options[key] = el.value;
+    });
+
+    const themeSel = document.getElementById('selTheme');
+    if (themeSel) {
+        options.theme = themeSel.value;
+        options.darkMode = themeSel.value === 'dark';
+    }
+
+    options.excludedSites = Array.from(
+        document.querySelectorAll('#selExcludedSites li span'),
+        span => span.textContent
+    );
+
+    const pluginCheckboxes = document.querySelectorAll('#tblPlugins input.chkPlugin');
+    if (pluginCheckboxes.length > 0) {
+        options.disabledPlugins = [];
+        pluginCheckboxes.forEach(chk => {
+            if (!chk.checked) {
+                options.disabledPlugins.push(chk.id.slice('chkPlugin'.length));
+            }
+        });
+    }
+
+    actionKeys.forEach(key => {
+        const id = key[0].toUpperCase() + key.substring(1);
+        const sel = document.getElementById('sel' + id);
+        if (sel) options[key] = parseInt(sel.value, 10);
+    });
+    syncActionKeyFlags();
+}
+
+function writeOptionsToControls() {
+    document.querySelectorAll('[data-option]').forEach(el => {
+        const key = el.dataset.option;
+        const val = options[key];
+
+        if (el.type === 'checkbox') {
+            el.checked = Boolean(val);
+            return;
+        }
+        if (el.tagName === 'SELECT') {
+            el.value = val !== undefined ? String(val) : '';
+            return;
+        }
+        if (el.type === 'color') {
+            const hex = normalizeHexColor(val);
+            el.value = hex;
+            syncColorReadout(hex);
+            return;
+        }
+        if (el.dataset.unit === 'ms') {
+            el.value = String((val || 0) / 1000);
+            return;
+        }
+
+        const scale = el.dataset.scale ? parseFloat(el.dataset.scale) : 1;
+        const { pair } = getNumericBounds(el);
+        let displayVal = val !== undefined ? val : '';
+        if (scale !== 1 && displayVal !== '') {
+            displayVal = Math.round(Number(displayVal) * scale);
+        }
+        el.value = String(displayVal);
+        if (pair) pair.value = String(displayVal);
+    });
+
+    const themeSel = document.getElementById('selTheme');
+    if (themeSel) themeSel.value = resolveTheme(options);
+    applyTheme(options);
+
+    const list = document.getElementById('selExcludedSites');
+    list.textContent = '';
+    (options.excludedSites || []).forEach(site => appendExcludedSite(site));
+
+    actionKeys.forEach(key => {
+        const id = key[0].toUpperCase() + key.substring(1);
+        const sel = document.getElementById('sel' + id);
+        if (sel) sel.value = String(options[key]);
+    });
+    syncActionKeyFlags();
+
+    syncPluginsFromOptions();
+    updateWhitelistHeading();
+    updateDependentControls();
+}
+
+async function saveOptions(msgKey = 'optSaved') {
+    readControlsToOptions();
     await optionsStorageSet(options);
+    sendOptions(options);
+    if (msgKey) showToast(msgKey, 'success');
 }
 
-// Restores options from factory settings
-async function restoreOptionsFromFactorySettings() {
-    await restoreOptions(Object.assign({}, factorySettings));
+function scheduleSave(immediate = false, msgKey = 'optSaved') {
+    clearTimeout(saveTimer);
+    if (immediate) {
+        saveTimer = null;
+        saveOptions(msgKey);
+        return;
+    }
+    saveTimer = setTimeout(() => {
+        saveTimer = null;
+        saveOptions(msgKey);
+    }, 150);
 }
 
-// Restores options from storage
-async function restoreOptions(optionsFromFactorySettings) {
-    options = optionsFromFactorySettings || await loadOptions();
+async function restoreOptions(overrideOptions) {
+    options = overrideOptions || await loadOptions();
+    writeOptionsToControls();
+}
 
-    $('#chkExtensionEnabled').trigger(options.extensionEnabled ? 'gumby.check' : 'gumby.uncheck');
-    $('#chkDarkMode').trigger(options.darkMode ? 'gumby.check' : 'gumby.uncheck');
-    $('#txtZoomFactor')[0].value = options.zoomFactor;
-    $('#txtMaxWidth')[0].value = options.maxWidth;
-    $('#txtMaxHeight')[0].value = options.maxHeight;
-    $('#chkZoomVideos').trigger(options.zoomVideos ? 'gumby.check' : 'gumby.uncheck');
-    $('#txtVideoPositionStep')[0].value = options.videoPositionStep;
-    $('#chkMuteVideos').trigger(options.muteVideos ? 'gumby.check' : 'gumby.uncheck');
-    $('#chkVideoTimestamp').trigger(options.videoTimestamp ? 'gumby.check' : 'gumby.uncheck');
-    $('#chkVideoPlaybackProgress').trigger(options.videoPlaybackProgress ? 'gumby.check' : 'gumby.uncheck');
-    $('#rngVideoVolume').val(parseInt(options.videoVolume * 100));
-    $('#txtVideoVolume').val(parseInt(options.videoVolume * 100));
-    $('#chkPlayAudio').trigger(options.playAudio ? 'gumby.check' : 'gumby.uncheck');
-    $('#rngAudioVolume').val(parseInt(options.audioVolume * 100));
-    $('#txtAudioVolume').val(parseInt(options.audioVolume * 100));
-    $('#rngMouseClickHoldTime').val(parseInt(options.mouseClickHoldTime));
-    $('#txtMouseClickHoldTime').val(parseInt(options.mouseClickHoldTime));
-    $('#rngScrollWheelCooldown').val(parseInt(options.scrollWheelCooldown));
-    $('#txtScrollWheelCooldown').val(parseInt(options.scrollWheelCooldown));
-    $('#chkMouseUnderlap').trigger(options.mouseUnderlap ? 'gumby.check' : 'gumby.uncheck');
-    $('#chkLockImageZoomFactorEnabled').trigger(options.lockImageZoomFactorEnabled ? 'gumby.check' : 'gumby.uncheck');
-    $('#chkLockImageZoomDefaultEnabled').trigger(options.lockImageZoomDefaultEnabled ? 'gumby.check' : 'gumby.uncheck');
-    $('#chkPageActionEnabled').trigger(options.pageActionEnabled ? 'gumby.check' : 'gumby.uncheck');
-    $('#chkShowWhileLoading').trigger(options.showWhileLoading ? 'gumby.check' : 'gumby.uncheck');
-    $('#chkShowHighRes').trigger(options.showHighRes ? 'gumby.check' : 'gumby.uncheck');
-    $('#chkGalleriesMouseWheel').trigger(options.galleriesMouseWheel ? 'gumby.check' : 'gumby.uncheck');
-    $('#chkGalleriesLoopEnabled').trigger(options.galleriesLoopEnabled ? 'gumby.check' : 'gumby.uncheck');
-    $('#chkDisableMouseWheelForVideo').trigger(options.disableMouseWheelForVideo ? 'gumby.check' : 'gumby.uncheck');
-    $('#txtDisplayDelay').val((options.displayDelay || 0) / 1000);
-    $('#txtDisplayDelayVideo').val((options.displayDelayVideo || 0) / 1000);
-    $('#txtFadeDuration').val((options.fadeDuration || 0) / 1000);
-    $('#chkHideMouseCursor').trigger(options.hideMouseCursor ? 'gumby.check' : 'gumby.uncheck');
-    $('#txtHideMouseCursor').val((options.hideMouseCursorDelay || 0) / 1000);
-    $('#chkViewerShadowEnabled').trigger(options.viewerShadowEnabled ? 'gumby.check' : 'gumby.uncheck');
-    $('#chkCaptionDetailShadowEnabled').trigger(options.captionDetailShadowEnabled ? 'gumby.check' : 'gumby.uncheck');
-    $('#chkAmbilightEnabled').trigger(options.ambilightEnabled ? 'gumby.check' : 'gumby.uncheck');
-    $('#rngAmbilightHaloSize').val(parseInt(options.ambilightHaloSize * 100));
-    $('#txtAmbilightHaloSize').val(parseInt(options.ambilightHaloSize * 100));
-    $('#rngAmbilightBackgroundOpacity').val(parseInt(options.ambilightBackgroundOpacity * 100));
-    $('#txtAmbilightBackgroundOpacity').val(parseInt(options.ambilightBackgroundOpacity * 100));
-    $('#chkFullZoomHidesDetailsCaptions').trigger(options.fullZoomHidesDetailsCaptions ? 'gumby.check' : 'gumby.uncheck');
-    $('#chkStatusBarOverlap').trigger(options.statusBarOverlap ? 'gumby.check' : 'gumby.uncheck');
-    $('#chkHScrollBarOverlap').trigger(options.hScrollBarOverlap ? 'gumby.check' : 'gumby.uncheck');
-    $('#chkCenterImages').trigger(options.centerImages ? 'gumby.check' : 'gumby.uncheck');
-    $('#chkAutoLockImages').trigger(options.autoLockImages ? 'gumby.check' : 'gumby.uncheck');
-    $('#pickerFrameBackgroundColor').val(options.frameBackgroundColor);
-    $('#rngFrameThickness').val(parseInt(options.frameThickness));
-    $('#txtFrameThickness').val(parseInt(options.frameThickness));
-    $('#selectCaptionLocation').val(options.captionLocation);
-    $('#selectDetailsLocation').val(options.detailsLocation);
-    $('#rngFontSize').val(parseInt(options.fontSize));
-    $('#txtFontSize').val(parseInt(options.fontSize));
-    $('#chkFontOutline').trigger(options.fontOutline ? 'gumby.check' : 'gumby.uncheck');
-    $('#rngImagePaddingSize').val(parseInt(options.imagePaddingSize));
-    $('#txtImagePaddingSize').val(parseInt(options.imagePaddingSize));
-    $('#txtBelowPositionOffset').val(parseFloat(options.belowPositionOffset));
-    $('#selectBelowUnitType').val(options.belowPositionOffsetUnit);
-    $('#txtAbovePositionOffset').val(parseFloat(options.abovePositionOffset));
-    $('#selectAboveUnitType').val(options.abovePositionOffsetUnit);
-    $('#txtCaptionOpacity').val(parseInt(options.captionOpacity * 100));
-    $('#txtDetailsOpacity').val(parseInt(options.detailsOpacity * 100));
-
-    if (options.frameBackgroundColor == "") {
-        initColorPicker('#ffffff');
-    } else {
-        initColorPicker(options.frameBackgroundColor);
-    }
-
-    if (options.ambilightEnabled) {
-        $('#divAmbilight').removeClass('disabled');
-    } else {
-        $('#divAmbilight').addClass('disabled');
-    }
-
-    var plugins = [...new Set(hoverZoomPlugins.map(function(plugin) {return plugin.name}))].sort(Intl.Collator().compare);
-    plugins.forEach(function(plugin) {
-        var chkName = 'chkPlugin' + plugin.replace(/[^\w\-_]/g, '').toLowerCase();
-        var disabled = (options.disabledPlugins.includes(chkName.substr('chkPlugin'.length)) ? true : false);
-        $('#' + chkName).trigger(disabled ? 'gumby.uncheck' : 'gumby.check');
+function setGroupDisabled(containerId, disabled) {
+    const el = document.getElementById(containerId);
+    if (!el) return;
+    el.classList.toggle('is-disabled', disabled);
+    el.querySelectorAll('input, select, button, textarea').forEach(ctrl => {
+        ctrl.disabled = disabled;
     });
-
-    $('#chkWhiteListMode').trigger(options.whiteListMode ? 'gumby.check' : 'gumby.uncheck');
-
-    $('#selExcludedSites').empty();
-    for (var i = 0; i < options.excludedSites.length; i++) {
-        appendExcludedSite(options.excludedSites[i], false);
+    if (el.matches('input, select, button, textarea')) {
+        el.disabled = disabled;
     }
-
-    let rightButtonActive = false;
-    let middleButtonActive = false;
-    options.rightShortClickAndHold = false;
-    options.middleShortClickAndHold = false;
-    options.rightShortClick = false;
-    options.middleShortClick = false;
-
-    actionKeys.forEach(function(key) {
-        var id = key[0].toUpperCase() + key.substring(1);
-        $('#sel' + id).val(options[key]);
-
-        switch (options[key]) {
-            case -3:
-                options.rightShortClick = true;
-            case -1:
-                if (rightButtonActive) { // if both selected
-                    options.rightShortClickAndHold = true;
-                } else {
-                    rightButtonActive = true;
-                }
-                break;
-            case -4:
-                options.middleShortClick = true;
-            case -2:
-                if (middleButtonActive) { // if both selected
-                    options.middleShortClickAndHold = true;
-                } else {
-                    middleButtonActive = true;
-                }
-                break;
-            default:
-        }
-    });
-
-    $('#chkShowDetailFilename').trigger(options.showDetailFilename ? 'gumby.check' : 'gumby.uncheck');
-    $('#chkShowDetailHost').trigger(options.showDetailHost ? 'gumby.check' : 'gumby.uncheck');
-    $('#chkShowDetailLastModified').trigger(options.showDetailLastModified ? 'gumby.check' : 'gumby.uncheck');
-    $('#chkShowDetailExtension').trigger(options.showDetailExtension ? 'gumby.check' : 'gumby.uncheck');
-    $('#chkShowDetailContentLength').trigger(options.showDetailContentLength ? 'gumby.check' : 'gumby.uncheck');
-    $('#chkShowDetailDuration').trigger(options.showDetailDuration ? 'gumby.check' : 'gumby.uncheck');
-    $('#chkShowDetailScale').trigger(options.showDetailScale ? 'gumby.check' : 'gumby.uncheck');
-    $('#chkShowDetailRatio').trigger(options.showDetailRatio ? 'gumby.check' : 'gumby.uncheck');
-    $('#chkShowDetailDimensions').trigger(options.showDetailDimensions ? 'gumby.check' : 'gumby.uncheck');
-
-    $('#chkFilterNSFW').trigger(options.filterNSFW ? 'gumby.check' : 'gumby.uncheck');
-    $('#chkAlwaysPreload').trigger(options.alwaysPreload ? 'gumby.check' : 'gumby.uncheck');
-    $('#chkEnableGalleries').trigger(options.enableGalleries ? 'gumby.check' : 'gumby.uncheck');
-    $('#chkEnableNoFocusMsg').trigger(options.enableNoFocusMsg ? 'gumby.check' : 'gumby.uncheck');
-    $('#txtPicturesOpacity').val(parseInt(options.picturesOpacity * 100));
-    $('#chkUseClipboardNameWhenSaving').trigger(options.useClipboardNameWhenSaving ? 'gumby.check' : 'gumby.uncheck');
-    $('#chkDisplayImageLoader').trigger(options.displayImageLoader ? 'gumby.check' : 'gumby.uncheck');
-    $('#chkEnlargementThresholdEnabled').trigger(options.enlargementThresholdEnabled ? 'gumby.check' : 'gumby.uncheck');
-    $('#selectEnlargementThreshold').val(options.enlargementThreshold);
-    $('#chkDisplayedSizeThresholdEnabled').trigger(options.displayedSizeThresholdEnabled ? 'gumby.check' : 'gumby.uncheck');
-    $('#txtDisplayedSizeThreshold').val(parseInt(options.displayedSizeThreshold));
-    $('#chkZoomedSizeThresholdEnabled').trigger(options.zoomedSizeThresholdEnabled ? 'gumby.check' : 'gumby.uncheck');
-    $('#txtZoomedSizeThreshold').val(parseInt(options.zoomedSizeThreshold));
-    $('#txtDownloadFolder').val(options.downloadFolder);
-    $('#chkAddDownloadOrigin').trigger(options.addDownloadOrigin ? 'gumby.check' : 'gumby.uncheck');
-    $('#chkAddDownloadSize').trigger(options.addDownloadSize ? 'gumby.check' : 'gumby.uncheck');
-    $('#chkAddDownloadDuration').trigger(options.addDownloadDuration ? 'gumby.check' : 'gumby.uncheck');
-    $('#chkAddDownloadIndex').trigger(options.addDownloadIndex ? 'gumby.check' : 'gumby.uncheck');
-    $('#chkAddDownloadCaption').trigger(options.addDownloadCaption ? 'gumby.check' : 'gumby.uncheck');
-    $('#chkDownloadReplaceOriginalFilename').trigger(options.replaceOriginalFilename ? 'gumby.check' : 'gumby.uncheck');
-    $('#txtDownloadReplaceOriginalFilename').val(options.downloadFilename);
-    $('#chkUseSeparateTabOrWindowForUnloadableUrlsEnabled').trigger(options.useSeparateTabOrWindowForUnloadableUrlsEnabled ? 'gumby.check' : 'gumby.uncheck');
-    $('#selectUseSeparateTabOrWindowForUnloadableUrls').val(options.useSeparateTabOrWindowForUnloadableUrls);
-    $('#chkEnableDebug').trigger(options.debug ? 'gumby.check' : 'gumby.uncheck');
-
-    $('input[type=checkbox]').each(function() { initCheckBox(this) });
-    $('input[type=text]:not("#txtAddExcludedSite")').each(function() { initText(this) });
-    $('input[type=range]').each(function() { initRange(this) });
-    $('select').each(function() { initSelect(this) });
-
-    checkModifications();
-    return false;
 }
 
-function initRange(range) {
-    if (range.dataset.val0 == undefined) range.dataset.val0 = range.value;
-    else range.dataset.val1 = range.value;
+function updateDependentControls() {
+    setGroupDisabled('divAmbilight', !document.getElementById('chkAmbilightEnabled').checked);
+    setGroupDisabled('divHideMouseCursor', !document.getElementById('chkHideMouseCursor').checked);
+    setGroupDisabled('txtDownloadReplaceOriginalFilename', !document.getElementById('chkDownloadReplaceOriginalFilename').checked);
+    setGroupDisabled('selectUseSeparateTabOrWindowForUnloadableUrls', !document.getElementById('chkUseSeparateTabOrWindowForUnloadableUrlsEnabled').checked);
 }
 
-function updateRange(range) {
-    if (range.dataset.val0 == undefined) return; // event fired before init
-    range.dataset.val1 = range.value;
-    checkModification($(range));
+function updateWhitelistHeading() {
+    const heading = document.getElementById('lblToggle');
+    const checked = document.getElementById('chkWhiteListMode').checked;
+    heading.textContent = chrome.i18n.getMessage(checked ? 'optSectionSitesEnabled' : 'optSectionSitesDisabled');
 }
 
-function initText(text) {
-    let val = text.value.trim();
-    if (text.dataset.val0 == undefined) text.dataset.val0 = val;
-    else text.dataset.val1 = val;
-}
+function initActionKeys() {
+    const table = document.getElementById('tableActionKeys');
+    const frag = document.createDocumentFragment();
 
-function updateText(text) {
-    let val = text.value.trim();
-    if (text.dataset.val0 == undefined) return; // event fired before init
-    text.dataset.val1 = val;
-    checkModification($(text));
-}
+    actionKeys
+        .filter(key => isChromiumBased || !chromiumOnly.includes(key))
+        .forEach(key => {
+            const id = key[0].toUpperCase() + key.substring(1);
+            const title = chrome.i18n.getMessage('opt' + id + 'Title');
+            const description = chrome.i18n.getMessage('opt' + id + 'Description');
 
-function initSelect(select) {
-    if (select.dataset.val0 == undefined) select.dataset.val0 = select.value;
-    else select.dataset.val1 = select.value;
-}
+            const tr = document.createElement('tr');
+            const tdInfo = document.createElement('td');
+            const titleDiv = document.createElement('div');
+            titleDiv.className = 'action-key-title';
+            titleDiv.textContent = title;
+            tdInfo.appendChild(titleDiv);
 
-function updateSelect(select) {
-    if (select.dataset.val0 == undefined) return; // event fired before init
-    select.dataset.val1 = select.value;
-    checkModification($(select));
-}
+            if (description) {
+                const descP = document.createElement('p');
+                descP.className = 'action-key-desc';
+                descP.textContent = description;
+                tdInfo.appendChild(descP);
+            }
 
-function initCheckBox(checkbox) {
-    if (checkbox.dataset.val0 == undefined) checkbox.dataset.val0 = checkbox.checked;
-    else checkbox.dataset.val1 = checkbox.checked;
-}
+            const tdSelect = document.createElement('td');
+            const sel = document.createElement('select');
+            sel.id = 'sel' + id;
+            sel.className = 'actionKey';
+            loadKeys(sel);
+            sel.addEventListener('change', selKeyOnChange);
 
-function updateCheckBox(checkbox) {
-    if ($(checkbox)[0].type != 'checkbox') checkbox = $(checkbox).find('input')[0];
-    if (checkbox.dataset.val0 == undefined) return; // event fired before init
-    checkbox.dataset.val1 = checkbox.checked;
-    checkModification($(checkbox));
-}
+            tdSelect.appendChild(sel);
+            tr.append(tdInfo, tdSelect);
+            frag.appendChild(tr);
+        });
 
-function btnAddExcludedSiteOnClick() {
-    let field = $('#txtAddExcludedSite');
-    try {
-        let val = field.val().trim();
-        if (val.indexOf('://') === -1)
-            val = 'http://' + val;
-        let site = new URL(val)['hostname'];
-        if (site.substr(0, 4) === 'www.')
-            site = site.substr(4);
-        if (site)
-            appendExcludedSite(site, true);
-        field.val('').trigger('focus');
-    } catch (e) {
-        // ignore the exception
-    }
-    return false;
-}
-
-function appendExcludedSite(site, added) {
-    // do not add site twice
-    var es = $('#selExcludedSites').find('span').filter(function() { if($(this).text() == site) return true; else return false;  });
-    if (es.length != 0) return;
-
-    $('<li><a href="#"><i class="icon-cancel"></i></a> <span' + (added ? ' class="added">' : '>') + site + '</span></li>').appendTo('#selExcludedSites').find('a').on('click', btnRemoveExcludedSiteOnClick);
-}
-
-function btnRemoveExcludedSiteOnClick() {
-    $(this).parent().remove();
-    return false;
+    table.appendChild(frag);
 }
 
 function selKeyOnChange(event) {
-    const noneKey = '0'; // sel key code for 'none'
-    let currSel = $(event.target);
-    if (currSel[0].dataset.val0 == undefined) return; // event fired before init
-    currSel[0].dataset.val1 = currSel.val();
-    checkModification(currSel);
-    if (currSel.val() != noneKey) {
-        $('.actionKey').each(function () {
-            if (!$(this).is(currSel) && $(this).val() == currSel.val()) {
-                $(this).val(noneKey);
-                $(this)[0].dataset.val1 = $(this).val();
-                checkModification($(this));
+    const noneKey = '0';
+    const currSel = event.target;
+    if (currSel.value !== noneKey) {
+        document.querySelectorAll('.actionKey').forEach(sel => {
+            if (sel !== currSel && sel.value === currSel.value) {
+                sel.value = noneKey;
             }
         });
     }
+    scheduleSave(true);
 }
 
-function chkWhiteListModeOnChange() {
-    $('#lblToggle').text(chrome.i18n.getMessage($('#chkWhiteListMode')[0].checked ? "optSectionSitesEnabled" : "optSectionSitesDisabled"));
+function createRemoveIcon() {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 16 16');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', 'currentColor');
+    svg.setAttribute('stroke-width', '1.6');
+    svg.setAttribute('stroke-linecap', 'round');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.classList.add('icon');
+
+    const p1 = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    p1.setAttribute('d', 'M4 4l8 8M12 4l-8 8');
+    svg.appendChild(p1);
+    return svg;
 }
 
-async function chkPermissionOnChange(permission, selector) {
-    if ($(selector)[0].checked) {
-        const granted = await new Promise(resolve => {
-            chrome.permissions.request({permissions: [permission]}, resolve);
-        });
-        if (granted === false) {
-            $(selector).trigger('gumby.uncheck');
+function appendExcludedSite(site) {
+    const list = document.getElementById('selExcludedSites');
+    const exists = Array.from(list.querySelectorAll('span')).some(s => s.textContent === site);
+    if (exists) return false;
+
+    const li = document.createElement('li');
+    const span = document.createElement('span');
+    span.textContent = site;
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn-icon';
+    btn.setAttribute('aria-label', `Remove ${site}`);
+    btn.appendChild(createRemoveIcon());
+    btn.addEventListener('click', () => {
+        li.remove();
+        scheduleSave(true);
+    });
+
+    li.append(span, btn);
+    list.appendChild(li);
+    return true;
+}
+
+function addExcludedSiteFromInput() {
+    const field = document.getElementById('txtAddExcludedSite');
+    try {
+        let val = field.value.trim();
+        if (!val) return;
+        if (!val.includes('://')) val = 'http://' + val;
+        let site = new URL(val).hostname;
+        if (site.startsWith('www.')) site = site.slice(4);
+        if (site && appendExcludedSite(site)) {
+            scheduleSave(true);
         }
-    } else {
-        const removed = await new Promise(resolve => {
-            chrome.permissions.remove({permissions: [permission]}, resolve);
-        });
-        if (removed === false) {
-            $(selector).trigger('gumby.check');
-        }
+        field.value = '';
+        field.focus();
+    } catch {
+        // ignore invalid URL input
     }
 }
 
-async function initPermission(permission, selector) {
-    // This timeout ensures that the check is performed in a user gesture context.
-    setTimeout(async () => {
-        const contained = await new Promise(resolve => {
-            chrome.permissions.contains({ permissions: [permission] }, resolve);
-        });
-        $(selector).trigger(contained ? 'gumby.check' : 'gumby.uncheck');
-    }, 10);
+async function initPermission(permission, checkboxId) {
+    const checkbox = document.getElementById(checkboxId);
+    if (!checkbox) return;
 
-    $(selector).parent().on('gumby.onChange', async function() {
-        await chkPermissionOnChange(permission, selector);
+    const contained = await new Promise(resolve => {
+        chrome.permissions.contains({ permissions: [permission] }, resolve);
+    });
+    checkbox.checked = Boolean(contained);
+
+    checkbox.addEventListener('change', async () => {
+        if (checkbox.checked) {
+            const granted = await new Promise(resolve => {
+                chrome.permissions.request({ permissions: [permission] }, resolve);
+            });
+            if (granted === false) checkbox.checked = false;
+        } else {
+            const removed = await new Promise(resolve => {
+                chrome.permissions.remove({ permissions: [permission] }, resolve);
+            });
+            if (removed === false) checkbox.checked = true;
+        }
     });
 }
 
-function percentageOnChange(val) {
-    let value = parseInt(typeof val == 'string' ? val : this.value);
-    if (isNaN(value)) value = 100;
-    if (value <= 0) value = 0;
-    if (value > 100) value = 100;
-    this.value = value;
-    return this.value;
-}
-
-function integerOnChange(val) {
-    let value = parseInt(typeof val == 'string' ? val : this.value);
-    if (isNaN(value)) value = 0;
-    if (value <= 0) value = 0;
-    this.value = value;
-    return this.value;
-}
-
-// validate user input
-function downloadFolderOnChange(val) {
-    let value = (typeof val == 'string' ? val : this.value);
-    value = value.trim();
-    if (value == '') return '';
-    // remove Windows Explorer forbidden characters for folder name -> : * ? " < > |
-    // replace \ by / and remove duplicates
-    value = value.replace(/[!*:?"<>|]/g, '').replace(/[\/\\]{1,}/g, '/').replace(/\/ +\//, '/');
-    // remove useless spaces around slashes
-    value = value.replace(/[ ]{0,}\/[ ]{0,}/g, '/');
-    // remove starting slash
-    value = value.replace(/^\//, '');
-    // add ending slash if needed
-    if (! value.endsWith('/')) value += '/';
-    this.value = value;
-    return this.value;
-}
-
-// validate user input
-function replaceOriginalFilenameOnChange(val) {
-    let value = (typeof val == 'string' ? val : this.value);
-    value = value.trim();
-    // remove Windows Explorer forbidden characters for file name -> : * ? " < > | /
-    value = value.replace(/[!*:?"<>|\/\\]/g, '');
-    this.value = value;
-    return this.value;
-}
-
-function btnResetAllBannedImagesOnClick() {
-    const request = {action:'resetBannedImages'};
-    chrome.runtime.sendMessage(request);
-}
-
-function updateDivAmbilight() {
-    if ($('#chkAmbilightEnabled')[0].checked) {
-        $('#divAmbilight').removeClass('disabled');
-    } else {
-        $('#divAmbilight').addClass('disabled');
-    }
-}
-
-function updateDownloadReplaceOriginalFilename() {
-    if ($('#chkDownloadReplaceOriginalFilename')[0].checked) {
-        $('#txtDownloadReplaceOriginalFilename').removeClass('disabled');
-    } else {
-        $('#txtDownloadReplaceOriginalFilename').addClass('disabled');
-    }
-}
-
-function updateUseSeparateTabOrWindowForUnloadableUrls() {
-    if ($('#chkUseSeparateTabOrWindowForUnloadableUrlsEnabled')[0].checked) {
-        $('#selectUseSeparateTabOrWindowForUnloadableUrls').removeClass('disabled');
-    } else {
-        $('#selectUseSeparateTabOrWindowForUnloadableUrls').addClass('disabled');
-    }
-}
-
-function updateDivHideMouseCursor() {
-    if ($('#chkHideMouseCursor')[0].checked) {
-        $('#divHideMouseCursor').removeClass('disabled');
-    } else {
-        $('#divHideMouseCursor').addClass('disabled');
-    }
-}
-
-function updateTxtAmbilightBackgroundOpacity() {
-    $('#txtAmbilightBackgroundOpacity')[0].value = this.value;
-}
-
-function updateRngAmbilightBackgroundOpacity() {
-    this.value = percentageOnChange(this.value);
-    $('#rngAmbilightBackgroundOpacity').val(this.value);
-}
-
-function updateTxtAmbilightHaloSize() {
-    $('#txtAmbilightHaloSize')[0].value = this.value;
-}
-
-function updateRngAmbilightHaloSize() {
-    this.value = percentageOnChange(this.value);
-    $('#rngAmbilightHaloSize').val(this.value);
-}
-
-function updateTxtFrameThickness() {
-    $('#txtFrameThickness')[0].value = this.value;
-}
-
-function updateRngFrameThickness() {
-    this.value = percentageOnChange(this.value);
-    $('#rngFrameThickness').val(this.value);
-}
-
-function updateTxtFontSize() {
-    $('#txtFontSize')[0].value = this.value;
-}
-
-function updateTxtImagePaddingSize() {
-    $('#txtImagePaddingSize')[0].value = this.value;
-}
-
-function updateRngImagePaddingSize() {
-    this.value = percentageOnChange(this.value);
-    $('#rngImagePaddingSize').val(this.value);
-}
-
-function updateTxtBelowPositionOffset() {
-    $('#txtBelowPositionOffset')[0].value = this.value;
-}
-
-function updateTxtAbovePositionOffset() {
-    $('#txtAbovePositionOffset')[0].value = this.value;
-}
-
-function updateTxtCaptionOpacity() {
-    $('#txtCaptionOpacity')[0].value = this.value;
-}
-function updateTxtDetailsOpacity() {
-    $('#txtDetailsOpacity')[0].value = this.value;
-}
-
-function updateRngFontSize() {
-    this.value = percentageOnChange(this.value);
-    $('#rngFontSize').val(this.value);
-}
-
-function updateTxtVideoVolume() {
-    $('#txtVideoVolume')[0].value = this.value;
-}
-
-function updateRngVideoVolume() {
-    this.value = percentageOnChange(this.value);
-    $('#rngVideoVolume').val(this.value);
-}
-
-function updateTxtAudioVolume() {
-    $('#txtAudioVolume')[0].value = this.value;
-}
-
-function updateRngAudioVolume() {
-    this.value = percentageOnChange(this.value);
-    $('#rngAudioVolume').val(this.value);
-}
-
-function updateTxtMouseClickHoldTime() {
-    $('#txtMouseClickHoldTime')[0].value = this.value;
-}
-
-function updateRngMouseClickHoldTime() {
-    this.value = percentageOnChange(this.value);
-    $('#rngMouseClickHoldTime').val(this.value);
-}
-
-function updateTxtScrollWheelCooldown() {
-    $('#txtScrollWheelCooldown')[0].value = this.value;
-}
-
-function updateRngScrollWheelCooldown() {
-    this.value = integerOnChange(this.value);
-    $('#rngScrollWheelCooldown').val(this.value);
-}
-
-function updateDarkMode() {
-    if ($('#chkDarkMode')[0].checked) {
-        $('body').addClass('darkmode');
-    } else {
-        $('body').removeClass('darkmode');
-    }
-}
-
-function onMessage(message, sender, callback) {
-    switch (message.action) {
-        case 'optionsChanged':
-            restoreOptions();
-            break;
-    }
-}
-
-function getPlugins(callback) {
-    const plugins = [];
+function getPluginPaths() {
+    const paths = [];
     const manifest = chrome.runtime.getManifest();
-
-    manifest.content_scripts.forEach(script => script.js.forEach((path) => {
-        // Path can look like this on Firefox
-        // 'moz-extension://d5438889-adf3-4ed5-89b3-caacec62961b/plugins/skyrock.js'
-        // or like this on Chrome
-        // 'plugins/skyrock.js'
-
-        const split = path.split('/');
-
-        if (split.includes('plugins')) {
-            plugins.push(split[split.length - 1]);
-        }
-    }));
-
-    plugins.sort();
-    callback(plugins);
+    manifest.content_scripts.forEach(script => {
+        script.js.forEach(path => {
+            const split = path.split('/');
+            if (split.includes('plugins')) {
+                paths.push(split[split.length - 1]);
+            }
+        });
+    });
+    paths.sort();
+    return paths;
 }
 
-function loadPlugins() {
-    getPlugins(function(plugins) {
-        plugins.forEach(function(plugin) {
-            var script = document.createElement('script');
-            script.type = 'text/javascript';
-            script.src = '../plugins/' + plugin;
-            document.body.appendChild(script);
-        });
-        window.setTimeout(populatePluginsTable, 500);
-    });
+async function loadPlugins() {
+    const paths = getPluginPaths();
+    await Promise.all(paths.map(plugin => new Promise(resolve => {
+        const script = document.createElement('script');
+        script.src = '../plugins/' + plugin;
+        script.onload = script.onerror = resolve;
+        document.body.appendChild(script);
+    })));
+    populatePluginsTable();
 }
 
 function populatePluginsTable() {
-    var plugins = [...new Set(hoverZoomPlugins.map(function(plugin) {return plugin.name}))].sort(Intl.Collator().compare);
-    plugins.forEach(function(plugin) {
-        var chkName = 'chkPlugin' + plugin.replace(/[^\w\-_]/g, '').toLowerCase();
-        $('<div class="field"><label class="checkbox" for="' + chkName + '"><input type="checkbox" id="' + chkName + '" class="chkPlugin"><span></span>&nbsp;<div style="display:inline">' + plugin + '</div></label></div>').appendTo('#tblPlugins');
-        $('#' + chkName)[0].checked = !options.disabledPlugins.includes(chkName.substr('chkPlugin'.length));
-        $('#' + chkName).each(function() { initCheckBox(this,  $('#' + chkName)[0].checked) });
+    const grid = document.getElementById('tblPlugins');
+    grid.textContent = '';
+
+    const plugins = [...new Set(hoverZoomPlugins.map(p => p.name))].sort(Intl.Collator().compare);
+    const disabledSet = new Set(options.disabledPlugins || []);
+    const frag = document.createDocumentFragment();
+
+    plugins.forEach(plugin => {
+        const slug = plugin.replace(/[^\w\-_]/g, '').toLowerCase();
+        const chkId = 'chkPlugin' + slug;
+
+        const label = document.createElement('label');
+        label.className = 'check-row';
+        label.htmlFor = chkId;
+        label.dataset.pluginName = plugin.toLowerCase();
+
+        const chk = document.createElement('input');
+        chk.type = 'checkbox';
+        chk.id = chkId;
+        chk.className = 'chkPlugin';
+        chk.checked = !disabledSet.has(slug);
+        chk.addEventListener('change', () => {
+            updatePluginCount();
+            scheduleSave(false);
+        });
+
+        const text = document.createElement('span');
+        text.textContent = plugin;
+
+        label.append(chk, text);
+        frag.appendChild(label);
     });
-    $('input[type=checkbox]').each(function() { $(this).parent().on('gumby.onChange', function() { updateCheckBox(this) }) });
-    Gumby.initialize('checkbox');
+
+    grid.appendChild(frag);
+    filterPlugins();
+    updatePluginCount();
 }
 
-function initColorPicker(color){
-    var colorPicker = $('#pickerFrameBackgroundColor').spectrum({
-        color: color,
-        preferredFormat: "hex",
-        chooseText: chrome.i18n.getMessage("optFrameBackgroundColorChooseText"),
-        cancelText: chrome.i18n.getMessage("optFrameBackgroundColorCancelText"),
-        change: function(color) {
-            $('#pickerFrameBackgroundColor').attr('value', color.toHexString());
+function syncPluginsFromOptions() {
+    const disabledSet = new Set(options.disabledPlugins || []);
+    document.querySelectorAll('#tblPlugins input.chkPlugin').forEach(chk => {
+        const slug = chk.id.slice('chkPlugin'.length);
+        chk.checked = !disabledSet.has(slug);
+    });
+    updatePluginCount();
+}
+
+function updatePluginCount() {
+    const all = document.querySelectorAll('#tblPlugins input.chkPlugin');
+    const label = document.getElementById('lblPluginCount');
+    if (!label || all.length === 0) return;
+    let enabled = 0;
+    all.forEach(chk => {
+        if (chk.checked) enabled++;
+    });
+    const msg = chrome.i18n.getMessage('optPluginCount', [String(enabled), String(all.length)]);
+    label.textContent = msg || `${enabled} of ${all.length} enabled`;
+}
+
+function filterPlugins() {
+    const query = document.getElementById('txtFilterPlugins').value.trim().toLowerCase();
+    document.querySelectorAll('#tblPlugins label.check-row').forEach(label => {
+        label.hidden = query !== '' && !label.dataset.pluginName.includes(query);
+    });
+}
+
+function setVisiblePluginsChecked(checked) {
+    document.querySelectorAll('#tblPlugins label.check-row').forEach(label => {
+        if (label.hidden) return;
+        const chk = label.querySelector('input.chkPlugin');
+        if (chk) chk.checked = checked;
+    });
+    updatePluginCount();
+    scheduleSave(true);
+}
+
+function initTabs() {
+    const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+    const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+
+    function activate(tabName, updateHash = true) {
+        const match = tabs.find(t => t.dataset.tab === tabName) || tabs[0];
+        const targetName = match.dataset.tab;
+        tabs.forEach(t => {
+            const active = t === match;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            t.tabIndex = active ? 0 : -1;
+        });
+        panels.forEach(p => {
+            p.hidden = p.id !== 'panel-' + targetName;
+        });
+        if (updateHash && location.hash !== '#' + targetName) {
+            history.replaceState(null, '', '#' + targetName);
         }
-    })
-}
-
-const Saved = Symbol("saved");
-const Cancel = Symbol("cancel");
-const Reset = Symbol("reset");
-const Imported = Symbol("imported");
-const ImportFail = Symbol("importFail");
-function displayMsg(msg) {
-    switch (msg)  {
-        case Saved:
-            $('#msgtxt').removeClass().addClass('centered text-center alert success').text(chrome.i18n.getMessage('optSaved')).clearQueue().animate({opacity:1}, 500).delay(5000).animate({opacity:0}, 500);
-            break;
-        case Cancel:
-            $('#msgtxt').removeClass().addClass('centered text-center alert warning').text(chrome.i18n.getMessage('optCancel')).clearQueue().animate({opacity:1}, 500).delay(5000).animate({opacity:0}, 500);
-            break;
-        case Reset:
-            $('#msgtxt').removeClass().addClass('centered text-center alert info').text(chrome.i18n.getMessage('optReset')).clearQueue().animate({opacity:1}, 500).delay(5000).animate({opacity:0}, 500);
-            break;
-        case Imported:
-            $('#msgtxt').removeClass().addClass('centered text-center alert success').text(chrome.i18n.getMessage('optImport')).clearQueue().animate({opacity:1}, 500).delay(5000).animate({opacity:0}, 500);
-            break;
-        case ImportFail:
-            $('#msgtxt').removeClass().addClass('centered text-center alert danger').text(chrome.i18n.getMessage('optImportFailed')).clearQueue().animate({opacity:1}, 500).delay(5000).animate({opacity:0}, 500);
-            break;
-        default:
-            break;
     }
-}
 
-$(async function () {
-    options = await loadOptions();
-    initActionKeys();
-    i18n();
-    chkWhiteListModeOnChange();
-    await initPermission('history', '#chkAddToHistory');
-    await initPermission('downloads', '#chkAllowMediaSaving');
-    chkDarkMode();
-    $("#version").text(chrome.i18n.getMessage("optFooterVersionCopyright", [chrome.runtime.getManifest().version, new Date().getFullYear()]));
-    $('#btnSave').on('click', function() { removeModifications(); saveOptions().then(() => displayMsg(Saved)); return false; }); // "return false" needed to prevent page scroll
-    $('#btnCancel').on('click', function() { removeModifications(); restoreOptions().then(() => displayMsg(Cancel)); return false; });
-    $('#btnReset').on('click', function() { restoreOptionsFromFactorySettings().then(() => displayMsg(Reset)); return false; });
-    $('#btnDisableAllPlugins').on('click', function() { disableAllPlugins(); return false; });
-    $('#btnEnableAllPlugins').on('click', function() { enableAllPlugins(); return false; });
-    $('#btnImportSettings').on('click', function() { importSettings(); return false; });
-    $('#btnExportSettings').on('click', function() { exportSettings(); return false; });
-    $('#btnMigrateOldSettings').on('click', function() { migrateOldSettings(); return false; });
-    $('#chkWhiteListMode').parent().on('gumby.onChange', chkWhiteListModeOnChange);
-    $('#txtZoomFactor').on('change', percentageOnChange);
-    $('#txtPicturesOpacity').on('change', percentageOnChange);
-    $('#rngVideoVolume').on('input change', updateTxtVideoVolume);
-    $('#txtVideoVolume').on('change', updateRngVideoVolume);
-    $('#rngAudioVolume').on('input change', updateTxtAudioVolume);
-    $('#txtAudioVolume').on('change', updateRngAudioVolume);
-    $('#rngMouseClickHoldTime').on('input change', updateTxtMouseClickHoldTime);
-    $('#txtMouseClickHoldTime').on('change', updateRngMouseClickHoldTime);
-    $('#rngScrollWheelCooldown').on('input change', updateTxtScrollWheelCooldown);
-    $('#txtScrollWheelCooldown').on('change', updateRngScrollWheelCooldown);
-    $('#chkAmbilightEnabled').parent().on('gumby.onChange', updateDivAmbilight);
-    $('#rngAmbilightHaloSize').on('input change', updateTxtAmbilightHaloSize);
-    $('#txtAmbilightHaloSize').on('change', updateRngAmbilightHaloSize);
-    $('#rngAmbilightBackgroundOpacity').on('input change', updateTxtAmbilightBackgroundOpacity);
-    $('#txtAmbilightBackgroundOpacity').on('change', updateRngAmbilightBackgroundOpacity);
-    $('#rngFrameThickness').on('input change', updateTxtFrameThickness);
-    $('#txtFrameThickness').on('change', updateRngFrameThickness);
-    $('#rngFontSize').on('input change', updateTxtFontSize);
-    $('#txtFontSize').on('change', updateRngFontSize);
-    $('#rngImagePaddingSize').on('input change', updateTxtImagePaddingSize);
-    $('#txtImagePaddingSize').on('change', updateTxtImagePaddingSize);
-    $('#txtBelowPositionOffset').on('change', updateTxtBelowPositionOffset);
-    $('#txtAbovePositionOffset').on('change', updateTxtAbovePositionOffset);
-    $('#txtCaptionOpacity').on('change', updateTxtCaptionOpacity);
-    $('#txtDetailsOpacity').on('change', updateTxtDetailsOpacity);
-    $('#txtVideoPositionStep').on('change', percentageOnChange);
-    $('.actionKey').on('change', selKeyOnChange);
-    $('#btnAddExcludedSite').on('click', btnAddExcludedSiteOnClick);
-    $('#btnRemoveExcludedSite').on('click', btnRemoveExcludedSiteOnClick);
-    $('#txtDownloadFolder').on('change', downloadFolderOnChange);
-    $('#chkDownloadReplaceOriginalFilename').parent().on('gumby.onChange', updateDownloadReplaceOriginalFilename);
-    $('#txtDownloadReplaceOriginalFilename').on('change', replaceOriginalFilenameOnChange);
-    $('#btnResetAllBannedImages').on('click', btnResetAllBannedImagesOnClick);
-    $('#chkUseSeparateTabOrWindowForUnloadableUrlsEnabled').parent().on('gumby.onChange', updateUseSeparateTabOrWindowForUnloadableUrls);
-    $('#chkHideMouseCursor').parent().on('gumby.onChange', updateDivHideMouseCursor);
-    $('#chkDarkMode').parent().on('gumby.onChange', updateDarkMode);
+    tabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => activate(tab.dataset.tab));
+        tab.addEventListener('keydown', event => {
+            let next = index;
+            if (event.key === 'ArrowDown' || event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+            else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
+            else if (event.key === 'Home') next = 0;
+            else if (event.key === 'End') next = tabs.length - 1;
+            else return;
+            event.preventDefault();
+            tabs[next].focus();
+            activate(tabs[next].dataset.tab);
+        });
+    });
 
-    await restoreOptions();
-    loadPlugins();
+    window.addEventListener('hashchange', () => {
+        const hash = location.hash.replace(/^#/, '');
+        if (hash) activate(hash, false);
+    });
 
-    $('input[type=checkbox]').each(function() { $(this).parent().on('gumby.onChange', function() { updateCheckBox(this) }) });
-    $('input[type=text]:not("#txtAddExcludedSite")').each(function() { $(this).on('change', function() { updateText(this) }) });
-    $('input[type=range]').each(function() { $(this).on('change', function() { updateRange(this) }) });
-    $('select').each(function() { $(this).on('change', function() { updateSelect(this) }) });
-
-    chrome.runtime.onMessage.addListener(onMessage);
-});
-
-function disableAllPlugins() {
-    $('input.chkPlugin').each(function() { $(this).trigger('gumby.uncheck'); })
-}
-
-function enableAllPlugins() {
-    $('input.chkPlugin').each(function() { $(this).trigger('gumby.check'); })
-}
-
-//Checks if string is JSON. 
-//If yes, imports settings and clears textarea.
-async function importSettings() {
-    let jsonImport;
-    try {
-        jsonImport = JSON.parse($('#txtBoxImportExportSettings')[0].value);
-        // Checks if a few HZ+ settings are defined to test if it's a valid HZ+ JSON
-        const jsonTest = [jsonImport.centerImages, jsonImport.fullZoomKey, jsonImport.hideMouseCursor];
-        jsonTest.forEach((variable) => {
-            if (typeof variable === 'undefined') {
-                throw new Error('Not a valid HZ+ import JSON');
+    document.querySelectorAll('a.faq-jump[data-focus]').forEach(link => {
+        link.addEventListener('click', event => {
+            event.preventDefault();
+            const targetTab = (link.getAttribute('href') || '').replace(/^#/, '');
+            if (targetTab) activate(targetTab);
+            const targetEl = document.getElementById(link.dataset.focus);
+            if (targetEl) {
+                targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                targetEl.focus({ preventScroll: true });
             }
         });
-    } catch (e) {
-        displayMsg(ImportFail);
-        return false;
+    });
+
+    const initial = location.hash.replace(/^#/, '') || 'general';
+    activate(initial, false);
+}
+
+function bindDeclarativeControls() {
+    // Sync paired range sliders -> text boxes smoothly on input
+    document.querySelectorAll('input[type="range"][data-text-pair]').forEach(range => {
+        const textEl = document.getElementById(range.dataset.textPair);
+        range.addEventListener('input', () => {
+            if (textEl) textEl.value = range.value;
+            scheduleSave(false);
+        });
+        range.addEventListener('change', () => {
+            if (textEl) textEl.value = range.value;
+            scheduleSave(true);
+        });
+    });
+
+    document.querySelectorAll('[data-option]').forEach(el => {
+        if (el.type === 'color') {
+            el.addEventListener('input', () => {
+                syncColorReadout(normalizeHexColor(el.value));
+                scheduleSave(false);
+            });
+            el.addEventListener('change', () => scheduleSave(true));
+            return;
+        }
+
+        if (el.type === 'text' || el.type === 'number') {
+            el.addEventListener('keydown', event => {
+                if (event.key === 'Enter') {
+                    event.preventDefault();
+                    el.blur();
+                }
+            });
+        }
+
+        el.addEventListener('change', () => {
+            updateWhitelistHeading();
+            updateDependentControls();
+            scheduleSave(el.type === 'checkbox' || el.tagName === 'SELECT');
+        });
+    });
+
+    const themeSel = document.getElementById('selTheme');
+    themeSel.addEventListener('change', () => {
+        options.theme = themeSel.value;
+        options.darkMode = themeSel.value === 'dark';
+        applyTheme(options);
+        scheduleSave(true);
+    });
+}
+
+function setupResetButton() {
+    const btn = document.getElementById('btnReset');
+    const label = btn.querySelector('span');
+
+    function revert() {
+        clearTimeout(resetConfirmTimer);
+        resetConfirmTimer = null;
+        btn.classList.remove('is-confirming');
+        label.textContent = chrome.i18n.getMessage('optButtonReset');
     }
-    displayMsg(Imported);
-    await restoreOptions(jsonImport);
-    $('#txtBoxImportExportSettings').val('');
+
+    btn.addEventListener('click', async () => {
+        if (!btn.classList.contains('is-confirming')) {
+            btn.classList.add('is-confirming');
+            label.textContent = chrome.i18n.getMessage('optButtonResetConfirm');
+            resetConfirmTimer = setTimeout(revert, 4000);
+            return;
+        }
+        revert();
+        options = Object.assign({}, factorySettings);
+        writeOptionsToControls();
+        await optionsStorageSet(options);
+        sendOptions(options);
+        showToast('optResetDone', 'info');
+    });
 }
 
-async function exportSettings() {
-    await saveOptions(true);
+async function importSettings() {
+    const box = document.getElementById('txtBoxImportExportSettings');
+    let jsonImport;
+    try {
+        jsonImport = JSON.parse(box.value);
+        const required = [jsonImport.centerImages, jsonImport.fullZoomKey, jsonImport.hideMouseCursor];
+        if (required.some(v => typeof v === 'undefined')) {
+            throw new Error('Not a valid HZ+ import JSON');
+        }
+    } catch {
+        showToast('optImportFailed', 'danger');
+        return;
+    }
+
+    options = Object.assign({}, factorySettings, jsonImport);
+    writeOptionsToControls();
+    await optionsStorageSet(options);
+    sendOptions(options);
+    box.value = '';
+    showToast('optImport', 'success');
 }
 
-async function migrateOldSettings() {
-    //Migrates old storage settings into options
-    const options = localStorage && localStorage.options ? JSON.parse(localStorage.options) : factorySettings;
-    await restoreOptions(options);
-    displayMsg(Imported);
+function exportSettings() {
+    readControlsToOptions();
+    const box = document.getElementById('txtBoxImportExportSettings');
+    box.value = JSON.stringify(options, null, 2);
+    box.focus();
+    box.select();
 }
 
-// highlight item if modified, unhighlight if not modified
-function checkModification(item) {
-    if (item[0].dataset.val1 == undefined) return;
-    let highlight = (item[0].dataset.val0 != item[0].dataset.val1 ? true : false);
-
-    // choose which control to highlight/unhighlight depending on item's type
-    switch (item[0].type) {
-        case 'checkbox':
-            if (highlight) item.siblings('span').addClass('modified');
-            else item.siblings('span').removeClass('modified');
-            break;
-        case 'select-one':
-            if (highlight) item.addClass('modified');
-            else item.removeClass('modified');
-            break;
-        case 'text':
-        case 'range':
-            if (highlight) {
-                item.addClass('modified');
-                item.siblings('input[type=text],input[type=range],span').addClass('modified');
-                if (item[0].id == 'pickerFrameBackgroundColor') $('.sp-replacer').addClass('modified');
-            }
-            else {
-                item.removeClass('modified');
-                item.siblings('input[type=text],input[type=range],span').removeClass('modified');
-                if (item[0].id == 'pickerFrameBackgroundColor') $('.sp-replacer').removeClass('modified');
-            }
-            break;
-        default:
-            break;
+async function copyExportSettings() {
+    const box = document.getElementById('txtBoxImportExportSettings');
+    if (!box.value.trim()) exportSettings();
+    try {
+        await navigator.clipboard.writeText(box.value);
+        showToast('optCopied', 'success');
+    } catch {
+        box.focus();
+        box.select();
     }
 }
 
-// highlight/unhighlight all items
-function checkModifications() {
-    $('[data-val0]').each(function() { checkModification($(this)); });
+function onMessage(message) {
+    if (message.action === 'optionsChanged' && message.options) {
+        restoreOptions(message.options);
+    }
 }
 
-function removeModifications() {
-    $('.modified').removeClass('modified');
-    $('.added').removeClass('added');
-    $('[data-val0]').each(function() { delete $(this)[0].dataset.val0; });
-    $('[data-val1]').each(function() { delete $(this)[0].dataset.val1; });
-}
+document.addEventListener('DOMContentLoaded', async () => {
+    options = await loadOptions();
+    applyTheme(options);
+    initTabs();
+    initTooltips();
+    initActionKeys();
+    i18n();
+
+    const versionEl = document.getElementById('version');
+    versionEl.textContent = chrome.i18n.getMessage('optFooterVersionCopyright', [
+        chrome.runtime.getManifest().version,
+        new Date().getFullYear()
+    ]);
+
+    await initPermission('history', 'chkAddToHistory');
+    await initPermission('downloads', 'chkAllowMediaSaving');
+
+    writeOptionsToControls();
+    bindDeclarativeControls();
+    setupResetButton();
+
+    document.getElementById('btnDisableAllPlugins').addEventListener('click', () => setVisiblePluginsChecked(false));
+    document.getElementById('btnEnableAllPlugins').addEventListener('click', () => setVisiblePluginsChecked(true));
+    document.getElementById('txtFilterPlugins').addEventListener('input', filterPlugins);
+
+    document.getElementById('btnAddExcludedSite').addEventListener('click', addExcludedSiteFromInput);
+    document.getElementById('txtAddExcludedSite').addEventListener('keydown', event => {
+        if (event.key === 'Enter') {
+            event.preventDefault();
+            addExcludedSiteFromInput();
+        }
+    });
+
+    document.getElementById('btnResetAllBannedImages').addEventListener('click', () => {
+        chrome.runtime.sendMessage({ action: 'resetBannedImages' });
+        showToast('optResetDone', 'info');
+    });
+
+    document.getElementById('btnImportSettings').addEventListener('click', importSettings);
+    document.getElementById('btnExportSettings').addEventListener('click', exportSettings);
+    document.getElementById('btnCopyExportSettings').addEventListener('click', copyExportSettings);
+
+    loadPlugins();
+    chrome.runtime.onMessage.addListener(onMessage);
+});
