@@ -22,9 +22,8 @@ hoverZoomPlugins.push({
         }
 
         function htmlDecode(input){
-            var e = document.createElement('div');
-            e.innerHTML = input;
-            return e.textContent;
+            // Parse in a separate document, so that markup in the text is not loaded or run in the page
+            return new DOMParser().parseFromString(input, 'text/html').documentElement.textContent;
         }
 
         function prepareImgLink() {
