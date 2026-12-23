@@ -249,7 +249,7 @@ async function restoreOptions(optionsFromFactorySettings) {
         $('#divAmbilight').addClass('disabled');
     }
 
-    var plugins = $.unique(hoverZoomPlugins.map(function(plugin) {return plugin.name})).sort(Intl.Collator().compare);
+    var plugins = [...new Set(hoverZoomPlugins.map(function(plugin) {return plugin.name}))].sort(Intl.Collator().compare);
     plugins.forEach(function(plugin) {
         var chkName = 'chkPlugin' + plugin.replace(/[^\w\-_]/g, '').toLowerCase();
         var disabled = (options.disabledPlugins.includes(chkName.substr('chkPlugin'.length)) ? true : false);
@@ -399,7 +399,7 @@ function btnAddExcludedSiteOnClick() {
             site = site.substr(4);
         if (site)
             appendExcludedSite(site, true);
-        field.val('').focus();
+        field.val('').trigger('focus');
     } catch (e) {
         // ignore the exception
     }
@@ -700,7 +700,7 @@ function loadPlugins() {
 }
 
 function populatePluginsTable() {
-    var plugins = $.unique(hoverZoomPlugins.map(function(plugin) {return plugin.name})).sort(Intl.Collator().compare);
+    var plugins = [...new Set(hoverZoomPlugins.map(function(plugin) {return plugin.name}))].sort(Intl.Collator().compare);
     plugins.forEach(function(plugin) {
         var chkName = 'chkPlugin' + plugin.replace(/[^\w\-_]/g, '').toLowerCase();
         $('<div class="field"><label class="checkbox" for="' + chkName + '"><input type="checkbox" id="' + chkName + '" class="chkPlugin"><span></span>&nbsp;<div style="display:inline">' + plugin + '</div></label></div>').appendTo('#tblPlugins');
@@ -759,48 +759,48 @@ $(async function () {
     await initPermission('downloads', '#chkAllowMediaSaving');
     chkDarkMode();
     $("#version").text(chrome.i18n.getMessage("optFooterVersionCopyright", [chrome.runtime.getManifest().version, new Date().getFullYear()]));
-    $('#btnSave').click(function() { removeModifications(); saveOptions().then(() => displayMsg(Saved)); return false; }); // "return false" needed to prevent page scroll
-    $('#btnCancel').click(function() { removeModifications(); restoreOptions().then(() => displayMsg(Cancel)); return false; });
-    $('#btnReset').click(function() { restoreOptionsFromFactorySettings().then(() => displayMsg(Reset)); return false; });
-    $('#btnDisableAllPlugins').click(function() { disableAllPlugins(); return false; });
-    $('#btnEnableAllPlugins').click(function() { enableAllPlugins(); return false; });
-    $('#btnImportSettings').click(function() { importSettings(); return false; });
-    $('#btnExportSettings').click(function() { exportSettings(); return false; });
-    $('#btnMigrateOldSettings').click(function() { migrateOldSettings(); return false; });
+    $('#btnSave').on('click', function() { removeModifications(); saveOptions().then(() => displayMsg(Saved)); return false; }); // "return false" needed to prevent page scroll
+    $('#btnCancel').on('click', function() { removeModifications(); restoreOptions().then(() => displayMsg(Cancel)); return false; });
+    $('#btnReset').on('click', function() { restoreOptionsFromFactorySettings().then(() => displayMsg(Reset)); return false; });
+    $('#btnDisableAllPlugins').on('click', function() { disableAllPlugins(); return false; });
+    $('#btnEnableAllPlugins').on('click', function() { enableAllPlugins(); return false; });
+    $('#btnImportSettings').on('click', function() { importSettings(); return false; });
+    $('#btnExportSettings').on('click', function() { exportSettings(); return false; });
+    $('#btnMigrateOldSettings').on('click', function() { migrateOldSettings(); return false; });
     $('#chkWhiteListMode').parent().on('gumby.onChange', chkWhiteListModeOnChange);
-    $('#txtZoomFactor').change(percentageOnChange);
-    $('#txtPicturesOpacity').change(percentageOnChange);
+    $('#txtZoomFactor').on('change', percentageOnChange);
+    $('#txtPicturesOpacity').on('change', percentageOnChange);
     $('#rngVideoVolume').on('input change', updateTxtVideoVolume);
-    $('#txtVideoVolume').change(updateRngVideoVolume);
+    $('#txtVideoVolume').on('change', updateRngVideoVolume);
     $('#rngAudioVolume').on('input change', updateTxtAudioVolume);
-    $('#txtAudioVolume').change(updateRngAudioVolume);
+    $('#txtAudioVolume').on('change', updateRngAudioVolume);
     $('#rngMouseClickHoldTime').on('input change', updateTxtMouseClickHoldTime);
-    $('#txtMouseClickHoldTime').change(updateRngMouseClickHoldTime);
+    $('#txtMouseClickHoldTime').on('change', updateRngMouseClickHoldTime);
     $('#rngScrollWheelCooldown').on('input change', updateTxtScrollWheelCooldown);
-    $('#txtScrollWheelCooldown').change(updateRngScrollWheelCooldown);
+    $('#txtScrollWheelCooldown').on('change', updateRngScrollWheelCooldown);
     $('#chkAmbilightEnabled').parent().on('gumby.onChange', updateDivAmbilight);
     $('#rngAmbilightHaloSize').on('input change', updateTxtAmbilightHaloSize);
-    $('#txtAmbilightHaloSize').change(updateRngAmbilightHaloSize);
+    $('#txtAmbilightHaloSize').on('change', updateRngAmbilightHaloSize);
     $('#rngAmbilightBackgroundOpacity').on('input change', updateTxtAmbilightBackgroundOpacity);
-    $('#txtAmbilightBackgroundOpacity').change(updateRngAmbilightBackgroundOpacity);
+    $('#txtAmbilightBackgroundOpacity').on('change', updateRngAmbilightBackgroundOpacity);
     $('#rngFrameThickness').on('input change', updateTxtFrameThickness);
-    $('#txtFrameThickness').change(updateRngFrameThickness);
+    $('#txtFrameThickness').on('change', updateRngFrameThickness);
     $('#rngFontSize').on('input change', updateTxtFontSize);
-    $('#txtFontSize').change(updateRngFontSize);
+    $('#txtFontSize').on('change', updateRngFontSize);
     $('#rngImagePaddingSize').on('input change', updateTxtImagePaddingSize);
-    $('#txtImagePaddingSize').change(updateTxtImagePaddingSize);
-    $('#txtBelowPositionOffset').change(updateTxtBelowPositionOffset);
-    $('#txtAbovePositionOffset').change(updateTxtAbovePositionOffset);
-    $('#txtCaptionOpacity').change(updateTxtCaptionOpacity);
-    $('#txtDetailsOpacity').change(updateTxtDetailsOpacity);
-    $('#txtVideoPositionStep').change(percentageOnChange);
-    $('.actionKey').change(selKeyOnChange);
-    $('#btnAddExcludedSite').click(btnAddExcludedSiteOnClick);
-    $('#btnRemoveExcludedSite').click(btnRemoveExcludedSiteOnClick);
-    $('#txtDownloadFolder').change(downloadFolderOnChange);
+    $('#txtImagePaddingSize').on('change', updateTxtImagePaddingSize);
+    $('#txtBelowPositionOffset').on('change', updateTxtBelowPositionOffset);
+    $('#txtAbovePositionOffset').on('change', updateTxtAbovePositionOffset);
+    $('#txtCaptionOpacity').on('change', updateTxtCaptionOpacity);
+    $('#txtDetailsOpacity').on('change', updateTxtDetailsOpacity);
+    $('#txtVideoPositionStep').on('change', percentageOnChange);
+    $('.actionKey').on('change', selKeyOnChange);
+    $('#btnAddExcludedSite').on('click', btnAddExcludedSiteOnClick);
+    $('#btnRemoveExcludedSite').on('click', btnRemoveExcludedSiteOnClick);
+    $('#txtDownloadFolder').on('change', downloadFolderOnChange);
     $('#chkDownloadReplaceOriginalFilename').parent().on('gumby.onChange', updateDownloadReplaceOriginalFilename);
-    $('#txtDownloadReplaceOriginalFilename').change(replaceOriginalFilenameOnChange);
-    $('#btnResetAllBannedImages').click(btnResetAllBannedImagesOnClick);
+    $('#txtDownloadReplaceOriginalFilename').on('change', replaceOriginalFilenameOnChange);
+    $('#btnResetAllBannedImages').on('click', btnResetAllBannedImagesOnClick);
     $('#chkUseSeparateTabOrWindowForUnloadableUrlsEnabled').parent().on('gumby.onChange', updateUseSeparateTabOrWindowForUnloadableUrls);
     $('#chkHideMouseCursor').parent().on('gumby.onChange', updateDivHideMouseCursor);
     $('#chkDarkMode').parent().on('gumby.onChange', updateDarkMode);
@@ -809,9 +809,9 @@ $(async function () {
     loadPlugins();
 
     $('input[type=checkbox]').each(function() { $(this).parent().on('gumby.onChange', function() { updateCheckBox(this) }) });
-    $('input[type=text]:not("#txtAddExcludedSite")').each(function() { $(this).change(function() { updateText(this) }) });
-    $('input[type=range]').each(function() { $(this).change(function() { updateRange(this) }) });
-    $('select').each(function() { $(this).change(function() { updateSelect(this) }) });
+    $('input[type=text]:not("#txtAddExcludedSite")').each(function() { $(this).on('change', function() { updateText(this) }) });
+    $('input[type=range]').each(function() { $(this).on('change', function() { updateRange(this) }) });
+    $('select').each(function() { $(this).on('change', function() { updateSelect(this) }) });
 
     chrome.runtime.onMessage.addListener(onMessage);
 });

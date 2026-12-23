@@ -12,7 +12,7 @@ hoverZoomPlugins.push({
                 m1 = m.replace(/([{|,])([a-zA-Z0-9]+)\:/g, '$1"$2":'),
                 m2 = {};
             try {
-                m2 = $.parseJSON(m1);
+                m2 = JSON.parse(m1);
             } catch {}
             var url = m2.murl;
             if (link.data().hoverZoomSrc == undefined) { link.data().hoverZoomSrc = [] }

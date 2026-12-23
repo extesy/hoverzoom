@@ -12,7 +12,7 @@ function initActionKeys() {
         var id = key[0].toUpperCase() + key.substr(1);
         var title = chrome.i18n.getMessage("opt" + id + "Title");
         var description = "opt" + id + "Description";
-        $('<tr><td class="ttip" data-i18n-tooltip="' + description + '">' + title + '</td>' + '<td><select id="sel' + id + '" class="actionKey picker"/></td></tr>').appendTo($('#tableActionKeys'));
+        $('<tr><td class="ttip" data-i18n-tooltip="' + description + '">' + title + '</td>' + '<td><select id="sel' + id + '" class="actionKey picker"></select></td></tr>').appendTo($('#tableActionKeys'));
         loadKeys($('#sel' + id));
     });
 }
@@ -205,11 +205,11 @@ $(async function () {
     options = await loadOptions();
     chkDarkMode();
 
-    $('#btnSave').click(function() { removeModifications(); saveOptions().then(() => displayMsg(Saved)); return false; }); // "return false" needed to prevent page scroll
-    $('#btnCancel').click(function() { removeModifications(); restoreOptions().then(() => displayMsg(Cancel)); return false; });
-    $('#btnReset').click(function() { restoreOptionsFromFactorySettings().then(() => displayMsg(Reset)); return false; });
+    $('#btnSave').on('click', function() { removeModifications(); saveOptions().then(() => displayMsg(Saved)); return false; }); // "return false" needed to prevent page scroll
+    $('#btnCancel').on('click', function() { removeModifications(); restoreOptions().then(() => displayMsg(Cancel)); return false; });
+    $('#btnReset').on('click', function() { restoreOptionsFromFactorySettings().then(() => displayMsg(Reset)); return false; });
 
-    $('.actionKey').change(selKeyOnChange);
+    $('.actionKey').on('change', selKeyOnChange);
 
     setTabHook(options);
     $('#chkExcludeSite').parent().on('gumby.onChange', chkExcludeSiteOnChange);

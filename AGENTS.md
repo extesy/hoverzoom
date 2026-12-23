@@ -6,7 +6,7 @@ Operational guide for fixing bugs and updating plugins in **Hover Zoom+** (Chrom
 
 - **Plain classic-script JS only**: NO build step, NO npm/node_modules, NO test suite, NO linter, and **NO ES modules (`import`/`export`)** — content scripts share globals in classic script scope.
 - **Cross-browser MV3 (Chrome / Firefox / Edge)**: Do not rely unconditionally on Chrome-only APIs (check `isChromiumBased` in `js/tools.js`), and **keep both `background.service_worker` and `background.scripts`** in `manifest.json` (`release.py` strips per browser).
-- **Never hand-edit**: `CHANGELOG.md` (auto-generated) or vendored files (`js/hls.js`, `js/jszip.js`, `js/jquery-3.7.1.js`, `js/gumby.js`, `js/spectrum.js`, `js/plugins.js`).
+- **Never hand-edit**: `CHANGELOG.md` (auto-generated) or vendored files (`js/hls.js`, `js/jszip.js`, `js/jquery-4.1.0.js`, `js/gumby.js`, `js/spectrum.js`, `js/plugins.js`).
 - **Follow existing patterns; never add core workarounds for plugins**: Before inventing a new mechanism or adding APIs/hooks to `js/hoverzoom.js` for a single plugin, check how existing plugins (e.g., `plugins/twitter.js`, `plugins/instagram.js`) solve the same problem and match that pattern. For async galleries/media, wait for resolution on hover before calling `hoverZoom.displayPicFromElement()` (with thumbnail fallback on failure) instead of pre-tagging thumbnails and adding core plumbing to mutate an already-open viewer.
 - **Always syntax-check** every edited `.js` file with `node --check <path>`.
 - **Browser etiquette**: Never navigate or reload the user's browser tabs without asking first (reloading can trigger autoplay media or lose state).
@@ -38,8 +38,8 @@ Operational guide for fixing bugs and updating plugins in **Hover Zoom+** (Chrom
 - `ruleset.json` — `declarativeNetRequest` `modifyHeaders` rules (Referer/Origin/CORS). `release.py` strips `Access-Control-Allow-Origin` and `Cross-Origin-Resource-Policy` for Firefox builds.
 - `html/options.html` + `js/options.js`, `html/popup.html` + `js/popup.js` — Extension UI. Control IDs mirror option names (`chk*`, `txt*`, `sel*`, `rng*`).
 - `_locales/*/messages.json` — UI strings. **Always read `opt*` in `_locales/en/messages.json` before changing option logic**: several options are negated (e.g., `disableMouseWheelForVideo` = checked disables wheel seeking).
-- `manifest.json` — Execution order for core `<all_urls>` content script: `jquery-3.7.1.js` → `tools.js` → `common.js` → `plugins.js` → `plugins/default.js` → `hoverzoom.js` → `hls.js` → `findMatchingBracket.js`. Also exposes page-world shims in `web_accessible_resources` (`js/hoverZoomXHROpen.js`, `js/duckduckgoInjected.js`, `js/hoverZoomVintedFetch.js`, `js/hoverZoomPageHook.js`).
-- **Vendored (do not edit)**: `js/hls.js` (HLS/DASH playback), `js/jszip.js` (pixiv), `js/jquery-3.7.1.js`, `js/gumby.js` (Options/Popup UI), `js/spectrum.js` (color picker), `js/plugins.js` (jQuery Placeholder plugin — **not** Hover Zoom+ plugins).
+- `manifest.json` — Execution order for core `<all_urls>` content script: `jquery-4.1.0.js` → `tools.js` → `common.js` → `plugins.js` → `plugins/default.js` → `hoverzoom.js` → `hls.js` → `findMatchingBracket.js`. Also exposes page-world shims in `web_accessible_resources` (`js/hoverZoomXHROpen.js`, `js/duckduckgoInjected.js`, `js/hoverZoomVintedFetch.js`, `js/hoverZoomPageHook.js`).
+- **Vendored (do not edit)**: `js/hls.js` (HLS/DASH playback), `js/jszip.js` (pixiv), `js/jquery-4.1.0.js`, `js/gumby.js` (Options/Popup UI), `js/spectrum.js` (color picker), `js/plugins.js` (jQuery Placeholder plugin — **not** Hover Zoom+ plugins).
 
 ## Core architecture (`js/hoverzoom.js`)
 

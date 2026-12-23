@@ -46,7 +46,7 @@ Additional verification requirements:
 - **Plain classic-script JavaScript only:** No build step, no `npm`/`node_modules`, no ES modules (`import`/`export`), and no new third-party libraries. Content scripts share classic global scope.
 - **Cross-browser MV3 compatibility (Chrome, Firefox, Edge):** Keep both `background.service_worker` and `background.scripts` in `manifest.json`. Do not rely unconditionally on Chrome-only APIs (guard with `isChromiumBased` from `js/tools.js`).
 - **Match existing style:** Follow the conventions of the file you are editing; do not reformat untouched lines.
-- **Do not hand-edit generated or vendored files:** Never edit `CHANGELOG.md` (auto-generated on release) or vendored libraries (`js/hls.js`, `js/jszip.js`, `js/jquery-3.7.1.js`, `js/gumby.js`, `js/spectrum.js`, `js/plugins.js`).
+- **Do not hand-edit generated or vendored files:** Never edit `CHANGELOG.md` (auto-generated on release) or vendored libraries (`js/hls.js`, `js/jszip.js`, `js/jquery-4.1.0.js`, `js/gumby.js`, `js/spectrum.js`, `js/plugins.js`).
 - **Localization:** Translations are managed via [Crowdin](https://crowdin.com/project/hoverzoom). Only edit `_locales/en/messages.json` when adding or changing English UI strings needed by your PR; do not edit other locale files in PRs.
 
 ## How to Submit

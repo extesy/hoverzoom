@@ -39,12 +39,12 @@ hoverZoomPlugins.push({
                         start: mod(startIndex - 2, multipageLinks.length),
                         end: mod(startIndex + 2, multipageLinks.length) };
                     link.on('wheel', {arg1: loopData, arg2: multipageLinks}, onMouseWheel);
-                    link.hover(function() {
-                        link.focus();
-                    }, function() {
-                        link.blur();
+                    link.on('mouseenter', function() {
+                        link.trigger('focus');
+                    }).on('mouseleave', function() {
+                        link.trigger('blur');
                     }).on('keydown', {arg1: loopData, arg2: multipageLinks}, onKeyDown);
-                    link.focus();
+                    link.trigger('focus');
                     multipageLinks.each(function() {
                         const multipageLink = $(this);
                         link.data().hoverZoomGallerySrc.push([]);

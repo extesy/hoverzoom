@@ -1270,7 +1270,7 @@ var hoverZoom = {
             switch (mouseButtonKey) {
                 case options.actionKey:
                     actionKeyDown = true;
-                    $(img).mousemove();
+                    $(img).trigger('mousemove');
                     if (loading || imgFullSize) {
                         return false;
                     }
@@ -1517,7 +1517,7 @@ var hoverZoom = {
                     break;
                 case options.fullZoomKey:
                     fullZoomKeyDown = false;
-                    $(document).mousemove();
+                    $(document).trigger('mousemove');
                     break;
                 case options.hideKey:
                     hideKeyDown = false;
@@ -1525,7 +1525,7 @@ var hoverZoom = {
                         hz.hzViewer.show();
                         playMedias();
                     }
-                    $(document).mousemove();
+                    $(document).trigger('mousemove');
                     break;
                 default:
                     if ((mouseButtonKey == -3 && shortPressRight) || (mouseButtonKey == -4 && shortPressMiddle)) {
@@ -2842,7 +2842,7 @@ var hoverZoom = {
             init();
             if (!options.extensionEnabled || isExcludedSite()) {
                 closeHoverZoomViewer();
-                $(document).unbind('mousemove', documentMouseMove);
+                $(document).off('mousemove', documentMouseMove);
             }
         }
 
@@ -2950,7 +2950,7 @@ var hoverZoom = {
         var deltaMin = 1000;
         function bindEvents() {
             bindObserver();
-            wnd.on('load',windowOnLoad).scroll(cancelSourceLoading).blur(cancelSourceLoading);
+            wnd.on('load', windowOnLoad).on('scroll', cancelSourceLoading).on('blur', cancelSourceLoading);
 
             // to deal with lazy loading : prepare imgs links when user scrolls down more than deltaMin pixels, even if no node inserted
             // for instance, on TripAdvisor:
@@ -2967,12 +2967,12 @@ var hoverZoom = {
 
             // needed when navigating galleries fullscreen
             $(document).on('click', function() { prepareImgLinksAsync(); });
-            $(document).mouseup(prepareImgLinksAsync);
+            $(document).on('mouseup', prepareImgLinksAsync);
 
-            $(document).contextmenu(documentContextMenu);
-            $(document).mousemove(documentMouseMove).mousedown(documentMouseDown).mouseleave(cancelSourceLoading);
+            $(document).on('contextmenu', documentContextMenu);
+            $(document).on('mousemove', documentMouseMove).on('mousedown', documentMouseDown).on('mouseleave', cancelSourceLoading);
             $(document).on('mouseup', function(event) { documentMouseUp(event); })
-            $(document).keydown(documentOnKeyDown).keyup(documentOnKeyUp);
+            $(document).on('keydown', documentOnKeyDown).on('keyup', documentOnKeyUp);
             window.addEventListener('wheel', documentOnMouseWheel, {passive: false});
             if (options.zoomVideos) {
                 // don't pass the event as 'now': a tab switch must not force-close a locked viewer
@@ -2984,16 +2984,21 @@ var hoverZoom = {
 
         // jsaction hides binding performed at document level by HZ+ in bindEvents() function, so some extra bindings are needed
         // note: jsaction is used by Google Maps (at least)
+        const jsactionMousemoveBound = new WeakSet();
+        const jsactionKeyupBound = new WeakSet();
         function bindJsaction() {
             $('[jsaction*=mousemove]').each(function() {
-                //if (getEventListeners(this)['mousemove'] == undefined) // only works in Chrome console
-                if ($._data(this, 'events') == undefined || $._data(this, 'events')['mousemove'] == undefined)
+                if (!jsactionMousemoveBound.has(this)) {
+                    jsactionMousemoveBound.add(this);
                     $(this).on('mousemove', documentMouseMove);
+                }
             });
 
             $('[jsaction*=keyup]').each(function() {
-                if ($._data(this, 'events') == undefined || $._data(this, 'events')['keyup'] == undefined)
+                if (!jsactionKeyupBound.has(this)) {
+                    jsactionKeyupBound.add(this);
                     $(this).on('keyup', documentOnKeyUp);
+                }
             });
         }
 
@@ -3114,7 +3119,7 @@ var hoverZoom = {
             // Action key (zoom image) is pressed down
             if (keyCode === options.actionKey && !actionKeyDown) {
                 actionKeyDown = true;
-                $(this).mousemove();
+                $(this).trigger('mousemove');
                 if (loading || imgFullSize) {
                     return false;
                 }
@@ -3275,7 +3280,7 @@ var hoverZoom = {
             // Full zoom key is released
             if (keyCode === options.fullZoomKey && (!typing || fullZoomKeyDown)) {
                 fullZoomKeyDown = false;
-                $(this).mousemove();
+                $(this).trigger('mousemove');
             }
             // Hide key is released
             if (keyCode === options.hideKey && (!typing || hideKeyDown)) {
@@ -3284,7 +3289,7 @@ var hoverZoom = {
                     hz.hzViewer.show();
                     playMedias();
                 }
-                $(this).mousemove();
+                $(this).trigger('mousemove');
             }
             // the following keys are processed only if an image is displayed, or released in a text field
             if (imgFullSize || typing) {
@@ -4464,7 +4469,7 @@ var hoverZoom = {
     displayPicFromElement:function (el, force) {
         if (el.filter(':hover').length > 0 || force) {
             hoverZoom.currentLink = el;
-            $(document).mousemove();
+            $(document).trigger('mousemove');
         }
     },
 
@@ -4474,7 +4479,7 @@ var hoverZoom = {
             hoverZoom.hzViewer = $('<div id="hzViewer"></div>').appendTo(document.body);
 
             // If the user clicks the image, this simulates a click underneath
-            hoverZoom.hzViewer.click(function (event) {
+            hoverZoom.hzViewer.on('click', function (event) {
                 // Locked video clicks control playback, don't forward them to the page.
                 if (event.target.tagName === 'VIDEO') { return; }
                 if (hoverZoom.currentLink && hoverZoom.currentLink.length) {
