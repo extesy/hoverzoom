@@ -1,11 +1,11 @@
-Hover your mouse over any image or video thumbnail to see it at full size, automatically scaled to fit your browser window. No need to click through links or open extra tabs just to view a picture.
+Наведіть курсор на мініатюру будь-якого зображення або відео, щоб побачити його в повному розмірі, автоматично масштабованому під вікно браузера. Не потрібно переходити за посиланнями чи відкривати зайві вкладки, щоб просто переглянути зображення.
 
-Features:
-- Works on over 350 websites (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr, and many more), plus direct image, video, and audio links anywhere on the web.
-- Supports multi-image galleries (scroll or use arrow keys to switch images) and inline video/audio playback.
-- Keyboard and mouse shortcuts to lock, zoom, and pan previews, save files, copy images or links, or require a hold key before zooming.
-- Disable the extension on specific sites, or switch to whitelist mode, directly from the toolbar popup.
+Можливості:
+- Працює на понад 350 сайтах (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr та багатьох інших), а також із прямими посиланнями на зображення, відео й аудіо будь-де в інтернеті.
+- Підтримує галереї зображень (перемикайтеся коліщатком миші або клавішами зі стрілками) та вбудоване відтворення відео й аудіо.
+- Клавіатурні та мишачі комбінації для блокування, масштабування й панорамування перегляду, збереження файлів, копіювання зображень або посилань, а також утримання клавіші для активації.
+- Вимикайте розширення на окремих сайтах зі спливного вікна на панелі інструментів або переходьте в режим білого списку в Параметрах.
 
-Hover Zoom+ is free, open source, and does not collect any user data or analytics. Site access is used only to find and load full-size images and videos. Downloading files and adding viewed links to browser history use optional permissions that are only requested if you turn those features on.
+Hover Zoom+ безкоштовний, має відкритий код і не збирає жодних даних користувачів чи аналітики. Доступ до сайтів використовується виключно для пошуку та завантаження повнорозмірних зображень і відео. Завантаження файлів і додавання переглянутих посилань до історії браузера використовують необов'язкові дозволи, які запитуються лише за умови ввімкнення цих функцій.
 
-Websites sometimes change their layout, which can break zooming until the extension is updated. If something stops working, please report it in the Support tab or on GitHub: https://github.com/extesy/hoverzoom/issues
+Сайти іноді змінюють свою верстку, через що збільшення може тимчасово не працювати до оновлення розширення. Якщо щось перестало працювати, повідомте про це у вкладці підтримки або на GitHub: https://github.com/extesy/hoverzoom/issues
