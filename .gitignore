@@ -47,3 +47,6 @@ web-ext-artifacts
 hoverzoom.zip
 .vscode
 .package-lock.json
+
+.agents
+.claude
