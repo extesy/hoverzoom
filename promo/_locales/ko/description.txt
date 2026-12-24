@@ -1,11 +1,11 @@
-Hover your mouse over any image or video thumbnail to see it at full size, automatically scaled to fit your browser window. No need to click through links or open extra tabs just to view a picture.
+이미지나 동영상 썸네일에 마우스를 올리면 브라우저 창 크기에 맞게 자동으로 조절된 원본 크기로 바로 볼 수 있습니다. 사진 한 장 보자고 링크를 클릭하거나 새 탭을 열 필요가 없습니다.
 
-Features:
-- Works on over 350 websites (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr, and many more), plus direct image, video, and audio links anywhere on the web.
-- Supports multi-image galleries (scroll or use arrow keys to switch images) and inline video/audio playback.
-- Keyboard and mouse shortcuts to lock, zoom, and pan previews, save files, copy images or links, or require a hold key before zooming.
-- Disable the extension on specific sites, or switch to whitelist mode, directly from the toolbar popup.
+주요 기능:
+- 350개 이상의 웹사이트(Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr 등)와 웹상의 모든 직접 이미지, 동영상 및 오디오 링크에서 작동합니다.
+- 다중 이미지 갤러리(스크롤 또는 방향키로 이미지 전환)와 인라인 동영상/오디오 재생을 지원합니다.
+- 키보드 및 마우스 단축키로 미리보기 고정, 확대/축소, 이동, 파일 저장, 이미지/링크 복사가 가능하며 확대 전 특정 키를 누르고 있도록 설정할 수도 있습니다.
+- 도구 모음 팝업에서 특정 사이트의 확장 프로그램을 비활성화하거나 화이트리스트 모드로 바로 전환할 수 있습니다.
 
-Hover Zoom+ is free, open source, and does not collect any user data or analytics. Site access is used only to find and load full-size images and videos. Downloading files and adding viewed links to browser history use optional permissions that are only requested if you turn those features on.
+Hover Zoom+는 무료 오픈 소스이며 사용자 데이터나 분석 정보를 수집하지 않습니다. 사이트 접근 권한은 원본 크기의 이미지와 동영상을 찾고 불러오는 데에만 사용됩니다. 파일 다운로드와 방문 기록 추가 기능은 선택적 권한을 사용하며 해당 기능을 켤 때만 요청됩니다.
 
-Websites sometimes change their layout, which can break zooming until the extension is updated. If something stops working, please report it in the Support tab or on GitHub: https://github.com/extesy/hoverzoom/issues
+웹사이트 레이아웃이 변경되면 확장 프로그램이 업데이트될 때까지 확대 기능이 일시적으로 작동하지 않을 수 있습니다. 문제가 발생하면 지원 탭이나 GitHub에 제보해 주세요: https://github.com/extesy/hoverzoom/issues
