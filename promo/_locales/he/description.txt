@@ -1,5 +1,11 @@
-הגדילו תמונות/וידאו בכל האתרים הפופולריים (פייסבוק, אמזון וכו'). העבירו את העכבר מעל כל תמונה באתרים נתמכים והתוסף יגדיל את התמונה באופן אוטומטי תוך כדי התאמה למידות חלון הדפדפן.
+Hover your mouse over any image or video thumbnail to see it at full size, automatically scaled to fit your browser window. No need to click through links or open extra tabs just to view a picture.
 
-זוהי גירסת קוד פתוח של התוסף המקורי HoverZoom שכעת מלא בתכניות זדוניות והוסר מהחנות. בגרסא זו כל הרוגלות והווירוסים הוסרו, באגים רבים נפתרו ואפשרויות רבות נוספו. התוסף לא אוסף מידע סטטיסטי כלל. ההרשאה היחידה היא לכל נתוני האתרים שהמשתמש נכנס אליהם (כדי להשיג את כתובות הURL של התמונות ברזלוציה המקורית), וכן ניתן *לבחירתכם* לאשר גישה להיסטוריית הדפדפן, הורדה/שמירה של תמונות או קריאה של כתובת הלשונית לצורך הגדרות לאתר ספציפי.
+Features:
+- Works on over 350 websites (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr, and many more), plus direct image, video, and audio links anywhere on the web.
+- Supports multi-image galleries (scroll or use arrow keys to switch images) and inline video/audio playback.
+- Keyboard and mouse shortcuts to lock, zoom, and pan previews, save files, copy images or links, or require a hold key before zooming.
+- Disable the extension on specific sites, or switch to whitelist mode, directly from the toolbar popup.
 
-לעתים אתרים מתעדכנים, במקרים אלה יש לעדכן את התוסף. על כל תקלה שהזום לא עובד יש לדווח בעמוד הGithb של התוסף, בכתובת https://github.com/extesy/hoverzoom/issues.
+Hover Zoom+ is free, open source, and does not collect any user data or analytics. Site access is used only to find and load full-size images and videos. Downloading files and adding viewed links to browser history use optional permissions that are only requested if you turn those features on.
+
+Websites sometimes change their layout, which can break zooming until the extension is updated. If something stops working, please report it in the Support tab or on GitHub: https://github.com/extesy/hoverzoom/issues
