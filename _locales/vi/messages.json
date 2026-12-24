@@ -340,8 +340,8 @@
         "description": "[options] Tooltip for size of halo"
     },
     "optAmbilightBackgroundOpacity": {
-        "message": "Độ mờ nền:",
-        "description": "[options] Background opacity option"
+        "message": "Độ mờ đục nền:",
+        "description": "[options] Background CSS opacity option (0% = transparent, 100% = opaque/black). Translate as opacity, not transparency."
     },
     "optAmbilightBackgroundOpacityUnitName": {
         "message": "%",
@@ -589,15 +589,15 @@
     },
     "optPicturesOpacity": {
         "message": "Độ mờ đục ảnh phóng to:",
-        "description": "[options] Zoomed pictures opacity option"
+        "description": "[options] Zoomed pictures CSS opacity option (100% = fully opaque, 0% = invisible). Translate as opacity, not transparency."
     },
     "optCaptionOpacity": {
         "message": "Độ mờ đục chú thích:",
-        "description": "[options] Caption opacity option"
+        "description": "[options] Caption CSS opacity option (100% = fully opaque, 0% = invisible). Translate as opacity, not transparency."
     },
     "optDetailsOpacity": {
         "message": "Độ mờ đục chi tiết:",
-        "description": "[options] Details opacity option"
+        "description": "[options] Details CSS opacity option (100% = fully opaque, 0% = invisible). Translate as opacity, not transparency."
     },
     "optOpacityUnitName": {
         "message": "%",
