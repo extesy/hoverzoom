@@ -1,11 +1,11 @@
-Hover your mouse over any image or video thumbnail to see it at full size, automatically scaled to fit your browser window. No need to click through links or open extra tabs just to view a picture.
+Håll muspekaren över valfri bild- eller videominiatyr för att se den i full storlek, automatiskt skalad för att passa webbläsarfönstret. Du behöver inte klicka dig igenom länkar eller öppna extra flikar bara för att titta på en bild.
 
-Features:
-- Works on over 350 websites (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr, and many more), plus direct image, video, and audio links anywhere on the web.
-- Supports multi-image galleries (scroll or use arrow keys to switch images) and inline video/audio playback.
-- Keyboard and mouse shortcuts to lock, zoom, and pan previews, save files, copy images or links, or require a hold key before zooming.
-- Disable the extension on specific sites, or switch to whitelist mode, directly from the toolbar popup.
+Funktioner:
+- Fungerar på över 350 webbplatser (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr och många fler), samt direkta bild-, video- och ljudlänkar överallt på webben.
+- Stöder gallerier med flera bilder (skrolla eller använd piltangenterna för att byta bild) och direkt uppspelning av video och ljud.
+- Tangentbords- och musgenvägar för att låsa, zooma och panorera förhandsvisningar, spara filer, kopiera bilder eller länkar, eller kräva en hålltangent innan zoomning.
+- Inaktivera tillägget på specifika webbplatser från popupfönstret i verktygsfältet, eller byt till vitlistningsläge i Alternativ.
 
-Hover Zoom+ is free, open source, and does not collect any user data or analytics. Site access is used only to find and load full-size images and videos. Downloading files and adding viewed links to browser history use optional permissions that are only requested if you turn those features on.
+Hover Zoom+ är gratis, har öppen källkod och samlar inte in någon användardata eller analys. Webbplatsåtkomst används bara för att hitta och ladda bilder och videor i full storlek. Nedladdning av filer och att lägga till visade länkar i webbläsarens historik använder valfria behörigheter som bara begärs om du slår på de funktionerna.
 
-Websites sometimes change their layout, which can break zooming until the extension is updated. If something stops working, please report it in the Support tab or on GitHub: https://github.com/extesy/hoverzoom/issues
+Webbplatser ändrar ibland sin layout, vilket kan göra att zoomningen slutar fungera tills tillägget uppdateras. Om något slutar fungera kan du rapportera det på fliken Support eller på GitHub: https://github.com/extesy/hoverzoom/issues
