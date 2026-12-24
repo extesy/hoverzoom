@@ -1,18 +1,20 @@
 var hoverZoomPlugins = hoverZoomPlugins || [];
 hoverZoomPlugins.push({
     name: 'hibid',
-    version: '0.1',
+    version: '0.2',
     prepareImgLinks: function(callback) {
         var res = [];
 
-        // sample: https://hibid.com/catalog/276060/disney-store-displays-online-auction/
-        // thumbnail : https://media.sandhills.com/img.axd?id=7012043483&wid=&p=&ext=&w=0&h=0&t=&lp=&c=True&wt=False&sz=Max&rt=0&checksum=Hs1tP94XcplrEJyjQ9%2fJ5YEF8QVcG3Fo&h=200&w=200
-        //  fullsize : https://media.sandhills.com/img.axd?id=7012043483&wid=&p=&ext=&w=0&h=0&t=&lp=&c=True&wt=False&sz=Max&rt=0&checksum=Hs1tP94XcplrEJyjQ9%2fJ5YEF8QVcG3Fo
+        // sample: https://hibid.com/lots, https://hibid.com/catalog/<id>/..., https://hibid.com/lot/<id>/...
+        // lot card : https://cdn.hibid.com/img.axd?id=8487310252&wid=&rwl=false&p=&ext=&t=&lp=&c=true&wt=false&sz=MAX&checksum=...&w=300&h=300
+        // lot hero : https://cdn.hibid.com/img.axd?id=8480727139&wid=&rwl=false&p=&ext=&w=720&h=720&t=&lp=&c=true&wt=false&checksum=...
+        // thumb    : https://cdn.hibid.com/img.axd?id=8480727139&wid=&rwl=false&p=&ext=&w=0&h=0&t=&lp=&c=true&wt=false&sz=MAX&checksum=...&h=200&w=200
+        // auction  : https://cdn.hibid.com/img.axd?id=8484643737&wid=&rwl=false&p=&ext=&w=0&h=0&t=&lp=&c=true&wt=false&sz=MAX&checksum=...
+        // fullsize : https://cdn.hibid.com/img.axd?id=8487310252&wid=&rwl=false&p=&ext=&t=&lp=&c=true&wt=false&sz=MAX&checksum=...
 
-         $('img[src*="img.axd"]').each(function() {
-
+        $('img[src*="img.axd"]').each(function() {
             var src = this.src;
-            var fullsizeUrl = src.replace(/&h=\d+&w=\d+/, '');
+            var fullsizeUrl = src.replace(/&(?:w|h)=\d+/gi, '');
             if (fullsizeUrl != src) {
                 var link = $(this);
                 if (link.data().hoverZoomSrc == undefined) { link.data().hoverZoomSrc = [] }
