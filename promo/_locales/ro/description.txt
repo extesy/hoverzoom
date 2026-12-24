@@ -1,5 +1,11 @@
-Mărește imaginile/videoclipurile de pe toate site-urile tale preferate (Facebook, Amazon, etc). Treci cu mouse-ul peste orice imagine de pe site-urile suportate iar extensia o va mari în mod automat la dimensiune completă, încadrând-o la dimensiunea ferestrei browser-ului.
+Hover your mouse over any image or video thumbnail to see it at full size, automatically scaled to fit your browser window. No need to click through links or open extra tabs just to view a picture.
 
-Aceasta este o versiune open source a extensiei originale HoverZoom, ștearsă din magazin din cauza malware-ului. În această versiune codul malițios a fost eliminat, multe erori au fost reparate și noi caracteristici au fost adăugate. Extensia nu colectează niciun fel de informații. Singura permisiune necesară este accesul la date pe toate site-urile (pentru a extrage imaginile). Pentru funcții opționale pot fi necesare permisuni de citire a istoricului, descărcare de imagini și access la adresele filelor.
+Features:
+- Works on over 350 websites (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr, and many more), plus direct image, video, and audio links anywhere on the web.
+- Supports multi-image galleries (scroll or use arrow keys to switch images) and inline video/audio playback.
+- Keyboard and mouse shortcuts to lock, zoom, and pan previews, save files, copy images or links, or require a hold key before zooming.
+- Disable the extension on specific sites, or switch to whitelist mode, directly from the toolbar popup.
 
-Uneori site-urile se schimbă fundamental și extensia trebuie actualizată. Vă rugăm să raportați orice problemă folosind pagina Support sau la https://github.com/extesy/hoverzoom/issues.
+Hover Zoom+ is free, open source, and does not collect any user data or analytics. Site access is used only to find and load full-size images and videos. Downloading files and adding viewed links to browser history use optional permissions that are only requested if you turn those features on.
+
+Websites sometimes change their layout, which can break zooming until the extension is updated. If something stops working, please report it in the Support tab or on GitHub: https://github.com/extesy/hoverzoom/issues
