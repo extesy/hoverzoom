@@ -1,11 +1,11 @@
-Liiguta hiir mis tahes pildi või video pisipildi kohale, et seda täissuuruses näha – see skaleeritakse automaatselt brauseri aknale sobivaks. No need to click through links or open extra tabs just to view a picture.
+Liiguta hiir mis tahes pildi või video pisipildi kohale, et näha seda täissuuruses ja automaatselt brauseriaknasse sobitatuna. Pildi vaatamiseks ei pea enam linkidel klõpsama ega uusi vahekaarte avama.
 
-Features:
-- Works on over 350 websites (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr, and many more), plus direct image, video, and audio links anywhere on the web.
-- Supports multi-image galleries (scroll or use arrow keys to switch images) and inline video/audio playback.
-- Keyboard and mouse shortcuts to lock, zoom, and pan previews, save files, copy images or links, or require a hold key before zooming.
-- Keela laiendus kindlatel saitidel või lülita sisse valge nimekirja režiim otse tööriistariba hüpikaknast.
+Omadused:
+- Töötab enam kui 350 veebisaidil (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr ja paljud teised) ning otseste pildi-, video- ja helilinkidega kogu veebis.
+- Toetab mitme pildiga galeriisid (piltide vahetamiseks keri hiireratta abil või kasuta nooleklahve) ning video ja heli esitamist otse eelvaates.
+- Klaviatuuri- ja hiireotseteed eelvaate lukustamiseks, suumimiseks ja nihutamiseks, failide salvestamiseks, piltide või linkide kopeerimiseks ning hoidmisklahvi nõudmiseks enne suumimist.
+- Keela laiendus kindlatel saitidel tööriistariba hüpikaknast või lülitu valge nimekirja režiimile jaotises Valikud.
 
-Hover Zoom+ on tasuta ja avatud lähtekoodiga ning ei kogu kasutajaandmeid ega analüütikaandmeid. Saidi juurdepääsu kasutatakse ainult täissuuruses piltide ja videote leidmiseks ja laadimiseks. Failide allalaadimine ja vaadatud linkide lisamine brauseri ajalukku kasutavad valikulisi lube, mida küsitakse ainult siis, kui need funktsioonid sisse lülitatakse.
+Hover Zoom+ on tasuta ja avatud lähtekoodiga ning ei kogu kasutajaandmeid ega analüütikat. Saitidele juurdepääsu kasutatakse ainult täissuuruses piltide ja videote leidmiseks ning laadimiseks. Failide allalaadimine ja vaadatud linkide lisamine brauseri ajalukku kasutavad valikulisi õigusi, mida küsitakse ainult nende funktsioonide sisselülitamisel.
 
-Veebisaidid muudavad vahel oma paigutust, mis võib suumimise ära rikkuda kuni laienduse uuendamiseni. Kui miski lakkab töötamast, teata sellest palun vahekaardil Tugi või GitHubis: https://github.com/extesy/hoverzoom/issues
+Veebisaidid muudavad aeg-ajalt oma paigutust, mistõttu võib suumimine kuni laienduse uuendamiseni lakata töötamast. Kui miski ei tööta, teata sellest vahekaardil Tugi või GitHubis: https://github.com/extesy/hoverzoom/issues
