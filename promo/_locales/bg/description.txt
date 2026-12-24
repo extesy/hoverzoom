@@ -1,11 +1,11 @@
-Hover your mouse over any image or video thumbnail to see it at full size, automatically scaled to fit your browser window. No need to click through links or open extra tabs just to view a picture.
+Посочете с мишката която и да е миниатюра на изображение или видео, за да я видите в пълен размер, автоматично мащабирана според прозореца на браузъра. Няма нужда да щраквате върху връзки или да отваряте допълнителни раздели само за да разгледате снимка.
 
-Features:
-- Works on over 350 websites (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr, and many more), plus direct image, video, and audio links anywhere on the web.
-- Supports multi-image galleries (scroll or use arrow keys to switch images) and inline video/audio playback.
-- Keyboard and mouse shortcuts to lock, zoom, and pan previews, save files, copy images or links, or require a hold key before zooming.
-- Disable the extension on specific sites, or switch to whitelist mode, directly from the toolbar popup.
+Функции:
+- Работи в над 350 уебсайта (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr и много други), както и с директни връзки към изображения, видео и аудио навсякъде в мрежата.
+- Поддържа галерии с множество изображения (превъртайте или използвайте клавишите със стрелки за смяна на изображенията) и вградено възпроизвеждане на видео и аудио.
+- Клавишни комбинации и действия с мишката за заключване, мащабиране и преместване на прегледите, запазване на файлове, копиране на изображения или връзки или изискване на клавиш за задържане преди увеличаване.
+- Изключвайте разширението за конкретни сайтове от изскачащия прозорец в лентата с инструменти или превключвайте към режим бял списък в Опции.
 
-Hover Zoom+ is free, open source, and does not collect any user data or analytics. Site access is used only to find and load full-size images and videos. Downloading files and adding viewed links to browser history use optional permissions that are only requested if you turn those features on.
+Hover Zoom+ е безплатно, с отворен код и не събира потребителски данни или анализи. Достъпът до сайтове се използва единствено за намиране и зареждане на изображения и видеоклипове в пълен размер. Изтеглянето на файлове и добавянето на прегледани връзки в историята на браузъра използват незадължителни разрешения, които се искат само ако включите тези функции.
 
-Websites sometimes change their layout, which can break zooming until the extension is updated. If something stops working, please report it in the Support tab or on GitHub: https://github.com/extesy/hoverzoom/issues
+Понякога уебсайтовете променят оформлението си, което може да наруши увеличаването, докато разширението не бъде обновено. Ако нещо спре да работи, моля докладвайте го в раздела за поддръжка или в GitHub: https://github.com/extesy/hoverzoom/issues
