@@ -340,8 +340,8 @@
         "description": "[options] Tooltip for size of halo"
     },
     "optAmbilightBackgroundOpacity": {
-        "message": "የዳራ ግልጽነት:",
-        "description": "[options] Background opacity option"
+        "message": "የዳራ ድፍንነት:",
+        "description": "[options] Background CSS opacity option (0% = transparent, 100% = opaque/black). Translate as opacity, not transparency."
     },
     "optAmbilightBackgroundOpacityUnitName": {
         "message": "%",
@@ -588,16 +588,16 @@
         "description": "[options] Tooltip for enable Action Keys focus overlay message option"
     },
     "optPicturesOpacity": {
-        "message": "የጎሉ ምስሎች ግልጽነት:",
-        "description": "[options] Zoomed pictures opacity option"
+        "message": "የጎሉ ምስሎች ድፍንነት:",
+        "description": "[options] Zoomed pictures CSS opacity option (100% = fully opaque, 0% = invisible). Translate as opacity, not transparency."
     },
     "optCaptionOpacity": {
-        "message": "የመግለጫ ጽሑፍ ግልጽነት:",
-        "description": "[options] Caption opacity option"
+        "message": "የመግለጫ ጽሑፍ ድፍንነት:",
+        "description": "[options] Caption CSS opacity option (100% = fully opaque, 0% = invisible). Translate as opacity, not transparency."
     },
     "optDetailsOpacity": {
-        "message": "የዝርዝሮች ግልጽነት:",
-        "description": "[options] Details opacity option"
+        "message": "የዝርዝሮች ድፍንነት:",
+        "description": "[options] Details CSS opacity option (100% = fully opaque, 0% = invisible). Translate as opacity, not transparency."
     },
     "optOpacityUnitName": {
         "message": "%",
