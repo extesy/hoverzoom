@@ -1,11 +1,11 @@
-Hover your mouse over any image or video thumbnail to see it at full size, automatically scaled to fit your browser window. No need to click through links or open extra tabs just to view a picture.
+Situa el cursor del ratolí sobre qualsevol miniatura d'imatge o vídeo per veure-la a mida completa, escalada automàticament per ajustar-se a la finestra del navegador. No need to click through links or open extra tabs just to view a picture.
 
 Features:
 - Works on over 350 websites (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr, and many more), plus direct image, video, and audio links anywhere on the web.
 - Supports multi-image galleries (scroll or use arrow keys to switch images) and inline video/audio playback.
 - Keyboard and mouse shortcuts to lock, zoom, and pan previews, save files, copy images or links, or require a hold key before zooming.
-- Disable the extension on specific sites, or switch to whitelist mode, directly from the toolbar popup.
+- Desactiva l'extensió en llocs específics, o canvia al mode de llista blanca, directament des de la finestra emergent de la barra d'eines.
 
-Hover Zoom+ is free, open source, and does not collect any user data or analytics. Site access is used only to find and load full-size images and videos. Downloading files and adding viewed links to browser history use optional permissions that are only requested if you turn those features on.
+Hover Zoom+ és gratuït, de codi obert i no recull cap dada d'usuari ni analítiques. L'accés als llocs web només s'utilitza per trobar i carregar imatges i vídeos a mida completa. La baixada de fitxers i l'addició dels enllaços visitats a l'historial del navegador utilitzen permisos opcionals que només es demanen si actives aquestes funcions.
 
-Websites sometimes change their layout, which can break zooming until the extension is updated. If something stops working, please report it in the Support tab or on GitHub: https://github.com/extesy/hoverzoom/issues
+Els llocs web de vegades canvien el seu disseny, cosa que pot fer que el zoom deixi de funcionar fins que s'actualitzi l'extensió. Si alguna cosa deixa de funcionar, si us plau, informa'n a la pestanya d'assistència o a GitHub: https://github.com/extesy/hoverzoom/issues
