@@ -1,5 +1,11 @@
-Zooma in bilder/videor på alla dina favoritwebbplatser (Facebook, Amazon osv.). För musen över en bild på hemsidor som stöds så förstorar tillägget bilden automatiskt och ser även till att den passar in i webbläsarfönstret.
+Hover your mouse over any image or video thumbnail to see it at full size, automatically scaled to fit your browser window. No need to click through links or open extra tabs just to view a picture.
 
-Detta är en open source-version av det ursprungliga HoverZoom tillägget som nu är full med virus och borttagen från butiken. I denna version har alla spionprogram tagits bort, många buggar har åtgärdats och nya funktioner har lagts till. Den samlar inte in någon som helst statistik. Den enda behörighet som behövs är att få tillgång till data på alla webbplatser (för att ta fram fullständiga bilder), och *alternativa* behörigheter för att få tillgång till webbläsarhistorik, ladda ner/spara bilder eller hämta tabb-urls för konfiguration per webbplats.
+Features:
+- Works on over 350 websites (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr, and many more), plus direct image, video, and audio links anywhere on the web.
+- Supports multi-image galleries (scroll or use arrow keys to switch images) and inline video/audio playback.
+- Keyboard and mouse shortcuts to lock, zoom, and pan previews, save files, copy images or links, or require a hold key before zooming.
+- Disable the extension on specific sites, or switch to whitelist mode, directly from the toolbar popup.
 
-Ibland ändrar webbplatser sin utformning och när det sker måste tillägget uppdateras. Vänligen rapportera eventuella problem med zoom med hjälp av fliken Support eller via https://github.com/extesy/hoverzoom/issues.
+Hover Zoom+ is free, open source, and does not collect any user data or analytics. Site access is used only to find and load full-size images and videos. Downloading files and adding viewed links to browser history use optional permissions that are only requested if you turn those features on.
+
+Websites sometimes change their layout, which can break zooming until the extension is updated. If something stops working, please report it in the Support tab or on GitHub: https://github.com/extesy/hoverzoom/issues
