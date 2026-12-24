@@ -1,11 +1,11 @@
-Hover your mouse over any image or video thumbnail to see it at full size, automatically scaled to fit your browser window. No need to click through links or open extra tabs just to view a picture.
+Пређите мишем преко било које умањене слике или видео-сличице да бисте их видели у пуној величини, аутоматски прилагођене прозору прегледача. Нема потребе да кликћете на линкове или отварате додатне картице само да бисте погледали слику.
 
-Features:
-- Works on over 350 websites (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr, and many more), plus direct image, video, and audio links anywhere on the web.
-- Supports multi-image galleries (scroll or use arrow keys to switch images) and inline video/audio playback.
-- Keyboard and mouse shortcuts to lock, zoom, and pan previews, save files, copy images or links, or require a hold key before zooming.
-- Disable the extension on specific sites, or switch to whitelist mode, directly from the toolbar popup.
+Функције:
+- Ради на преко 350 веб-сајтова (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr и многим другим), као и са директним линковима до слика, видео-снимака и аудио-фајлова било где на вебу.
+- Подржава галерије са више слика (скролујте или користите тастере са стрелицама за промену слика) и директну репродукцију видеа и звука.
+- Пречице на тастатури и мишу за закључавање, зумирање и померање прегледа, чување фајлова, копирање слика или линкова, или захтевање држања тастера пре зумирања.
+- Онемогућите проширење на одређеним сајтовима из искачућег прозора на траци са алаткама или пређите на режим беле листе у Опцијама.
 
-Hover Zoom+ is free, open source, and does not collect any user data or analytics. Site access is used only to find and load full-size images and videos. Downloading files and adding viewed links to browser history use optional permissions that are only requested if you turn those features on.
+Hover Zoom+ је бесплатан, отвореног кода и не прикупља никакве корисничке податке нити аналитику. Приступ сајтовима се користи искључиво за проналажење и учитавање слика и видео-снимака у пуној величини. Преузимање фајлова и додавање прегледаних линкова у историју прегледача користе опционалне дозволе које се траже само ако укључите те функције.
 
-Websites sometimes change their layout, which can break zooming until the extension is updated. If something stops working, please report it in the Support tab or on GitHub: https://github.com/extesy/hoverzoom/issues
+Веб-сајтови понекад мењају свој распоред, што може да поквари зумирање док се проширење не ажурира. Ако нешто престане да ради, пријавите то на картици Подршка или на платформи GitHub: https://github.com/extesy/hoverzoom/issues
