@@ -1,39 +1,23 @@
 {
     "extName": {
         "message": "Hover Zoom+",
-        "description": "Extension name"
+        "description": "Extension brand name displayed in toolbar, store listings, and headers. Do not translate."
     },
     "extShortName": {
         "message": "HoverZoom",
-        "description": "Short extension name"
+        "description": "Short internal extension name. Do not translate."
     },
     "extDescription": {
-        "message": "在您最喜欢的所有网站(Facebook、Amazon等)上缩放图像/视频。只需将鼠标悬停在图像上方即可放大。",
-        "description": "Extension description in Chrome webstore (max. 132 characters)"
-    },
-    "popDisableForAllSites": {
-        "message": "在所有网站上禁用",
-        "description": "[popup] Disable the extension"
-    },
-    "popAllowPerSiteToggle": {
-        "message": "允许每个站点分别配置",
-        "description": "[popup] Allow per-site extension configuration"
+        "message": "在您最喜欢的所有网站（Facebook、Amazon 等）上缩放图像/视频。只需将鼠标悬停在图像上方即可放大。",
+        "description": "Short extension description for Chrome Web Store listing (strict max. 132 characters)."
     },
     "popDisableForSite": {
-        "message": "对 1$ 禁用",
-        "description": "[popup] Disables the extension for a specific site"
+        "message": "在 $1 上禁用",
+        "description": "[popup] Toggle label in blacklist mode. '$1' is replaced with the current site hostname (e.g. reddit.com). Keep '$1' unchanged."
     },
     "popEnableForSite": {
-        "message": "对 1$ 启用",
-        "description": "[popup] Enables the extension for a specific site"
-    },
-    "popPreloadImages": {
-        "message": "预加载缩放图像",
-        "description": "[popup] Preload zoomed images"
-    },
-    "popPreloadingImages": {
-        "message": "预载中...",
-        "description": "[popup] Preloading zoomed images"
+        "message": "在 $1 上启用",
+        "description": "[popup] Toggle label in whitelist mode. '$1' is replaced with the current site hostname (e.g. reddit.com). Keep '$1' unchanged."
     },
     "popMoreOptions": {
         "message": "更多选项",
@@ -45,50 +29,34 @@
     },
     "optButtonDisableAllPlugins": {
         "message": "禁用所有",
-        "description": "[options] disable all plugins button label"
+        "description": "[options] Button label on Plugins tab to disable all visible plugins. Use an antonym pair with optButtonEnableAllPlugins (Disable/Enable)."
     },
     "optButtonEnableAllPlugins": {
         "message": "启用所有",
-        "description": "[options] enable all plugins button label"
-    },
-    "optButtonSave": {
-        "message": "保存​​",
-        "description": "[options] Save button label"
+        "description": "[options] Button label on Plugins tab to enable all visible plugins. Use an antonym pair with optButtonDisableAllPlugins (Enable/Disable)."
     },
     "optButtonCancel": {
         "message": "取消",
-        "description": "[options] Cancel button label"
+        "description": "[options] Cancel button label inside the Options reset confirmation dialog."
     },
     "optButtonReset": {
-        "message": "重置​​​",
-        "description": "[options] Reset button label"
+        "message": "重置",
+        "description": "[options] Button label in Options sidebar footer, reset dialog, and Popup footer. Keep identical to optButtonResetAllBannedImages."
     },
     "optSaved": {
         "message": "设置已保存。某些设置项可能需要刷新页面才能生效。",
-        "description": "[options] Notification after saving options"
-    },
-    "optCancel": {
-        "message": "取消的修改（s）。",
-        "description": "[options] Notification after cancelling modification(s) to options"
-    },
-    "optReset": {
-        "message": "选项重置为出厂设置，保存即可应用。",
-        "description": "[options] Notification after resetting options to factory settings"
+        "description": "[options] Toast notification shown after options are auto-saved."
     },
     "optPageGeneral": {
-        "message": "一般设置",
+        "message": "常规",
         "description": "[options] Page title for general options"
     },
     "optExtensionEnabled": {
-        "message": "启用Hover Zoom",
+        "message": "启用 Hover Zoom",
         "description": "[options] Enable Hover Zoom+ option"
     },
-    "optDarkMode": {
-        "message": "黑暗模式",
-        "description": "[options] Enable dark mode for Options & Popup"
-    },
     "optSectionView": {
-        "message": "浏览者",
+        "message": "查看器",
         "description": "[options] Page section for viewer options"
     },
     "optSectionVideo": {
@@ -100,12 +68,12 @@
         "description": "[options] Page section for audio options"
     },
     "optZoomFactor": {
-        "message": "缩放图像倍率: ",
+        "message": "缩放图像倍率：",
         "description": "[options] Adjust the size of zoomed images option"
     },
     "optZoomFactorUnitName": {
         "message": "倍",
-        "description": "[options] Unit name (percentage) for zoomed images size option"
+        "description": "[options] Multiplier unit right after the zoom factor number (e.g. '2 times'), NOT clock time or percentage."
     },
     "optZoomFactorTooltip": {
         "message": "放大图片的倍数",
@@ -113,23 +81,23 @@
     },
     "optMaxWidth": {
         "message": "设置缩放图像的最大宽度：",
-        "description": "[options] Adjust the size of zoomed images option"
+        "description": "[options] Label before pixel input setting max width of zoomed images (0 = no limit)."
     },
     "optMaxWidthTooltip": {
         "message": "按此值设置缩放图像的最大宽度（如果为 0，则无最大宽度）",
-        "description": "[options] Tooltip for adjust the size of zoomed images option"
+        "description": "[options] Tooltip for max width of zoomed images option."
     },
     "optMaxHeight": {
         "message": "设置缩放图像的最大高度：",
-        "description": "[options] Adjust the size of zoomed images option"
+        "description": "[options] Label before pixel input setting max height of zoomed images (0 = no limit)."
     },
     "optMaxHeightTooltip": {
         "message": "按此值设置缩放图像的最大高度（如果为 0，则无最大高度）",
-        "description": "[options] Tooltip for adjust the size of zoomed images option"
+        "description": "[options] Tooltip for max height of zoomed images option."
     },
     "optMaxSizeUnitName": {
-        "message": "像素",
-        "description": "[options] Unit name (px) for zoomed images size option"
+        "message": "px",
+        "description": "[options] Unit badge ('px') for max width and max height inputs."
     },
     "optCaptionLocation": {
         "message": "标题位置：",
@@ -141,15 +109,15 @@
     },
     "optCaptionLocationAbove": {
         "message": "上方",
-        "description": "[options] Caption location option to put captions above the image"
+        "description": "[options] Caption dropdown option placing captions above the image. Keep identical to optDetailsLocationAbove."
     },
     "optCaptionLocationBelow": {
         "message": "下方",
-        "description": "[options] Caption location option to put captions below the image"
+        "description": "[options] Caption dropdown option placing captions below the image. Keep identical to optDetailsLocationBelow."
     },
     "optCaptionLocationNone": {
         "message": "无",
-        "description": "[options] Caption location option to disable captions"
+        "description": "[options] Caption dropdown option hiding captions completely. Keep identical to optDetailsLocationNone."
     },
     "optDetailsLocation": {
         "message": "详情位置：",
@@ -161,19 +129,19 @@
     },
     "optDetailsLocationAbove": {
         "message": "上方",
-        "description": "[options] Details location option to put details above the image"
+        "description": "[options] Details dropdown option placing metadata above the image. Keep identical to optCaptionLocationAbove."
     },
     "optDetailsLocationBelow": {
         "message": "下方",
-        "description": "[options] Details location option to put details below the image"
+        "description": "[options] Details dropdown option placing metadata below the image. Keep identical to optCaptionLocationBelow."
     },
     "optDetailsLocationNone": {
         "message": "无",
-        "description": "[options] Details location option to disable details"
+        "description": "[options] Details dropdown option hiding metadata completely. Keep identical to optCaptionLocationNone."
     },
     "optFontOutline": {
-        "message": "字体外形",
-        "description": "[options] Outline option"
+        "message": "字体描边",
+        "description": "[options] Checkbox label enabling white text with a thin black outline for caption and details legibility."
     },
     "optFontOutlineTooltip": {
         "message": "如果选中：将使用白色字体 + 细黑色边框作为标题和详细信息",
@@ -181,43 +149,43 @@
     },
     "optMouseUnderlap": {
         "message": "将缩放图像扩展到鼠标下方",
-        "description": "[options] Extend zoomed images below the mouse cursor option"
+        "description": "[options] Toggle allowing zoomed previews to extend underneath the mouse cursor (when unchecked, previews shrink to avoid covering the cursor)."
     },
     "optMouseUnderlapTooltip": {
         "message": "如果未选中，缩放图像将动态调整大小",
         "description": "[options] Tooltip for extend zoomed images below the mouse cursor option"
     },
     "optHideMouseCursor": {
-        "message": "此后隐藏鼠标：",
+        "message": "延迟后隐藏鼠标指针：",
         "description": "[options] Hide mouse cursor option"
     },
     "optHideMouseCursorTooltip": {
-        "message": "如果选中，鼠标将在延迟后隐藏",
+        "message": "如果选中，鼠标指针将在延迟后隐藏",
         "description": "[options] Tooltip for hide mouse cursor option"
     },
     "optLockImageZoomFactorEnabled": {
-        "message": "Use zoom factor for lock image",
+        "message": "锁定图像时使用缩放倍率",
         "description": "[options] Use zoom factor for lock image option"
     },
     "optLockImageZoomFactorEnabledTooltip": {
-        "message": "Pressing the 'Lock Image' action key twice will make the image zoom to 100% by default. Enabling this instead will make it zoom by the image factor amount",
-        "description": "[options] Tooltip for use zoom factor for lock image option"
+        "message": "默认情况下，按两次“在屏幕上锁定图像”快捷键会将图像缩放到 100%。启用此选项后，将按缩放倍率放大",
+        "description": "[options] Tooltip for lock zoom factor option. Match the translated label of optLockImageKeyTitle."
     },
     "optLockImageZoomDefaultEnabled": {
-        "message": "Locked images start zoomed in",
+        "message": "锁定图像时默认放大",
         "description": "[options] Locked images start zoomed in option"
     },
     "optLockImageZoomDefaultEnabledTooltip": {
-        "message": "Pressing the 'Lock Image' action key twice will make the image zoom by default. Enabling this instead will make it zoom by on first press",
-        "description": "[options] Tooltip for locked images start zoomed in option"
+        "message": "默认情况下，按两次“在屏幕上锁定图像”快捷键会放大图像。启用此选项后，首次按下即会放大",
+        "description": "[options] Tooltip for locked images start zoomed in option. Match the translated label of optLockImageKeyTitle."
     },
     "optPageActionEnabled": {
-        "message": "Change toolbar icon when images can be zoomed",
+        "message": "当页面存在可缩放图像时改变工具栏图标",
         "description": "[options] Change toolbar icon option"
     },
     "optPageActionEnabledTooltip": {
-        "message": "Toolbar icon changes color when images can be zoomed",
-        "description": "[options] Tooltip for change toolbar icons option"
+        "message": "存在可缩放图像时，工具栏图标会改变颜色",
+        "description": "[options] Tooltip for change toolbar icon option."
     },
     "optShowWhileLoading": {
         "message": "加载时显示缩放的图片",
@@ -244,39 +212,39 @@
         "description": "[options] Tooltip for use mousewheel to navigate albums option"
     },
     "optGalleriesLoopEnabled": {
-        "message": "Loop albums",
+        "message": "循环浏览相册",
         "description": "[options] Loop albums option"
     },
     "optGalleriesLoopEnabledTooltip": {
-        "message": "When navigating past the end of an album, loop back to the start",
+        "message": "浏览到相册末尾时，自动循环回到开头",
         "description": "[options] Tooltip for loop albums option"
     },
     "optDisableMouseWheelForVideo": {
         "message": "不使用鼠标滚轮在视频中导航（快捷键仍然有效）",
-        "description": "[options] Allows you to scroll through albums with the mousewheel but does not change behavior of GFY/Videos"
+        "description": "[options] NEGATED checkbox: when checked, scrolling the mouse wheel does NOT seek inside videos (album wheel navigation still works)."
     },
     "optDisableMouseWheelForVideoTooltip": {
         "message": "滚动相册，但不要在视频中向前/向后跳转",
-        "description": "[options] Allows you to scroll through albums with the mousewheel but does not change behavior of GFY/Videos"
+        "description": "[options] Tooltip clarifying that checking this option disables wheel seeking in videos while keeping album wheel navigation enabled."
     },
     "optZoomVideos": {
         "message": "缩放视频",
         "description": "[options] Zoom videos option"
     },
     "optZoomVideosTooltip": {
-        "message": "Supported formats: 3gpp m4v mkv mp4 mpeg-dash ogv webm",
+        "message": "支持的格式：3gpp m4v mkv mp4 mpeg-dash ogv webm",
         "description": "[options] Tooltip for zoom videos option"
     },
     "optVideoPositionStep": {
-        "message": "使用 ←左/右→ 方向键（或鼠标滚轮）改变视频进度",
+        "message": "使用上一个/下一个快捷键（或鼠标滚轮）调整视频进度，步长",
         "description": "[options] Changing video position amount option"
     },
     "optVideoPositionStepUnitName": {
         "message": "秒",
-        "description": "[options] Unit name (seconds) for changing video position option"
+        "description": "[options] Short unit abbreviation for seconds next to video seek step input. Keep identical to optDurationUnitName."
     },
     "optVideoPositionStepTooltip": {
-        "message": "跳过这个秒数的视频",
+        "message": "向前或向后跳转指定秒数的视频",
         "description": "[options] Tooltip for changing video position option"
     },
     "optMuteVideos": {
@@ -296,11 +264,11 @@
         "description": "[options] Tooltip for video length countdown on videos"
     },
     "optVideoPlaybackProgress": {
-        "message": "Show playback progress on videos",
+        "message": "在视频上显示播放进度",
         "description": "[options] Enable playback progress overlay on videos"
     },
     "optVideoPlaybackProgressTooltip": {
-        "message": "Show elapsed time, total duration, and a progress bar on videos",
+        "message": "在视频上显示已播放时间、总时长和进度条",
         "description": "[options] Tooltip for video playback progress overlay"
     },
     "optVideoVolume": {
@@ -312,19 +280,19 @@
         "description": "[options] Unit name (percentage) for video volume option"
     },
     "optVideoVolumeTooltip": {
-        "message": "如果视频没有完全静音, 将音量设置为此百分比 (0-100)",
+        "message": "如果视频未完全静音，将音量设置为此百分比（0-100）",
         "description": "[options] Tooltip for audio volume for unmuted videos option"
     },
     "optPlayAudio": {
-        "message": "播放音频源，如MP3",
+        "message": "播放音频源，如 MP3",
         "description": "[options] Play audio option"
     },
     "optPlayAudioTooltip": {
-        "message": "支持的格式。flac m4a mp3 oga ogg opus wav",
+        "message": "支持的格式：flac m4a mp3 oga ogg opus wav",
         "description": "[options] Tooltip for play audio option"
     },
     "optAudioVolume": {
-        "message": "音频音量。",
+        "message": "音频音量：",
         "description": "[options] Audio volume option"
     },
     "optAudioVolumeUnitName": {
@@ -336,19 +304,19 @@
         "description": "[options] Tooltip for audio volume option"
     },
     "optEnableViewerShadow": {
-        "message": "Enable shadow behind image viewer",
+        "message": "在图像查看器后显示阴影",
         "description": "[options] Enable shadow behind image viewer option"
     },
     "optEnableViewerShadowTooltip": {
-        "message": "Adds a small shadow behind the zoomed image viewer, making it more visible from the background",
-        "description": "[options] Tooltip for enable shadow behind caption and details option"
+        "message": "在缩放图像查看器后添加轻微阴影，使其与背景区分更明显",
+        "description": "[options] Tooltip for enable shadow behind image viewer option."
     },
     "optEnableCaptionDetailShadow": {
-        "message": "Enable shadow behind caption and details",
+        "message": "在标题和详情后显示阴影",
         "description": "[options] Enable shadow behind caption and details option"
     },
     "optEnableCaptionDetailShadowTooltip": {
-        "message": "Adds a small shadow any captions or details, making it pop out more from the background",
+        "message": "在标题和详情后添加轻微阴影，使其在背景上更清晰突出",
         "description": "[options] Tooltip for enable shadow behind caption and details option"
     },
     "optEnableAmbilight": {
@@ -356,11 +324,11 @@
         "description": "[options] Enable ambient light behind images option"
     },
     "optEnableAmbilightTooltip": {
-        "message": "开启类似于飞利浦流光溢彩技术的微妙发光效果",
+        "message": "创建类似于 Philips Ambilight 技术的柔和发光效果",
         "description": "[options] Tooltip for enable ambient light behind images option"
     },
     "optAmbilightHaloSize": {
-        "message": "光环大小：",
+        "message": "光晕大小：",
         "description": "[options] Size of halo option"
     },
     "optAmbilightHaloSizeUnitName": {
@@ -372,7 +340,7 @@
         "description": "[options] Tooltip for size of halo"
     },
     "optAmbilightBackgroundOpacity": {
-        "message": "背景透明度",
+        "message": "背景透明度：",
         "description": "[options] Background opacity option"
     },
     "optAmbilightBackgroundOpacityUnitName": {
@@ -380,43 +348,43 @@
         "description": "[options] Unit name (percentage) for background opacity"
     },
     "optAmbilightBackgroundOpacityTooltip": {
-        "message": "0% : 透明, 100% : 黑色",
+        "message": "0%：透明，100%：黑色",
         "description": "[options] Tooltip for background opacity"
     },
     "optImagePaddingSize": {
-        "message": "Image padding size:",
+        "message": "图像边距大小：",
         "description": "[options] Adjust the zoomed image padding size option"
     },
     "optImagePaddingSizeUnitName": {
         "message": "像素",
-        "description": "[options] Unit name (pixels) for zoomed images padding option"
+        "description": "[options] Unit name (pixels) for image padding size. Keep identical to optFrameThicknessUnitName and optFontSizeUnitName."
     },
     "optImagePaddingSizeTooltip": {
-        "message": "Changes the padding size for zoomed images. Padding determines how close the image can get to the edge of the viewing window",
+        "message": "调整缩放图像的边距大小。边距决定图像与窗口边缘之间的最小距离",
         "description": "[options] Tooltip for adjust the zoomed image padding size option"
     },
     "optFullZoomHidesDetailsCaptions": {
-        "message": "Full zoom key hides details and captions",
+        "message": "完整缩放时隐藏详情和标题",
         "description": "[options] Full zoom key hides details and captions option"
     },
     "optFullZoomHidesDetailsCaptionsTooltip": {
-        "message": "When pressing full zoom, details and captions will be hidden, allowing the image able to expand more vertically",
+        "message": "按住完整缩放键时隐藏详情和标题，使图像在垂直方向上获得更多空间",
         "description": "[options] Tooltip for full zoom key hides details and captions option"
     },
     "optStatusBarOverlap": {
-        "message": "Allow zoomed images to overlap the status bar",
+        "message": "允许缩放图像覆盖状态栏",
         "description": "[options] Allow zoomed images to overlap the status bar option"
     },
     "optStatusBarOverlapTooltip": {
-        "message": "Allow zoomed images to overlap the status bar, letting more of the window be used",
+        "message": "允许缩放图像覆盖状态栏，以利用更多窗口空间",
         "description": "[options] Tooltip for allow zoomed images to overlap the status bar option"
     },
     "optHScrollBarOverlap": {
-        "message": "Allow zoomed images to overlap the horizontal scroll bar",
+        "message": "允许缩放图像覆盖水平滚动条",
         "description": "[options] Allow zoomed images to overlap the horizontal scroll bar option"
     },
     "optHScrollBarOverlapTooltip": {
-        "message": "Allow zoomed images to overlap the horizontal bar, letting more of the window be used",
+        "message": "允许缩放图像覆盖水平滚动条，以利用更多窗口空间",
         "description": "[options] Tooltip for allow zoomed images to overlap the horizontal scroll bar option"
     },
     "optCenterImages": {
@@ -428,31 +396,23 @@
         "description": "[options] Tooltip for center images in the middle of the page option"
     },
     "optAutoLockImages": {
-        "message": "Automatically lock images",
+        "message": "自动锁定图像",
         "description": "[options] Automatically lock images option"
     },
     "optAutoLockImagesTooltip": {
-        "message": "Automatically lock images when activating Hover Zoom+",
+        "message": "激活 Hover Zoom+ 时自动锁定图像",
         "description": "[options] Tooltip for automatically lock images option"
     },
     "optFrameBackgroundColor": {
-        "message": "框架背景颜色：",
+        "message": "边框背景颜色：",
         "description": "[options] Frame background color option"
     },
     "optFrameBackgroundColorTooltip": {
-        "message": "图像出现的框架背景颜色",
+        "message": "图像所在边框的背景颜色",
         "description": "[options] Tooltip for frame background color option"
     },
-    "optFrameBackgroundColorChooseText": {
-        "message": "选择",
-        "description": "[options] Frame background color button - Select"
-    },
-    "optFrameBackgroundColorCancelText": {
-        "message": "取消",
-        "description": "[options] Frame background color button - Cancel"
-    },
     "optFrameThickness": {
-        "message": "框架厚度：",
+        "message": "边框粗细：",
         "description": "[options] Frame thickness option"
     },
     "optFrameThicknessTooltip": {
@@ -461,10 +421,10 @@
     },
     "optFrameThicknessUnitName": {
         "message": "像素",
-        "description": "[options] Unit name (pixel) for frame thickness"
+        "description": "[options] Unit name (pixels) for frame thickness. Keep identical to optImagePaddingSizeUnitName and optFontSizeUnitName."
     },
     "optFontSize": {
-        "message": "字体大小",
+        "message": "字体大小：",
         "description": "[options] Font size option"
     },
     "optFontSizeTooltip": {
@@ -473,7 +433,7 @@
     },
     "optFontSizeUnitName": {
         "message": "像素",
-        "description": "[options] Unit name (pixel) for font size"
+        "description": "[options] Unit name (pixels) for font size. Keep identical to optImagePaddingSizeUnitName and optFrameThicknessUnitName."
     },
     "optSectionDelays": {
         "message": "延迟",
@@ -488,36 +448,36 @@
         "description": "[options] Delay before displaying a video option"
     },
     "optFadeDuration": {
-        "message": "淡出动画持续时间：",
+        "message": "淡入淡出动画持续时间：",
         "description": "[options] Fading animation duration option"
     },
     "optDurationUnitName": {
         "message": "秒",
-        "description": "[options] Short form of \"second\" for delay duration"
+        "description": "[options] Short unit abbreviation for seconds next to delay inputs. Keep identical to optVideoPositionStepUnitName."
     },
     "optMouseClickHoldTime": {
-        "message": "Mouse click hold time:",
+        "message": "鼠标长按触发时间：",
         "description": "[options] Mouse click hold time option"
     },
     "optMouseClickHoldTimeTooltip": {
-        "message": "Amount of time required to hold a mouse click action key before the hold action is triggered",
+        "message": "按住鼠标快捷键触发长按操作所需的时间",
         "description": "[options] Tooltip for mouse click hold time option"
     },
     "optClickHoldTimeUnit": {
-        "message": "milliseconds",
-        "description": "[options] Unit name (pixel) for hold time amount"
+        "message": "毫秒",
+        "description": "[options] Unit name (milliseconds) for mouse click hold time. Keep identical to optScrollWheelCooldownUnit."
     },
     "optScrollWheelCooldown": {
-        "message": "Scrollwheel cooldown:",
+        "message": "滚轮冷却时间：",
         "description": "[options] Mouse scroll wheel cooldown"
     },
     "optScrollWheelCooldownTooltip": {
-        "message": "Amount of time required between mouse scroll events before another action is triggered",
+        "message": "两次滚轮操作之间需要等待的间隔时间",
         "description": "[options] Tooltip for mouse scrollwheel delay"
     },
     "optScrollWheelCooldownUnit": {
-        "message": "milliseconds",
-        "description": "[options] Unit name (pixel) for hold time amount"
+        "message": "毫秒",
+        "description": "[options] Unit name (milliseconds) for scroll wheel cooldown. Keep identical to optClickHoldTimeUnit."
     },
     "optSectionZoomSpeed": {
         "message": "缩放速度",
@@ -525,27 +485,27 @@
     },
     "optZoomSpeed_P1": {
         "message": "当图像或视频在屏幕上锁定时，可以使用鼠标滚轮缩放。",
-        "description": "[options] Zoom speed Part 1"
+        "description": "[options] Intro sentence under General -> Zoom speed explaining mouse wheel zoom while locked."
     },
     "optZoomSpeed_P2": {
-        "message": "按下",
-        "description": "[options] Zoom speed Part 2"
+        "message": "按住",
+        "description": "[options] Inline text before keycap badges: 'press [+] or [Up] while scrolling to zoom faster'."
     },
     "optZoomSpeed_P3": {
         "message": "或",
-        "description": "[options] Zoom speed Part 3"
+        "description": "[options] Inline conjunction between two keycap badges: '[+] or [Up]'."
     },
     "optZoomSpeed_P4": {
-        "message": " 滚动缩放时",
-        "description": "[options] Zoom speed Part 4"
+        "message": "并滚动鼠标滚轮可",
+        "description": "[options] Inline fragment directly after a keycap badge and before bold 'faster'/'slower'. Keep leading space for space-delimited languages."
     },
     "optZoomSpeed_P41": {
-        "message": "更快的",
-        "description": "[options] Zoom speed Part 41"
+        "message": "加快缩放",
+        "description": "[options] Bold text at end of '+' / 'Up' zoom speed bullet ('faster')."
     },
     "optZoomSpeed_P42": {
-        "message": "减速",
-        "description": "[options] Zoom speed Part 42"
+        "message": "减慢缩放",
+        "description": "[options] Bold text at end of '-' / 'Down' zoom speed bullet ('slower')."
     },
     "optPagePlugins": {
         "message": "插件",
@@ -553,7 +513,7 @@
     },
     "optPlugins": {
         "message": "启用/禁用特定插件",
-        "description": "[options] Section which contains checkboxes for disabling plugins"
+        "description": "[options] Panel heading on Plugins tab for enabling or disabling site plugins."
     },
     "optPageSites": {
         "message": "网站",
@@ -561,18 +521,18 @@
     },
     "optSectionSitesEnabled": {
         "message": "必须启用 Hover Zoom+ 的 URL",
-        "description": "[options] Page section for enabling extension for specific sites"
+        "description": "[options] Page section heading for enabling Hover Zoom+ on specific sites (whitelist mode)."
     },
     "optSectionSitesDisabled": {
         "message": "必须禁用 Hover Zoom+ 的 URL",
-        "description": "[options] Page section for enabling extension for specific sites"
+        "description": "[options] Page section heading for disabling Hover Zoom+ on specific sites (blacklist mode)."
     },
     "optWhitelistMode": {
         "message": "白名单模式",
         "description": "[options] Whitelist mode checkbox"
     },
     "optWhitelistModeTooltip": {
-        "message": "仅对下面列出的网站启用Hover Zoom+",
+        "message": "仅对下面列出的网站启用 Hover Zoom+",
         "description": "[options] Tooltip for whitelist mode checkbox"
     },
     "optSitePlaceholder": {
@@ -604,11 +564,11 @@
         "description": "[options] Add viewed pictures to the browser's history option"
     },
     "optAllowMediaSaving": {
-        "message": "Enable saving media with action key",
+        "message": "允许使用快捷键保存媒体",
         "description": "[options] Enable saving media with action key option"
     },
     "optFilterNSFW": {
-        "message": "排除工作场所不宜的图(仅适用于Reddit)",
+        "message": "排除 NSFW 图片（仅限 Reddit）",
         "description": "[options] Exclude NSFW images (Reddit only) option"
     },
     "optAlwaysPreload": {
@@ -620,23 +580,23 @@
         "description": "[options] Enable albums support option"
     },
     "optEnableNoFocusMsg": {
-        "message": "启用动作键聚焦叠加信息",
+        "message": "启用快捷键焦点提示",
         "description": "[options] Enable Action Keys focus overlay message option"
     },
     "optEnableNoFocusMsgTooltip": {
-        "message": "有时动作键似乎被破坏了，这通常发生在页面失去焦点的时候。如果选项被选中，将显示一个警告信息（只有一次）。",
+        "message": "有时快捷键看似失效，这通常发生在页面失去焦点时。启用此选项后，将显示一次警告提示。",
         "description": "[options] Tooltip for enable Action Keys focus overlay message option"
     },
     "optPicturesOpacity": {
-        "message": "放大图片的透明度",
+        "message": "放大图片的透明度：",
         "description": "[options] Zoomed pictures opacity option"
     },
     "optCaptionOpacity": {
-        "message": "Caption opacity:",
+        "message": "标题透明度：",
         "description": "[options] Caption opacity option"
     },
     "optDetailsOpacity": {
-        "message": "Details opacity:",
+        "message": "详情透明度：",
         "description": "[options] Details opacity option"
     },
     "optOpacityUnitName": {
@@ -644,107 +604,99 @@
         "description": "[options] Unit name (percentage) for opacity option"
     },
     "optDetailsSelectorTooltip": {
-        "message": "Select which detail(s) should show, if details are displayed",
+        "message": "选择显示详情时要展示的项目",
         "description": "[options] Tooltip for details selector"
     },
     "optTitleBoxDetails": {
-        "message": "Detail(s) shown:",
+        "message": "显示的详情：",
         "description": "[options] Title for details selector"
     },
     "optShowDetailHost": {
-        "message": "Host",
-        "description": "[options] Show Host Detail"
+        "message": "主机",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays media domain/hostname."
     },
     "optShowDetailFilename": {
-        "message": "File Name",
-        "description": "[options] Show File Name Detail"
+        "message": "文件名",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays media file name."
     },
     "optShowDetailLastModified": {
-        "message": "Last Modified",
-        "description": "[options] Show Last Modified Detail"
+        "message": "最后修改",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays server Last-Modified timestamp."
     },
     "optShowDetailExtension": {
-        "message": "Extension",
-        "description": "[options] Show Extension Detail"
+        "message": "扩展名",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays FILE extension (e.g. .jpg, .mp4), NOT browser extension."
     },
     "optShowDetailContentLength": {
-        "message": "Content Length",
-        "description": "[options] Show Content Length Detail"
+        "message": "文件大小",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays file size (Content-Length)."
     },
     "optShowDetailDuration": {
-        "message": "Duration",
-        "description": "[options] Show Duration Detail"
+        "message": "时长",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays video or audio duration."
     },
     "optShowDetailScale": {
-        "message": "Scale",
-        "description": "[options] Show Scale Detail"
+        "message": "缩放比例",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays display scale percentage relative to natural size."
     },
     "optShowDetailRatio": {
-        "message": "Ratio",
-        "description": "[options] Show Ratio Detail"
+        "message": "宽高比",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays width-to-height aspect ratio."
     },
     "optShowDetailDimensions": {
-        "message": "Dimensions",
-        "description": "[options] Show Dimensions Detail"
+        "message": "尺寸",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays pixel dimensions (width x height)."
     },
     "optBelowPositionOffset": {
-        "message": "Below position offset:",
+        "message": "下方位置偏移：",
         "description": "[options] Below offset option"
     },
     "optBelowPositionOffsetTooltip": {
-        "message": "Amount to vertically offset the text in the below position (positive values move text down, negative values move text up)",
+        "message": "下方文本的垂直偏移量（正值向下移动，负值向上移动）",
         "description": "[options] Tooltip for below position offset"
     },
     "optAbovePositionOffset": {
-        "message": "Above position offset:",
+        "message": "上方位置偏移：",
         "description": "[options] Above offset option"
     },
     "optAbovePositionOffsetTooltip": {
-        "message": "Amount to vertically offset the text in the above position (positive values move text up, negative values move text down)",
+        "message": "上方文本的垂直偏移量（正值向上移动，负值向下移动）",
         "description": "[options] Tooltip for above position offset"
     },
     "optOffsetUnitName": {
         "message": "px/%",
-        "description": "[options] Unit name (pixel) for offset amount"
-    },
-    "optBelowPositionOffsetUnit": {
-        "message": "Unit Type:",
-        "description": "[options] Set unit type for below offset"
+        "description": "[options] Unit badge showing pixels or percent ('px/%') for text offset input."
     },
     "optBelowPositionOffsetUnitTooltip": {
-        "message": "Choose between pixel or percentage based offset",
+        "message": "选择按像素还是按百分比偏移",
         "description": "[options] Tooltip for setting unit for below position offset"
     },
     "optBelowPositionOffsetUnitPixel": {
-        "message": "像素",
-        "description": "[options] unit type pixel"
+        "message": "px",
+        "description": "[options] Unit dropdown option: pixel ('px'). Keep identical to optAbovePositionOffsetUnitPixel."
     },
     "optBelowPositionOffsetUnitPercent": {
         "message": "%",
-        "description": "[options] Unit type percent"
-    },
-    "optAbovePositionOffsetUnit": {
-        "message": "Unit Type:",
-        "description": "[options] Set unit type for above offset"
+        "description": "[options] Unit dropdown option: percent ('%'). Keep identical to optAbovePositionOffsetUnitPercent."
     },
     "optAbovePositionOffsetUnitTooltip": {
-        "message": "Choose between pixel or percentage based offset",
+        "message": "选择按像素还是按百分比偏移",
         "description": "[options] Tooltip for setting unit for above position offset"
     },
     "optAbovePositionOffsetUnitPixel": {
-        "message": "像素",
-        "description": "[options] unit type pixel"
+        "message": "px",
+        "description": "[options] Unit dropdown option: pixel ('px'). Keep identical to optBelowPositionOffsetUnitPixel."
     },
     "optAbovePositionOffsetUnitPercent": {
         "message": "%",
-        "description": "[options] Unit type percent"
+        "description": "[options] Unit dropdown option: percent ('%'). Keep identical to optBelowPositionOffsetUnitPercent."
     },
     "optUseClipboardNameWhenSavingTooltip": {
-        "message": "Use the text in the clipboard as the file name when saving an image",
+        "message": "保存图像时使用剪贴板中的文本作为文件名",
         "description": "[options] Tooltip for use clipboard text as file name option"
     },
     "optUseClipboardNameWhenSaving": {
-        "message": "Use clipboard text as file name",
+        "message": "使用剪贴板文本作为文件名",
         "description": "[options] Use clipboard text as file name option"
     },
     "optDisplayImageLoaderTooltip": {
@@ -756,15 +708,15 @@
         "description": "[options] Display image loader option"
     },
     "optUseSeparateTabOrWindowForUnloadableUrlsTooltip": {
-        "message": "适用于 HTTPS 网站，例如阻止加载 HTTP 图像的 Google 图片",
+        "message": "适用于 Google Images 等阻止加载 HTTP 图片的 HTTPS 网站",
         "description": "[options] Tooltip for using separate tab or window for unloadable urls option"
     },
     "optUseSeparateTabOrWindowForUnloadableUrls": {
-        "message": "尝试打开无法加载的网址：",
+        "message": "尝试将无法加载的网址打开到单独的：",
         "description": "[options] Use separate tab or window for unloadable urls option"
     },
     "optUseSeparateTabForUnloadableUrls": {
-        "message": "标签",
+        "message": "标签页",
         "description": "[options] Use separate tab for unloadable urls option"
     },
     "optUseSeparateWindowForUnloadableUrls": {
@@ -772,24 +724,24 @@
         "description": "[options] Use separate window for unloadable urls option"
     },
     "optDownloadFolderTooltip": {
-        "message": "如果需要，将创建子文件夹 (s)",
+        "message": "如果需要，将自动创建子文件夹",
         "description": "[options] Tooltip for download folder option"
     },
     "optDownloadFolderPlaceholder": {
-        "message": "示例：动物/猫",
+        "message": "示例：animals/cats",
         "description": "[options] Placeholder for download folder option"
     },
     "optDownloadFolder": {
-        "message": "Save images, videos & audios to folder: Downloads/",
-        "description": "[options] Download folder option"
+        "message": "将图像、视频和音频保存到文件夹：Downloads/",
+        "description": "[options] Label directly before subfolder input. Keep the literal 'Downloads/' prefix."
     },
     "optRenameDownloadsTooltip": {
-        "message": "Prefix original names of downloads with origin, size, duration and so on for easier management",
+        "message": "在下载文件的原始名称前添加来源、大小、时长等信息，便于管理",
         "description": "[options] Tooltip for rename downloads option"
     },
     "optRenameDownloads": {
-        "message": "Rename saved files by adding:",
-        "description": "[options] Rename downloads option"
+        "message": "重命名保存的文件，添加：",
+        "description": "[options] Label preceding five compact checkbox chips (origin, size, duration, index, caption) that prefix saved filenames."
     },
     "optAddDownloadOriginTooltip": {
         "message": "添加来源（例如 www.deviantart.com）",
@@ -797,63 +749,63 @@
     },
     "optAddDownloadOrigin": {
         "message": "来源",
-        "description": "[options] Add download origin option"
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends source hostname to saved filenames."
     },
     "optAddDownloadSizeTooltip": {
-        "message": "以像素为单位添加大小 (宽x高)（例如 1024x750）",
+        "message": "以像素为单位添加尺寸（宽x高，例如 1024x750）",
         "description": "[options] Tooltip for add download size option"
     },
     "optAddDownloadSize": {
         "message": "大小",
-        "description": "[options] Add download size option"
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends pixel dimensions (WxH) to saved filenames."
     },
     "optAddDownloadDurationTooltip": {
         "message": "添加视频的持续时间（hh mm ss）（例如 00 16 35）",
         "description": "[options] Tooltip for add download duration option"
     },
     "optAddDownloadDuration": {
-        "message": "播放长度",
-        "description": "[options] Add download duration option"
+        "message": "时长",
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends video duration to saved filenames."
     },
     "optAddDownloadIndexTooltip": {
-        "message": "Add index of image in gallery (e.g: third image out of ten: 03-10)",
+        "message": "添加图像在相册中的序号（例如第 3 张，共 10 张：03-10）",
         "description": "[options] Tooltip for add download index option"
     },
     "optAddDownloadIndex": {
-        "message": "index",
-        "description": "[options] Add download index option"
+        "message": "序号",
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends gallery index (e.g. 03-10) to saved filenames."
     },
     "optAddDownloadCaptionTooltip": {
-        "message": "Add caption (e.g: Mona Lisa by Leonardo da Vinci)",
+        "message": "添加标题（例如：达芬奇的《蒙娜丽莎》）",
         "description": "[options] Tooltip for add download caption option"
     },
     "optAddDownloadCaption": {
-        "message": "caption",
-        "description": "[options] Add download caption option"
+        "message": "标题",
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends caption to saved filenames."
     },
     "optDownloadReplaceOriginalFilenameTooltip": {
-        "message": "Replace original filename or remove it if no value supplied (extension is preserved)",
+        "message": "替换原始文件名；留空则移除原始文件名（保留扩展名）",
         "description": "[options] Tooltip for replace original filename when downloading option"
     },
     "optDownloadReplaceOriginalFilenamePlaceholder": {
-        "message": "Example: fullsize_image",
-        "description": "[options] Placeholder for download folder option"
+        "message": "示例：fullsize_image",
+        "description": "[options] Placeholder example for replacement filename (without extension)."
     },
     "optDownloadReplaceOriginalFilename": {
-        "message": "On save, replace original filename by:",
+        "message": "保存时将原始文件名替换为：",
         "description": "[options] Replace original filename when downloading option"
     },
     "optResetAllBannedImagesTooltip": {
-        "message": "After reset, all banned images, videos & audio tracks can be zoomed again",
+        "message": "重置后，所有已屏蔽的图像、视频和音频均可重新缩放",
         "description": "[options] Tooltip for reset all banned images option"
     },
     "optResetAllBannedImages": {
-        "message": "Reset all banned images, videos & audio tracks",
+        "message": "重置所有已屏蔽的图像、视频和音频",
         "description": "[options] Reset all banned images option"
     },
     "optButtonResetAllBannedImages": {
-        "message": "重置​​​",
-        "description": "[options] Reset all banned images button"
+        "message": "重置",
+        "description": "[options] Reset button label on Advanced tab next to banned media reset. Keep identical to optButtonReset."
     },
     "optSectionTroubleshooting": {
         "message": "疑难解答",
@@ -872,43 +824,43 @@
         "description": "[options] Page section for supported formats"
     },
     "optSupportedImageFormats": {
-        "message": "图片:",
-        "description": "[options] Page section for supported image formats"
+        "message": "图片：",
+        "description": "[options] Inline group label before supported image format chips on Advanced tab."
     },
     "optSupportedVideoFormats": {
-        "message": "视频:",
-        "description": "[options] Page section for supported video formats"
+        "message": "视频：",
+        "description": "[options] Inline group label before supported video format chips on Advanced tab."
     },
     "optSupportedAudioFormats": {
-        "message": "音频:",
-        "description": "[options] Page section for supported audio formats"
+        "message": "音频：",
+        "description": "[options] Inline group label before supported audio format chips on Advanced tab."
     },
     "optSectionImportExportSettings": {
-        "message": "Import/Export",
+        "message": "导入/导出",
         "description": "[options] Page section for import/export"
     },
     "optSectionImportExportSettingsTooltip": {
-        "message": "Press export to get a string of your current settings. Press import to load your pasted settings",
-        "description": "[options] Tooltip for input and export options"
+        "message": "点击“导出”获取当前设置的文本串；点击“导入”加载粘贴的设置",
+        "description": "[options] Tooltip for import and export settings controls."
     },
     "optImportExportTextArea": {
-        "message": "Paste your saved settings here",
+        "message": "在此粘贴保存的设置",
         "description": "[options] Placeholder for import and export text area"
     },
     "optButtonImportSettings": {
-        "message": "Import",
+        "message": "导入",
         "description": "[options] Import a save string from the textarea"
     },
     "optButtonExportSettings": {
-        "message": "Export",
+        "message": "导出",
         "description": "[options] Export a save string into the textarea"
     },
     "optImport": {
-        "message": "Import Success!",
+        "message": "导入成功！",
         "description": "[options] Notification after successful import to options"
     },
     "optImportFailed": {
-        "message": "Import Failed",
+        "message": "导入失败",
         "description": "[options] Notification after failed import to options"
     },
     "optPageFAQ": {
@@ -920,19 +872,19 @@
         "description": "[options] Page section for Frequently Asked Questions"
     },
     "optFAQ_Q1": {
-        "message": "I edited some options, but I see no changes.",
+        "message": "我修改了一些选项，但没有看到变化。",
         "description": "[options] FAQ Question 1"
     },
     "optFAQ_A1_AutoSave": {
-        "message": "Options are saved automatically as soon as you change them (no Save button needed).",
+        "message": "选项会在修改后自动保存（无需点击保存按钮）。",
         "description": "[options] FAQ Answer 1 part 1 (auto-save)"
     },
     "optFAQ_Reload": {
-        "message": "Reload the page (F5) if a setting doesn't apply immediately.",
+        "message": "如果设置未立即生效，请刷新页面（F5）。",
         "description": "[options] FAQ generic reload hint"
     },
     "optFAQ_OpenSetting": {
-        "message": "Open setting",
+        "message": "打开设置",
         "description": "[options] Link label in FAQ that jumps directly to a setting"
     },
     "optFAQ_Q2": {
@@ -940,43 +892,43 @@
         "description": "[options] FAQ Question 2"
     },
     "optFAQ_A2_1": {
-        "message": "在 \"选项\"->\"常规\"->\"延迟 \"中，激活 \"隐藏鼠标指针\"",
-        "description": "[options] FAQ Answer 2 part 1"
+        "message": "在“选项”->“常规”->“延迟”中，启用“延迟后隐藏鼠标指针”",
+        "description": "[options] FAQ instruction referencing UI path. Match translated labels for optPageGeneral, optSectionDelays, and optHideMouseCursor (without the trailing 'after:')."
     },
     "optFAQ_Q3": {
-        "message": "我需要HoverZoom+只对某些网站有效。",
+        "message": "我希望 HoverZoom+ 仅对某些网站生效。",
         "description": "[options] FAQ Question 3"
     },
     "optFAQ_A3_1": {
-        "message": "例如，在DeviantArt.com和1X.com上激活HoverZoom+。",
-        "description": "[options] FAQ Answer 3 part 1"
+        "message": "例如，要在 DeviantArt.com 和 1X.com 上启用 HoverZoom+：",
+        "description": "[options] FAQ Answer 3 intro. Keep literal domain examples 'DeviantArt.com' and '1X.com'."
     },
     "optFAQ_A3_2": {
-        "message": "在选项->网站，激活 \"白名单模式\"",
-        "description": "[options] FAQ Answer 3 part 2"
+        "message": "在“选项”->“网站”中，启用“白名单模式”",
+        "description": "[options] FAQ instruction referencing UI path. Match translated labels for optPageSites and optWhitelistMode."
     },
     "optFAQ_A3_3": {
-        "message": "将DeviantArt.com和1X.com添加到URL列表中（不区分大小写）。",
-        "description": "[options] FAQ Answer 3 part 3"
+        "message": "将 DeviantArt.com 和 1X.com 添加到 URL 列表中（不区分大小写）",
+        "description": "[options] FAQ Answer 3 step. Keep literal domain examples 'DeviantArt.com' and '1X.com'."
     },
     "optFAQ_Q4": {
         "message": "我想把图片或视频放大到原来的尺寸，即使比屏幕大。",
         "description": "[options] FAQ Question 4"
     },
     "optFAQ_A4_1": {
-        "message": "将鼠标悬停在图像或视频上，然后将其锁定在屏幕上（默认动作键：\"L\"）。",
-        "description": "[options] FAQ Answer 4 part 1"
+        "message": "将鼠标悬停在图像或视频上，然后将其锁定在屏幕上（默认快捷键：\"L\"）",
+        "description": "[options] FAQ Answer 4 step 1. Keep literal default lock key \"L\" unchanged."
     },
     "optFAQ_A4_2": {
-        "message": "图片或视频现在是全尺寸显示。你可以使用鼠标滚轮放大或缩小。",
+        "message": "图片或视频现在会以原始尺寸显示。您可以使用鼠标滚轮放大或缩小。",
         "description": "[options] FAQ Answer 4 part 2"
     },
     "optFAQ_Q5": {
-        "message": "动作键不起作用!",
+        "message": "快捷键不起作用！",
         "description": "[options] FAQ Question 5"
     },
     "optFAQ_A5_1": {
-        "message": "有时动作键似乎坏了，这通常发生在页面失去焦点的时候。",
+        "message": "有时快捷键看似失效，这通常发生在页面失去焦点时。",
         "description": "[options] FAQ Answer 5 part 1"
     },
     "optFAQ_A5_2": {
@@ -984,27 +936,23 @@
         "description": "[options] FAQ Answer 5 part 2"
     },
     "optFAQ_A5_3": {
-        "message": "在 \"选项\"->\"高级 \"中，你可以激活 \"启用动作键焦点叠加信息\"，这样当焦点丢失时你就会得到一个警告信息。",
-        "description": "[options] FAQ Answer 5 part 3"
+        "message": "在“选项”->“高级”中，您可以启用“启用快捷键焦点提示”，这样当页面失去焦点时就会显示警告提示。",
+        "description": "[options] FAQ instruction referencing UI path. Match translated labels for optPageAdvanced and optEnableNoFocusMsg."
     },
     "optFAQ_Q7": {
-        "message": "我悬停一张图片或视频，但有时没有发生任何事件！",
+        "message": "我将鼠标悬停在图像或视频上，但有时没有任何反应！",
         "description": "[options] FAQ Question 7"
     },
     "optFAQ_A7": {
-        "message": "向下滚动或点击页面上的任何地方唤醒HoverZoom+！",
+        "message": "向下滚动或点击页面上的任意位置即可唤醒 HoverZoom+！",
         "description": "[options] FAQ Answer 7"
     },
-    "optPixelsUnitName": {
-        "message": "像素",
-        "description": "[options] Unit name (pixels)"
-    },
     "optActionKeyTitle": {
-        "message": "激活HoverZoom+",
+        "message": "激活 HoverZoom+",
         "description": "[options] Action key title"
     },
     "optActionKeyDescription": {
-        "message": "如果设置了一个键，HoverZoom+只有在按住这个键时才会被激活。",
+        "message": "如果设置了按键，HoverZoom+ 只有在按住此键时才会激活。",
         "description": "[options] Action key description"
     },
     "optToggleKeyTitle": {
@@ -1032,11 +980,11 @@
         "description": "[options] Action key description"
     },
     "optBanKeyTitle": {
-        "message": "Ban image",
+        "message": "屏蔽图像",
         "description": "[options] Action key title"
     },
     "optBanKeyDescription": {
-        "message": "Holding this key down adds the zoomed image or video to ban list. Use it when you do not want an image or video to be zoomed again on this page.",
+        "message": "按住此键可将缩放的图像或视频加入屏蔽列表。如果您不希望某个图像或视频在此页面上再次缩放，请使用此键。",
         "description": "[options] Action key description"
     },
     "optOpenImageInWindowKeyTitle": {
@@ -1048,7 +996,7 @@
         "description": "[options] Action key description"
     },
     "optOpenImageInTabKeyTitle": {
-        "message": "在新标签页中打开",
+        "message": "在新标签页中打开图片",
         "description": "[options] Action key title"
     },
     "optOpenImageInTabKeyDescription": {
@@ -1060,7 +1008,7 @@
         "description": "[options] Action key title"
     },
     "optLockImageKeyDescription": {
-        "message": "按此键锁定图像/视频于页面中心，允许您缩放并平移。 按关闭键或点击图像以外部分解锁。",
+        "message": "按此键可将图像/视频锁定在页面中心，允许您缩放并平移。按关闭键或点击图像以外部分解锁。",
         "description": "[options] Action key description"
     },
     "optSaveImageKeyTitle": {
@@ -1068,11 +1016,11 @@
         "description": "[options] Action key title"
     },
     "optSaveImageKeyDescription": {
-        "message": "Press this key to save the image or video you are currently viewing. (Requires 'Enable saving media with action key' to be checked)",
-        "description": "[options] Action key description"
+        "message": "按此键保存当前查看的图像或视频。（需勾选“允许使用快捷键保存媒体”）",
+        "description": "[options] Action key description. Match the translated label for optAllowMediaSaving."
     },
     "optFullZoomKeyTitle": {
-        "message": "激活全部放大",
+        "message": "激活完整缩放",
         "description": "[options] Action key title"
     },
     "optFullZoomKeyDescription": {
@@ -1100,7 +1048,7 @@
         "description": "[options] Action key title"
     },
     "optPrevImgKeyDescription": {
-        "message": "按下这个按钮来显示相册中的上一张图片",
+        "message": "按此键显示相册中的上一张图片。",
         "description": "[options] Action key description"
     },
     "optNextImgKeyTitle": {
@@ -1108,24 +1056,24 @@
         "description": "[options] Action key title"
     },
     "optNextImgKeyDescription": {
-        "message": "按下这个按钮来显示相册中的下一张图片",
+        "message": "按此键显示相册中的下一张图片。",
         "description": "[options] Action key description"
     },
     "optFlipImageKeyTitle": {
-        "message": "旋转图像",
+        "message": "翻转图像",
         "description": "[options] Action key title"
     },
     "optFlipImageKeyDescription": {
         "message": "按此键可以交替垂直和水平翻转图像。方便阅读镜像图像或视频中的文本和徽标。",
         "description": "[options] Action key description"
     },
-    "optrotateImageKeyTitle": {
-        "message": "Rotate image",
-        "description": "[options] Action key title"
+    "optRotateImageKeyTitle": {
+        "message": "旋转图像",
+        "description": "[options] Action key title. Rotates the image or video."
     },
-    "optrotateImageKeyDescription": {
-        "message": "Press this key to rotate image.",
-        "description": "[options] Action key description"
+    "optRotateImageKeyDescription": {
+        "message": "按此键旋转图像。",
+        "description": "[options] Action key description. Rotates the image or video."
     },
     "optFooterSourceCode": {
         "message": "源代码",
@@ -1136,67 +1084,67 @@
         "description": "[options] Changelog link in page footer"
     },
     "optFooterReportIssue": {
-        "message": "报告程序缺陷",
+        "message": "报告问题",
         "description": "[options] Report a bug link in page footer"
     },
     "optFooterVersionCopyright": {
-        "message": "Version $1 - © 2014-$2 Oleg Anashkin",
-        "description": "[options] Copyright and version number in page footer"
+        "message": "版本 $1 - © 2014-$2 Oleg Anashkin",
+        "description": "[options] Copyright and version line in sidebar footer. '$1' is version, '$2' is current year. Keep '$1', '$2', '2014-$2', and 'Oleg Anashkin' unchanged."
     },
     "msgClickPageToPlayVideo": {
-        "message": "当你看到该提示说明已禁止网页音视频自动播放，请在浏览器设置中开启该选项！",
-        "description": "User must interact with the document first to play video: https://goo.gl/xX8pDD"
+        "message": "点击页面任意位置，然后重新悬停",
+        "description": "[viewer] Overlay message shown when browser autoplay policy requires a click on the page before playing zoomed video."
     },
     "msgClickPageToActivateActionKeys": {
-        "message": "点击页面上的任何地方来激活动作键",
-        "description": "Action keys are active only if page is focused"
+        "message": "点击页面上的任意位置以激活快捷键",
+        "description": "[viewer] One-time overlay warning shown when the page lacks focus and action keys cannot fire."
     },
     "optTheme": {
-        "message": "Theme:",
+        "message": "主题：",
         "description": "[options] Theme selector label"
     },
     "optThemeSystem": {
-        "message": "System",
+        "message": "跟随系统",
         "description": "[options] Follow operating system color scheme"
     },
     "optThemeLight": {
-        "message": "Light",
+        "message": "浅色",
         "description": "[options] Light color scheme"
     },
     "optThemeDark": {
-        "message": "Dark",
+        "message": "深色",
         "description": "[options] Dark color scheme"
     },
     "optFilterPluginsPlaceholder": {
-        "message": "Filter plugins...",
+        "message": "筛选插件...",
         "description": "[options] Search placeholder for filtering plugins list"
     },
     "optPluginCount": {
-        "message": "$1 of $2 enabled",
-        "description": "[options] Count of enabled plugins out of total"
+        "message": "已启用 $1 / $2 个插件",
+        "description": "[options] Counter in Plugins toolbar. '$1' is enabled count, '$2' is total count. Keep '$1' and '$2' unchanged."
     },
     "optButtonResetConfirm": {
-        "message": "Click again to confirm",
-        "description": "[options] Confirmation prompt shown on first click of Reset button"
+        "message": "再次点击以确认",
+        "description": "[popup] Inline confirmation label shown on Reset button after first click (2-click confirm)."
     },
     "optResetConfirmMessage": {
-        "message": "Reset all Hover Zoom+ options to factory defaults?",
-        "description": "[options] Confirmation dialog text before resetting all options to factory defaults"
+        "message": "确定要将所有 Hover Zoom+ 选项重置为默认设置吗？",
+        "description": "[options] Confirmation dialog body text before resetting all options to factory defaults."
     },
     "optResetDone": {
-        "message": "Options reset to factory settings.",
+        "message": "选项已重置为默认设置。",
         "description": "[options] Notification after resetting options to factory settings"
     },
     "optButtonCopy": {
-        "message": "Copy",
+        "message": "复制",
         "description": "[options] Copy exported settings button label"
     },
     "optCopied": {
-        "message": "Copied to clipboard.",
+        "message": "已复制到剪贴板。",
         "description": "[options] Notification after copying exported settings"
     },
     "popUnavailableSite": {
-        "message": "Not available on this page",
-        "description": "[popup] Shown when per-site toggle cannot be used on browser internal pages"
+        "message": "此页面不可用",
+        "description": "[popup] Status text shown on browser internal pages (chrome://, about:, store pages) where the per-site toggle cannot be used."
     }
 }
