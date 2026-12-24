@@ -1,310 +1,278 @@
 {
     "extName": {
         "message": "Hover Zoom+",
-        "description": "Extension name"
+        "description": "Extension brand name displayed in toolbar, store listings, and headers. Do not translate."
     },
     "extShortName": {
         "message": "HoverZoom",
-        "description": "Short extension name"
+        "description": "Short internal extension name. Do not translate."
     },
     "extDescription": {
-        "message": "Zoom images/videos on all your favorite websites (Facebook, Amazon, etc). Simply hover your mouse over the image to enlarge it.",
-        "description": "Extension description in Chrome webstore (max. 132 characters)"
-    },
-    "popDisableForAllSites": {
-        "message": "Disable for all sites",
-        "description": "[popup] Disable the extension"
-    },
-    "popAllowPerSiteToggle": {
-        "message": "Allow per-site extension configuration",
-        "description": "[popup] Allow per-site extension configuration"
+        "message": "మీకు ఇష్టమైన అన్ని సైట్లలో (Facebook, Amazon మొ.) చిత్రాలు/వీడియోలను జూమ్ చేయండి. మౌస్ ఉంచగానే పెద్దగా కనిపిస్తాయి.",
+        "description": "Short extension description for Chrome Web Store listing (strict max. 132 characters)."
     },
     "popDisableForSite": {
-        "message": "Disable for $1",
-        "description": "[popup] Disables the extension for a specific site"
+        "message": "$1 కోసం నిలిపివేయి",
+        "description": "[popup] Toggle label in blacklist mode. '$1' is replaced with the current site hostname (e.g. reddit.com). Keep '$1' unchanged."
     },
     "popEnableForSite": {
-        "message": "Enable for $1",
-        "description": "[popup] Enables the extension for a specific site"
-    },
-    "popPreloadImages": {
-        "message": "Preload zoomed images",
-        "description": "[popup] Preload zoomed images"
-    },
-    "popPreloadingImages": {
-        "message": "Preloading...",
-        "description": "[popup] Preloading zoomed images"
+        "message": "$1 కోసం ప్రారంభించు",
+        "description": "[popup] Toggle label in whitelist mode. '$1' is replaced with the current site hostname (e.g. reddit.com). Keep '$1' unchanged."
     },
     "popMoreOptions": {
-        "message": "More options",
+        "message": "మరిన్ని ఎంపికలు",
         "description": "[popup] More options"
     },
     "optTitle": {
-        "message": "Hover Zoom+ Options",
+        "message": "Hover Zoom+ ఎంపికలు",
         "description": "[options] Page title"
     },
     "optButtonDisableAllPlugins": {
-        "message": "Disable all",
-        "description": "[options] disable all plugins button label"
+        "message": "అన్నీ నిలిపివేయి",
+        "description": "[options] Button label on Plugins tab to disable all visible plugins. Use an antonym pair with optButtonEnableAllPlugins (Disable/Enable)."
     },
     "optButtonEnableAllPlugins": {
-        "message": "Enable all",
-        "description": "[options] enable all plugins button label"
-    },
-    "optButtonSave": {
-        "message": "Save",
-        "description": "[options] Save button label"
+        "message": "అన్నీ ప్రారంభించు",
+        "description": "[options] Button label on Plugins tab to enable all visible plugins. Use an antonym pair with optButtonDisableAllPlugins (Enable/Disable)."
     },
     "optButtonCancel": {
-        "message": "Cancel",
-        "description": "[options] Cancel button label"
+        "message": "రద్దు చేయి",
+        "description": "[options] Cancel button label inside the Options reset confirmation dialog."
     },
     "optButtonReset": {
-        "message": "Reset",
-        "description": "[options] Reset button label"
+        "message": "రీసెట్ చేయి",
+        "description": "[options] Button label in Options sidebar footer, reset dialog, and Popup footer. Keep identical to optButtonResetAllBannedImages."
     },
     "optSaved": {
-        "message": "Options saved. Some settings might need a page refresh.",
-        "description": "[options] Notification after saving options"
-    },
-    "optCancel": {
-        "message": "Modification(s) cancelled.",
-        "description": "[options] Notification after cancelling modification(s) to options"
-    },
-    "optReset": {
-        "message": "Options reset to factory settings, save to apply.",
-        "description": "[options] Notification after resetting options to factory settings"
+        "message": "ఎంపికలు సేవ్ చేయబడ్డాయి. కొన్ని సెట్టింగ్‌లకు పేజీని రీఫ్రెష్ చేయాల్సి రావచ్చు.",
+        "description": "[options] Toast notification shown after options are auto-saved."
     },
     "optPageGeneral": {
-        "message": "General",
+        "message": "సాధారణం",
         "description": "[options] Page title for general options"
     },
     "optExtensionEnabled": {
-        "message": "Enable Hover Zoom",
+        "message": "Hover Zoom ప్రారంభించు",
         "description": "[options] Enable Hover Zoom+ option"
     },
-    "optDarkMode": {
-        "message": "Dark mode",
-        "description": "[options] Enable dark mode for Options & Popup"
-    },
     "optSectionView": {
-        "message": "Viewer",
+        "message": "వ్యూయర్",
         "description": "[options] Page section for viewer options"
     },
     "optSectionVideo": {
-        "message": "Video",
+        "message": "వీడియో",
         "description": "[options] Page section for video options"
     },
     "optSectionAudio": {
-        "message": "Audio",
+        "message": "ఆడియో",
         "description": "[options] Page section for audio options"
     },
     "optZoomFactor": {
-        "message": "Enlarge zoomed images by this factor:",
+        "message": "జూమ్ చేసిన చిత్రాలను పెద్దవి చేసే గుణకం:",
         "description": "[options] Adjust the size of zoomed images option"
     },
     "optZoomFactorUnitName": {
-        "message": "times",
-        "description": "[options] Unit name (percentage) for zoomed images size option"
+        "message": "రెట్లు",
+        "description": "[options] Multiplier unit right after the zoom factor number (e.g. '2 times'), NOT clock time or percentage."
     },
     "optZoomFactorTooltip": {
-        "message": "Multiply the size of zoomed images by this amount",
+        "message": "జూమ్ చేసిన చిత్రాల పరిమాణాన్ని ఈ సంఖ్యతో గుణించండి",
         "description": "[options] Tooltip for adjust the size of zoomed images option"
     },
     "optMaxWidth": {
-        "message": "Set max width of zoomed images:",
-        "description": "[options] Adjust the size of zoomed images option"
+        "message": "జూమ్ చేసిన చిత్రాల గరిష్ట వెడల్పు:",
+        "description": "[options] Label before pixel input setting max width of zoomed images (0 = no limit)."
     },
     "optMaxWidthTooltip": {
-        "message": "Set max width of zoomed images by this amount (if 0 then no max width)",
-        "description": "[options] Tooltip for adjust the size of zoomed images option"
+        "message": "జూమ్ చేసిన చిత్రాల గరిష్ట వెడల్పును సెట్ చేయండి (0 అయితే గరిష్ట వెడల్పు ఉండదు)",
+        "description": "[options] Tooltip for max width of zoomed images option."
     },
     "optMaxHeight": {
-        "message": "Set max height of zoomed images:",
-        "description": "[options] Adjust the size of zoomed images option"
+        "message": "జూమ్ చేసిన చిత్రాల గరిష్ట ఎత్తు:",
+        "description": "[options] Label before pixel input setting max height of zoomed images (0 = no limit)."
     },
     "optMaxHeightTooltip": {
-        "message": "Set max height of zoomed images by this amount (if 0 then no max height)",
-        "description": "[options] Tooltip for adjust the size of zoomed images option"
+        "message": "జూమ్ చేసిన చిత్రాల గరిష్ట ఎత్తును సెట్ చేయండి (0 అయితే గరిష్ట ఎత్తు ఉండదు)",
+        "description": "[options] Tooltip for max height of zoomed images option."
     },
     "optMaxSizeUnitName": {
         "message": "px",
-        "description": "[options] Unit name (px) for zoomed images size option"
+        "description": "[options] Unit badge ('px') for max width and max height inputs."
     },
     "optCaptionLocation": {
-        "message": "Caption position:",
+        "message": "క్యాప్షన్ స్థానం:",
         "description": "[options] Adjust the position of the caption"
     },
     "optCaptionLocationTooltip": {
-        "message": "View the caption above/below the image, or not at all",
+        "message": "క్యాప్షన్‌ను చిత్రం పైన/క్రింద చూడండి, లేదా అసలు చూపించవద్దు",
         "description": "[options] Tooltip for adjusting the position of the caption"
     },
     "optCaptionLocationAbove": {
-        "message": "Above",
-        "description": "[options] Caption location option to put captions above the image"
+        "message": "పైన",
+        "description": "[options] Caption dropdown option placing captions above the image. Keep identical to optDetailsLocationAbove."
     },
     "optCaptionLocationBelow": {
-        "message": "Below",
-        "description": "[options] Caption location option to put captions below the image"
+        "message": "క్రింద",
+        "description": "[options] Caption dropdown option placing captions below the image. Keep identical to optDetailsLocationBelow."
     },
     "optCaptionLocationNone": {
-        "message": "None",
-        "description": "[options] Caption location option to disable captions"
+        "message": "ఏదీ కాదు",
+        "description": "[options] Caption dropdown option hiding captions completely. Keep identical to optDetailsLocationNone."
     },
     "optDetailsLocation": {
-        "message": "Details position:",
+        "message": "వివరాల స్థానం:",
         "description": "[options] Adjust the position of details"
     },
     "optDetailsLocationTooltip": {
-        "message": "View details (size, format...) above/below the image, or not at all",
+        "message": "వివరాలను (పరిమాణం, ఫార్మాట్...) చిత్రం పైన/క్రింద చూడండి, లేదా అసలు చూపించవద్దు",
         "description": "[options] Tooltip for adjusting the position of details"
     },
     "optDetailsLocationAbove": {
-        "message": "Above",
-        "description": "[options] Details location option to put details above the image"
+        "message": "పైన",
+        "description": "[options] Details dropdown option placing metadata above the image. Keep identical to optCaptionLocationAbove."
     },
     "optDetailsLocationBelow": {
-        "message": "Below",
-        "description": "[options] Details location option to put details below the image"
+        "message": "క్రింద",
+        "description": "[options] Details dropdown option placing metadata below the image. Keep identical to optCaptionLocationBelow."
     },
     "optDetailsLocationNone": {
-        "message": "None",
-        "description": "[options] Details location option to disable details"
+        "message": "ఏదీ కాదు",
+        "description": "[options] Details dropdown option hiding metadata completely. Keep identical to optCaptionLocationNone."
     },
     "optFontOutline": {
-        "message": "Font outline",
-        "description": "[options] Outline option"
+        "message": "ఫాంట్ అవుట్‌లైన్",
+        "description": "[options] Checkbox label enabling white text with a thin black outline for caption and details legibility."
     },
     "optFontOutlineTooltip": {
-        "message": "If checked: use white font + thin black border for caption & details",
+        "message": "ఎంపిక చేస్తే: క్యాప్షన్ & వివరాలకు తెల్లని ఫాంట్ + సన్నని నలుపు అంచు ఉపయోగిస్తుంది",
         "description": "[options] Tooltip for outline option"
     },
     "optMouseUnderlap": {
-        "message": "Extend zoomed images below the mouse cursor",
-        "description": "[options] Extend zoomed images below the mouse cursor option"
+        "message": "జూమ్ చేసిన చిత్రాలను మౌస్ కర్సర్ క్రిందకు విస్తరించు",
+        "description": "[options] Toggle allowing zoomed previews to extend underneath the mouse cursor (when unchecked, previews shrink to avoid covering the cursor)."
     },
     "optMouseUnderlapTooltip": {
-        "message": "If unchecked, zoomed images will be resized dynamically",
+        "message": "ఎంపిక తీసివేస్తే, మౌస్ కర్సర్‌ను కప్పకుండా జూమ్ చేసిన చిత్రాల పరిమాణం మారుతుంది",
         "description": "[options] Tooltip for extend zoomed images below the mouse cursor option"
     },
     "optHideMouseCursor": {
-        "message": "Hide mouse cursor after:",
+        "message": "మౌస్ కర్సర్‌ను ఈ సమయం తర్వాత దాచు:",
         "description": "[options] Hide mouse cursor option"
     },
     "optHideMouseCursorTooltip": {
-        "message": "If checked, mouse cursor will be hidden after delay",
+        "message": "ఎంపిక చేస్తే, కొంత విరామం తర్వాత మౌస్ కర్సర్ దాచబడుతుంది",
         "description": "[options] Tooltip for hide mouse cursor option"
     },
     "optLockImageZoomFactorEnabled": {
-        "message": "Use zoom factor for lock image",
+        "message": "చిత్రాన్ని లాక్ చేయడానికి జూమ్ గుణకాన్ని ఉపయోగించు",
         "description": "[options] Use zoom factor for lock image option"
     },
     "optLockImageZoomFactorEnabledTooltip": {
-        "message": "Pressing the 'Lock Image' action key twice will make the image zoom to 100% by default. Enabling this instead will make it zoom by the image factor amount",
-        "description": "[options] Tooltip for use zoom factor for lock image option"
+        "message": "'చిత్రాన్ని లాక్ చేయి' యాక్షన్ కీని రెండుసార్లు నొక్కితే చిత్రం డిఫాల్ట్‌గా 100% జూమ్ అవుతుంది. దీన్ని ప్రారంభిస్తే దానికి బదులుగా జూమ్ గుణకం మేరకు జూమ్ అవుతుంది",
+        "description": "[options] Tooltip for lock zoom factor option. Match the translated label of optLockImageKeyTitle."
     },
     "optLockImageZoomDefaultEnabled": {
-        "message": "Locked images start zoomed in",
+        "message": "లాక్ చేసిన చిత్రాలు జూమ్ అయి ప్రారంభమవుతాయి",
         "description": "[options] Locked images start zoomed in option"
     },
     "optLockImageZoomDefaultEnabledTooltip": {
-        "message": "Pressing the 'Lock Image' action key twice will make the image zoom by default. Enabling this instead will make it zoom by on first press",
-        "description": "[options] Tooltip for locked images start zoomed in option"
+        "message": "'చిత్రాన్ని లాక్ చేయి' యాక్షన్ కీని రెండుసార్లు నొక్కితే చిత్రం డిఫాల్ట్‌గా జూమ్ అవుతుంది. దీన్ని ప్రారంభిస్తే మొదటిసారి నొక్కినప్పుడే జూమ్ అవుతుంది",
+        "description": "[options] Tooltip for locked images start zoomed in option. Match the translated label of optLockImageKeyTitle."
     },
     "optPageActionEnabled": {
-        "message": "Change toolbar icon when images can be zoomed",
+        "message": "చిత్రాలను జూమ్ చేయగలిగినప్పుడు టూల్‌బార్ ఐకాన్ రంగు మార్చు",
         "description": "[options] Change toolbar icon option"
     },
     "optPageActionEnabledTooltip": {
-        "message": "Toolbar icon changes color when images can be zoomed",
-        "description": "[options] Tooltip for change toolbar icons option"
+        "message": "చిత్రాలను జూమ్ చేయగలిగినప్పుడు టూల్‌బార్ ఐకాన్ రంగు మారుతుంది",
+        "description": "[options] Tooltip for change toolbar icon option."
     },
     "optShowWhileLoading": {
-        "message": "Show zoomed pictures while loading",
+        "message": "లోడ్ అవుతున్నప్పుడే జూమ్ చేసిన చిత్రాలను చూపు",
         "description": "[options] Show zoomed pictures while loading option"
     },
     "optShowWhileLoadingTooltip": {
-        "message": "Zoomed image will be displayed before it is fully loaded",
+        "message": "పూర్తిగా లోడ్ కాకముందే జూమ్ చేసిన చిత్రం కనిపిస్తుంది",
         "description": "[options] Tooltip for show zoomed pictures while loading option"
     },
     "optShowHighRes": {
-        "message": "Show high resolution pictures when available",
+        "message": "అందుబాటులో ఉన్నప్పుడు అధిక రిజల్యూషన్ చిత్రాలను చూపు",
         "description": "[options] Show high resolution pictures when available option"
     },
     "optShowHighResTooltip": {
-        "message": "Pictures may take more time to load",
+        "message": "చిత్రాలు లోడ్ కావడానికి ఎక్కువ సమయం పట్టవచ్చు",
         "description": "[options] Tooltip for show high resolution pictures when available option"
     },
     "optGalleriesMouseWheel": {
-        "message": "Use mousewheel to navigate albums",
+        "message": "ఆల్బమ్‌లలో మారడానికి మౌస్ వీల్ ఉపయోగించు",
         "description": "[options] Use mousewheel to navigate albums option"
     },
     "optGalleriesMouseWheelTooltip": {
-        "message": "Navigate album with the mouse wheel",
+        "message": "మౌస్ వీల్‌తో ఆల్బమ్‌లో ముందుకు/వెనుకకు వెళ్లండి",
         "description": "[options] Tooltip for use mousewheel to navigate albums option"
     },
     "optGalleriesLoopEnabled": {
-        "message": "Loop albums",
+        "message": "ఆల్బమ్‌లను లూప్ చేయి",
         "description": "[options] Loop albums option"
     },
     "optGalleriesLoopEnabledTooltip": {
-        "message": "When navigating past the end of an album, loop back to the start",
+        "message": "ఆల్బమ్ చివరకు చేరుకున్న తర్వాత, తిరిగి మొదటి చిత్రానికి వెళ్తుంది",
         "description": "[options] Tooltip for loop albums option"
     },
     "optDisableMouseWheelForVideo": {
-        "message": "Don't use mousewheel to navigate within video (action keys will still work)",
-        "description": "[options] Allows you to scroll through albums with the mousewheel but does not change behavior of GFY/Videos"
+        "message": "వీడియోలో ముందుకు/వెనుకకు వెళ్లడానికి మౌస్ వీల్ ఉపయోగించవద్దు (యాక్షన్ కీలు పనిచేస్తాయి)",
+        "description": "[options] NEGATED checkbox: when checked, scrolling the mouse wheel does NOT seek inside videos (album wheel navigation still works)."
     },
     "optDisableMouseWheelForVideoTooltip": {
-        "message": "Scroll through albums but don't jump forward/backward in videos",
-        "description": "[options] Allows you to scroll through albums with the mousewheel but does not change behavior of GFY/Videos"
+        "message": "ఆల్బమ్‌లను స్క్రోల్ చేయండి కానీ వీడియోలలో ముందుకు/వెనుకకు దూకవద్దు",
+        "description": "[options] Tooltip clarifying that checking this option disables wheel seeking in videos while keeping album wheel navigation enabled."
     },
     "optZoomVideos": {
-        "message": "Zoom videos",
+        "message": "వీడియోలను జూమ్ చేయి",
         "description": "[options] Zoom videos option"
     },
     "optZoomVideosTooltip": {
-        "message": "Supported formats: 3gpp m4v mkv mp4 mpeg-dash ogv webm",
+        "message": "మద్దతు ఉన్న ఫార్మాట్లు: 3gpp m4v mkv mp4 mpeg-dash ogv webm",
         "description": "[options] Tooltip for zoom videos option"
     },
     "optVideoPositionStep": {
-        "message": "Use prev/next action keys (or mousewheel) to change video position by",
+        "message": "మునుపటి/తదుపరి యాక్షన్ కీలతో (లేదా మౌస్ వీల్‌తో) వీడియోను ముందుకు/వెనుకకు మార్చే సమయం",
         "description": "[options] Changing video position amount option"
     },
     "optVideoPositionStepUnitName": {
-        "message": "sec",
-        "description": "[options] Unit name (seconds) for changing video position option"
+        "message": "సెకన్లు",
+        "description": "[options] Short unit abbreviation for seconds next to video seek step input. Keep identical to optDurationUnitName."
     },
     "optVideoPositionStepTooltip": {
-        "message": "Skip video back or forth for this amount of seconds",
+        "message": "వీడియోను ఇన్ని సెకన్లు ముందుకు లేదా వెనుకకు దాటవేయండి",
         "description": "[options] Tooltip for changing video position option"
     },
     "optMuteVideos": {
-        "message": "Mute zoomed videos",
+        "message": "జూమ్ చేసిన వీడియోలను మ్యూట్ చేయి",
         "description": "[options] Mute zoomed videos option"
     },
     "optMuteVideosTooltip": {
-        "message": "Disable sound in zoomed videos",
+        "message": "జూమ్ చేసిన వీడియోలలో ధ్వనిని ఆపివేయండి",
         "description": "[options] Tooltip for mute zoomed videos option"
     },
     "optVideoTimestamp": {
-        "message": "Show timestamp on videos",
+        "message": "వీడియోలపై టైమ్‌స్టాంప్ చూపు",
         "description": "[options] Enable timestamp / video length on videos"
     },
     "optVideoTimestampTooltip": {
-        "message": "Enable timestamp / video length on videos",
+        "message": "వీడియోలపై టైమ్‌స్టాంప్ / వీడియో నిడివిని ప్రారంభించండి",
         "description": "[options] Tooltip for video length countdown on videos"
     },
     "optVideoPlaybackProgress": {
-        "message": "Show playback progress on videos",
+        "message": "వీడియోలపై ప్లేబ్యాక్ పురోగతిని చూపు",
         "description": "[options] Enable playback progress overlay on videos"
     },
     "optVideoPlaybackProgressTooltip": {
-        "message": "Show elapsed time, total duration, and a progress bar on videos",
+        "message": "వీడియోలపై గడిచిన సమయం, మొత్తం నిడివి, మరియు పురోగతి పట్టీని చూపండి",
         "description": "[options] Tooltip for video playback progress overlay"
     },
     "optVideoVolume": {
-        "message": "Audio volume for unmuted videos:",
+        "message": "మ్యూట్ చేయని వీడియోల ఆడియో వాల్యూమ్:",
         "description": "[options] Audio volume for unmuted videos option"
     },
     "optVideoVolumeUnitName": {
@@ -312,19 +280,19 @@
         "description": "[options] Unit name (percentage) for video volume option"
     },
     "optVideoVolumeTooltip": {
-        "message": "If the video is not completely muted, set the volume to this percentage (0-100)",
+        "message": "వీడియో పూర్తిగా మ్యూట్ చేయకపోతే, వాల్యూమ్‌ను ఈ శాతానికి సెట్ చేయండి (0-100)",
         "description": "[options] Tooltip for audio volume for unmuted videos option"
     },
     "optPlayAudio": {
-        "message": "Play audio sources such as MP3",
+        "message": "MP3 వంటి ఆడియో సోర్సులను ప్లే చేయి",
         "description": "[options] Play audio option"
     },
     "optPlayAudioTooltip": {
-        "message": "Supported formats: flac m4a mp3 oga ogg opus wav",
+        "message": "మద్దతు ఉన్న ఫార్మాట్లు: flac m4a mp3 oga ogg opus wav",
         "description": "[options] Tooltip for play audio option"
     },
     "optAudioVolume": {
-        "message": "Audio volume:",
+        "message": "ఆడియో వాల్యూమ్:",
         "description": "[options] Audio volume option"
     },
     "optAudioVolumeUnitName": {
@@ -332,35 +300,35 @@
         "description": "[options] Unit name (percentage) for audio volume option"
     },
     "optAudioVolumeTooltip": {
-        "message": "Set the volume to this percentage (0-100)",
+        "message": "వాల్యూమ్‌ను ఈ శాతానికి సెట్ చేయండి (0-100)",
         "description": "[options] Tooltip for audio volume option"
     },
     "optEnableViewerShadow": {
-        "message": "Enable shadow behind image viewer",
+        "message": "చిత్ర వ్యూయర్ వెనుక నీడను ప్రారంభించు",
         "description": "[options] Enable shadow behind image viewer option"
     },
     "optEnableViewerShadowTooltip": {
-        "message": "Adds a small shadow behind the zoomed image viewer, making it more visible from the background",
-        "description": "[options] Tooltip for enable shadow behind caption and details option"
+        "message": "జూమ్ చేసిన చిత్ర వ్యూయర్ వెనుక చిన్న నీడను జోడిస్తుంది, దీనివల్ల బ్యాక్‌గ్రౌండ్ నుండి స్పష్టంగా కనిపిస్తుంది",
+        "description": "[options] Tooltip for enable shadow behind image viewer option."
     },
     "optEnableCaptionDetailShadow": {
-        "message": "Enable shadow behind caption and details",
+        "message": "క్యాప్షన్ మరియు వివరాల వెనుక నీడను ప్రారంభించు",
         "description": "[options] Enable shadow behind caption and details option"
     },
     "optEnableCaptionDetailShadowTooltip": {
-        "message": "Adds a small shadow any captions or details, making it pop out more from the background",
+        "message": "క్యాప్షన్‌లు లేదా వివరాల వెనుక చిన్న నీడను జోడిస్తుంది, దీనివల్ల బ్యాక్‌గ్రౌండ్ నుండి స్పష్టంగా కనిపిస్తాయి",
         "description": "[options] Tooltip for enable shadow behind caption and details option"
     },
     "optEnableAmbilight": {
-        "message": "Enable ambient light behind images",
+        "message": "చిత్రాల వెనుక యాంబియంట్ లైట్ ప్రారంభించు",
         "description": "[options] Enable ambient light behind images option"
     },
     "optEnableAmbilightTooltip": {
-        "message": "Create a subtle glow effect similar to Philips Ambilight technology",
+        "message": "Philips Ambilight సాంకేతికతను పోలిన సున్నితమైన కాంతి ప్రభావాన్ని సృష్టించండి",
         "description": "[options] Tooltip for enable ambient light behind images option"
     },
     "optAmbilightHaloSize": {
-        "message": "Size of halo :",
+        "message": "కాంతి వలయం పరిమాణం:",
         "description": "[options] Size of halo option"
     },
     "optAmbilightHaloSizeUnitName": {
@@ -368,11 +336,11 @@
         "description": "[options] Unit name (percentage) for halo size"
     },
     "optAmbilightHaloSizeTooltip": {
-        "message": "Size of halo around zoomed image (0% : no halo)",
+        "message": "జూమ్ చేసిన చిత్రం చుట్టూ కాంతి వలయం పరిమాణం (0%: కాంతి వలయం లేదు)",
         "description": "[options] Tooltip for size of halo"
     },
     "optAmbilightBackgroundOpacity": {
-        "message": "Background opacity :",
+        "message": "బ్యాక్‌గ్రౌండ్ అపారదర్శకత:",
         "description": "[options] Background opacity option"
     },
     "optAmbilightBackgroundOpacityUnitName": {
@@ -380,263 +348,255 @@
         "description": "[options] Unit name (percentage) for background opacity"
     },
     "optAmbilightBackgroundOpacityTooltip": {
-        "message": "0% : transparent, 100% : black",
+        "message": "0%: పారదర్శకం, 100%: నలుపు",
         "description": "[options] Tooltip for background opacity"
     },
     "optImagePaddingSize": {
-        "message": "Image padding size:",
+        "message": "చిత్ర ప్యాడింగ్ పరిమాణం:",
         "description": "[options] Adjust the zoomed image padding size option"
     },
     "optImagePaddingSizeUnitName": {
-        "message": "pixels",
-        "description": "[options] Unit name (pixels) for zoomed images padding option"
+        "message": "పిక్సెల్స్",
+        "description": "[options] Unit name (pixels) for image padding size. Keep identical to optFrameThicknessUnitName and optFontSizeUnitName."
     },
     "optImagePaddingSizeTooltip": {
-        "message": "Changes the padding size for zoomed images. Padding determines how close the image can get to the edge of the viewing window",
+        "message": "జూమ్ చేసిన చిత్రాల ప్యాడింగ్ పరిమాణాన్ని మారుస్తుంది. చిత్రం వీక్షణ విండో అంచుకు ఎంత దగ్గరగా వెళ్లవచ్చో ప్యాడింగ్ నిర్ణయిస్తుంది",
         "description": "[options] Tooltip for adjust the zoomed image padding size option"
     },
     "optFullZoomHidesDetailsCaptions": {
-        "message": "Full zoom key hides details and captions",
+        "message": "పూర్తి జూమ్ కీ వివరాలు మరియు క్యాప్షన్‌లను దాస్తుంది",
         "description": "[options] Full zoom key hides details and captions option"
     },
     "optFullZoomHidesDetailsCaptionsTooltip": {
-        "message": "When pressing full zoom, details and captions will be hidden, allowing the image able to expand more vertically",
+        "message": "పూర్తి జూమ్ నొక్కినప్పుడు, వివరాలు మరియు క్యాప్షన్‌లు దాచబడతాయి, తద్వారా చిత్రం నిలువుగా మరింత విస్తరించగలదు",
         "description": "[options] Tooltip for full zoom key hides details and captions option"
     },
     "optStatusBarOverlap": {
-        "message": "Allow zoomed images to overlap the status bar",
+        "message": "జూమ్ చేసిన చిత్రాలు స్టేటస్ బార్‌ను కప్పి ఉంచడానికి అనుమతించు",
         "description": "[options] Allow zoomed images to overlap the status bar option"
     },
     "optStatusBarOverlapTooltip": {
-        "message": "Allow zoomed images to overlap the status bar, letting more of the window be used",
+        "message": "జూమ్ చేసిన చిత్రాలు స్టేటస్ బార్‌ను కప్పడానికి అనుమతించండి, తద్వారా విండోలో ఎక్కువ భాగాన్ని ఉపయోగించవచ్చు",
         "description": "[options] Tooltip for allow zoomed images to overlap the status bar option"
     },
     "optHScrollBarOverlap": {
-        "message": "Allow zoomed images to overlap the horizontal scroll bar",
+        "message": "జూమ్ చేసిన చిత్రాలు అడ్డం స్క్రోల్ బార్‌ను కప్పి ఉంచడానికి అనుమతించు",
         "description": "[options] Allow zoomed images to overlap the horizontal scroll bar option"
     },
     "optHScrollBarOverlapTooltip": {
-        "message": "Allow zoomed images to overlap the horizontal bar, letting more of the window be used",
+        "message": "జూమ్ చేసిన చిత్రాలు అడ్డం స్క్రోల్ బార్‌ను కప్పడానికి అనుమతించండి, తద్వారా విండోలో ఎక్కువ భాగాన్ని ఉపయోగించవచ్చు",
         "description": "[options] Tooltip for allow zoomed images to overlap the horizontal scroll bar option"
     },
     "optCenterImages": {
-        "message": "Center images",
+        "message": "చిత్రాలను మధ్యలో ఉంచు",
         "description": "[options] Center images in the middle of the page option"
     },
     "optCenterImagesTooltip": {
-        "message": "Center images as opposed to having them follow the cursor",
+        "message": "చిత్రాలను కర్సర్‌ను అనుసరించేలా కాకుండా మధ్యలో ఉంచండి",
         "description": "[options] Tooltip for center images in the middle of the page option"
     },
     "optAutoLockImages": {
-        "message": "Automatically lock images",
+        "message": "చిత్రాలను ఆటోమేటిక్‌గా లాక్ చేయి",
         "description": "[options] Automatically lock images option"
     },
     "optAutoLockImagesTooltip": {
-        "message": "Automatically lock images when activating Hover Zoom+",
+        "message": "Hover Zoom+ ప్రారంభించినప్పుడు చిత్రాలను ఆటోమేటిక్‌గా లాక్ చేయండి",
         "description": "[options] Tooltip for automatically lock images option"
     },
     "optFrameBackgroundColor": {
-        "message": "Frame background color:",
+        "message": "ఫ్రేమ్ బ్యాక్‌గ్రౌండ్ రంగు:",
         "description": "[options] Frame background color option"
     },
     "optFrameBackgroundColorTooltip": {
-        "message": "Background color for the frame the image appears in",
+        "message": "చిత్రం కనిపించే ఫ్రేమ్ యొక్క బ్యాక్‌గ్రౌండ్ రంగు",
         "description": "[options] Tooltip for frame background color option"
     },
-    "optFrameBackgroundColorChooseText": {
-        "message": "Select",
-        "description": "[options] Frame background color button - Select"
-    },
-    "optFrameBackgroundColorCancelText": {
-        "message": "Cancel",
-        "description": "[options] Frame background color button - Cancel"
-    },
     "optFrameThickness": {
-        "message": "Frame thickness:",
+        "message": "ఫ్రేమ్ మందం:",
         "description": "[options] Frame thickness option"
     },
     "optFrameThicknessTooltip": {
-        "message": "Thickness of border for the frame the image appears in (0 : no frame)",
+        "message": "చిత్రం కనిపించే ఫ్రేమ్ అంచు మందం (0: ఫ్రేమ్ లేదు)",
         "description": "[options] Tooltip for frame thickness option"
     },
     "optFrameThicknessUnitName": {
-        "message": "pixels",
-        "description": "[options] Unit name (pixel) for frame thickness"
+        "message": "పిక్సెల్స్",
+        "description": "[options] Unit name (pixels) for frame thickness. Keep identical to optImagePaddingSizeUnitName and optFontSizeUnitName."
     },
     "optFontSize": {
-        "message": "Font size:",
+        "message": "ఫాంట్ పరిమాణం:",
         "description": "[options] Font size option"
     },
     "optFontSizeTooltip": {
-        "message": "Size of font used for captions & details",
+        "message": "క్యాప్షన్‌లు & వివరాలకు ఉపయోగించే ఫాంట్ పరిమాణం",
         "description": "[options] Tooltip for font size option"
     },
     "optFontSizeUnitName": {
-        "message": "pixels",
-        "description": "[options] Unit name (pixel) for font size"
+        "message": "పిక్సెల్స్",
+        "description": "[options] Unit name (pixels) for font size. Keep identical to optImagePaddingSizeUnitName and optFrameThicknessUnitName."
     },
     "optSectionDelays": {
-        "message": "Delays",
+        "message": "ఆలస్యాలు",
         "description": "[options] Page section for delay options"
     },
     "optDisplayDelay": {
-        "message": "Delay before displaying a picture:",
+        "message": "చిత్రం కనిపించడానికి ముందు ఆలస్యం:",
         "description": "[options] Delay before displaying a picture option"
     },
     "optDisplayDelayVideo": {
-        "message": "Delay before displaying a video:",
+        "message": "వీడియో కనిపించడానికి ముందు ఆలస్యం:",
         "description": "[options] Delay before displaying a video option"
     },
     "optFadeDuration": {
-        "message": "Fading animation duration:",
+        "message": "ఫేడింగ్ యానిమేషన్ వ్యవధి:",
         "description": "[options] Fading animation duration option"
     },
     "optDurationUnitName": {
-        "message": "sec",
-        "description": "[options] Short form of \"second\" for delay duration"
+        "message": "సెకన్లు",
+        "description": "[options] Short unit abbreviation for seconds next to delay inputs. Keep identical to optVideoPositionStepUnitName."
     },
     "optMouseClickHoldTime": {
-        "message": "Mouse click hold time:",
+        "message": "మౌస్ క్లిక్ నొక్కి ఉంచే సమయం:",
         "description": "[options] Mouse click hold time option"
     },
     "optMouseClickHoldTimeTooltip": {
-        "message": "Amount of time required to hold a mouse click action key before the hold action is triggered",
+        "message": "హోల్డ్ యాక్షన్ ప్రారంభం కావడానికి మౌస్ క్లిక్ యాక్షన్ కీని నొక్కి ఉంచాల్సిన సమయం",
         "description": "[options] Tooltip for mouse click hold time option"
     },
     "optClickHoldTimeUnit": {
-        "message": "milliseconds",
-        "description": "[options] Unit name (pixel) for hold time amount"
+        "message": "మిల్లీసెకన్లు",
+        "description": "[options] Unit name (milliseconds) for mouse click hold time. Keep identical to optScrollWheelCooldownUnit."
     },
     "optScrollWheelCooldown": {
-        "message": "Scrollwheel cooldown:",
+        "message": "స్క్రోల్ వీల్ విరామం:",
         "description": "[options] Mouse scroll wheel cooldown"
     },
     "optScrollWheelCooldownTooltip": {
-        "message": "Amount of time required between mouse scroll events before another action is triggered",
+        "message": "మరొక యాక్షన్ ప్రారంభం కావడానికి మౌస్ స్క్రోల్ ఈవెంట్‌ల మధ్య అవసరమైన సమయం",
         "description": "[options] Tooltip for mouse scrollwheel delay"
     },
     "optScrollWheelCooldownUnit": {
-        "message": "milliseconds",
-        "description": "[options] Unit name (pixel) for hold time amount"
+        "message": "మిల్లీసెకన్లు",
+        "description": "[options] Unit name (milliseconds) for scroll wheel cooldown. Keep identical to optClickHoldTimeUnit."
     },
     "optSectionZoomSpeed": {
-        "message": "Zoom speed",
+        "message": "జూమ్ వేగం",
         "description": "[options] Page section for zoom speed"
     },
     "optZoomSpeed_P1": {
-        "message": "When an image or video is locked on screen, it can be zoomed in or out using mouse wheel.",
-        "description": "[options] Zoom speed Part 1"
+        "message": "స్క్రీన్‌పై చిత్రం లేదా వీడియో లాక్ చేయబడినప్పుడు, మౌస్ వీల్ ఉపయోగించి జూమ్ ఇన్ లేదా జూమ్ అవుట్ చేయవచ్చు.",
+        "description": "[options] Intro sentence under General -> Zoom speed explaining mouse wheel zoom while locked."
     },
     "optZoomSpeed_P2": {
-        "message": "press",
-        "description": "[options] Zoom speed Part 2"
+        "message": "నొక్కండి",
+        "description": "[options] Inline text before keycap badges: 'press [+] or [Up] while scrolling to zoom faster'."
     },
     "optZoomSpeed_P3": {
-        "message": "or",
-        "description": "[options] Zoom speed Part 3"
+        "message": "లేదా",
+        "description": "[options] Inline conjunction between two keycap badges: '[+] or [Up]'."
     },
     "optZoomSpeed_P4": {
-        "message": " while scrolling to zoom",
-        "description": "[options] Zoom speed Part 4"
+        "message": " స్క్రోల్ చేస్తూ జూమ్",
+        "description": "[options] Inline fragment directly after a keycap badge and before bold 'faster'/'slower'. Keep leading space for space-delimited languages."
     },
     "optZoomSpeed_P41": {
-        "message": "faster",
-        "description": "[options] Zoom speed Part 41"
+        "message": "వేగంగా చేయడానికి",
+        "description": "[options] Bold text at end of '+' / 'Up' zoom speed bullet ('faster')."
     },
     "optZoomSpeed_P42": {
-        "message": "slower",
-        "description": "[options] Zoom speed Part 42"
+        "message": "నెమ్మదిగా చేయడానికి",
+        "description": "[options] Bold text at end of '-' / 'Down' zoom speed bullet ('slower')."
     },
     "optPagePlugins": {
-        "message": "Plugins",
+        "message": "ప్లగిన్‌లు",
         "description": "[options] Page title for plugin options"
     },
     "optPlugins": {
-        "message": "Enable/disable specific plugins",
-        "description": "[options] Section which contains checkboxes for disabling plugins"
+        "message": "నిర్దిష్ట ప్లగిన్‌లను ప్రారంభించు/నిలిపివేయి",
+        "description": "[options] Panel heading on Plugins tab for enabling or disabling site plugins."
     },
     "optPageSites": {
-        "message": "Sites",
+        "message": "సైట్లు",
         "description": "[options] Page title for site options"
     },
     "optSectionSitesEnabled": {
-        "message": "URLs for which Hover Zoom+ must be enabled",
-        "description": "[options] Page section for enabling extension for specific sites"
+        "message": "Hover Zoom+ ప్రారంభించాల్సిన URLలు",
+        "description": "[options] Page section heading for enabling Hover Zoom+ on specific sites (whitelist mode)."
     },
     "optSectionSitesDisabled": {
-        "message": "URLs for which Hover Zoom+ must be disabled",
-        "description": "[options] Page section for enabling extension for specific sites"
+        "message": "Hover Zoom+ నిలిపివేయాల్సిన URLలు",
+        "description": "[options] Page section heading for disabling Hover Zoom+ on specific sites (blacklist mode)."
     },
     "optWhitelistMode": {
-        "message": "Whitelist mode",
+        "message": "వైట్‌లిస్ట్ మోడ్",
         "description": "[options] Whitelist mode checkbox"
     },
     "optWhitelistModeTooltip": {
-        "message": "Only enable Hover Zoom+ for the sites listed below",
+        "message": "క్రింద జాబితా చేసిన సైట్లలో మాత్రమే Hover Zoom+ ప్రారంభించండి",
         "description": "[options] Tooltip for whitelist mode checkbox"
     },
     "optSitePlaceholder": {
-        "message": "Examples: facebook.com, google.com/reader",
+        "message": "ఉదాహరణలు: facebook.com, google.com/reader",
         "description": "[options] Placeholder for a site url input box"
     },
     "optSiteDisclaimer": {
-        "message": "Be aware that domain filters can overlap. Example: if you have filtered \"picasaweb.google.com\" and \"google.com\", removing \"picasaweb.google.com\" will not reactivate Picasa Web Albums, as it will still be excluded by the \"google.com\" filter.",
+        "message": "డొమైన్ ఫిల్టర్లు ఒకదానిపై ఒకటి వర్తించవచ్చని గమనించండి. ఉదాహరణకు: మీరు \"picasaweb.google.com\" మరియు \"google.com\" ఫిల్టర్ చేసి ఉంటే, \"picasaweb.google.com\"ను తొలగించినా Picasa Web Albums మళ్లీ ప్రారంభం కాదు, ఎందుకంటే అది ఇప్పటికీ \"google.com\" ఫిల్టర్ ద్వారా మినహాయించబడి ఉంటుంది.",
         "description": "[options] Disclaimer on the sites option page"
     },
     "optButtonAddSite": {
-        "message": "Add",
+        "message": "జోడించు",
         "description": "[options] Button for adding a site on sites option page"
     },
     "optPageActionKeys": {
-        "message": "Action keys",
+        "message": "యాక్షన్ కీలు",
         "description": "[options] Page title for action key options"
     },
     "optPageAdvanced": {
-        "message": "Advanced",
+        "message": "అధునాతనం",
         "description": "[options] Page title for advanced options"
     },
     "optSectionAdvanced": {
-        "message": "Advanced options",
+        "message": "అధునాతన ఎంపికలు",
         "description": "[options] Page section for advanced options"
     },
     "optAddToHistory": {
-        "message": "Add viewed pictures to the browser's history",
+        "message": "చూసిన చిత్రాలను బ్రౌజర్ చరిత్రకు జోడించు",
         "description": "[options] Add viewed pictures to the browser's history option"
     },
     "optAllowMediaSaving": {
-        "message": "Enable saving media with action key",
+        "message": "మీడియా సేవ్ చేయడానికి అనుమతించు",
         "description": "[options] Enable saving media with action key option"
     },
     "optFilterNSFW": {
-        "message": "Exclude NSFW images (Reddit only)",
+        "message": "NSFW చిత్రాలను మినహాయించు (Reddit మాత్రమే)",
         "description": "[options] Exclude NSFW images (Reddit only) option"
     },
     "optAlwaysPreload": {
-        "message": "Automatically preload zoomed images",
+        "message": "జూమ్ చేసిన చిత్రాలను స్వయంచాలకంగా ముందే లోడ్ చేయి",
         "description": "[options] Automatically preload zoomed images option"
     },
     "optEnableGalleries": {
-        "message": "Enable albums support",
+        "message": "ఆల్బమ్‌ల మద్దతును ప్రారంభించు",
         "description": "[options] Enable albums support option"
     },
     "optEnableNoFocusMsg": {
-        "message": "Enable Action Keys focus overlay message",
+        "message": "ఫోకస్ లేని సందేశాన్ని ప్రారంభించు",
         "description": "[options] Enable Action Keys focus overlay message option"
     },
     "optEnableNoFocusMsgTooltip": {
-        "message": "Sometimes Action Keys seem to be broken, this usually happens when page has lost focus. If option is checked, a warning message will be displayed (only once).",
+        "message": "కొన్నిసార్లు యాక్షన్ కీలు పనిచేయకపోవచ్చు; సాధారణంగా పేజీ ఫోకస్ కోల్పోయినప్పుడు ఇలా జరుగుతుంది. ఈ ఎంపికను ఎంచుకుంటే, హెచ్చరిక సందేశం (ఒక్కసారి మాత్రమే) కనిపిస్తుంది.",
         "description": "[options] Tooltip for enable Action Keys focus overlay message option"
     },
     "optPicturesOpacity": {
-        "message": "Zoomed pictures opacity:",
+        "message": "జూమ్ చేసిన చిత్రాల అపారదర్శకత:",
         "description": "[options] Zoomed pictures opacity option"
     },
     "optCaptionOpacity": {
-        "message": "Caption opacity:",
+        "message": "శీర్షిక అపారదర్శకత:",
         "description": "[options] Caption opacity option"
     },
     "optDetailsOpacity": {
-        "message": "Details opacity:",
+        "message": "వివరాల అపారదర్శకత:",
         "description": "[options] Details opacity option"
     },
     "optOpacityUnitName": {
@@ -644,271 +604,263 @@
         "description": "[options] Unit name (percentage) for opacity option"
     },
     "optDetailsSelectorTooltip": {
-        "message": "Select which detail(s) should show, if details are displayed",
+        "message": "వివరాలు ప్రదర్శించబడినప్పుడు, ఏ వివరాలు కనిపించాలో ఎంచుకోండి",
         "description": "[options] Tooltip for details selector"
     },
     "optTitleBoxDetails": {
-        "message": "Detail(s) shown:",
+        "message": "చూపించే వివరాలు:",
         "description": "[options] Title for details selector"
     },
     "optShowDetailHost": {
-        "message": "Host",
-        "description": "[options] Show Host Detail"
+        "message": "హోస్ట్",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays media domain/hostname."
     },
     "optShowDetailFilename": {
-        "message": "File Name",
-        "description": "[options] Show File Name Detail"
+        "message": "ఫైల్ పేరు",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays media file name."
     },
     "optShowDetailLastModified": {
-        "message": "Last Modified",
-        "description": "[options] Show Last Modified Detail"
+        "message": "చివరిగా మార్చిన తేదీ",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays server Last-Modified timestamp."
     },
     "optShowDetailExtension": {
-        "message": "Extension",
-        "description": "[options] Show Extension Detail"
+        "message": "ఫైల్ పొడిగింపు",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays FILE extension (e.g. .jpg, .mp4), NOT browser extension."
     },
     "optShowDetailContentLength": {
-        "message": "Content Length",
-        "description": "[options] Show Content Length Detail"
+        "message": "కంటెంట్ పరిమాణం",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays file size (Content-Length)."
     },
     "optShowDetailDuration": {
-        "message": "Duration",
-        "description": "[options] Show Duration Detail"
+        "message": "నిడివి",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays video or audio duration."
     },
     "optShowDetailScale": {
-        "message": "Scale",
-        "description": "[options] Show Scale Detail"
+        "message": "స్కేల్",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays display scale percentage relative to natural size."
     },
     "optShowDetailRatio": {
-        "message": "Ratio",
-        "description": "[options] Show Ratio Detail"
+        "message": "నిష్పత్తి",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays width-to-height aspect ratio."
     },
     "optShowDetailDimensions": {
-        "message": "Dimensions",
-        "description": "[options] Show Dimensions Detail"
+        "message": "కొలతలు",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays pixel dimensions (width x height)."
     },
     "optBelowPositionOffset": {
-        "message": "Below position offset:",
+        "message": "క్రింద స్థానం ఆఫ్‌సెట్:",
         "description": "[options] Below offset option"
     },
     "optBelowPositionOffsetTooltip": {
-        "message": "Amount to vertically offset the text in the below position (positive values move text down, negative values move text up)",
+        "message": "క్రింద స్థానంలో వచనాన్ని నిలువుగా ఎంత తరలించాలో నిర్ణయించే విలువ (ధన విలువలు వచనాన్ని క్రిందికి, రుణ విలువలు పైకి జరుపుతాయి)",
         "description": "[options] Tooltip for below position offset"
     },
     "optAbovePositionOffset": {
-        "message": "Above position offset:",
+        "message": "పైన స్థానం ఆఫ్‌సెట్:",
         "description": "[options] Above offset option"
     },
     "optAbovePositionOffsetTooltip": {
-        "message": "Amount to vertically offset the text in the above position (positive values move text up, negative values move text down)",
+        "message": "పైన స్థానంలో వచనాన్ని నిలువుగా ఎంత తరలించాలో నిర్ణయించే విలువ (ధన విలువలు వచనాన్ని పైకి, రుణ విలువలు క్రిందికి జరుపుతాయి)",
         "description": "[options] Tooltip for above position offset"
     },
     "optOffsetUnitName": {
         "message": "px/%",
-        "description": "[options] Unit name (pixel) for offset amount"
-    },
-    "optBelowPositionOffsetUnit": {
-        "message": "Unit Type:",
-        "description": "[options] Set unit type for below offset"
+        "description": "[options] Unit badge showing pixels or percent ('px/%') for text offset input."
     },
     "optBelowPositionOffsetUnitTooltip": {
-        "message": "Choose between pixel or percentage based offset",
+        "message": "పిక్సెల్ లేదా శాతం ఆధారిత ఆఫ్‌సెట్‌ను ఎంచుకోండి",
         "description": "[options] Tooltip for setting unit for below position offset"
     },
     "optBelowPositionOffsetUnitPixel": {
         "message": "px",
-        "description": "[options] unit type pixel"
+        "description": "[options] Unit dropdown option: pixel ('px'). Keep identical to optAbovePositionOffsetUnitPixel."
     },
     "optBelowPositionOffsetUnitPercent": {
         "message": "%",
-        "description": "[options] Unit type percent"
-    },
-    "optAbovePositionOffsetUnit": {
-        "message": "Unit Type:",
-        "description": "[options] Set unit type for above offset"
+        "description": "[options] Unit dropdown option: percent ('%'). Keep identical to optAbovePositionOffsetUnitPercent."
     },
     "optAbovePositionOffsetUnitTooltip": {
-        "message": "Choose between pixel or percentage based offset",
+        "message": "పిక్సెల్ లేదా శాతం ఆధారిత ఆఫ్‌సెట్‌ను ఎంచుకోండి",
         "description": "[options] Tooltip for setting unit for above position offset"
     },
     "optAbovePositionOffsetUnitPixel": {
         "message": "px",
-        "description": "[options] unit type pixel"
+        "description": "[options] Unit dropdown option: pixel ('px'). Keep identical to optBelowPositionOffsetUnitPixel."
     },
     "optAbovePositionOffsetUnitPercent": {
         "message": "%",
-        "description": "[options] Unit type percent"
+        "description": "[options] Unit dropdown option: percent ('%'). Keep identical to optBelowPositionOffsetUnitPercent."
     },
     "optUseClipboardNameWhenSavingTooltip": {
-        "message": "Use the text in the clipboard as the file name when saving an image",
+        "message": "చిత్రాన్ని సేవ్ చేసేటప్పుడు క్లిప్‌బోర్డ్‌లోని వచనాన్ని ఫైల్ పేరుగా ఉపయోగించుకోండి",
         "description": "[options] Tooltip for use clipboard text as file name option"
     },
     "optUseClipboardNameWhenSaving": {
-        "message": "Use clipboard text as file name",
+        "message": "క్లిప్‌బోర్డ్ వచనాన్ని ఫైల్ పేరుగా ఉపయోగించు",
         "description": "[options] Use clipboard text as file name option"
     },
     "optDisplayImageLoaderTooltip": {
-        "message": "Display a little spinner as image is loading (green:loading, red:error). Red spinner is optional.",
+        "message": "చిత్రం లోడ్ అవుతున్నప్పుడు చిన్న స్పిన్నర్‌ను చూపించు (ఆకుపచ్చ: లోడ్ అవుతోంది, ఎరుపు: లోపం). ఎరుపు స్పిన్నర్ ఐచ్ఛికం.",
         "description": "[options] Tooltip for display image loader option"
     },
     "optDisplayImageLoader": {
-        "message": "Display a red spinner when image loading failed",
+        "message": "చిత్రం లోడ్ విఫలమైనప్పుడు ఎరుపు స్పిన్నర్‌ను చూపించు",
         "description": "[options] Display image loader option"
     },
     "optUseSeparateTabOrWindowForUnloadableUrlsTooltip": {
-        "message": "Useful for HTTPS sites such as Google Images that prevent loading of HTTP images",
+        "message": "HTTP చిత్రాల లోడింగ్‌ను అడ్డుకునే Google Images వంటి HTTPS సైట్‌లకు ఇది ఉపయోగకరంగా ఉంటుంది",
         "description": "[options] Tooltip for using separate tab or window for unloadable urls option"
     },
     "optUseSeparateTabOrWindowForUnloadableUrls": {
-        "message": "Try to open unloadable urls in separate:",
+        "message": "లోడ్ కాని URLలను ప్రత్యేకంగా దీనిలో తెరవడానికి ప్రయత్నించు:",
         "description": "[options] Use separate tab or window for unloadable urls option"
     },
     "optUseSeparateTabForUnloadableUrls": {
-        "message": "Tab",
+        "message": "ట్యాబ్",
         "description": "[options] Use separate tab for unloadable urls option"
     },
     "optUseSeparateWindowForUnloadableUrls": {
-        "message": "Window",
+        "message": "విండో",
         "description": "[options] Use separate window for unloadable urls option"
     },
     "optDownloadFolderTooltip": {
-        "message": "Subfolder(s) will be created if needed",
+        "message": "అవసరమైతే సబ్‌ఫోల్డర్(లు) సృష్టించబడతాయి",
         "description": "[options] Tooltip for download folder option"
     },
     "optDownloadFolderPlaceholder": {
-        "message": "Example: animals/cats",
+        "message": "ఉదాహరణ: animals/cats",
         "description": "[options] Placeholder for download folder option"
     },
     "optDownloadFolder": {
-        "message": "Save images, videos & audios to folder: Downloads/",
-        "description": "[options] Download folder option"
+        "message": "చిత్రాలు, వీడియోలు & ఆడియోలను ఈ ఫోల్డర్‌లో సేవ్ చేయి: Downloads/",
+        "description": "[options] Label directly before subfolder input. Keep the literal 'Downloads/' prefix."
     },
     "optRenameDownloadsTooltip": {
-        "message": "Prefix original names of downloads with origin, size, duration and so on for easier management",
+        "message": "సులభమైన నిర్వహణ కోసం డౌన్‌లోడ్ చేసిన ఫైల్ అసలు పేర్లకు ముందు మూలం, పరిమాణం, నిడివి వంటివి జోడించబడతాయి",
         "description": "[options] Tooltip for rename downloads option"
     },
     "optRenameDownloads": {
-        "message": "Rename saved files by adding:",
-        "description": "[options] Rename downloads option"
+        "message": "వీటిని జోడించి సేవ్ చేసిన ఫైళ్ల పేరు మార్చు:",
+        "description": "[options] Label preceding five compact checkbox chips (origin, size, duration, index, caption) that prefix saved filenames."
     },
     "optAddDownloadOriginTooltip": {
-        "message": "Add origin (e.g. www.deviantart.com)",
+        "message": "మూలాన్ని జోడించండి (ఉదా. www.deviantart.com)",
         "description": "[options] Tooltip for add download origin option"
     },
     "optAddDownloadOrigin": {
-        "message": "origin",
-        "description": "[options] Add download origin option"
+        "message": "మూలం",
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends source hostname to saved filenames."
     },
     "optAddDownloadSizeTooltip": {
-        "message": "Add size (WxH) in pixels (e.g. 1024x750)",
+        "message": "పిక్సెల్స్‌లో పరిమాణం (WxH) జోడించండి (ఉదా. 1024x750)",
         "description": "[options] Tooltip for add download size option"
     },
     "optAddDownloadSize": {
-        "message": "size",
-        "description": "[options] Add download size option"
+        "message": "పరిమాణం",
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends pixel dimensions (WxH) to saved filenames."
     },
     "optAddDownloadDurationTooltip": {
-        "message": "Add duration (hh mm ss) of video (e.g. 00 16 35)",
+        "message": "వీడియో నిడివి (hh mm ss) జోడించండి (ఉదా. 00 16 35)",
         "description": "[options] Tooltip for add download duration option"
     },
     "optAddDownloadDuration": {
-        "message": "duration",
-        "description": "[options] Add download duration option"
+        "message": "నిడివి",
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends video duration to saved filenames."
     },
     "optAddDownloadIndexTooltip": {
-        "message": "Add index of image in gallery (e.g: third image out of ten: 03-10)",
+        "message": "గ్యాలరీలో చిత్రం క్రమ సంఖ్యను జోడించండి (ఉదా: పదిలో మూడవ చిత్రం: 03-10)",
         "description": "[options] Tooltip for add download index option"
     },
     "optAddDownloadIndex": {
-        "message": "index",
-        "description": "[options] Add download index option"
+        "message": "క్రమ సంఖ్య",
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends gallery index (e.g. 03-10) to saved filenames."
     },
     "optAddDownloadCaptionTooltip": {
-        "message": "Add caption (e.g: Mona Lisa by Leonardo da Vinci)",
+        "message": "శీర్షికను జోడించండి (ఉదా: లియోనార్డో డా విన్సీ గీసిన మోనాలిసా)",
         "description": "[options] Tooltip for add download caption option"
     },
     "optAddDownloadCaption": {
-        "message": "caption",
-        "description": "[options] Add download caption option"
+        "message": "శీర్షిక",
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends caption to saved filenames."
     },
     "optDownloadReplaceOriginalFilenameTooltip": {
-        "message": "Replace original filename or remove it if no value supplied (extension is preserved)",
+        "message": "అసలు ఫైల్ పేరును భర్తీ చేస్తుంది లేదా విలువ ఇవ్వకపోతే తొలగిస్తుంది (ఫైల్ పొడిగింపు అలాగే ఉంటుంది)",
         "description": "[options] Tooltip for replace original filename when downloading option"
     },
     "optDownloadReplaceOriginalFilenamePlaceholder": {
-        "message": "Example: fullsize_image",
-        "description": "[options] Placeholder for download folder option"
+        "message": "ఉదాహరణ: fullsize_image",
+        "description": "[options] Placeholder example for replacement filename (without extension)."
     },
     "optDownloadReplaceOriginalFilename": {
-        "message": "On save, replace original filename by:",
+        "message": "సేవ్ చేసేటప్పుడు, అసలు ఫైల్ పేరును దీనితో భర్తీ చేయి:",
         "description": "[options] Replace original filename when downloading option"
     },
     "optResetAllBannedImagesTooltip": {
-        "message": "After reset, all banned images, videos & audio tracks can be zoomed again",
+        "message": "రీసెట్ చేసిన తర్వాత, నిషేధించిన అన్ని చిత్రాలు, వీడియోలు & ఆడియో ట్రాక్‌లను మళ్లీ జూమ్ చేయవచ్చు",
         "description": "[options] Tooltip for reset all banned images option"
     },
     "optResetAllBannedImages": {
-        "message": "Reset all banned images, videos & audio tracks",
+        "message": "నిషేధించిన అన్ని చిత్రాలు, వీడియోలు & ఆడియో ట్రాక్‌లను రీసెట్ చేయి",
         "description": "[options] Reset all banned images option"
     },
     "optButtonResetAllBannedImages": {
-        "message": "Reset",
-        "description": "[options] Reset all banned images button"
+        "message": "రీసెట్ చేయి",
+        "description": "[options] Reset button label on Advanced tab next to banned media reset. Keep identical to optButtonReset."
     },
     "optSectionTroubleshooting": {
-        "message": "Troubleshooting",
+        "message": "సమస్యల పరిష్కారం",
         "description": "[options] Page section for troubleshooting"
     },
     "optEnableDebugTooltip": {
-        "message": "Display debug messages in browser's console (to open console: press F12)",
+        "message": "బ్రౌజర్ కన్సోల్‌లో డీబగ్ సందేశాలను చూపించు (కన్సోల్ తెరవడానికి: F12 నొక్కండి)",
         "description": "[options] Tooltip for enable debug option"
     },
     "optEnableDebug": {
-        "message": "Enable debug logging",
+        "message": "డీబగ్ లాగింగ్ ప్రారంభించు",
         "description": "[options] Enable debug option"
     },
     "optSectionSupportedFormats": {
-        "message": "Supported formats",
+        "message": "మద్దతు ఉన్న ఫార్మాట్లు",
         "description": "[options] Page section for supported formats"
     },
     "optSupportedImageFormats": {
-        "message": "Images :",
-        "description": "[options] Page section for supported image formats"
+        "message": "చిత్రాలు:",
+        "description": "[options] Inline group label before supported image format chips on Advanced tab."
     },
     "optSupportedVideoFormats": {
-        "message": "Video :",
-        "description": "[options] Page section for supported video formats"
+        "message": "వీడియో:",
+        "description": "[options] Inline group label before supported video format chips on Advanced tab."
     },
     "optSupportedAudioFormats": {
-        "message": "Audio :",
-        "description": "[options] Page section for supported audio formats"
+        "message": "ఆడియో:",
+        "description": "[options] Inline group label before supported audio format chips on Advanced tab."
     },
     "optSectionImportExportSettings": {
-        "message": "Import/Export",
+        "message": "దిగుమతి/ఎగుమతి",
         "description": "[options] Page section for import/export"
     },
     "optSectionImportExportSettingsTooltip": {
-        "message": "Press export to get a string of your current settings. Press import to load your pasted settings",
-        "description": "[options] Tooltip for input and export options"
+        "message": "మీ ప్రస్తుత సెట్టింగ్‌లను పొందడానికి ఎగుమతి నొక్కండి. మీరు పేస్ట్ చేసిన సెట్టింగ్‌లను లోడ్ చేయడానికి దిగుమతి నొక్కండి",
+        "description": "[options] Tooltip for import and export settings controls."
     },
     "optImportExportTextArea": {
-        "message": "Paste your saved settings here",
+        "message": "మీరు సేవ్ చేసిన సెట్టింగ్‌లను ఇక్కడ పేస్ట్ చేయండి",
         "description": "[options] Placeholder for import and export text area"
     },
     "optButtonImportSettings": {
-        "message": "Import",
+        "message": "దిగుమతి చేయి",
         "description": "[options] Import a save string from the textarea"
     },
     "optButtonExportSettings": {
-        "message": "Export",
+        "message": "ఎగుమతి చేయి",
         "description": "[options] Export a save string into the textarea"
     },
     "optImport": {
-        "message": "Import Success!",
+        "message": "దిగుమతి విజయవంతమైంది!",
         "description": "[options] Notification after successful import to options"
     },
     "optImportFailed": {
-        "message": "Import Failed",
+        "message": "దిగుమతి విఫలమైంది",
         "description": "[options] Notification after failed import to options"
     },
     "optPageFAQ": {
@@ -916,287 +868,283 @@
         "description": "[options] Page title for FAQ"
     },
     "optSectionFAQ": {
-        "message": "Frequently Asked Questions",
+        "message": "తరచుగా అడిగే ప్రశ్నలు",
         "description": "[options] Page section for Frequently Asked Questions"
     },
     "optFAQ_Q1": {
-        "message": "I edited some options, but I see no changes.",
+        "message": "నేను కొన్ని ఎంపికలను మార్చాను, కానీ ఎటువంటి మార్పులు కనిపించడం లేదు.",
         "description": "[options] FAQ Question 1"
     },
     "optFAQ_A1_AutoSave": {
-        "message": "Options are saved automatically as soon as you change them (no Save button needed).",
+        "message": "మీరు ఎంపికలను మార్చిన వెంటనే అవి స్వయంచాలకంగా సేవ్ అవుతాయి (సేవ్ చేయి బటన్ అవసరం లేదు).",
         "description": "[options] FAQ Answer 1 part 1 (auto-save)"
     },
     "optFAQ_Reload": {
-        "message": "Reload the page (F5) if a setting doesn't apply immediately.",
+        "message": "సెట్టింగ్ వెంటనే వర్తించకపోతే పేజీని మళ్లీ లోడ్ చేయండి (F5).",
         "description": "[options] FAQ generic reload hint"
     },
     "optFAQ_OpenSetting": {
-        "message": "Open setting",
+        "message": "సెట్టింగ్ తెరువు",
         "description": "[options] Link label in FAQ that jumps directly to a setting"
     },
     "optFAQ_Q2": {
-        "message": "I want to hide the mouse cursor on zoomed image or video.",
+        "message": "జూమ్ చేసిన చిత్రం లేదా వీడియోపై మౌస్ కర్సర్‌ను దాచాలనుకుంటున్నాను.",
         "description": "[options] FAQ Question 2"
     },
     "optFAQ_A2_1": {
-        "message": "In Options -> General -> Delays, activate \"Hide mouse cursor\"",
-        "description": "[options] FAQ Answer 2 part 1"
+        "message": "ఎంపికలు -> సాధారణం -> ఆలస్యాలు లో, \"మౌస్ కర్సర్‌ను ఈ సమయం తర్వాత దాచు\" ఎంపికను ప్రారంభించండి",
+        "description": "[options] FAQ instruction referencing UI path. Match translated labels for optPageGeneral, optSectionDelays, and optHideMouseCursor (without the trailing 'after:')."
     },
     "optFAQ_Q3": {
-        "message": "I need HoverZoom+ to be active for some sites only.",
+        "message": "HoverZoom+ కొన్ని సైట్‌లకు మాత్రమే పనిచేయాలి.",
         "description": "[options] FAQ Question 3"
     },
     "optFAQ_A3_1": {
-        "message": "E.g. to activate HoverZoom+ on DeviantArt.com & 1X.com:",
-        "description": "[options] FAQ Answer 3 part 1"
+        "message": "ఉదా. DeviantArt.com & 1X.com లో HoverZoom+ ను ప్రారంభించడానికి:",
+        "description": "[options] FAQ Answer 3 intro. Keep literal domain examples 'DeviantArt.com' and '1X.com'."
     },
     "optFAQ_A3_2": {
-        "message": "In Options -> Sites, activate \"Whitelist mode\"",
-        "description": "[options] FAQ Answer 3 part 2"
+        "message": "ఎంపికలు -> సైట్లు లో, \"వైట్‌లిస్ట్ మోడ్\" ప్రారంభించండి",
+        "description": "[options] FAQ instruction referencing UI path. Match translated labels for optPageSites and optWhitelistMode."
     },
     "optFAQ_A3_3": {
-        "message": "Add DeviantArt.com & 1X.com to list of URLs (not case-sensitive)",
-        "description": "[options] FAQ Answer 3 part 3"
+        "message": "URLల జాబితాలో DeviantArt.com & 1X.com లను జోడించండి (పెద్ద/చిన్న అక్షరాల తేడా లేదు)",
+        "description": "[options] FAQ Answer 3 step. Keep literal domain examples 'DeviantArt.com' and '1X.com'."
     },
     "optFAQ_Q4": {
-        "message": "I want to zoom an image or video to its original size even if larger than screen.",
+        "message": "చిత్రం లేదా వీడియో స్క్రీన్ కంటే పెద్దగా ఉన్నప్పటికీ దాన్ని దాని అసలు పరిమాణంలో జూమ్ చేయాలనుకుంటున్నాను.",
         "description": "[options] FAQ Question 4"
     },
     "optFAQ_A4_1": {
-        "message": "Hover over an image or video then lock it on screen (default action key: \"L\")",
-        "description": "[options] FAQ Answer 4 part 1"
+        "message": "చిత్రం లేదా వీడియోపై మౌస్ ఉంచి, దాన్ని స్క్రీన్‌పై లాక్ చేయండి (డిఫాల్ట్ యాక్షన్ కీ: \"L\")",
+        "description": "[options] FAQ Answer 4 step 1. Keep literal default lock key \"L\" unchanged."
     },
     "optFAQ_A4_2": {
-        "message": "Image or video is now displayed fullsize. You can zoom in or out using mousewheel.",
+        "message": "చిత్రం లేదా వీడియో ఇప్పుడు పూర్తి పరిమాణంలో కనిపిస్తుంది. మీరు మౌస్‌వీల్ ఉపయోగించి జూమ్ ఇన్ లేదా జూమ్ అవుట్ చేయవచ్చు.",
         "description": "[options] FAQ Answer 4 part 2"
     },
     "optFAQ_Q5": {
-        "message": "Action keys do not work!",
+        "message": "యాక్షన్ కీలు పనిచేయడం లేదు!",
         "description": "[options] FAQ Question 5"
     },
     "optFAQ_A5_1": {
-        "message": "Sometimes action keys seem to be broken, this usually happens when page has lost focus.",
+        "message": "కొన్నిసార్లు యాక్షన్ కీలు పనిచేయకపోవచ్చు; సాధారణంగా పేజీ ఫోకస్ కోల్పోయినప్పుడు ఇలా జరుగుతుంది.",
         "description": "[options] FAQ Answer 5 part 1"
     },
     "optFAQ_A5_2": {
-        "message": "Just click anywhere on page to regain focus.",
+        "message": "తిరిగి ఫోకస్ పొందడానికి పేజీలో ఎక్కడైనా క్లిక్ చేయండి.",
         "description": "[options] FAQ Answer 5 part 2"
     },
     "optFAQ_A5_3": {
-        "message": "In Options -> Advanced, you can activate \"Enable Action Keys focus overlay message\", so you'll get a warning message when focus is lost.",
-        "description": "[options] FAQ Answer 5 part 3"
+        "message": "ఎంపికలు -> అధునాతనం లో, మీరు \"ఫోకస్ లేని సందేశాన్ని ప్రారంభించు\" ఎంపికను ప్రారంభించవచ్చు, దీనివల్ల ఫోకస్ కోల్పోయినప్పుడు మీకు హెచ్చరిక సందేశం వస్తుంది.",
+        "description": "[options] FAQ instruction referencing UI path. Match translated labels for optPageAdvanced and optEnableNoFocusMsg."
     },
     "optFAQ_Q7": {
-        "message": "I hover an image or video but sometimes nothing happens!",
+        "message": "నేను చిత్రం లేదా వీడియోపై మౌస్ ఉంచుతాను, కానీ కొన్నిసార్లు ఏమీ జరగదు!",
         "description": "[options] FAQ Question 7"
     },
     "optFAQ_A7": {
-        "message": "Scroll down or click anywhere on page to wake up HoverZoom+!",
+        "message": "HoverZoom+ ను మళ్లీ ప్రారంభించడానికి క్రిందికి స్క్రోల్ చేయండి లేదా పేజీలో ఎక్కడైనా క్లిక్ చేయండి!",
         "description": "[options] FAQ Answer 7"
     },
-    "optPixelsUnitName": {
-        "message": "pixels",
-        "description": "[options] Unit name (pixels)"
-    },
     "optActionKeyTitle": {
-        "message": "Activate HoverZoom+",
+        "message": "HoverZoom+ ప్రారంభించు",
         "description": "[options] Action key title"
     },
     "optActionKeyDescription": {
-        "message": "If a key is set, HoverZoom+ will be active only when this key is held down.",
+        "message": "కీ సెట్ చేసి ఉంటే, ఆ కీని నొక్కి పట్టుకున్నప్పుడు మాత్రమే HoverZoom+ పనిచేస్తుంది.",
         "description": "[options] Action key description"
     },
     "optToggleKeyTitle": {
-        "message": "Toggle HoverZoom+",
+        "message": "HoverZoom+ ఆన్/ఆఫ్ చేయి",
         "description": "[options] Action key title"
     },
     "optToggleKeyDescription": {
-        "message": "Enable/disable HoverZoom+",
+        "message": "HoverZoom+ ను ప్రారంభించు/నిలిపివేయి",
         "description": "[options] Action key description"
     },
     "optCloseKeyTitle": {
-        "message": "Close image",
+        "message": "చిత్రాన్ని మూసివేయి",
         "description": "[options] Action key title"
     },
     "optCloseKeyDescription": {
-        "message": "Press this key to close zoomed image or video.",
+        "message": "జూమ్ చేసిన చిత్రం లేదా వీడియోను మూసివేయడానికి ఈ కీని నొక్కండి.",
         "description": "[options] Action key description"
     },
     "optHideKeyTitle": {
-        "message": "Hide image",
+        "message": "చిత్రాన్ని దాచు",
         "description": "[options] Action key title"
     },
     "optHideKeyDescription": {
-        "message": "Holding this key down hides the zoomed image or video. Use it when the picture hides elements that are also displayed on mouseover.",
+        "message": "ఈ కీని నొక్కి పట్టుకుంటే జూమ్ చేసిన చిత్రం లేదా వీడియో దాచబడుతుంది. మౌస్ ఉంచినప్పుడు కనిపించే ఇతర అంశాలను చిత్రం కప్పివేసినప్పుడు దీన్ని ఉపయోగించండి.",
         "description": "[options] Action key description"
     },
     "optBanKeyTitle": {
-        "message": "Ban image",
+        "message": "చిత్రాన్ని నిషేధించు",
         "description": "[options] Action key title"
     },
     "optBanKeyDescription": {
-        "message": "Holding this key down adds the zoomed image or video to ban list. Use it when you do not want an image or video to be zoomed again on this page.",
+        "message": "ఈ కీని నొక్కి పట్టుకుంటే జూమ్ చేసిన చిత్రం లేదా వీడియో నిషేధిత జాబితాలో చేర్చబడుతుంది. ఈ పేజీలో ఒక చిత్రం లేదా వీడియో మళ్లీ జూమ్ కాకూడదనుకున్నప్పుడు దీన్ని ఉపయోగించండి.",
         "description": "[options] Action key description"
     },
     "optOpenImageInWindowKeyTitle": {
-        "message": "Open image in a new window",
+        "message": "చిత్రాన్ని కొత్త విండోలో తెరువు",
         "description": "[options] Action key title"
     },
     "optOpenImageInWindowKeyDescription": {
-        "message": "Press this key to open the image or video you are currently viewing in a new window. Press this key again to close the window.",
+        "message": "మీరు ప్రస్తుతం చూస్తున్న చిత్రం లేదా వీడియోను కొత్త విండోలో తెరవడానికి ఈ కీని నొక్కండి. విండోను మూసివేయడానికి ఈ కీని మళ్లీ నొక్కండి.",
         "description": "[options] Action key description"
     },
     "optOpenImageInTabKeyTitle": {
-        "message": "Open image in a new tab",
+        "message": "చిత్రాన్ని కొత్త ట్యాబ్‌లో తెరువు",
         "description": "[options] Action key title"
     },
     "optOpenImageInTabKeyDescription": {
-        "message": "Press this key to open the image or video you are currently viewing in a new tab. Press this key again to close the tab. Shift+key opens the image in a background tab.",
+        "message": "మీరు ప్రస్తుతం చూస్తున్న చిత్రం లేదా వీడియోను కొత్త ట్యాబ్‌లో తెరవడానికి ఈ కీని నొక్కండి. ట్యాబ్‌ను మూసివేయడానికి ఈ కీని మళ్లీ నొక్కండి. Shift+కీ నొక్కితే చిత్రం నేపథ్య ట్యాబ్‌లో తెరుచుకుంటుంది.",
         "description": "[options] Action key description"
     },
     "optLockImageKeyTitle": {
-        "message": "Lock image on screen",
+        "message": "చిత్రాన్ని లాక్ చేయి",
         "description": "[options] Action key title"
     },
     "optLockImageKeyDescription": {
-        "message": "Press this key to lock the image or video in the center of the page, allowing you to zoom and pan around. Press close key or click outside the image to unlock.",
+        "message": "జూమ్ చేయడానికి మరియు చుట్టూ జరపడానికి, చిత్రం లేదా వీడియోను పేజీ మధ్యలో లాక్ చేయడానికి ఈ కీని నొక్కండి. అన్‌లాక్ చేయడానికి మూసివేయి కీని నొక్కండి లేదా చిత్రం బయట క్లిక్ చేయండి.",
         "description": "[options] Action key description"
     },
     "optSaveImageKeyTitle": {
-        "message": "Save image",
+        "message": "చిత్రాన్ని సేవ్ చేయి",
         "description": "[options] Action key title"
     },
     "optSaveImageKeyDescription": {
-        "message": "Press this key to save the image or video you are currently viewing. (Requires 'Enable saving media with action key' to be checked)",
-        "description": "[options] Action key description"
+        "message": "మీరు ప్రస్తుతం చూస్తున్న చిత్రం లేదా వీడియోను సేవ్ చేయడానికి ఈ కీని నొక్కండి. ('మీడియా సేవ్ చేయడానికి అనుమతించు' ఎంపిక చేసి ఉండాలి)",
+        "description": "[options] Action key description. Match the translated label for optAllowMediaSaving."
     },
     "optFullZoomKeyTitle": {
-        "message": "Activate full zoom",
+        "message": "పూర్తి జూమ్ ప్రారంభించు",
         "description": "[options] Action key title"
     },
     "optFullZoomKeyDescription": {
-        "message": "When this key is held down, the picture is displayed using all available space. Useful for high resolution pictures only.",
+        "message": "ఈ కీని నొక్కి పట్టుకున్నప్పుడు, చిత్రం అందుబాటులో ఉన్న పూర్తి స్థలంలో కనిపిస్తుంది. అధిక రిజల్యూషన్ చిత్రాలకు మాత్రమే ఉపయోగపడుతుంది.",
         "description": "[options] Action key description"
     },
     "optCopyImageKeyTitle": {
-        "message": "Copy image to clipboard",
+        "message": "చిత్రాన్ని క్లిప్‌బోర్డ్‌కు కాపీ చేయి",
         "description": "[options] Action key title"
     },
     "optCopyImageKeyDescription": {
-        "message": "When this key is pressed, the image is copied into the clipboard.",
+        "message": "ఈ కీని నొక్కినప్పుడు, చిత్రం క్లిప్‌బోర్డ్‌కు కాపీ చేయబడుతుంది.",
         "description": "[options] Action key description"
     },
     "optCopyImageUrlKeyTitle": {
-        "message": "Copy image URL to clipboard",
+        "message": "చిత్రం URLను క్లిప్‌బోర్డ్‌కు కాపీ చేయి",
         "description": "[options] Action key title"
     },
     "optCopyImageUrlKeyDescription": {
-        "message": "When this key is pressed, the image's or video's URL is copied into the clipboard.",
+        "message": "ఈ కీని నొక్కినప్పుడు, చిత్రం లేదా వీడియో యొక్క URL క్లిప్‌బోర్డ్‌కు కాపీ చేయబడుతుంది.",
         "description": "[options] Action key description"
     },
     "optPrevImgKeyTitle": {
-        "message": "View previous image in a gallery",
+        "message": "గ్యాలరీలో మునుపటి చిత్రాన్ని చూడు",
         "description": "[options] Action key title"
     },
     "optPrevImgKeyDescription": {
-        "message": "Press this key to view the previous image in a gallery.",
+        "message": "గ్యాలరీలో మునుపటి చిత్రాన్ని చూడటానికి ఈ కీని నొక్కండి.",
         "description": "[options] Action key description"
     },
     "optNextImgKeyTitle": {
-        "message": "View next image in a gallery",
+        "message": "గ్యాలరీలో తదుపరి చిత్రాన్ని చూడు",
         "description": "[options] Action key title"
     },
     "optNextImgKeyDescription": {
-        "message": "Press this key to view the next image in a gallery.",
+        "message": "గ్యాలరీలో తదుపరి చిత్రాన్ని చూడటానికి ఈ కీని నొక్కండి.",
         "description": "[options] Action key description"
     },
     "optFlipImageKeyTitle": {
-        "message": "Flip image",
+        "message": "చిత్రాన్ని ఫ్లిప్ చేయి",
         "description": "[options] Action key title"
     },
     "optFlipImageKeyDescription": {
-        "message": "Press this key to alternately flip image vertically and horizontally. Handy for reading texts & logos in mirrored images or videos.",
+        "message": "ప్రతిబింబిత చిత్రాలు లేదా వీడియోలలోని వచనం & లోగోలను చదవడానికి సౌకర్యంగా ఉండేలా, చిత్రాన్ని నిలువుగా మరియు అడ్డంగా వంతులవారీగా ఫ్లిప్ చేయడానికి ఈ కీని నొక్కండి.",
         "description": "[options] Action key description"
     },
-    "optrotateImageKeyTitle": {
-        "message": "Rotate image",
-        "description": "[options] Action key title"
+    "optRotateImageKeyTitle": {
+        "message": "చిత్రాన్ని తిప్పు",
+        "description": "[options] Action key title. Rotates the image or video."
     },
-    "optrotateImageKeyDescription": {
-        "message": "Press this key to rotate image.",
-        "description": "[options] Action key description"
+    "optRotateImageKeyDescription": {
+        "message": "చిత్రాన్ని తిప్పడానికి ఈ కీని నొక్కండి.",
+        "description": "[options] Action key description. Rotates the image or video."
     },
     "optFooterSourceCode": {
-        "message": "Source code",
+        "message": "సోర్స్ కోడ్",
         "description": "[options] Source code link in page footer"
     },
     "optFooterChangelog": {
-        "message": "Changelog",
+        "message": "మార్పుల లాగ్",
         "description": "[options] Changelog link in page footer"
     },
     "optFooterReportIssue": {
-        "message": "Report a bug",
+        "message": "బగ్ నివేదించు",
         "description": "[options] Report a bug link in page footer"
     },
     "optFooterVersionCopyright": {
-        "message": "Version $1 - © 2014-$2 Oleg Anashkin",
-        "description": "[options] Copyright and version number in page footer"
+        "message": "వెర్షన్ $1 - © 2014-$2 Oleg Anashkin",
+        "description": "[options] Copyright and version line in sidebar footer. '$1' is version, '$2' is current year. Keep '$1', '$2', '2014-$2', and 'Oleg Anashkin' unchanged."
     },
     "msgClickPageToPlayVideo": {
-        "message": "click anywhere on the page then hover again",
-        "description": "User must interact with the document first to play video: https://goo.gl/xX8pDD"
+        "message": "పేజీలో ఎక్కడైనా క్లిక్ చేసి, మళ్లీ మౌస్ ఉంచండి",
+        "description": "[viewer] Overlay message shown when browser autoplay policy requires a click on the page before playing zoomed video."
     },
     "msgClickPageToActivateActionKeys": {
-        "message": "click anywhere on the page to activate Action Keys",
-        "description": "Action keys are active only if page is focused"
+        "message": "యాక్షన్ కీలను ప్రారంభించడానికి పేజీలో ఎక్కడైనా క్లిక్ చేయండి",
+        "description": "[viewer] One-time overlay warning shown when the page lacks focus and action keys cannot fire."
     },
     "optTheme": {
-        "message": "Theme:",
+        "message": "థీమ్:",
         "description": "[options] Theme selector label"
     },
     "optThemeSystem": {
-        "message": "System",
+        "message": "సిస్టమ్",
         "description": "[options] Follow operating system color scheme"
     },
     "optThemeLight": {
-        "message": "Light",
+        "message": "లైట్",
         "description": "[options] Light color scheme"
     },
     "optThemeDark": {
-        "message": "Dark",
+        "message": "డార్క్",
         "description": "[options] Dark color scheme"
     },
     "optFilterPluginsPlaceholder": {
-        "message": "Filter plugins...",
+        "message": "ప్లగ్‌ఇన్‌లను ఫిల్టర్ చేయి...",
         "description": "[options] Search placeholder for filtering plugins list"
     },
     "optPluginCount": {
-        "message": "$1 of $2 enabled",
-        "description": "[options] Count of enabled plugins out of total"
+        "message": "$2 లో $1 ప్రారంభించబడ్డాయి",
+        "description": "[options] Counter in Plugins toolbar. '$1' is enabled count, '$2' is total count. Keep '$1' and '$2' unchanged."
     },
     "optButtonResetConfirm": {
-        "message": "Click again to confirm",
-        "description": "[options] Confirmation prompt shown on first click of Reset button"
+        "message": "నిర్ధారించడానికి మళ్లీ క్లిక్ చేయి",
+        "description": "[popup] Inline confirmation label shown on Reset button after first click (2-click confirm)."
     },
     "optResetConfirmMessage": {
-        "message": "Reset all Hover Zoom+ options to factory defaults?",
-        "description": "[options] Confirmation dialog text before resetting all options to factory defaults"
+        "message": "అన్ని Hover Zoom+ ఎంపికలను డిఫాల్ట్ సెట్టింగ్‌లకు రీసెట్ చేయాలా?",
+        "description": "[options] Confirmation dialog body text before resetting all options to factory defaults."
     },
     "optResetDone": {
-        "message": "Options reset to factory settings.",
+        "message": "ఎంపికలు డిఫాల్ట్ సెట్టింగ్‌లకు రీసెట్ చేయబడ్డాయి.",
         "description": "[options] Notification after resetting options to factory settings"
     },
     "optButtonCopy": {
-        "message": "Copy",
+        "message": "కాపీ చేయి",
         "description": "[options] Copy exported settings button label"
     },
     "optCopied": {
-        "message": "Copied to clipboard.",
+        "message": "క్లిప్‌బోర్డ్‌కు కాపీ చేయబడింది.",
         "description": "[options] Notification after copying exported settings"
     },
     "popUnavailableSite": {
-        "message": "Not available on this page",
-        "description": "[popup] Shown when per-site toggle cannot be used on browser internal pages"
+        "message": "ఈ పేజీలో అందుబాటులో లేదు",
+        "description": "[popup] Status text shown on browser internal pages (chrome://, about:, store pages) where the per-site toggle cannot be used."
     }
 }
