@@ -1,11 +1,11 @@
-Hover your mouse over any image or video thumbnail to see it at full size, automatically scaled to fit your browser window. No need to click through links or open extra tabs just to view a picture.
+যেকোনো ছবি বা ভিডিও থাম্বনেইলের ওপর মাউস রাখলেই সেটি সম্পূর্ণ আকারে দেখা যাবে, যা আপনার ব্রাউজার উইন্ডো অনুযায়ী স্বয়ংক্রিয়ভাবে সমন্বয় হবে। শুধু একটি ছবি দেখার জন্য লিংকে ক্লিক করা বা অতিরিক্ত ট্যাব খোলার কোনো প্রয়োজন নেই।
 
-Features:
-- Works on over 350 websites (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr, and many more), plus direct image, video, and audio links anywhere on the web.
-- Supports multi-image galleries (scroll or use arrow keys to switch images) and inline video/audio playback.
-- Keyboard and mouse shortcuts to lock, zoom, and pan previews, save files, copy images or links, or require a hold key before zooming.
-- Disable the extension on specific sites, or switch to whitelist mode, directly from the toolbar popup.
+বৈশিষ্ট্য:
+- 350টিরও বেশি ওয়েবসাইটে (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr এবং আরও অনেক) কাজ করে, পাশাপাশি ওয়েবের যেকোনো জায়গার সরাসরি ছবি, ভিডিও ও অডিও লিংকেও কাজ করে।
+- একাধিক ছবির গ্যালারি (ছবি বদলাতে স্ক্রল করুন বা অ্যারো কী ব্যবহার করুন) এবং ইনলাইন ভিডিও/অডিও প্লেব্যাক সমর্থন করে।
+- প্রিভিউ লক, জুম ও প্যান করা, ফাইল সংরক্ষণ, ছবি বা লিংক কপি করা, অথবা জুম করার আগে কোনো কী ধরে রাখার জন্য কিবোর্ড ও মাউস শর্টকাট রয়েছে।
+- টুলবার পপআপ থেকে নির্দিষ্ট সাইটে এক্সটেনশন নিষ্ক্রিয় করুন, অথবা অপশন থেকে হোয়াইটলিস্ট মোডে যান।
 
-Hover Zoom+ is free, open source, and does not collect any user data or analytics. Site access is used only to find and load full-size images and videos. Downloading files and adding viewed links to browser history use optional permissions that are only requested if you turn those features on.
+Hover Zoom+ বিনামূল্যে ব্যবহারযোগ্য, ওপেন সোর্স এবং এটি কোনো ব্যবহারকারীর ডেটা বা অ্যানালিটিক্স সংগ্রহ করে না। সাইট অ্যাক্সেস শুধুমাত্র সম্পূর্ণ আকারের ছবি ও ভিডিও খুঁজে বের করা এবং লোড করার জন্য ব্যবহৃত হয়। ফাইল ডাউনলোড করা এবং দেখা লিংকগুলো ব্রাউজার হিস্ট্রিতে যোগ করার জন্য ঐচ্ছিক অনুমতি ব্যবহৃত হয়, যা শুধুমাত্র আপনি ওই বৈশিষ্ট্যগুলো চালু করলেই চাওয়া হয়।
 
-Websites sometimes change their layout, which can break zooming until the extension is updated. If something stops working, please report it in the Support tab or on GitHub: https://github.com/extesy/hoverzoom/issues
+ওয়েবসাইটগুলো মাঝে মাঝে তাদের লেআউট পরিবর্তন করে, যার ফলে এক্সটেনশন আপডেট না হওয়া পর্যন্ত জুম করা বন্ধ হয়ে যেতে পারে। কোনো কিছু কাজ করা বন্ধ করলে অনুগ্রহ করে সাপোর্ট ট্যাবে অথবা GitHub-এ জানান: https://github.com/extesy/hoverzoom/issues
