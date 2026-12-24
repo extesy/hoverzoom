@@ -4,7 +4,7 @@ Funkcje:
 - Działa na ponad 350 stronach internetowych (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr i wielu innych), a także na bezpośrednich linkach do obrazów, filmów i plików audio w całym internecie.
 - Obsługuje galerie wieloobrazkowe (przewijaj lub używaj klawiszy strzałek, aby przełączać obrazy) oraz wbudowane odtwarzanie wideo i audio.
 - Skróty klawiaturowe i myszy pozwalają blokować, powiększać i przesuwać podgląd, zapisywać pliki, kopiować obrazy lub linki, a także wymagać przytrzymania klawisza przed powiększeniem.
-- Wyłączaj rozszerzenie na wybranych stronach lub przełącz się w tryb białej listy bezpośrednio z okienka na pasku narzędzi.
+- Wyłączaj rozszerzenie na wybranych stronach z okienka na pasku narzędzi lub przełącz się w tryb białej listy w Opcjach.
 
 Hover Zoom+ jest darmowy, ma otwarty kod źródłowy i nie zbiera żadnych danych użytkowników ani statystyk. Dostęp do stron jest używany wyłącznie do znajdowania i ładowania obrazów oraz filmów w pełnym rozmiarze. Pobieranie plików i dodawanie oglądanych linków do historii przeglądarki wymaga opcjonalnych uprawnień, o które rozszerzenie prosi dopiero po włączeniu tych funkcji.
 
