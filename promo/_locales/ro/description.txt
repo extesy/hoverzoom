@@ -1,11 +1,11 @@
-Hover your mouse over any image or video thumbnail to see it at full size, automatically scaled to fit your browser window. No need to click through links or open extra tabs just to view a picture.
+Treci cu mouse-ul peste orice miniatură de imagine sau videoclip pentru a o vedea la dimensiune completă, redimensionată automat pentru fereastra browser-ului. Nu mai trebuie să dai clic pe linkuri sau să deschizi file suplimentare doar ca să vezi o poză.
 
-Features:
-- Works on over 350 websites (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr, and many more), plus direct image, video, and audio links anywhere on the web.
-- Supports multi-image galleries (scroll or use arrow keys to switch images) and inline video/audio playback.
-- Keyboard and mouse shortcuts to lock, zoom, and pan previews, save files, copy images or links, or require a hold key before zooming.
-- Disable the extension on specific sites, or switch to whitelist mode, directly from the toolbar popup.
+Funcționalități:
+- Funcționează pe peste 350 de site-uri (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr și multe altele), plus linkuri directe către imagini, videoclipuri și fișiere audio oriunde pe web.
+- Suportă galerii cu mai multe imagini (derulează sau folosește tastele săgeți pentru a schimba imaginile) și redare integrată video/audio.
+- Comenzi rapide de tastatură și mouse pentru a bloca, mări și deplasa previzualizările, a salva fișiere, a copia imagini sau linkuri ori a solicita menținerea unei taste înainte de mărire.
+- Dezactivează extensia pe anumite site-uri din fereastra pop-up a barei de instrumente sau treci la modul listă albă în Opțiuni.
 
-Hover Zoom+ is free, open source, and does not collect any user data or analytics. Site access is used only to find and load full-size images and videos. Downloading files and adding viewed links to browser history use optional permissions that are only requested if you turn those features on.
+Hover Zoom+ este gratuit, open source și nu colectează date despre utilizatori sau statistici de analiză. Accesul la site-uri este folosit doar pentru a găsi și încărca imagini și videoclipuri la dimensiune completă. Descărcarea fișierelor și adăugarea linkurilor vizualizate în istoricul browser-ului folosesc permisiuni opționale, solicitate doar dacă activezi aceste funcții.
 
-Websites sometimes change their layout, which can break zooming until the extension is updated. If something stops working, please report it in the Support tab or on GitHub: https://github.com/extesy/hoverzoom/issues
+Site-urile își schimbă uneori structura, ceea ce poate opri mărirea până la actualizarea extensiei. Dacă ceva nu mai funcționează, te rugăm să raportezi problema în fila de asistență sau pe GitHub: https://github.com/extesy/hoverzoom/issues
