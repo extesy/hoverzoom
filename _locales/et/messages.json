@@ -1,91 +1,59 @@
 {
     "extName": {
         "message": "Hover Zoom+",
-        "description": "Extension name"
+        "description": "Extension brand name displayed in toolbar, store listings, and headers. Do not translate."
     },
     "extShortName": {
         "message": "HoverZoom",
-        "description": "Short extension name"
+        "description": "Short internal extension name. Do not translate."
     },
     "extDescription": {
-        "message": "Zoom images/videos on all your favorite websites (Facebook, Amazon, etc). Simply hover your mouse over the image to enlarge it.",
-        "description": "Extension description in Chrome webstore (max. 132 characters)"
-    },
-    "popDisableForAllSites": {
-        "message": "Kõigi saitide jaoks välja lülitada",
-        "description": "[popup] Disable the extension"
-    },
-    "popAllowPerSiteToggle": {
-        "message": "Saate lubada saitide kaupa laienduste konfigureerimist",
-        "description": "[popup] Allow per-site extension configuration"
+        "message": "Suumi pilte ja videoid kõigil lemmiksaitidel (Facebook, Amazon jm). Liiguta hiir pildi kohale, et seda suurendada.",
+        "description": "Short extension description for Chrome Web Store listing (strict max. 132 characters)."
     },
     "popDisableForSite": {
-        "message": "Lülita välja 1 dollari eest",
-        "description": "[popup] Disables the extension for a specific site"
+        "message": "Keela saidil $1",
+        "description": "[popup] Toggle label in blacklist mode. '$1' is replaced with the current site hostname (e.g. reddit.com). Keep '$1' unchanged."
     },
     "popEnableForSite": {
-        "message": "Lubage 1 dollari eest",
-        "description": "[popup] Enables the extension for a specific site"
-    },
-    "popPreloadImages": {
-        "message": "Suumitud piltide eellaadimine",
-        "description": "[popup] Preload zoomed images"
-    },
-    "popPreloadingImages": {
-        "message": "Eellaadimine...",
-        "description": "[popup] Preloading zoomed images"
+        "message": "Luba saidil $1",
+        "description": "[popup] Toggle label in whitelist mode. '$1' is replaced with the current site hostname (e.g. reddit.com). Keep '$1' unchanged."
     },
     "popMoreOptions": {
-        "message": "Rohkem võimalusi",
+        "message": "Rohkem valikuid",
         "description": "[popup] More options"
     },
     "optTitle": {
-        "message": "Hover Zoom+ Valikud",
+        "message": "Hover Zoom+ valikud",
         "description": "[options] Page title"
     },
     "optButtonDisableAllPlugins": {
-        "message": "Lülita kõik välja",
-        "description": "[options] disable all plugins button label"
+        "message": "Keela kõik",
+        "description": "[options] Button label on Plugins tab to disable all visible plugins. Use an antonym pair with optButtonEnableAllPlugins (Disable/Enable)."
     },
     "optButtonEnableAllPlugins": {
-        "message": "Võimaldage kõik",
-        "description": "[options] enable all plugins button label"
-    },
-    "optButtonSave": {
-        "message": "Salvesta",
-        "description": "[options] Save button label"
+        "message": "Luba kõik",
+        "description": "[options] Button label on Plugins tab to enable all visible plugins. Use an antonym pair with optButtonDisableAllPlugins (Enable/Disable)."
     },
     "optButtonCancel": {
         "message": "Tühista",
-        "description": "[options] Cancel button label"
+        "description": "[options] Cancel button label inside the Options reset confirmation dialog."
     },
     "optButtonReset": {
         "message": "Lähtesta",
-        "description": "[options] Reset button label"
+        "description": "[options] Button label in Options sidebar footer, reset dialog, and Popup footer. Keep identical to optButtonResetAllBannedImages."
     },
     "optSaved": {
-        "message": "Salvestatud valikud. Mõned seaded võivad vajada lehekülje värskendamist.",
-        "description": "[options] Notification after saving options"
-    },
-    "optCancel": {
-        "message": "Muudatus(ed) tühistatud.",
-        "description": "[options] Notification after cancelling modification(s) to options"
-    },
-    "optReset": {
-        "message": "Valikud lähtestage tehaseseadetele, salvestage, et rakendada.",
-        "description": "[options] Notification after resetting options to factory settings"
+        "message": "Valikud salvestatud. Mõned seaded võivad vajada lehe värskendamist.",
+        "description": "[options] Toast notification shown after options are auto-saved."
     },
     "optPageGeneral": {
         "message": "Üldine",
         "description": "[options] Page title for general options"
     },
     "optExtensionEnabled": {
-        "message": "Hover Zoomi lubamine",
+        "message": "Luba Hover Zoom",
         "description": "[options] Enable Hover Zoom+ option"
-    },
-    "optDarkMode": {
-        "message": "Tume režiim",
-        "description": "[options] Enable dark mode for Options & Popup"
     },
     "optSectionView": {
         "message": "Vaataja",
@@ -96,95 +64,95 @@
         "description": "[options] Page section for video options"
     },
     "optSectionAudio": {
-        "message": "Audio",
+        "message": "Heli",
         "description": "[options] Page section for audio options"
     },
     "optZoomFactor": {
-        "message": "Suurendage suumitud pilte selle teguri võrra:",
+        "message": "Suurenda suumitud pilte selle teguri võrra:",
         "description": "[options] Adjust the size of zoomed images option"
     },
     "optZoomFactorUnitName": {
         "message": "korda",
-        "description": "[options] Unit name (percentage) for zoomed images size option"
+        "description": "[options] Multiplier unit right after the zoom factor number (e.g. '2 times'), NOT clock time or percentage."
     },
     "optZoomFactorTooltip": {
-        "message": "Suurendatud piltide suurus korrutatakse selle summaga.",
+        "message": "Korruta suumitud piltide suurus selle teguriga",
         "description": "[options] Tooltip for adjust the size of zoomed images option"
     },
     "optMaxWidth": {
-        "message": "Set max width of zoomed images:",
-        "description": "[options] Adjust the size of zoomed images option"
+        "message": "Määra suumitud piltide suurim laius:",
+        "description": "[options] Label before pixel input setting max width of zoomed images (0 = no limit)."
     },
     "optMaxWidthTooltip": {
-        "message": "Set max width of zoomed images by this amount (if 0 then no max width)",
-        "description": "[options] Tooltip for adjust the size of zoomed images option"
+        "message": "Määra suumitud piltide suurim laius (0 tähendab piiranguta)",
+        "description": "[options] Tooltip for max width of zoomed images option."
     },
     "optMaxHeight": {
-        "message": "Set max height of zoomed images:",
-        "description": "[options] Adjust the size of zoomed images option"
+        "message": "Määra suumitud piltide suurim kõrgus:",
+        "description": "[options] Label before pixel input setting max height of zoomed images (0 = no limit)."
     },
     "optMaxHeightTooltip": {
-        "message": "Set max height of zoomed images by this amount (if 0 then no max height)",
-        "description": "[options] Tooltip for adjust the size of zoomed images option"
+        "message": "Määra suumitud piltide suurim kõrgus (0 tähendab piiranguta)",
+        "description": "[options] Tooltip for max height of zoomed images option."
     },
     "optMaxSizeUnitName": {
         "message": "px",
-        "description": "[options] Unit name (px) for zoomed images size option"
+        "description": "[options] Unit badge ('px') for max width and max height inputs."
     },
     "optCaptionLocation": {
-        "message": "Pealkirja positsioon:",
+        "message": "Pealkirja asukoht:",
         "description": "[options] Adjust the position of the caption"
     },
     "optCaptionLocationTooltip": {
-        "message": "Vaadake pildi all/üles või üldse mitte.",
+        "message": "Kuva pealkiri pildi kohal, allpool või mitte üldse",
         "description": "[options] Tooltip for adjusting the position of the caption"
     },
     "optCaptionLocationAbove": {
         "message": "Üleval",
-        "description": "[options] Caption location option to put captions above the image"
+        "description": "[options] Caption dropdown option placing captions above the image. Keep identical to optDetailsLocationAbove."
     },
     "optCaptionLocationBelow": {
         "message": "Allpool",
-        "description": "[options] Caption location option to put captions below the image"
+        "description": "[options] Caption dropdown option placing captions below the image. Keep identical to optDetailsLocationBelow."
     },
     "optCaptionLocationNone": {
         "message": "Puudub",
-        "description": "[options] Caption location option to disable captions"
+        "description": "[options] Caption dropdown option hiding captions completely. Keep identical to optDetailsLocationNone."
     },
     "optDetailsLocation": {
-        "message": "Details position:",
+        "message": "Üksikasjade asukoht:",
         "description": "[options] Adjust the position of details"
     },
     "optDetailsLocationTooltip": {
-        "message": "Vaata üksikasju (suurus, formaat...) pildi kohal/allpool või üldse mitte.",
+        "message": "Kuva üksikasjad (suurus, vorming...) pildi kohal, allpool või mitte üldse",
         "description": "[options] Tooltip for adjusting the position of details"
     },
     "optDetailsLocationAbove": {
         "message": "Üleval",
-        "description": "[options] Details location option to put details above the image"
+        "description": "[options] Details dropdown option placing metadata above the image. Keep identical to optCaptionLocationAbove."
     },
     "optDetailsLocationBelow": {
         "message": "Allpool",
-        "description": "[options] Details location option to put details below the image"
+        "description": "[options] Details dropdown option placing metadata below the image. Keep identical to optCaptionLocationBelow."
     },
     "optDetailsLocationNone": {
         "message": "Puudub",
-        "description": "[options] Details location option to disable details"
+        "description": "[options] Details dropdown option hiding metadata completely. Keep identical to optCaptionLocationNone."
     },
     "optFontOutline": {
-        "message": "Kirjatüübi kontuur",
-        "description": "[options] Outline option"
+        "message": "Teksti kontuur",
+        "description": "[options] Checkbox label enabling white text with a thin black outline for caption and details legibility."
     },
     "optFontOutlineTooltip": {
-        "message": "Kui märgitud: kasuta valget kirjastiili + õhukest musta piirjooni pealkirja ja üksikasjade jaoks.",
+        "message": "Kui märgitud: kasuta pealkirja ja üksikasjade jaoks valget teksti ja õhukest musta piirjoont",
         "description": "[options] Tooltip for outline option"
     },
     "optMouseUnderlap": {
-        "message": "Suurendatud piltide laiendamine hiirekursori alla",
-        "description": "[options] Extend zoomed images below the mouse cursor option"
+        "message": "Luba suumitud piltidel ulatuda hiirekursori alla",
+        "description": "[options] Toggle allowing zoomed previews to extend underneath the mouse cursor (when unchecked, previews shrink to avoid covering the cursor)."
     },
     "optMouseUnderlapTooltip": {
-        "message": "Kui see ei ole märgitud, muudetakse suumitud piltide suurust dünaamiliselt.",
+        "message": "Kui märkimata, muudetakse suumitud piltide suurust dünaamiliselt",
         "description": "[options] Tooltip for extend zoomed images below the mouse cursor option"
     },
     "optHideMouseCursor": {
@@ -192,43 +160,43 @@
         "description": "[options] Hide mouse cursor option"
     },
     "optHideMouseCursorTooltip": {
-        "message": "Kui see on märgitud, peidetakse hiirekursor pärast viivitust.",
+        "message": "Kui märgitud, peidetakse hiirekursor pärast viivitust",
         "description": "[options] Tooltip for hide mouse cursor option"
     },
     "optLockImageZoomFactorEnabled": {
-        "message": "Use zoom factor for lock image",
+        "message": "Kasuta lukustatud pildil suurendustegurit",
         "description": "[options] Use zoom factor for lock image option"
     },
     "optLockImageZoomFactorEnabledTooltip": {
-        "message": "Pressing the 'Lock Image' action key twice will make the image zoom to 100% by default. Enabling this instead will make it zoom by the image factor amount",
-        "description": "[options] Tooltip for use zoom factor for lock image option"
+        "message": "Klahvi \"Lukusta pilt ekraanil\" kaks korda vajutamine suumib pildi vaikimisi 100%-ni. Selle lubamisel suumitakse pilti määratud suurendusteguri võrra.",
+        "description": "[options] Tooltip for lock zoom factor option. Match the translated label of optLockImageKeyTitle."
     },
     "optLockImageZoomDefaultEnabled": {
-        "message": "Locked images start zoomed in",
+        "message": "Lukustatud pildid avatakse suumituna",
         "description": "[options] Locked images start zoomed in option"
     },
     "optLockImageZoomDefaultEnabledTooltip": {
-        "message": "Pressing the 'Lock Image' action key twice will make the image zoom by default. Enabling this instead will make it zoom by on first press",
-        "description": "[options] Tooltip for locked images start zoomed in option"
+        "message": "Klahvi \"Lukusta pilt ekraanil\" kaks korda vajutamine suumib pildi vaikimisi. Selle lubamisel suumitakse pilt juba esimesel vajutusel.",
+        "description": "[options] Tooltip for locked images start zoomed in option. Match the translated label of optLockImageKeyTitle."
     },
     "optPageActionEnabled": {
-        "message": "Change toolbar icon when images can be zoomed",
+        "message": "Muuda tööriistariba ikooni, kui pilte saab suumida",
         "description": "[options] Change toolbar icon option"
     },
     "optPageActionEnabledTooltip": {
-        "message": "Toolbar icon changes color when images can be zoomed",
-        "description": "[options] Tooltip for change toolbar icons option"
+        "message": "Tööriistariba ikoon muudab värvi, kui lehel on suumitavaid pilte",
+        "description": "[options] Tooltip for change toolbar icon option."
     },
     "optShowWhileLoading": {
-        "message": "Suurendatud piltide kuvamine laadimise ajal",
+        "message": "Kuva suumitud pilte laadimise ajal",
         "description": "[options] Show zoomed pictures while loading option"
     },
     "optShowWhileLoadingTooltip": {
-        "message": "Suurendatud pilt kuvatakse enne selle täielikku laadimist.",
+        "message": "Suumitud pilt kuvatakse enne täielikku laadimist",
         "description": "[options] Tooltip for show zoomed pictures while loading option"
     },
     "optShowHighRes": {
-        "message": "Näita kõrge resolutsiooniga pilte, kui need on saadaval",
+        "message": "Näita võimaluse korral kõrglahutusega pilte",
         "description": "[options] Show high resolution pictures when available option"
     },
     "optShowHighResTooltip": {
@@ -236,75 +204,75 @@
         "description": "[options] Tooltip for show high resolution pictures when available option"
     },
     "optGalleriesMouseWheel": {
-        "message": "Kasutage albumites navigeerimiseks hiireratast",
+        "message": "Kasuta albumites liikumiseks hiireratast",
         "description": "[options] Use mousewheel to navigate albums option"
     },
     "optGalleriesMouseWheelTooltip": {
-        "message": "Navigeeri albumis hiirerattaga",
+        "message": "Liigu albumis hiirerattaga",
         "description": "[options] Tooltip for use mousewheel to navigate albums option"
     },
     "optGalleriesLoopEnabled": {
-        "message": "Loop albums",
+        "message": "Korda albumeid algusest",
         "description": "[options] Loop albums option"
     },
     "optGalleriesLoopEnabledTooltip": {
-        "message": "When navigating past the end of an album, loop back to the start",
+        "message": "Albumi lõpust edasi liikudes hüppa tagasi algusse",
         "description": "[options] Tooltip for loop albums option"
     },
     "optDisableMouseWheelForVideo": {
-        "message": "Ärge kasutage hiireratast video sees navigeerimiseks (tegevusnupud toimivad endiselt).",
-        "description": "[options] Allows you to scroll through albums with the mousewheel but does not change behavior of GFY/Videos"
+        "message": "Ära kasuta hiireratast videos liikumiseks (tegevusklahvid töötavad endiselt)",
+        "description": "[options] NEGATED checkbox: when checked, scrolling the mouse wheel does NOT seek inside videos (album wheel navigation still works)."
     },
     "optDisableMouseWheelForVideoTooltip": {
-        "message": "Sirvi läbi albumite, kuid ära hüppa videotes edasi/tagasi",
-        "description": "[options] Allows you to scroll through albums with the mousewheel but does not change behavior of GFY/Videos"
+        "message": "Keri albumeid, kuid ära hüppa videotes edasi/tagasi",
+        "description": "[options] Tooltip clarifying that checking this option disables wheel seeking in videos while keeping album wheel navigation enabled."
     },
     "optZoomVideos": {
-        "message": "Zoomi videod",
+        "message": "Suumi videoid",
         "description": "[options] Zoom videos option"
     },
     "optZoomVideosTooltip": {
-        "message": "Supported formats: 3gpp m4v mkv mp4 mpeg-dash ogv webm",
+        "message": "Toetatud vormingud: 3gpp m4v mkv mp4 mpeg-dash ogv webm",
         "description": "[options] Tooltip for zoom videos option"
     },
     "optVideoPositionStep": {
-        "message": "Videopositsiooni muutmiseks kasutage eelmine/järgmine tegevusnuppu (või hiireratast).",
+        "message": "Kasuta eelmise/järgmise tegevusklahve (või hiireratast) video asukoha muutmiseks sammuga",
         "description": "[options] Changing video position amount option"
     },
     "optVideoPositionStepUnitName": {
         "message": "sek",
-        "description": "[options] Unit name (seconds) for changing video position option"
+        "description": "[options] Short unit abbreviation for seconds next to video seek step input. Keep identical to optDurationUnitName."
     },
     "optVideoPositionStepTooltip": {
-        "message": "Skip video edasi või tagasi selle arvu sekundite jooksul",
+        "message": "Hüppa videos edasi või tagasi nii mitu sekundit",
         "description": "[options] Tooltip for changing video position option"
     },
     "optMuteVideos": {
-        "message": "Muteeritud videod",
+        "message": "Vaigista suumitud videod",
         "description": "[options] Mute zoomed videos option"
     },
     "optMuteVideosTooltip": {
-        "message": "Suumitud videote heli väljalülitamine",
+        "message": "Lülita suumitud videote heli välja",
         "description": "[options] Tooltip for mute zoomed videos option"
     },
     "optVideoTimestamp": {
-        "message": "Videote ajatempli kuvamine",
+        "message": "Kuva videotel ajatempel",
         "description": "[options] Enable timestamp / video length on videos"
     },
     "optVideoTimestampTooltip": {
-        "message": "Ajatempli / video pikkuse lubamine videote puhul",
+        "message": "Luba videotel ajatempel / video kestus",
         "description": "[options] Tooltip for video length countdown on videos"
     },
     "optVideoPlaybackProgress": {
-        "message": "Show playback progress on videos",
+        "message": "Kuva videote esitusriba",
         "description": "[options] Enable playback progress overlay on videos"
     },
     "optVideoPlaybackProgressTooltip": {
-        "message": "Show elapsed time, total duration, and a progress bar on videos",
+        "message": "Kuva videotel kulunud aeg, kogukestus ja edenemisriba",
         "description": "[options] Tooltip for video playback progress overlay"
     },
     "optVideoVolume": {
-        "message": "Helitugevus summutamata videote puhul:",
+        "message": "Helitugevus vaigistamata videote puhul:",
         "description": "[options] Audio volume for unmuted videos option"
     },
     "optVideoVolumeUnitName": {
@@ -312,15 +280,15 @@
         "description": "[options] Unit name (percentage) for video volume option"
     },
     "optVideoVolumeTooltip": {
-        "message": "Kui video ei ole täielikult vaigistatud, seadistage helitugevus sellele protsendile (0-100).",
+        "message": "Kui video ei ole täielikult vaigistatud, määra helitugevus sellele protsendile (0-100)",
         "description": "[options] Tooltip for audio volume for unmuted videos option"
     },
     "optPlayAudio": {
-        "message": "Mängib heliallikaid, näiteks MP3",
+        "message": "Esita heliallikaid, näiteks MP3",
         "description": "[options] Play audio option"
     },
     "optPlayAudioTooltip": {
-        "message": "Toetatud formaadid: oga ogg opus wav: flac m4a mp3 oga ogg opus wav",
+        "message": "Toetatud vormingud: flac m4a mp3 oga ogg opus wav",
         "description": "[options] Tooltip for play audio option"
     },
     "optAudioVolume": {
@@ -332,35 +300,35 @@
         "description": "[options] Unit name (percentage) for audio volume option"
     },
     "optAudioVolumeTooltip": {
-        "message": "Seadistage helitugevus sellele protsendile (0-100).",
+        "message": "Määra helitugevus sellele protsendile (0-100)",
         "description": "[options] Tooltip for audio volume option"
     },
     "optEnableViewerShadow": {
-        "message": "Enable shadow behind image viewer",
+        "message": "Luba vari pildivaataja taga",
         "description": "[options] Enable shadow behind image viewer option"
     },
     "optEnableViewerShadowTooltip": {
-        "message": "Adds a small shadow behind the zoomed image viewer, making it more visible from the background",
-        "description": "[options] Tooltip for enable shadow behind caption and details option"
+        "message": "Lisab suumitud pildivaataja taha õrna varju, et see eristuks paremini taustast",
+        "description": "[options] Tooltip for enable shadow behind image viewer option."
     },
     "optEnableCaptionDetailShadow": {
-        "message": "Enable shadow behind caption and details",
+        "message": "Luba vari pealkirja ja üksikasjade taga",
         "description": "[options] Enable shadow behind caption and details option"
     },
     "optEnableCaptionDetailShadowTooltip": {
-        "message": "Adds a small shadow any captions or details, making it pop out more from the background",
+        "message": "Lisab pealkirjade ja üksikasjade taha õrna varju, et need eristuksid paremini taustast",
         "description": "[options] Tooltip for enable shadow behind caption and details option"
     },
     "optEnableAmbilight": {
-        "message": "Võimaldab ümbritseva valguse kuvade taga",
+        "message": "Luba taustavalgus piltide taga",
         "description": "[options] Enable ambient light behind images option"
     },
     "optEnableAmbilightTooltip": {
-        "message": "Loo peene helendava efekti, mis sarnaneb Philipsi Ambilight tehnoloogiale",
+        "message": "Loob õrna helendava efekti, mis sarnaneb Philips Ambilight tehnoloogiaga",
         "description": "[options] Tooltip for enable ambient light behind images option"
     },
     "optAmbilightHaloSize": {
-        "message": "Halo suurus :",
+        "message": "Halo suurus:",
         "description": "[options] Size of halo option"
     },
     "optAmbilightHaloSizeUnitName": {
@@ -368,11 +336,11 @@
         "description": "[options] Unit name (percentage) for halo size"
     },
     "optAmbilightHaloSizeTooltip": {
-        "message": "Halo suurus ümber suumitud pildi (0% : halo puudub)",
+        "message": "Halo suurus suumitud pildi ümber (0%: halo puudub)",
         "description": "[options] Tooltip for size of halo"
     },
     "optAmbilightBackgroundOpacity": {
-        "message": "Tausta läbipaistmatus :",
+        "message": "Tausta läbipaistmatus:",
         "description": "[options] Background opacity option"
     },
     "optAmbilightBackgroundOpacityUnitName": {
@@ -380,59 +348,59 @@
         "description": "[options] Unit name (percentage) for background opacity"
     },
     "optAmbilightBackgroundOpacityTooltip": {
-        "message": "0% : läbipaistev, 100% : must",
+        "message": "0%: läbipaistev, 100%: must",
         "description": "[options] Tooltip for background opacity"
     },
     "optImagePaddingSize": {
-        "message": "Image padding size:",
+        "message": "Pildi veerise suurus:",
         "description": "[options] Adjust the zoomed image padding size option"
     },
     "optImagePaddingSizeUnitName": {
-        "message": "pixels",
-        "description": "[options] Unit name (pixels) for zoomed images padding option"
+        "message": "pikslit",
+        "description": "[options] Unit name (pixels) for image padding size. Keep identical to optFrameThicknessUnitName and optFontSizeUnitName."
     },
     "optImagePaddingSizeTooltip": {
-        "message": "Changes the padding size for zoomed images. Padding determines how close the image can get to the edge of the viewing window",
+        "message": "Muudab suumitud piltide veerist, mis määrab, kui lähedale aknaservale pilt võib ulatuda",
         "description": "[options] Tooltip for adjust the zoomed image padding size option"
     },
     "optFullZoomHidesDetailsCaptions": {
-        "message": "Full zoom key hides details and captions",
+        "message": "Täissuumi klahv peidab üksikasjad ja pealkirjad",
         "description": "[options] Full zoom key hides details and captions option"
     },
     "optFullZoomHidesDetailsCaptionsTooltip": {
-        "message": "When pressing full zoom, details and captions will be hidden, allowing the image able to expand more vertically",
+        "message": "Täissuumi vajutamisel peidetakse üksikasjad ja pealkirjad, et pilt saaks vertikaalselt rohkem laieneda",
         "description": "[options] Tooltip for full zoom key hides details and captions option"
     },
     "optStatusBarOverlap": {
-        "message": "Allow zoomed images to overlap the status bar",
+        "message": "Luba suumitud piltidel olekuriba katta",
         "description": "[options] Allow zoomed images to overlap the status bar option"
     },
     "optStatusBarOverlapTooltip": {
-        "message": "Allow zoomed images to overlap the status bar, letting more of the window be used",
+        "message": "Luba suumitud piltidel olekuriba katta, et kasutada rohkem aknaruumi",
         "description": "[options] Tooltip for allow zoomed images to overlap the status bar option"
     },
     "optHScrollBarOverlap": {
-        "message": "Allow zoomed images to overlap the horizontal scroll bar",
+        "message": "Luba suumitud piltidel horisontaalset kerimisriba katta",
         "description": "[options] Allow zoomed images to overlap the horizontal scroll bar option"
     },
     "optHScrollBarOverlapTooltip": {
-        "message": "Allow zoomed images to overlap the horizontal bar, letting more of the window be used",
+        "message": "Luba suumitud piltidel horisontaalset kerimisriba katta, et kasutada rohkem aknaruumi",
         "description": "[options] Tooltip for allow zoomed images to overlap the horizontal scroll bar option"
     },
     "optCenterImages": {
-        "message": "Keskuse pildid",
+        "message": "Tsentreeri pildid",
         "description": "[options] Center images in the middle of the page option"
     },
     "optCenterImagesTooltip": {
-        "message": "Piltide tsentreerimine, selle asemel, et need järgiksid kursorit",
+        "message": "Tsentreeri pildid selle asemel, et need järgiksid kursorit",
         "description": "[options] Tooltip for center images in the middle of the page option"
     },
     "optAutoLockImages": {
-        "message": "Automatically lock images",
+        "message": "Lukusta pildid automaatselt",
         "description": "[options] Automatically lock images option"
     },
     "optAutoLockImagesTooltip": {
-        "message": "Automatically lock images when activating Hover Zoom+",
+        "message": "Lukusta pildid automaatselt Hover Zoom+ aktiveerimisel",
         "description": "[options] Tooltip for automatically lock images option"
     },
     "optFrameBackgroundColor": {
@@ -440,40 +408,32 @@
         "description": "[options] Frame background color option"
     },
     "optFrameBackgroundColorTooltip": {
-        "message": "Taustavärv, milles kujutis kuvatakse.",
+        "message": "Taustavärv raamil, milles pilt kuvatakse",
         "description": "[options] Tooltip for frame background color option"
-    },
-    "optFrameBackgroundColorChooseText": {
-        "message": "Valige",
-        "description": "[options] Frame background color button - Select"
-    },
-    "optFrameBackgroundColorCancelText": {
-        "message": "Tühista",
-        "description": "[options] Frame background color button - Cancel"
     },
     "optFrameThickness": {
         "message": "Raami paksus:",
         "description": "[options] Frame thickness option"
     },
     "optFrameThicknessTooltip": {
-        "message": "Raami paksus, milles kujutis kuvatakse (0 : raam puudub).",
+        "message": "Raami äärise paksus, milles pilt kuvatakse (0: raam puudub)",
         "description": "[options] Tooltip for frame thickness option"
     },
     "optFrameThicknessUnitName": {
-        "message": "pikslid",
-        "description": "[options] Unit name (pixel) for frame thickness"
+        "message": "pikslit",
+        "description": "[options] Unit name (pixels) for frame thickness. Keep identical to optImagePaddingSizeUnitName and optFontSizeUnitName."
     },
     "optFontSize": {
         "message": "Kirjasuurus:",
         "description": "[options] Font size option"
     },
     "optFontSizeTooltip": {
-        "message": "Pealkirjade ja üksikasjade jaoks kasutatava kirjastiili suurus",
+        "message": "Pealkirjade ja üksikasjade kirjasuurus",
         "description": "[options] Tooltip for font size option"
     },
     "optFontSizeUnitName": {
-        "message": "pikslid",
-        "description": "[options] Unit name (pixel) for font size"
+        "message": "pikslit",
+        "description": "[options] Unit name (pixels) for font size. Keep identical to optImagePaddingSizeUnitName and optFrameThicknessUnitName."
     },
     "optSectionDelays": {
         "message": "Viivitused",
@@ -488,91 +448,91 @@
         "description": "[options] Delay before displaying a video option"
     },
     "optFadeDuration": {
-        "message": "Animatsiooni kestus:",
+        "message": "Hääbumisanimatsiooni kestus:",
         "description": "[options] Fading animation duration option"
     },
     "optDurationUnitName": {
         "message": "sek",
-        "description": "[options] Short form of \"second\" for delay duration"
+        "description": "[options] Short unit abbreviation for seconds next to delay inputs. Keep identical to optVideoPositionStepUnitName."
     },
     "optMouseClickHoldTime": {
-        "message": "Mouse click hold time:",
+        "message": "Hiireklõpsu allhoidmise aeg:",
         "description": "[options] Mouse click hold time option"
     },
     "optMouseClickHoldTimeTooltip": {
-        "message": "Amount of time required to hold a mouse click action key before the hold action is triggered",
+        "message": "Aeg, kui kaua tuleb hiireklõpsu tegevusklahvi all hoida, enne kui tegevus käivitub",
         "description": "[options] Tooltip for mouse click hold time option"
     },
     "optClickHoldTimeUnit": {
-        "message": "milliseconds",
-        "description": "[options] Unit name (pixel) for hold time amount"
+        "message": "millisekundit",
+        "description": "[options] Unit name (milliseconds) for mouse click hold time. Keep identical to optScrollWheelCooldownUnit."
     },
     "optScrollWheelCooldown": {
-        "message": "Scrollwheel cooldown:",
+        "message": "Kerimisratta ooteaeg:",
         "description": "[options] Mouse scroll wheel cooldown"
     },
     "optScrollWheelCooldownTooltip": {
-        "message": "Amount of time required between mouse scroll events before another action is triggered",
+        "message": "Minimaalne aeg kahe kerimissündmuse vahel enne järgmise tegevuse käivitamist",
         "description": "[options] Tooltip for mouse scrollwheel delay"
     },
     "optScrollWheelCooldownUnit": {
-        "message": "milliseconds",
-        "description": "[options] Unit name (pixel) for hold time amount"
+        "message": "millisekundit",
+        "description": "[options] Unit name (milliseconds) for scroll wheel cooldown. Keep identical to optClickHoldTimeUnit."
     },
     "optSectionZoomSpeed": {
-        "message": "Zoomi kiirus",
+        "message": "Suumi kiirus",
         "description": "[options] Page section for zoom speed"
     },
     "optZoomSpeed_P1": {
         "message": "Kui pilt või video on ekraanil lukustatud, saab seda hiireratta abil suurendada või vähendada.",
-        "description": "[options] Zoom speed Part 1"
+        "description": "[options] Intro sentence under General -> Zoom speed explaining mouse wheel zoom while locked."
     },
     "optZoomSpeed_P2": {
-        "message": "vajutage",
-        "description": "[options] Zoom speed Part 2"
+        "message": "vajuta",
+        "description": "[options] Inline text before keycap badges: 'press [+] or [Up] while scrolling to zoom faster'."
     },
     "optZoomSpeed_P3": {
         "message": "või",
-        "description": "[options] Zoom speed Part 3"
+        "description": "[options] Inline conjunction between two keycap badges: '[+] or [Up]'."
     },
     "optZoomSpeed_P4": {
-        "message": " suumimiseks kerimise ajal",
-        "description": "[options] Zoom speed Part 4"
+        "message": " kerimise ajal, et suumida",
+        "description": "[options] Inline fragment directly after a keycap badge and before bold 'faster'/'slower'. Keep leading space for space-delimited languages."
     },
     "optZoomSpeed_P41": {
-        "message": "kiirem",
-        "description": "[options] Zoom speed Part 41"
+        "message": "kiiremini",
+        "description": "[options] Bold text at end of '+' / 'Up' zoom speed bullet ('faster')."
     },
     "optZoomSpeed_P42": {
-        "message": "aeglasem",
-        "description": "[options] Zoom speed Part 42"
+        "message": "aeglasemalt",
+        "description": "[options] Bold text at end of '-' / 'Down' zoom speed bullet ('slower')."
     },
     "optPagePlugins": {
-        "message": "Plugins",
+        "message": "Pluginad",
         "description": "[options] Page title for plugin options"
     },
     "optPlugins": {
         "message": "Konkreetsete pluginate sisse/välja lülitamine",
-        "description": "[options] Section which contains checkboxes for disabling plugins"
+        "description": "[options] Panel heading on Plugins tab for enabling or disabling site plugins."
     },
     "optPageSites": {
         "message": "Saidid",
         "description": "[options] Page title for site options"
     },
     "optSectionSitesEnabled": {
-        "message": "URL-d, mille puhul peab olema lubatud Hover Zoom+",
-        "description": "[options] Page section for enabling extension for specific sites"
+        "message": "URL-id, millel Hover Zoom+ peab olema lubatud",
+        "description": "[options] Page section heading for enabling Hover Zoom+ on specific sites (whitelist mode)."
     },
     "optSectionSitesDisabled": {
-        "message": "URL-d, mille puhul tuleb Hover Zoom+ keelata",
-        "description": "[options] Page section for enabling extension for specific sites"
+        "message": "URL-id, millel Hover Zoom+ peab olema keelatud",
+        "description": "[options] Page section heading for disabling Hover Zoom+ on specific sites (blacklist mode)."
     },
     "optWhitelistMode": {
         "message": "Valge nimekirja režiim",
         "description": "[options] Whitelist mode checkbox"
     },
     "optWhitelistModeTooltip": {
-        "message": "Lubage Hover Zoom+ ainult allpool loetletud saitide puhul",
+        "message": "Luba Hover Zoom+ ainult allpool loetletud saitidel",
         "description": "[options] Tooltip for whitelist mode checkbox"
     },
     "optSitePlaceholder": {
@@ -580,7 +540,7 @@
         "description": "[options] Placeholder for a site url input box"
     },
     "optSiteDisclaimer": {
-        "message": "Olge teadlik, et domeenifiltrid võivad kattuda. Näide: kui olete filtreerinud \"picasaweb.google.com\" ja \"google.com\", siis \"picasaweb.google.com\" eemaldamine ei aktiveeri Picasa veebialbumeid uuesti, kuna \"google.com\" filter jätab selle endiselt välja.",
+        "message": "Pane tähele, et domeenifiltrid võivad kattuda. Näide: kui oled lisanud filtrid \"picasaweb.google.com\" ja \"google.com\", siis \"picasaweb.google.com\" eemaldamine ei taasta Picasa veebialbumeid, sest \"google.com\" filter välistab need endiselt.",
         "description": "[options] Disclaimer on the sites option page"
     },
     "optButtonAddSite": {
@@ -588,31 +548,31 @@
         "description": "[options] Button for adding a site on sites option page"
     },
     "optPageActionKeys": {
-        "message": "Tegevusnupud",
+        "message": "Tegevusklahvid",
         "description": "[options] Page title for action key options"
     },
     "optPageAdvanced": {
-        "message": "Täiustatud",
+        "message": "Täpsemad",
         "description": "[options] Page title for advanced options"
     },
     "optSectionAdvanced": {
-        "message": "Täiustatud valikud",
+        "message": "Täpsemad valikud",
         "description": "[options] Page section for advanced options"
     },
     "optAddToHistory": {
-        "message": "Lisada vaadatud pildid brauseri ajalukku",
+        "message": "Lisa vaadatud pildid brauseri ajalukku",
         "description": "[options] Add viewed pictures to the browser's history option"
     },
     "optAllowMediaSaving": {
-        "message": "Enable saving media with action key",
+        "message": "Luba meedia salvestamine tegevusklahviga",
         "description": "[options] Enable saving media with action key option"
     },
     "optFilterNSFW": {
-        "message": "Välja arvatud NSFW-pildid (ainult Reddit)",
+        "message": "Välista NSFW-pildid (ainult Reddit)",
         "description": "[options] Exclude NSFW images (Reddit only) option"
     },
     "optAlwaysPreload": {
-        "message": "Automaatselt eellaadige suumitud pilte",
+        "message": "Eellaadi suumitud pildid automaatselt",
         "description": "[options] Automatically preload zoomed images option"
     },
     "optEnableGalleries": {
@@ -620,11 +580,11 @@
         "description": "[options] Enable albums support option"
     },
     "optEnableNoFocusMsg": {
-        "message": "Tegevusklahvide fookuse pealekandmise sõnumi lubamine",
+        "message": "Kuva tegevusklahvide fookuse teade",
         "description": "[options] Enable Action Keys focus overlay message option"
     },
     "optEnableNoFocusMsgTooltip": {
-        "message": "Mõnikord tunduvad Action Keys olevat katki, see juhtub tavaliselt siis, kui lehekülg on kaotanud fookuse. Kui valik on märgitud, kuvatakse hoiatusteade (ainult üks kord).",
+        "message": "Mõnikord tunduvad tegevusklahvid mittetöötavat, tavaliselt siis, kui leht on kaotanud fookuse. Kui see valik on märgitud, kuvatakse hoiatusteade (ainult üks kord).",
         "description": "[options] Tooltip for enable Action Keys focus overlay message option"
     },
     "optPicturesOpacity": {
@@ -632,11 +592,11 @@
         "description": "[options] Zoomed pictures opacity option"
     },
     "optCaptionOpacity": {
-        "message": "Caption opacity:",
+        "message": "Pealkirja läbipaistmatus:",
         "description": "[options] Caption opacity option"
     },
     "optDetailsOpacity": {
-        "message": "Details opacity:",
+        "message": "Üksikasjade läbipaistmatus:",
         "description": "[options] Details opacity option"
     },
     "optOpacityUnitName": {
@@ -644,127 +604,119 @@
         "description": "[options] Unit name (percentage) for opacity option"
     },
     "optDetailsSelectorTooltip": {
-        "message": "Select which detail(s) should show, if details are displayed",
+        "message": "Vali, millised üksikasjad kuvatakse, kui üksikasjade riba on nähtav",
         "description": "[options] Tooltip for details selector"
     },
     "optTitleBoxDetails": {
-        "message": "Detail(s) shown:",
+        "message": "Kuvatavad üksikasjad:",
         "description": "[options] Title for details selector"
     },
     "optShowDetailHost": {
         "message": "Host",
-        "description": "[options] Show Host Detail"
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays media domain/hostname."
     },
     "optShowDetailFilename": {
-        "message": "File Name",
-        "description": "[options] Show File Name Detail"
+        "message": "Failinimi",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays media file name."
     },
     "optShowDetailLastModified": {
-        "message": "Last Modified",
-        "description": "[options] Show Last Modified Detail"
+        "message": "Viimati muudetud",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays server Last-Modified timestamp."
     },
     "optShowDetailExtension": {
-        "message": "Extension",
-        "description": "[options] Show Extension Detail"
+        "message": "Faililaiend",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays FILE extension (e.g. .jpg, .mp4), NOT browser extension."
     },
     "optShowDetailContentLength": {
-        "message": "Content Length",
-        "description": "[options] Show Content Length Detail"
+        "message": "Failimaht",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays file size (Content-Length)."
     },
     "optShowDetailDuration": {
-        "message": "Duration",
-        "description": "[options] Show Duration Detail"
+        "message": "Kestus",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays video or audio duration."
     },
     "optShowDetailScale": {
-        "message": "Scale",
-        "description": "[options] Show Scale Detail"
+        "message": "Skaala",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays display scale percentage relative to natural size."
     },
     "optShowDetailRatio": {
-        "message": "Ratio",
-        "description": "[options] Show Ratio Detail"
+        "message": "Kuvasuhe",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays width-to-height aspect ratio."
     },
     "optShowDetailDimensions": {
-        "message": "Dimensions",
-        "description": "[options] Show Dimensions Detail"
+        "message": "Mõõtmed",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays pixel dimensions (width x height)."
     },
     "optBelowPositionOffset": {
-        "message": "Below position offset:",
+        "message": "Alumise asukoha nihe:",
         "description": "[options] Below offset option"
     },
     "optBelowPositionOffsetTooltip": {
-        "message": "Amount to vertically offset the text in the below position (positive values move text down, negative values move text up)",
+        "message": "Teksti vertikaalne nihe alumises asukohas (positiivsed väärtused liigutavad teksti alla, negatiivsed üles)",
         "description": "[options] Tooltip for below position offset"
     },
     "optAbovePositionOffset": {
-        "message": "Above position offset:",
+        "message": "Ülemise asukoha nihe:",
         "description": "[options] Above offset option"
     },
     "optAbovePositionOffsetTooltip": {
-        "message": "Amount to vertically offset the text in the above position (positive values move text up, negative values move text down)",
+        "message": "Teksti vertikaalne nihe ülemises asukohas (positiivsed väärtused liigutavad teksti üles, negatiivsed alla)",
         "description": "[options] Tooltip for above position offset"
     },
     "optOffsetUnitName": {
         "message": "px/%",
-        "description": "[options] Unit name (pixel) for offset amount"
-    },
-    "optBelowPositionOffsetUnit": {
-        "message": "Unit Type:",
-        "description": "[options] Set unit type for below offset"
+        "description": "[options] Unit badge showing pixels or percent ('px/%') for text offset input."
     },
     "optBelowPositionOffsetUnitTooltip": {
-        "message": "Choose between pixel or percentage based offset",
+        "message": "Vali nihe pikslites või protsentides",
         "description": "[options] Tooltip for setting unit for below position offset"
     },
     "optBelowPositionOffsetUnitPixel": {
         "message": "px",
-        "description": "[options] unit type pixel"
+        "description": "[options] Unit dropdown option: pixel ('px'). Keep identical to optAbovePositionOffsetUnitPixel."
     },
     "optBelowPositionOffsetUnitPercent": {
         "message": "%",
-        "description": "[options] Unit type percent"
-    },
-    "optAbovePositionOffsetUnit": {
-        "message": "Unit Type:",
-        "description": "[options] Set unit type for above offset"
+        "description": "[options] Unit dropdown option: percent ('%'). Keep identical to optAbovePositionOffsetUnitPercent."
     },
     "optAbovePositionOffsetUnitTooltip": {
-        "message": "Choose between pixel or percentage based offset",
+        "message": "Vali nihe pikslites või protsentides",
         "description": "[options] Tooltip for setting unit for above position offset"
     },
     "optAbovePositionOffsetUnitPixel": {
         "message": "px",
-        "description": "[options] unit type pixel"
+        "description": "[options] Unit dropdown option: pixel ('px'). Keep identical to optBelowPositionOffsetUnitPixel."
     },
     "optAbovePositionOffsetUnitPercent": {
         "message": "%",
-        "description": "[options] Unit type percent"
+        "description": "[options] Unit dropdown option: percent ('%'). Keep identical to optBelowPositionOffsetUnitPercent."
     },
     "optUseClipboardNameWhenSavingTooltip": {
-        "message": "Use the text in the clipboard as the file name when saving an image",
+        "message": "Kasuta pildi salvestamisel failinimena lõikelaual olevat teksti",
         "description": "[options] Tooltip for use clipboard text as file name option"
     },
     "optUseClipboardNameWhenSaving": {
-        "message": "Use clipboard text as file name",
+        "message": "Kasuta lõikelaua teksti failinimena",
         "description": "[options] Use clipboard text as file name option"
     },
     "optDisplayImageLoaderTooltip": {
-        "message": "Näita väikest spinnerit, kui pilt laaditakse (roheline: laadimine, punane: viga). Punane spinner on valikuline.",
+        "message": "Näita pildi laadimisel väikest laadimismärki (roheline: laadimine, punane: viga). Punane laadimismärk on valikuline.",
         "description": "[options] Tooltip for display image loader option"
     },
     "optDisplayImageLoader": {
-        "message": "Punase spinneri kuvamine, kui pildi laadimine ebaõnnestus",
+        "message": "Kuva punane laadimismärk, kui pildi laadimine ebaõnnestus",
         "description": "[options] Display image loader option"
     },
     "optUseSeparateTabOrWindowForUnloadableUrlsTooltip": {
-        "message": "Kasulik HTTPS-saitidele, nagu Google Images, mis takistavad HTTP-piltide laadimist.",
+        "message": "Kasulik HTTPS-saitidel (nt Google Images), mis blokeerivad HTTP-piltide laadimise",
         "description": "[options] Tooltip for using separate tab or window for unloadable urls option"
     },
     "optUseSeparateTabOrWindowForUnloadableUrls": {
-        "message": "Proovige avada laadimata urlid eraldi:",
+        "message": "Proovi avada mittelaaditavad URL-id eraldi:",
         "description": "[options] Use separate tab or window for unloadable urls option"
     },
     "optUseSeparateTabForUnloadableUrls": {
-        "message": "Tab",
+        "message": "Vahekaart",
         "description": "[options] Use separate tab for unloadable urls option"
     },
     "optUseSeparateWindowForUnloadableUrls": {
@@ -772,99 +724,99 @@
         "description": "[options] Use separate window for unloadable urls option"
     },
     "optDownloadFolderTooltip": {
-        "message": "Vajaduse korral luuakse alamkaust(ad).",
+        "message": "Vajadusel luuakse alamkaust(ad)",
         "description": "[options] Tooltip for download folder option"
     },
     "optDownloadFolderPlaceholder": {
-        "message": "Näide: loomad/kassid",
+        "message": "Näide: animals/cats",
         "description": "[options] Placeholder for download folder option"
     },
     "optDownloadFolder": {
-        "message": "Save images, videos & audios to folder: Downloads/",
-        "description": "[options] Download folder option"
+        "message": "Salvesta pildid, videod ja helifailid kausta: Downloads/",
+        "description": "[options] Label directly before subfolder input. Keep the literal 'Downloads/' prefix."
     },
     "optRenameDownloadsTooltip": {
-        "message": "Prefix original names of downloads with origin, size, duration and so on for easier management",
+        "message": "Lisa allalaaditud failide algse nime ette päritolu, suurus, kestus jms lihtsamaks haldamiseks",
         "description": "[options] Tooltip for rename downloads option"
     },
     "optRenameDownloads": {
-        "message": "Rename saved files by adding:",
-        "description": "[options] Rename downloads option"
+        "message": "Nimeta salvestatud failid ümber, lisades:",
+        "description": "[options] Label preceding five compact checkbox chips (origin, size, duration, index, caption) that prefix saved filenames."
     },
     "optAddDownloadOriginTooltip": {
-        "message": "Lisage päritolu (nt www.deviantart.com).",
+        "message": "Lisa päritolu (nt www.deviantart.com)",
         "description": "[options] Tooltip for add download origin option"
     },
     "optAddDownloadOrigin": {
         "message": "päritolu",
-        "description": "[options] Add download origin option"
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends source hostname to saved filenames."
     },
     "optAddDownloadSizeTooltip": {
-        "message": "Lisa suurus (laiusxkõrgus) pikslites (nt 1024x750).",
+        "message": "Lisa suurus (LxK) pikslites (nt 1024x750)",
         "description": "[options] Tooltip for add download size option"
     },
     "optAddDownloadSize": {
         "message": "suurus",
-        "description": "[options] Add download size option"
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends pixel dimensions (WxH) to saved filenames."
     },
     "optAddDownloadDurationTooltip": {
-        "message": "Lisa video kestus (th mm ss) (nt 00 16 35)",
+        "message": "Lisa video kestus (tt mm ss) (nt 00 16 35)",
         "description": "[options] Tooltip for add download duration option"
     },
     "optAddDownloadDuration": {
         "message": "kestus",
-        "description": "[options] Add download duration option"
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends video duration to saved filenames."
     },
     "optAddDownloadIndexTooltip": {
-        "message": "Add index of image in gallery (e.g: third image out of ten: 03-10)",
+        "message": "Lisa pildi järjekorranumber galeriis (nt kolmas pilt kümnest: 03-10)",
         "description": "[options] Tooltip for add download index option"
     },
     "optAddDownloadIndex": {
-        "message": "index",
-        "description": "[options] Add download index option"
+        "message": "indeks",
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends gallery index (e.g. 03-10) to saved filenames."
     },
     "optAddDownloadCaptionTooltip": {
-        "message": "Add caption (e.g: Mona Lisa by Leonardo da Vinci)",
+        "message": "Lisa pealkiri (nt Mona Lisa by Leonardo da Vinci)",
         "description": "[options] Tooltip for add download caption option"
     },
     "optAddDownloadCaption": {
-        "message": "caption",
-        "description": "[options] Add download caption option"
+        "message": "pealkiri",
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends caption to saved filenames."
     },
     "optDownloadReplaceOriginalFilenameTooltip": {
-        "message": "Replace original filename or remove it if no value supplied (extension is preserved)",
+        "message": "Asenda algne failinimi või eemalda see, kui väli on tühi (faililaiend säilib)",
         "description": "[options] Tooltip for replace original filename when downloading option"
     },
     "optDownloadReplaceOriginalFilenamePlaceholder": {
-        "message": "Example: fullsize_image",
-        "description": "[options] Placeholder for download folder option"
+        "message": "Näide: fullsize_image",
+        "description": "[options] Placeholder example for replacement filename (without extension)."
     },
     "optDownloadReplaceOriginalFilename": {
-        "message": "On save, replace original filename by:",
+        "message": "Salvestamisel asenda algne failinimi väärtusega:",
         "description": "[options] Replace original filename when downloading option"
     },
     "optResetAllBannedImagesTooltip": {
-        "message": "After reset, all banned images, videos & audio tracks can be zoomed again",
+        "message": "Pärast lähtestamist saab kõiki blokeeritud pilte, videoid ja helifaile uuesti suumida",
         "description": "[options] Tooltip for reset all banned images option"
     },
     "optResetAllBannedImages": {
-        "message": "Reset all banned images, videos & audio tracks",
+        "message": "Lähtesta kõik blokeeritud pildid, videod ja helifailid",
         "description": "[options] Reset all banned images option"
     },
     "optButtonResetAllBannedImages": {
         "message": "Lähtesta",
-        "description": "[options] Reset all banned images button"
+        "description": "[options] Reset button label on Advanced tab next to banned media reset. Keep identical to optButtonReset."
     },
     "optSectionTroubleshooting": {
         "message": "Veaotsing",
         "description": "[options] Page section for troubleshooting"
     },
     "optEnableDebugTooltip": {
-        "message": "Näita veateateid brauseri konsoolis (konsooli avamiseks: vajutage F12)",
+        "message": "Kuva silumisteated brauseri konsoolis (konsooli avamiseks vajuta F12)",
         "description": "[options] Tooltip for enable debug option"
     },
     "optEnableDebug": {
-        "message": "Lubage vigade logimine",
+        "message": "Luba silumislogimine",
         "description": "[options] Enable debug option"
     },
     "optSectionSupportedFormats": {
@@ -872,43 +824,43 @@
         "description": "[options] Page section for supported formats"
     },
     "optSupportedImageFormats": {
-        "message": "Pildid :",
-        "description": "[options] Page section for supported image formats"
+        "message": "Pildid:",
+        "description": "[options] Inline group label before supported image format chips on Advanced tab."
     },
     "optSupportedVideoFormats": {
-        "message": "Video :",
-        "description": "[options] Page section for supported video formats"
+        "message": "Video:",
+        "description": "[options] Inline group label before supported video format chips on Advanced tab."
     },
     "optSupportedAudioFormats": {
-        "message": "Audio :",
-        "description": "[options] Page section for supported audio formats"
+        "message": "Heli:",
+        "description": "[options] Inline group label before supported audio format chips on Advanced tab."
     },
     "optSectionImportExportSettings": {
-        "message": "Import/Export",
+        "message": "Import/eksport",
         "description": "[options] Page section for import/export"
     },
     "optSectionImportExportSettingsTooltip": {
-        "message": "Press export to get a string of your current settings. Press import to load your pasted settings",
-        "description": "[options] Tooltip for input and export options"
+        "message": "Vajuta \"Ekspordi\", et saada oma praeguste seadete tekst. Kleebi salvestatud seaded ja vajuta \"Impordi\".",
+        "description": "[options] Tooltip for import and export settings controls."
     },
     "optImportExportTextArea": {
-        "message": "Paste your saved settings here",
+        "message": "Kleebi salvestatud seaded siia",
         "description": "[options] Placeholder for import and export text area"
     },
     "optButtonImportSettings": {
-        "message": "Import",
+        "message": "Impordi",
         "description": "[options] Import a save string from the textarea"
     },
     "optButtonExportSettings": {
-        "message": "Export",
+        "message": "Ekspordi",
         "description": "[options] Export a save string into the textarea"
     },
     "optImport": {
-        "message": "Import Success!",
+        "message": "Importimine õnnestus!",
         "description": "[options] Notification after successful import to options"
     },
     "optImportFailed": {
-        "message": "Import Failed",
+        "message": "Importimine ebaõnnestus",
         "description": "[options] Notification after failed import to options"
     },
     "optPageFAQ": {
@@ -920,55 +872,55 @@
         "description": "[options] Page section for Frequently Asked Questions"
     },
     "optFAQ_Q1": {
-        "message": "I edited some options, but I see no changes.",
+        "message": "Muutsin mõningaid valikuid, kuid muudatusi ei paista.",
         "description": "[options] FAQ Question 1"
     },
     "optFAQ_A1_AutoSave": {
-        "message": "Options are saved automatically as soon as you change them (no Save button needed).",
+        "message": "Valikud salvestatakse muutmise järel automaatselt (nuppu Salvesta pole vaja).",
         "description": "[options] FAQ Answer 1 part 1 (auto-save)"
     },
     "optFAQ_Reload": {
-        "message": "Reload the page (F5) if a setting doesn't apply immediately.",
+        "message": "Kui seade ei rakendu kohe, värskenda lehte (F5).",
         "description": "[options] FAQ generic reload hint"
     },
     "optFAQ_OpenSetting": {
-        "message": "Open setting",
+        "message": "Ava seade",
         "description": "[options] Link label in FAQ that jumps directly to a setting"
     },
     "optFAQ_Q2": {
-        "message": "Ma tahan hiirekursorit suumitud pildi või video puhul peita.",
+        "message": "Soovin suumitud pildi või video peal hiirekursori peita.",
         "description": "[options] FAQ Question 2"
     },
     "optFAQ_A2_1": {
-        "message": "Aktiveerige jaotises Valikud -> Üldine -> Viivitused \"Hiirekursori peitmine\".",
-        "description": "[options] FAQ Answer 2 part 1"
+        "message": "Jaotises Valikud -> Üldine -> Viivitused aktiveeri \"Peida hiirekursor\"",
+        "description": "[options] FAQ instruction referencing UI path. Match translated labels for optPageGeneral, optSectionDelays, and optHideMouseCursor (without the trailing 'after:')."
     },
     "optFAQ_Q3": {
-        "message": "Mul on vaja, et HoverZoom+ oleks aktiivne ainult mõnede saitide puhul.",
+        "message": "Soovin, et HoverZoom+ oleks aktiivne ainult kindlatel saitidel.",
         "description": "[options] FAQ Question 3"
     },
     "optFAQ_A3_1": {
-        "message": "Näiteks HoverZoom+ aktiveerimiseks DeviantArt.com ja 1X.com:",
-        "description": "[options] FAQ Answer 3 part 1"
+        "message": "Näiteks HoverZoom+ aktiveerimiseks saitidel DeviantArt.com ja 1X.com:",
+        "description": "[options] FAQ Answer 3 intro. Keep literal domain examples 'DeviantArt.com' and '1X.com'."
     },
     "optFAQ_A3_2": {
-        "message": "Aktiveerige jaotises Valikud -> Saidid \"Valge nimekirja režiim\".",
-        "description": "[options] FAQ Answer 3 part 2"
+        "message": "Jaotises Valikud -> Saidid aktiveeri \"Valge nimekirja režiim\"",
+        "description": "[options] FAQ instruction referencing UI path. Match translated labels for optPageSites and optWhitelistMode."
     },
     "optFAQ_A3_3": {
-        "message": "Lisage DeviantArt.com & 1X.com URL-ide nimekirja (ei sõltu suur- ja väiketähtedest).",
-        "description": "[options] FAQ Answer 3 part 3"
+        "message": "Lisa DeviantArt.com ja 1X.com URL-ide nimekirja (tõstutundetu)",
+        "description": "[options] FAQ Answer 3 step. Keep literal domain examples 'DeviantArt.com' and '1X.com'."
     },
     "optFAQ_Q4": {
-        "message": "Ma tahan pilti või videot suurendada algsesse suurusesse, isegi kui see on suurem kui ekraanil.",
+        "message": "Soovin suumida pildi või video algsuurusesse, isegi kui see on ekraanist suurem.",
         "description": "[options] FAQ Question 4"
     },
     "optFAQ_A4_1": {
-        "message": "Liigutage hiirega pildi või video kohale ja lukustage see ekraanil (vaikimisi tegevusklahv: \"L\").",
-        "description": "[options] FAQ Answer 4 part 1"
+        "message": "Liiguta hiir pildi või video kohale ja lukusta see ekraanil (vaikimisi tegevusklahv: \"L\")",
+        "description": "[options] FAQ Answer 4 step 1. Keep literal default lock key \"L\" unchanged."
     },
     "optFAQ_A4_2": {
-        "message": "Pilt või video kuvatakse nüüd täissuuruses. Saate hiireratta abil suurendada või vähendada.",
+        "message": "Pilt või video kuvatakse nüüd täissuuruses. Saad hiirerattaga sisse või välja suumida.",
         "description": "[options] FAQ Answer 4 part 2"
     },
     "optFAQ_Q5": {
@@ -980,27 +932,23 @@
         "description": "[options] FAQ Answer 5 part 1"
     },
     "optFAQ_A5_2": {
-        "message": "Fookuse taastamiseks klõpsake lihtsalt kuskil lehel.",
+        "message": "Fookuse taastamiseks klõpsa lihtsalt kuskil lehel.",
         "description": "[options] FAQ Answer 5 part 2"
     },
     "optFAQ_A5_3": {
-        "message": "Valikutes -> Täiustatud saate aktiveerida \"Aktiveeri tegevuslahtrite fookuse ülekandmise sõnum\", nii et saate hoiatussõnumi, kui fookus kaob.",
-        "description": "[options] FAQ Answer 5 part 3"
+        "message": "Jaotises Valikud -> Täpsemad saad aktiveerida valiku \"Kuva tegevusklahvide fookuse teade\", et saada fookuse kadumisel hoiatusteade.",
+        "description": "[options] FAQ instruction referencing UI path. Match translated labels for optPageAdvanced and optEnableNoFocusMsg."
     },
     "optFAQ_Q7": {
-        "message": "Ma liigutan pilti või videot, kuid mõnikord ei juhtu midagi!",
+        "message": "Liigutan hiire pildi või video kohale, kuid mõnikord ei juhtu midagi!",
         "description": "[options] FAQ Question 7"
     },
     "optFAQ_A7": {
-        "message": "HoverZoom+ äratamiseks kerige allapoole või klõpsake ükskõik kus lehel!",
+        "message": "HoverZoom+ äratamiseks keri allapoole või klõpsa ükskõik kus lehel!",
         "description": "[options] FAQ Answer 7"
     },
-    "optPixelsUnitName": {
-        "message": "pikslid",
-        "description": "[options] Unit name (pixels)"
-    },
     "optActionKeyTitle": {
-        "message": "HoverZoom+ aktiveerimine",
+        "message": "Aktiveeri HoverZoom+",
         "description": "[options] Action key title"
     },
     "optActionKeyDescription": {
@@ -1008,19 +956,19 @@
         "description": "[options] Action key description"
     },
     "optToggleKeyTitle": {
-        "message": "HoverZoom+ lülitamine",
+        "message": "Lülita HoverZoom+ sisse/välja",
         "description": "[options] Action key title"
     },
     "optToggleKeyDescription": {
-        "message": "HoverZoom+ sisse/välja lülitamine",
+        "message": "Lülita HoverZoom+ sisse või välja",
         "description": "[options] Action key description"
     },
     "optCloseKeyTitle": {
-        "message": "Pildi sulgemine",
+        "message": "Sulge pilt",
         "description": "[options] Action key title"
     },
     "optCloseKeyDescription": {
-        "message": "Vajutage seda klahvi suumitud pildi või video sulgemiseks.",
+        "message": "Vajuta seda klahvi suumitud pildi või video sulgemiseks.",
         "description": "[options] Action key description"
     },
     "optHideKeyTitle": {
@@ -1028,39 +976,39 @@
         "description": "[options] Action key title"
     },
     "optHideKeyDescription": {
-        "message": "Selle klahvi all hoidmine peidab suumitud pildi või video. Kasutage seda, kui pilt peidab elemendid, mis kuvatakse ka hiirega üleviimisel.",
+        "message": "Selle klahvi allhoidmine peidab suumitud pildi või video. Kasuta seda siis, kui pilt varjab elemente, mis ilmuvad samuti hiirega üle liigutamisel.",
         "description": "[options] Action key description"
     },
     "optBanKeyTitle": {
-        "message": "Ban image",
+        "message": "Blokeeri pilt",
         "description": "[options] Action key title"
     },
     "optBanKeyDescription": {
-        "message": "Holding this key down adds the zoomed image or video to ban list. Use it when you do not want an image or video to be zoomed again on this page.",
+        "message": "Selle klahvi allhoidmine lisab suumitud pildi või video blokeeritute nimekirja. Kasuta seda siis, kui sa ei soovi, et pilti või videot sellel lehel enam suumitaks.",
         "description": "[options] Action key description"
     },
     "optOpenImageInWindowKeyTitle": {
-        "message": "Avage pilt uues aknas",
+        "message": "Ava pilt uues aknas",
         "description": "[options] Action key title"
     },
     "optOpenImageInWindowKeyDescription": {
-        "message": "Vajutage seda klahvi, et avada hetkel vaadatav pilt või video uues aknas. Akna sulgemiseks vajutage seda klahvi uuesti.",
+        "message": "Vajuta seda klahvi, et avada hetkel vaadatav pilt või video uues aknas. Akna sulgemiseks vajuta seda klahvi uuesti.",
         "description": "[options] Action key description"
     },
     "optOpenImageInTabKeyTitle": {
-        "message": "Avage pilt uues vahekaardis",
+        "message": "Ava pilt uues vahekaardis",
         "description": "[options] Action key title"
     },
     "optOpenImageInTabKeyDescription": {
-        "message": "Vajutage seda klahvi, et avada praegu vaadatav pilt või video uuel vahekaardil. Vajutage seda klahvi uuesti, et sulgeda vahekaart. Shift+klahvi avab pildi taustaväravas.",
+        "message": "Vajuta seda klahvi, et avada hetkel vaadatav pilt või video uuel vahekaardil. Vahekaardi sulgemiseks vajuta seda klahvi uuesti. Shift+klahv avab pildi taustavahekaardil.",
         "description": "[options] Action key description"
     },
     "optLockImageKeyTitle": {
-        "message": "Lukustage pilt ekraanil",
+        "message": "Lukusta pilt ekraanil",
         "description": "[options] Action key title"
     },
     "optLockImageKeyDescription": {
-        "message": "Vajutage seda klahvi, et lukustada pilt või video lehekülje keskel, võimaldades teil suumida ja liigutada. Lukustuse avamiseks vajutage sulgemisklahvi või klõpsake väljaspool pilti.",
+        "message": "Vajuta seda klahvi, et lukustada pilt või video lehe keskele, mis võimaldab seda suumida ja nihutada. Lukustuse avamiseks vajuta sulgemisklahvi või klõpsa väljaspool pilti.",
         "description": "[options] Action key description"
     },
     "optSaveImageKeyTitle": {
@@ -1068,15 +1016,15 @@
         "description": "[options] Action key title"
     },
     "optSaveImageKeyDescription": {
-        "message": "Press this key to save the image or video you are currently viewing. (Requires 'Enable saving media with action key' to be checked)",
-        "description": "[options] Action key description"
+        "message": "Vajuta seda klahvi, et salvestada hetkel vaadatav pilt või video. (Nõuab, et valik \"Luba meedia salvestamine tegevusklahviga\" oleks märgitud)",
+        "description": "[options] Action key description. Match the translated label for optAllowMediaSaving."
     },
     "optFullZoomKeyTitle": {
-        "message": "Täieliku suumi aktiveerimine",
+        "message": "Aktiveeri täissuum",
         "description": "[options] Action key title"
     },
     "optFullZoomKeyDescription": {
-        "message": "Kui seda klahvi hoitakse all, kuvatakse pilt, kasutades kogu olemasolevat ruumi. Kasulik ainult suure eraldusvõimega piltide puhul.",
+        "message": "Selle klahvi allhoidmisel kuvatakse pilt kogu vaba ruumi kasutades. Kasulik ainult kõrglahutusega piltide puhul.",
         "description": "[options] Action key description"
     },
     "optCopyImageKeyTitle": {
@@ -1084,15 +1032,15 @@
         "description": "[options] Action key title"
     },
     "optCopyImageKeyDescription": {
-        "message": "Kui seda klahvi vajutatakse, kopeeritakse pilt lõikelauale.",
+        "message": "Selle klahvi vajutamisel kopeeritakse pilt lõikelauale.",
         "description": "[options] Action key description"
     },
     "optCopyImageUrlKeyTitle": {
-        "message": "Kopeeri pildi URL aadress lõikelauale",
+        "message": "Kopeeri pildi URL lõikelauale",
         "description": "[options] Action key title"
     },
     "optCopyImageUrlKeyDescription": {
-        "message": "Kui seda klahvi vajutatakse, kopeeritakse pildi või video URL aadress lõikelauale.",
+        "message": "Selle klahvi vajutamisel kopeeritakse pildi või video URL lõikelauale.",
         "description": "[options] Action key description"
     },
     "optPrevImgKeyTitle": {
@@ -1100,7 +1048,7 @@
         "description": "[options] Action key title"
     },
     "optPrevImgKeyDescription": {
-        "message": "Vajutage seda klahvi, et vaadata eelmist pilti galeriis.",
+        "message": "Vajuta seda klahvi, et vaadata galeriis eelmist pilti.",
         "description": "[options] Action key description"
     },
     "optNextImgKeyTitle": {
@@ -1108,95 +1056,95 @@
         "description": "[options] Action key title"
     },
     "optNextImgKeyDescription": {
-        "message": "Vajutage seda klahvi, et vaadata järgmist pilti galeriis.",
+        "message": "Vajuta seda klahvi, et vaadata galeriis järgmist pilti.",
         "description": "[options] Action key description"
     },
     "optFlipImageKeyTitle": {
-        "message": "Flip image",
+        "message": "Peegelda pilti",
         "description": "[options] Action key title"
     },
     "optFlipImageKeyDescription": {
-        "message": "Vajutage seda klahvi pildi vaheldumisi vertikaalselt ja horisontaalselt ümberpööramiseks. Praktiline tekstide ja logode lugemiseks peegeldatud piltidel või videotes.",
+        "message": "Vajuta seda klahvi pildi vaheldumisi vertikaalselt ja horisontaalselt peegeldamiseks. Mugav tekstide ja logode lugemiseks peegeldatud piltidel või videotes.",
         "description": "[options] Action key description"
     },
-    "optrotateImageKeyTitle": {
-        "message": "Rotate image",
-        "description": "[options] Action key title"
+    "optRotateImageKeyTitle": {
+        "message": "Pööra pilti",
+        "description": "[options] Action key title. Rotates the image or video."
     },
-    "optrotateImageKeyDescription": {
-        "message": "Press this key to rotate image.",
-        "description": "[options] Action key description"
+    "optRotateImageKeyDescription": {
+        "message": "Vajuta seda klahvi pildi pööramiseks.",
+        "description": "[options] Action key description. Rotates the image or video."
     },
     "optFooterSourceCode": {
-        "message": "Allikakood",
+        "message": "Lähtekood",
         "description": "[options] Source code link in page footer"
     },
     "optFooterChangelog": {
-        "message": "Changelog",
+        "message": "Muudatuste logi",
         "description": "[options] Changelog link in page footer"
     },
     "optFooterReportIssue": {
-        "message": "Teatage veast",
+        "message": "Teata veast",
         "description": "[options] Report a bug link in page footer"
     },
     "optFooterVersionCopyright": {
-        "message": "Version $1 - © 2014-$2 Oleg Anashkin",
-        "description": "[options] Copyright and version number in page footer"
+        "message": "Versioon $1 - © 2014-$2 Oleg Anashkin",
+        "description": "[options] Copyright and version line in sidebar footer. '$1' is version, '$2' is current year. Keep '$1', '$2', '2014-$2', and 'Oleg Anashkin' unchanged."
     },
     "msgClickPageToPlayVideo": {
-        "message": "klõpsake kuskil lehel ja seejärel hõljake uuesti",
-        "description": "User must interact with the document first to play video: https://goo.gl/xX8pDD"
+        "message": "klõpsa kuskil lehel ja liiguta hiir uuesti kohale",
+        "description": "[viewer] Overlay message shown when browser autoplay policy requires a click on the page before playing zoomed video."
     },
     "msgClickPageToActivateActionKeys": {
-        "message": "klõpsake kuskil lehel, et aktiveerida tegevusklahvid",
-        "description": "Action keys are active only if page is focused"
+        "message": "klõpsa kuskil lehel, et aktiveerida tegevusklahvid",
+        "description": "[viewer] One-time overlay warning shown when the page lacks focus and action keys cannot fire."
     },
     "optTheme": {
-        "message": "Theme:",
+        "message": "Teema:",
         "description": "[options] Theme selector label"
     },
     "optThemeSystem": {
-        "message": "System",
+        "message": "Süsteem",
         "description": "[options] Follow operating system color scheme"
     },
     "optThemeLight": {
-        "message": "Light",
+        "message": "Hele",
         "description": "[options] Light color scheme"
     },
     "optThemeDark": {
-        "message": "Dark",
+        "message": "Tume",
         "description": "[options] Dark color scheme"
     },
     "optFilterPluginsPlaceholder": {
-        "message": "Filter plugins...",
+        "message": "Filtreeri pluginaid...",
         "description": "[options] Search placeholder for filtering plugins list"
     },
     "optPluginCount": {
-        "message": "$1 of $2 enabled",
-        "description": "[options] Count of enabled plugins out of total"
+        "message": "$1 / $2 lubatud",
+        "description": "[options] Counter in Plugins toolbar. '$1' is enabled count, '$2' is total count. Keep '$1' and '$2' unchanged."
     },
     "optButtonResetConfirm": {
-        "message": "Click again to confirm",
-        "description": "[options] Confirmation prompt shown on first click of Reset button"
+        "message": "Kinnitamiseks klõpsa uuesti",
+        "description": "[popup] Inline confirmation label shown on Reset button after first click (2-click confirm)."
     },
     "optResetConfirmMessage": {
-        "message": "Reset all Hover Zoom+ options to factory defaults?",
-        "description": "[options] Confirmation dialog text before resetting all options to factory defaults"
+        "message": "Kas lähtestada kõik Hover Zoom+ valikud tehaseseadetele?",
+        "description": "[options] Confirmation dialog body text before resetting all options to factory defaults."
     },
     "optResetDone": {
-        "message": "Options reset to factory settings.",
+        "message": "Valikud lähtestati tehaseseadetele.",
         "description": "[options] Notification after resetting options to factory settings"
     },
     "optButtonCopy": {
-        "message": "Copy",
+        "message": "Kopeeri",
         "description": "[options] Copy exported settings button label"
     },
     "optCopied": {
-        "message": "Copied to clipboard.",
+        "message": "Kopeeritud lõikelauale.",
         "description": "[options] Notification after copying exported settings"
     },
     "popUnavailableSite": {
-        "message": "Not available on this page",
-        "description": "[popup] Shown when per-site toggle cannot be used on browser internal pages"
+        "message": "Pole sellel lehel saadaval",
+        "description": "[popup] Status text shown on browser internal pages (chrome://, about:, store pages) where the per-site toggle cannot be used."
     }
 }
