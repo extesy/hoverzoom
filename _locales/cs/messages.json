@@ -867,18 +867,6 @@
         "message": "Povolení protokolování ladění",
         "description": "[options] Enable debug option"
     },
-    "optMigrateOldSettingsTooltip": {
-        "message": "Manually migrate settings from old save location. THIS WILL OVERWRITE YOUR CURRENT SETTINGS.",
-        "description": "[options] Tooltip for migrate old settings"
-    },
-    "optMigrateOldSettings": {
-        "message": "Migrate old settings (THIS WILL OVERWRITE YOUR CURRENT SETTINGS)",
-        "description": "[options] Migrate old settings"
-    },
-    "optButtonMigrateOldSettings": {
-        "message": "Migrate",
-        "description": "[options] Migrate old settings button"
-    },
     "optSectionSupportedFormats": {
         "message": "Podporované formáty",
         "description": "[options] Page section for supported formats"
@@ -932,20 +920,20 @@
         "description": "[options] Page section for Frequently Asked Questions"
     },
     "optFAQ_Q1": {
-        "message": "Upravil jsem některé možnosti, ale nevidím žádné změny.",
+        "message": "I edited some options, but I see no changes.",
         "description": "[options] FAQ Question 1"
     },
-    "optFAQ_A1_1": {
-        "message": "Po úpravě klikněte na tlačítko \"Uložit\".",
-        "description": "[options] FAQ Answer 1 part 1"
+    "optFAQ_A1_AutoSave": {
+        "message": "Options are saved automatically as soon as you change them (no Save button needed).",
+        "description": "[options] FAQ Answer 1 part 1 (auto-save)"
     },
-    "optFAQ_A1_2": {
-        "message": "v dolní části stránky s možnostmi",
-        "description": "[options] FAQ Answer 1 part 2"
+    "optFAQ_Reload": {
+        "message": "Reload the page (F5) if a setting doesn't apply immediately.",
+        "description": "[options] FAQ generic reload hint"
     },
-    "optFAQ_A1_3": {
-        "message": "Znovu načíst stránku (F5)",
-        "description": "[options] FAQ Answer 1 part 3"
+    "optFAQ_OpenSetting": {
+        "message": "Open setting",
+        "description": "[options] Link label in FAQ that jumps directly to a setting"
     },
     "optFAQ_Q2": {
         "message": "Chci skrýt kurzor myši na zvětšeném obrázku nebo videu.",
@@ -954,10 +942,6 @@
     "optFAQ_A2_1": {
         "message": "V Možnostech -> Obecné -> Zpoždění aktivujte možnost \"Skrýt kurzor myši\".",
         "description": "[options] FAQ Answer 2 part 1"
-    },
-    "optFAQ_SaveAndReload": {
-        "message": "Uložit a znovu načíst stránku (F5)",
-        "description": "[options] FAQ Save and reload page"
     },
     "optFAQ_Q3": {
         "message": "Potřebuji, aby byl HoverZoom+ aktivní pouze pro některé stránky.",
@@ -1002,22 +986,6 @@
     "optFAQ_A5_3": {
         "message": "V nabídce Možnosti -> Rozšířené můžete aktivovat možnost \"Povolit překryvnou zprávu o zaostření akčních kláves\", takže se při ztrátě zaostření zobrazí varovná zpráva.",
         "description": "[options] FAQ Answer 5 part 3"
-    },
-    "optFAQ_Q6": {
-        "message": "Některá videa se při otevření z jiných než původních stránek nepřehrávají.",
-        "description": "[options] FAQ Question 6"
-    },
-    "optFAQ_A6_1": {
-        "message": "Např: videa z Dailymotion se přehrávají na webu dailymotion.com, ale ne ve výsledcích vyhledávání Google.",
-        "description": "[options] FAQ Answer 6 part 1"
-    },
-    "optFAQ_A6_2": {
-        "message": "Důvodem jsou omezení CORS, která je třeba zrušit:",
-        "description": "[options] FAQ Answer 6 part 2"
-    },
-    "optFAQ_A6_3": {
-        "message": "V části Možnosti -> Rozšířené aktivujte možnost \"Povolit přepisování hlaviček pro požadavky nebo odpovědi HTTP(S)\".",
-        "description": "[options] FAQ Answer 6 part 3"
     },
     "optFAQ_Q7": {
         "message": "I hover an image or video but sometimes nothing happens!",
@@ -1182,5 +1150,53 @@
     "msgClickPageToActivateActionKeys": {
         "message": "kliknutím kdekoli na stránce aktivujete akční klávesy.",
         "description": "Action keys are active only if page is focused"
+    },
+    "optTheme": {
+        "message": "Theme:",
+        "description": "[options] Theme selector label"
+    },
+    "optThemeSystem": {
+        "message": "System",
+        "description": "[options] Follow operating system color scheme"
+    },
+    "optThemeLight": {
+        "message": "Light",
+        "description": "[options] Light color scheme"
+    },
+    "optThemeDark": {
+        "message": "Dark",
+        "description": "[options] Dark color scheme"
+    },
+    "optFilterPluginsPlaceholder": {
+        "message": "Filter plugins...",
+        "description": "[options] Search placeholder for filtering plugins list"
+    },
+    "optPluginCount": {
+        "message": "$1 of $2 enabled",
+        "description": "[options] Count of enabled plugins out of total"
+    },
+    "optButtonResetConfirm": {
+        "message": "Click again to confirm",
+        "description": "[options] Confirmation prompt shown on first click of Reset button"
+    },
+    "optResetConfirmMessage": {
+        "message": "Reset all Hover Zoom+ options to factory defaults?",
+        "description": "[options] Confirmation dialog text before resetting all options to factory defaults"
+    },
+    "optResetDone": {
+        "message": "Options reset to factory settings.",
+        "description": "[options] Notification after resetting options to factory settings"
+    },
+    "optButtonCopy": {
+        "message": "Copy",
+        "description": "[options] Copy exported settings button label"
+    },
+    "optCopied": {
+        "message": "Copied to clipboard.",
+        "description": "[options] Notification after copying exported settings"
+    },
+    "popUnavailableSite": {
+        "message": "Not available on this page",
+        "description": "[popup] Shown when per-site toggle cannot be used on browser internal pages"
     }
 }

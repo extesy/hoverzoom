@@ -867,18 +867,6 @@
         "message": "디버그 로깅 사용",
         "description": "[options] Enable debug option"
     },
-    "optMigrateOldSettingsTooltip": {
-        "message": "이전 저장 위치로부터 설정을 수동으로 이동합니다. 현재 설정을 덮어씁니다.",
-        "description": "[options] Tooltip for migrate old settings"
-    },
-    "optMigrateOldSettings": {
-        "message": "이전 설정을 이동합니다 (현재 설정을 덮어씁니다)",
-        "description": "[options] Migrate old settings"
-    },
-    "optButtonMigrateOldSettings": {
-        "message": "이동",
-        "description": "[options] Migrate old settings button"
-    },
     "optSectionSupportedFormats": {
         "message": "지원 형식",
         "description": "[options] Page section for supported formats"
@@ -935,17 +923,17 @@
         "message": "일부 옵션을 변경했으나 적용되지 않았습니다.",
         "description": "[options] FAQ Question 1"
     },
-    "optFAQ_A1_1": {
-        "message": "옵션 변경 후 \"저장\" 버튼을 누르세요.",
-        "description": "[options] FAQ Answer 1 part 1"
+    "optFAQ_A1_AutoSave": {
+        "message": "설정은 변경하는 즉시 자동으로 저장됩니다(저장 버튼 불필요).",
+        "description": "[options] FAQ Answer 1 part 1 (auto-save)"
     },
-    "optFAQ_A1_2": {
-        "message": "설정 페이지의 하단에 있습니다",
-        "description": "[options] FAQ Answer 1 part 2"
+    "optFAQ_Reload": {
+        "message": "설정이 곧바로 적용되지 않으면 페이지를 새로고침(F5)하시기 바랍니다.",
+        "description": "[options] FAQ generic reload hint"
     },
-    "optFAQ_A1_3": {
-        "message": "페이지를 새로고치세요 (F5)",
-        "description": "[options] FAQ Answer 1 part 3"
+    "optFAQ_OpenSetting": {
+        "message": "설정 열기",
+        "description": "[options] Link label in FAQ that jumps directly to a setting"
     },
     "optFAQ_Q2": {
         "message": "사진이나 동영상을 확대했을 때 마우스 커서를 숨기고 싶습니다.",
@@ -954,10 +942,6 @@
     "optFAQ_A2_1": {
         "message": "옵션 -> 기본 -> 딜레이에서, \"마우스 커서 숨김\"을 켜세요",
         "description": "[options] FAQ Answer 2 part 1"
-    },
-    "optFAQ_SaveAndReload": {
-        "message": "저장하고 페이지 새로고침 (F5)",
-        "description": "[options] FAQ Save and reload page"
     },
     "optFAQ_Q3": {
         "message": "호버 줌+를 일부 사이트에서만 활성화하고 싶습니다.",
@@ -1002,22 +986,6 @@
     "optFAQ_A5_3": {
         "message": "옵션 -> 고급에서 \"포커스 유도 메시지 사용\" 설정을 켤 수 있으며, 켰다면 페이지에 포커스를 두지 않은 경우 경고 메시지를 받게 됩니다.",
         "description": "[options] FAQ Answer 5 part 3"
-    },
-    "optFAQ_Q6": {
-        "message": "일부 동영상을 원본 사이트가 아닌 다른 사이트에서 여는 경우 재생되지 않습니다.",
-        "description": "[options] FAQ Question 6"
-    },
-    "optFAQ_A6_1": {
-        "message": "예: 데일리모션 동영상이 daliymotion.com에서는 재생되지만, Google 검색 결과에서는 재생되지 않음.",
-        "description": "[options] FAQ Answer 6 part 1"
-    },
-    "optFAQ_A6_2": {
-        "message": "이는 CORS 제한 때문인데, 다음과 같이 해결하면 됩니다.",
-        "description": "[options] FAQ Answer 6 part 2"
-    },
-    "optFAQ_A6_3": {
-        "message": "옵션 -> 고급에서 \"HTTP(S) 요청 및 응답의 헤더 수정 허용\" 설정을 켜세요",
-        "description": "[options] FAQ Answer 6 part 3"
     },
     "optFAQ_Q7": {
         "message": "이미지나 비디오 위에 마우스를 올려놓았지만 아무일도 일어나지 않아요!",
@@ -1182,5 +1150,53 @@
     "msgClickPageToActivateActionKeys": {
         "message": "페이지의 아무 곳이나 클릭하여 단축키를 활성화하세요",
         "description": "Action keys are active only if page is focused"
+    },
+    "optTheme": {
+        "message": "테마:",
+        "description": "[options] Theme selector label"
+    },
+    "optThemeSystem": {
+        "message": "시스템",
+        "description": "[options] Follow operating system color scheme"
+    },
+    "optThemeLight": {
+        "message": "밝게",
+        "description": "[options] Light color scheme"
+    },
+    "optThemeDark": {
+        "message": "어둡게",
+        "description": "[options] Dark color scheme"
+    },
+    "optFilterPluginsPlaceholder": {
+        "message": "플러그인 필터...",
+        "description": "[options] Search placeholder for filtering plugins list"
+    },
+    "optPluginCount": {
+        "message": "$1/$2 켜짐",
+        "description": "[options] Count of enabled plugins out of total"
+    },
+    "optButtonResetConfirm": {
+        "message": "다시 눌러서 확인",
+        "description": "[options] Confirmation prompt shown on first click of Reset button"
+    },
+    "optResetConfirmMessage": {
+        "message": "모든 Hover Zoom+ 옵션을 기본값으로 초기화하시겠습니까?",
+        "description": "[options] Confirmation dialog text before resetting all options to factory defaults"
+    },
+    "optResetDone": {
+        "message": "설정이 초기화됩니다.",
+        "description": "[options] Notification after resetting options to factory settings"
+    },
+    "optButtonCopy": {
+        "message": "복사",
+        "description": "[options] Copy exported settings button label"
+    },
+    "optCopied": {
+        "message": "클립보드에 복사했습니다.",
+        "description": "[options] Notification after copying exported settings"
+    },
+    "popUnavailableSite": {
+        "message": "이 페이지에서는 사용 불가",
+        "description": "[popup] Shown when per-site toggle cannot be used on browser internal pages"
     }
 }
