@@ -1,11 +1,11 @@
-Hover your mouse over any image or video thumbnail to see it at full size, automatically scaled to fit your browser window. No need to click through links or open extra tabs just to view a picture.
+ማንኛውንም ምስል ወይም የቪዲዮ ድንክዬ በሙሉ መጠን፣ ከአሳሽዎ መስኮት ጋር እንዲስማማ በራስ-ሰር ተስተካክሎ ለማየት መዳፊትዎን በላዩ ላይ ያሳርፉ። አንድ ምስል ለማየት ብቻ አገናኞችን መጫን ወይም ተጨማሪ ትሮችን መክፈት አያስፈልግም።
 
-Features:
-- Works on over 350 websites (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr, and many more), plus direct image, video, and audio links anywhere on the web.
-- Supports multi-image galleries (scroll or use arrow keys to switch images) and inline video/audio playback.
-- Keyboard and mouse shortcuts to lock, zoom, and pan previews, save files, copy images or links, or require a hold key before zooming.
-- Disable the extension on specific sites, or switch to whitelist mode, directly from the toolbar popup.
+ባህሪያት:
+- ከ350 በላይ በሆኑ ድር ጣቢያዎች (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr እና ሌሎች ብዙ) እንዲሁም በድሩ ላይ በማንኛውም ቦታ ባሉ ቀጥታ የምስል፣ የቪዲዮ እና የድምጽ አገናኞች ላይ ይሰራል።
+- ባለብዙ ምስል ማዕከለ-ስዕላትን (ምስሎችን ለመቀየር ይሸብልሉ ወይም የቀስት ቁልፎችን ይጠቀሙ) እና በገጽ ውስጥ የቪዲዮ/ድምጽ ማጫወትን ይደግፋል።
+- ቅድመ እይታዎችን ለመቆለፍ፣ ለማጉላት እና ለማንቀሳቀስ፣ ፋይሎችን ለማስቀመጥ፣ ምስሎችን ወይም አገናኞችን ለመቅዳት፣ ወይም ከማጉላት በፊት ቁልፍ ተጭኖ መያዝ እንዲያስፈልግ ለማድረግ የቁልፍ ሰሌዳ እና የመዳፊት አቋራጮች።
+- ቅጥያውን በተወሰኑ ድር ጣቢያዎች ላይ ከመሳሪያ አሞሌ ብቅ-ባዩ ያሰናክሉ ወይም በአማራጮች ውስጥ ወደ የተፈቀዱ ዝርዝር ሁነታ ይቀይሩ።
 
-Hover Zoom+ is free, open source, and does not collect any user data or analytics. Site access is used only to find and load full-size images and videos. Downloading files and adding viewed links to browser history use optional permissions that are only requested if you turn those features on.
+Hover Zoom+ ነጻ፣ ክፍት ምንጭ ነው፣ እና ምንም የተጠቃሚ ውሂብ ወይም ትንታኔ አይሰበስብም። የድር ጣቢያ መዳረሻ ጥቅም ላይ የሚውለው ሙሉ መጠን ያላቸውን ምስሎች እና ቪዲዮዎች ለማግኘት እና ለመጫን ብቻ ነው። ፋይሎችን ማውረድ እና የታዩ አገናኞችን ወደ አሳሽ ታሪክ ማከል እነዚያን ባህሪያት ካበሩ ብቻ የሚጠየቁ አማራጭ ፈቃዶችን ይጠቀማሉ።
 
-Websites sometimes change their layout, which can break zooming until the extension is updated. If something stops working, please report it in the Support tab or on GitHub: https://github.com/extesy/hoverzoom/issues
+ድር ጣቢያዎች አንዳንድ ጊዜ አቀማመጣቸውን ይቀይራሉ፣ ይህም ቅጥያው እስኪዘምን ድረስ ማጉላትን ሊያቋርጥ ይችላል። አንድ ነገር መስራት ካቆመ፣ እባክዎ በድጋፍ ትሩ ውስጥ ወይም በGitHub ላይ ሪፖርት ያድርጉ: https://github.com/extesy/hoverzoom/issues
