@@ -1,11 +1,11 @@
-Hover your mouse over any image or video thumbnail to see it at full size, automatically scaled to fit your browser window. No need to click through links or open extra tabs just to view a picture.
+مرّر مؤشر الفأرة فوق أي صورة مصغرة أو فيديو لرؤيتها بالحجم الكامل مع ملاءمتها تلقائيًا لنافذة المتصفح. لا حاجة للنقر على الروابط أو فتح علامات تبويب إضافية لمجرد مشاهدة صورة.
 
-Features:
-- Works on over 350 websites (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr, and many more), plus direct image, video, and audio links anywhere on the web.
-- Supports multi-image galleries (scroll or use arrow keys to switch images) and inline video/audio playback.
-- Keyboard and mouse shortcuts to lock, zoom, and pan previews, save files, copy images or links, or require a hold key before zooming.
-- Disable the extension on specific sites, or switch to whitelist mode, directly from the toolbar popup.
+الميزات:
+- يعمل على أكثر من 350 موقعًا (Reddit وInstagram وX/Twitter وAmazon وeBay وGoogle Images وWikipedia وFlickr وغيرها الكثير)، بالإضافة إلى روابط الصور والفيديو والصوت المباشرة في أي مكان على الويب.
+- يدعم الألبومات متعددة الصور (مرّر أو استخدم مفاتيح الأسهم للتبديل بين الصور) وتشغيل الفيديو والصوت مباشرة.
+- اختصارات لوحة المفاتيح والفأرة لقفل المعاينات وتكبيرها وتحريكها وحفظ الملفات ونسخ الصور أو الروابط أو اشتراط الضغط باستمرار على مفتاح قبل التكبير.
+- تعطيل الإضافة في مواقع محددة أو التبديل إلى وضع القائمة البيضاء مباشرة من نافذة شريط الأدوات.
 
-Hover Zoom+ is free, open source, and does not collect any user data or analytics. Site access is used only to find and load full-size images and videos. Downloading files and adding viewed links to browser history use optional permissions that are only requested if you turn those features on.
+إضافة Hover Zoom+ مجانية ومفتوحة المصدر ولا تجمع أي بيانات للمستخدمين أو تحليلات. يُستخدم الوصول إلى المواقع فقط للعثور على الصور ومقاطع الفيديو بالحجم الكامل وتحميلها. يعتمد تنزيل الملفات وإضافة الروابط المعروضة إلى سجل المتصفح على أذونات اختيارية لا تُطلب إلا عند تفعيل هذه الميزات.
 
-Websites sometimes change their layout, which can break zooming until the extension is updated. If something stops working, please report it in the Support tab or on GitHub: https://github.com/extesy/hoverzoom/issues
+تُغيّر المواقع تصميمها أحيانًا، مما قد يوقف عمل التكبير حتى يتم تحديث الإضافة. إذا توقف شيء عن العمل، يُرجى الإبلاغ عنه في علامة تبويب الدعم أو على GitHub: https://github.com/extesy/hoverzoom/issues
