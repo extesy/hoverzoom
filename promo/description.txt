@@ -1,5 +1,12 @@
-Zoom images/videos on all your favorite websites (Facebook, Amazon, etc). Hover your mouse over any image on the supported websites and the extension will automatically enlarge the image to its full size, making sure that it still fits into the browser window.
+Stop clicking thumbnails and opening extra tabs just to see a picture clearly. Hover Zoom+ lets you hover your mouse over any thumbnail, image, or video link to instantly preview it at full size—automatically scaled to fit your browser window.
 
-This is an open source version of the original HoverZoom extension which is now overrun by malware and deleted from store. In this version all spyware has been removed, many bugs were fixed and new features were added. It doesn't collect any statistics whatsoever. The only permission it needs is to access data on all websites (to extract full images), and *optional* permissions to access browser history, download/save images or get tab urls for per-site configuration.
+What you can do:
+- Works across 350+ sites: Reddit, Instagram, X (Twitter), Amazon, eBay, Google Images, Wikipedia, Flickr, and more, plus direct image, video, and audio links anywhere on the web.
+- Browse galleries & videos: Flip through multi-image albums with your mouse wheel or arrow keys, and preview videos without leaving the page.
+- Quick actions: Press a key to lock, zoom, and pan a preview, save media, copy an image or link, or set an activation key so previews only appear when you want them.
+- Full control: Disable the extension on specific sites—or switch to whitelist mode—in one click from the toolbar popup.
 
-Sometimes sites change design and when it happens, the extension needs to be updated. Please report any issues with zoom not working by using Support tab or https://github.com/extesy/hoverzoom/issues page.
+Open source & private:
+Hover Zoom+ is free, open source, and collects no user data or analytics. Website access is used only to find and load full-resolution media. Saving files and adding previews to browser history are completely optional permissions that you only grant if you turn those features on.
+
+Websites occasionally change their layout, which can temporarily break previews on a site. If you run into an issue, please report it via the Support tab or at https://github.com/extesy/hoverzoom/issues.

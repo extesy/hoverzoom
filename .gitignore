@@ -48,5 +48,6 @@ hoverzoom.zip
 .vscode
 .package-lock.json
 
-.agents
-.claude
+.agents/skills
+.claude/skills
+skills-lock.json
