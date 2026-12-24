@@ -1,11 +1,11 @@
-Hover your mouse over any image or video thumbnail to see it at full size, automatically scaled to fit your browser window. Không cần nhấp vào liên kết hay mở thêm tab chỉ để xem một bức ảnh.
+Di chuột lên bất kỳ ảnh thu nhỏ hoặc video nào để xem ở kích thước đầy đủ, tự động vừa với cửa sổ trình duyệt. Không cần nhấp vào liên kết hay mở thêm thẻ mới chỉ để xem ảnh.
 
 Tính năng:
-- Hoạt động trên hơn 350 trang web (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr và nhiều trang khác), cùng với hỗ trợ liên kết trực tiếp đến hình ảnh, video và âm thanh ở bất kỳ đâu trên web.
-- Hỗ trợ bộ sưu tập nhiều ảnh (cuộn hoặc dùng phím mũi tên để chuyển đổi giữa các hình ảnh) và phát video/âm thanh ngay tại chỗ.
-- Phím tắt bàn phím và chuột để khóa, thu phóng và di chuyển bản xem trước, lưu tệp, sao chép hình ảnh hoặc liên kết, hoặc yêu cầu giữ phím trước khi thu phóng.
-- Disable the extension on specific sites, or switch to whitelist mode, directly from the toolbar popup.
+- Hoạt động trên hơn 350 trang web (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr và nhiều trang khác), cùng các liên kết ảnh, video và âm thanh trực tiếp ở khắp mọi nơi trên web.
+- Hỗ trợ bộ sưu tập nhiều ảnh (cuộn chuột hoặc dùng phím mũi tên để chuyển ảnh) và phát video/âm thanh trực tiếp.
+- Phím tắt bàn phím và chuột để khóa, thu phóng và di chuyển khung xem trước, lưu tệp, sao chép ảnh hoặc liên kết, hoặc yêu cầu giữ phím trước khi phóng to.
+- Vô hiệu hóa tiện ích trên từng trang web cụ thể từ cửa sổ bật lên trên thanh công cụ, hoặc chuyển sang chế độ danh sách trắng trong Tùy chọn.
 
-Hover Zoom+ is free, open source, and does not collect any user data or analytics. Site access is used only to find and load full-size images and videos. Downloading files and adding viewed links to browser history use optional permissions that are only requested if you turn those features on.
+Hover Zoom+ miễn phí, mã nguồn mở và không thu thập bất kỳ dữ liệu người dùng hay phân tích nào. Quyền truy cập trang web chỉ được dùng để tìm và tải ảnh, video kích thước đầy đủ. Việc tải tệp và thêm liên kết đã xem vào lịch sử duyệt web sử dụng các quyền tùy chọn, chỉ được yêu cầu khi bạn bật các tính năng đó.
 
-Websites sometimes change their layout, which can break zooming until the extension is updated. If something stops working, please report it in the Support tab or on GitHub: https://github.com/extesy/hoverzoom/issues
+Các trang web đôi khi thay đổi bố cục, điều này có thể khiến việc phóng to tạm ngừng hoạt động cho đến khi tiện ích được cập nhật. Nếu có lỗi xảy ra, vui lòng báo cáo trong thẻ Hỗ trợ hoặc trên GitHub: https://github.com/extesy/hoverzoom/issues
