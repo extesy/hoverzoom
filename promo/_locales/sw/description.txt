@@ -1,11 +1,11 @@
-Hover your mouse over any image or video thumbnail to see it at full size, automatically scaled to fit your browser window. No need to click through links or open extra tabs just to view a picture.
+Peleka kielekezi cha kipanya juu ya kijipicha chochote cha picha au video ili kukiona kwa ukubwa kamili, kikiwa kimerekebishwa kiotomatiki kutoshea dirisha la kivinjari chako. Hakuna haja ya kubofya viungo au kufungua vichupo vya ziada ili tu kutazama picha.
 
-Features:
-- Works on over 350 websites (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr, and many more), plus direct image, video, and audio links anywhere on the web.
-- Supports multi-image galleries (scroll or use arrow keys to switch images) and inline video/audio playback.
-- Keyboard and mouse shortcuts to lock, zoom, and pan previews, save files, copy images or links, or require a hold key before zooming.
-- Disable the extension on specific sites, or switch to whitelist mode, directly from the toolbar popup.
+Vipengele:
+- Inafanya kazi kwenye zaidi ya tovuti 350 (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr, na nyingine nyingi), pamoja na viungo vya moja kwa moja vya picha, video, na sauti popote mtandaoni.
+- Inasaidia albamu za picha nyingi (sogeza gurudumu au tumia vitufe vya mishale kubadilisha picha) na uchezaji wa video/sauti moja kwa moja.
+- Njia za mkato za kibodi na kipanya za kufunga, kukuza, na kusogeza mwonekano wa hakiki, kuhifadhi faili, kunakili picha au viungo, au kuhitaji kitufe cha kushikilia kabla ya kukuza.
+- Zima kiendelezi kwenye tovuti mahususi kutoka kwenye dirisha ibukizi la upau wa zana, au badili hadi hali ya orodha iliyoidhinishwa katika Chaguo.
 
-Hover Zoom+ is free, open source, and does not collect any user data or analytics. Site access is used only to find and load full-size images and videos. Downloading files and adding viewed links to browser history use optional permissions that are only requested if you turn those features on.
+Hover Zoom+ ni bure, ina chanzo huria, na haikusanyi data yoyote ya mtumiaji au takwimu. Ufikiaji wa tovuti unatumika tu kupata na kupakia picha na video za ukubwa kamili. Kupakua faili na kuongeza viungo vilivyotazamwa kwenye historia ya kivinjari kunatumia ruhusa za hiari ambazo huombwa tu ikiwa utawasha vipengele hivyo.
 
-Websites sometimes change their layout, which can break zooming until the extension is updated. If something stops working, please report it in the Support tab or on GitHub: https://github.com/extesy/hoverzoom/issues
+Wakati mwingine tovuti hubadilisha muundo wao, jambo ambalo linaweza kuvuruga ukuzaji hadi kiendelezi kitakaposasishwa. Ikiwa kitu kitaacha kufanya kazi, tafadhali kiripoti kwenye kichupo cha Usaidizi au kwenye GitHub: https://github.com/extesy/hoverzoom/issues
