@@ -1,11 +1,11 @@
-Hover your mouse over any image or video thumbnail to see it at full size, automatically scaled to fit your browser window. No need to click through links or open extra tabs just to view a picture.
+Περάστε το ποντίκι πάνω από οποιαδήποτε μικρογραφία εικόνας ή βίντεο για να τη δείτε σε πλήρες μέγεθος, αυτόματα προσαρμοσμένη στο παράθυρο του προγράμματος περιήγησης. Δεν χρειάζεται να κάνετε κλικ σε συνδέσμους ή να ανοίγετε επιπλέον καρτέλες μόνο και μόνο για να δείτε μια εικόνα.
 
-Features:
-- Works on over 350 websites (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr, and many more), plus direct image, video, and audio links anywhere on the web.
-- Supports multi-image galleries (scroll or use arrow keys to switch images) and inline video/audio playback.
-- Keyboard and mouse shortcuts to lock, zoom, and pan previews, save files, copy images or links, or require a hold key before zooming.
-- Disable the extension on specific sites, or switch to whitelist mode, directly from the toolbar popup.
+Δυνατότητες:
+- Λειτουργεί σε πάνω από 350 ιστότοπους (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr και πολλούς άλλους), καθώς και σε απευθείας συνδέσμους εικόνων, βίντεο και ήχου οπουδήποτε στον ιστό.
+- Υποστηρίζει γκαλερί πολλαπλών εικόνων (κάντε κύλιση ή χρησιμοποιήστε τα πλήκτρα βελών για εναλλαγή εικόνων) και ενσωματωμένη αναπαραγωγή βίντεο/ήχου.
+- Συντομεύσεις πληκτρολογίου και ποντικιού για κλείδωμα, ζουμ και μετακίνηση προεπισκοπήσεων, αποθήκευση αρχείων, αντιγραφή εικόνων ή συνδέσμων ή χρήση πλήκτρου ενεργοποίησης πριν από το ζουμ.
+- Απενεργοποιήστε την επέκταση σε συγκεκριμένους ιστότοπους από το αναδυόμενο παράθυρο της γραμμής εργαλείων ή μεταβείτε σε λειτουργία λευκής λίστας στις Επιλογές.
 
-Hover Zoom+ is free, open source, and does not collect any user data or analytics. Site access is used only to find and load full-size images and videos. Downloading files and adding viewed links to browser history use optional permissions that are only requested if you turn those features on.
+Το Hover Zoom+ είναι δωρεάν, ανοιχτού κώδικα και δεν συλλέγει δεδομένα χρήστη ή αναλυτικά στοιχεία. Η πρόσβαση στους ιστότοπους χρησιμοποιείται μόνο για την εύρεση και φόρτωση εικόνων και βίντεο σε πλήρες μέγεθος. Η λήψη αρχείων και η προσθήκη συνδέσμων στο ιστορικό του προγράμματος περιήγησης χρησιμοποιούν προαιρετικά δικαιώματα που ζητούνται μόνο αν ενεργοποιήσετε αυτές τις δυνατότητες.
 
-Websites sometimes change their layout, which can break zooming until the extension is updated. If something stops working, please report it in the Support tab or on GitHub: https://github.com/extesy/hoverzoom/issues
+Οι ιστότοποι αλλάζουν μερικές φορές τη διάταξή τους, γεγονός που μπορεί να επηρεάσει το ζουμ μέχρι να ενημερωθεί η επέκταση. Εάν κάτι σταματήσει να λειτουργεί, αναφέρετέ το στην καρτέλα Υποστήριξη ή στο GitHub: https://github.com/extesy/hoverzoom/issues
