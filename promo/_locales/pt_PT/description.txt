@@ -1,11 +1,11 @@
-Hover your mouse over any image or video thumbnail to see it at full size, automatically scaled to fit your browser window. No need to click through links or open extra tabs just to view a picture.
+Passe o rato por cima de qualquer miniatura de imagem ou vídeo para a ver em tamanho real, ajustada automaticamente à janela do navegador. Não precisa de clicar em links nem abrir separadores extra só para ver uma imagem.
 
-Features:
-- Works on over 350 websites (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr, and many more), plus direct image, video, and audio links anywhere on the web.
-- Supports multi-image galleries (scroll or use arrow keys to switch images) and inline video/audio playback.
-- Keyboard and mouse shortcuts to lock, zoom, and pan previews, save files, copy images or links, or require a hold key before zooming.
-- Disable the extension on specific sites, or switch to whitelist mode, directly from the toolbar popup.
+Funcionalidades:
+- Funciona em mais de 350 sites (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr e muitos mais), além de links diretos de imagem, vídeo e áudio em qualquer parte da web.
+- Suporta galerias de várias imagens (use a roda do rato ou as teclas de seta para mudar de imagem) e reprodução direta de vídeo e áudio.
+- Atalhos de teclado e rato para bloquear, ampliar e mover pré-visualizações, guardar ficheiros, copiar imagens ou links, ou exigir uma tecla premida antes de ampliar.
+- Desative a extensão em sites específicos ou mude para o modo de lista branca diretamente a partir do popup da barra de ferramentas.
 
-Hover Zoom+ is free, open source, and does not collect any user data or analytics. Site access is used only to find and load full-size images and videos. Downloading files and adding viewed links to browser history use optional permissions that are only requested if you turn those features on.
+O Hover Zoom+ é gratuito, de código aberto e não recolhe quaisquer dados do utilizador nem estatísticas. O acesso aos sites é utilizado apenas para encontrar e carregar imagens e vídeos em tamanho real. A transferência de ficheiros e a adição de links visualizados ao histórico do navegador utilizam permissões opcionais, pedidas apenas se ativar essas funcionalidades.
 
-Websites sometimes change their layout, which can break zooming until the extension is updated. If something stops working, please report it in the Support tab or on GitHub: https://github.com/extesy/hoverzoom/issues
+Os sites alteram por vezes a sua estrutura, o que pode interromper a ampliação até a extensão ser atualizada. Se algo deixar de funcionar, comunique-o no separador de Suporte ou no GitHub: https://github.com/extesy/hoverzoom/issues
