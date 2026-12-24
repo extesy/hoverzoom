@@ -1,11 +1,11 @@
-Hover your mouse over any image or video thumbnail to see it at full size, automatically scaled to fit your browser window. No need to click through links or open extra tabs just to view a picture.
+نشانگر ماوس را روی هر تصویر کوچک یا پیش‌نمایش ویدیو ببرید تا آن را در اندازه کامل و متناسب با پنجره مرورگر خود ببینید. دیگر نیازی نیست فقط برای دیدن یک تصویر روی پیوندها کلیک کنید یا زبانه‌های اضافی باز کنید.
 
-Features:
-- Works on over 350 websites (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr, and many more), plus direct image, video, and audio links anywhere on the web.
-- Supports multi-image galleries (scroll or use arrow keys to switch images) and inline video/audio playback.
-- Keyboard and mouse shortcuts to lock, zoom, and pan previews, save files, copy images or links, or require a hold key before zooming.
-- Disable the extension on specific sites, or switch to whitelist mode, directly from the toolbar popup.
+ویژگی‌ها:
+- کارکرد روی بیش از 350 وب‌سایت (Reddit، Instagram، X/Twitter، Amazon، eBay، Google Images، Wikipedia، Flickr و بسیاری دیگر)، به‌علاوه پیوندهای مستقیم تصویر، ویدیو و صدا در سراسر وب.
+- پشتیبانی از گالری‌های چندتصویری (برای تغییر تصویر اسکرول کنید یا از کلیدهای جهت‌نما استفاده کنید) و پخش درون‌خطی ویدیو و صدا.
+- میانبرهای صفحه‌کلید و ماوس برای قفل کردن، بزرگنمایی و جابه‌جایی پیش‌نمایش‌ها، ذخیره فایل‌ها، کپی کردن تصاویر یا پیوندها، یا نیاز به نگه داشتن یک کلید قبل از بزرگنمایی.
+- غیرفعال کردن افزونه در سایت‌های مشخص از پنجره بازشو نوار ابزار، یا تغییر به حالت فهرست سفید در تنظیمات.
 
-Hover Zoom+ is free, open source, and does not collect any user data or analytics. Site access is used only to find and load full-size images and videos. Downloading files and adding viewed links to browser history use optional permissions that are only requested if you turn those features on.
+Hover Zoom+ رایگان و متن‌باز است و هیچ داده کاربری یا آمار تحلیلی جمع‌آوری نمی‌کند. دسترسی به سایت‌ها فقط برای یافتن و بارگذاری تصاویر و ویدیوهای اندازه کامل استفاده می‌شود. دانلود فایل‌ها و افزودن پیوندهای مشاهده‌شده به تاریخچه مرورگر از مجوزهای اختیاری استفاده می‌کنند که فقط در صورت فعال کردن آن قابلیت‌ها درخواست می‌شوند.
 
-Websites sometimes change their layout, which can break zooming until the extension is updated. If something stops working, please report it in the Support tab or on GitHub: https://github.com/extesy/hoverzoom/issues
+وب‌سایت‌ها گاهی چیدمان خود را تغییر می‌دهند که ممکن است تا زمان به‌روزرسانی افزونه باعث از کار افتادن بزرگنمایی شود. اگر بخشی از کار افتاد، لطفاً آن را در زبانه پشتیبانی یا در GitHub گزارش دهید: https://github.com/extesy/hoverzoom/issues
