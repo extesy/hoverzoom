@@ -1,39 +1,23 @@
 {
     "extName": {
         "message": "Hover Zoom+",
-        "description": "Extension name"
+        "description": "Extension brand name displayed in toolbar, store listings, and headers. Do not translate."
     },
     "extShortName": {
         "message": "HoverZoom",
-        "description": "Short extension name"
+        "description": "Short internal extension name. Do not translate."
     },
     "extDescription": {
-        "message": "Увеличение на образи/видео във всичките ви любими сайтове (Facebook и т.н.). Поставете мишката си над изображение за уголемяване.",
-        "description": "Extension description in Chrome webstore (max. 132 characters)"
-    },
-    "popDisableForAllSites": {
-        "message": "Изключване за всички сайтове",
-        "description": "[popup] Disable the extension"
-    },
-    "popAllowPerSiteToggle": {
-        "message": "Позволяване на конфигуриране на всеки сайт поотделно",
-        "description": "[popup] Allow per-site extension configuration"
+        "message": "Увеличавайте изображения и видео в любимите си сайтове (Facebook, Amazon и др.) само с посочване с мишката.",
+        "description": "Short extension description for Chrome Web Store listing (strict max. 132 characters)."
     },
     "popDisableForSite": {
         "message": "Изключване за $1",
-        "description": "[popup] Disables the extension for a specific site"
+        "description": "[popup] Toggle label in blacklist mode. '$1' is replaced with the current site hostname (e.g. reddit.com). Keep '$1' unchanged."
     },
     "popEnableForSite": {
         "message": "Включване за $1",
-        "description": "[popup] Enables the extension for a specific site"
-    },
-    "popPreloadImages": {
-        "message": "Презареждане на приближените изображения",
-        "description": "[popup] Preload zoomed images"
-    },
-    "popPreloadingImages": {
-        "message": "Предварително зареждане...",
-        "description": "[popup] Preloading zoomed images"
+        "description": "[popup] Toggle label in whitelist mode. '$1' is replaced with the current site hostname (e.g. reddit.com). Keep '$1' unchanged."
     },
     "popMoreOptions": {
         "message": "Още опции",
@@ -45,35 +29,23 @@
     },
     "optButtonDisableAllPlugins": {
         "message": "Деактивиране на всички",
-        "description": "[options] disable all plugins button label"
+        "description": "[options] Button label on Plugins tab to disable all visible plugins. Use an antonym pair with optButtonEnableAllPlugins (Disable/Enable)."
     },
     "optButtonEnableAllPlugins": {
-        "message": "Разрешаване на всички",
-        "description": "[options] enable all plugins button label"
-    },
-    "optButtonSave": {
-        "message": "Запис",
-        "description": "[options] Save button label"
+        "message": "Активиране на всички",
+        "description": "[options] Button label on Plugins tab to enable all visible plugins. Use an antonym pair with optButtonDisableAllPlugins (Enable/Disable)."
     },
     "optButtonCancel": {
         "message": "Отказ",
-        "description": "[options] Cancel button label"
+        "description": "[options] Cancel button label inside the Options reset confirmation dialog."
     },
     "optButtonReset": {
-        "message": "Първоначалност",
-        "description": "[options] Reset button label"
+        "message": "Нулиране",
+        "description": "[options] Button label in Options sidebar footer, reset dialog, and Popup footer. Keep identical to optButtonResetAllBannedImages."
     },
     "optSaved": {
-        "message": "Опциите запазени. За някои настройки може да трябва опресняване на страница.",
-        "description": "[options] Notification after saving options"
-    },
-    "optCancel": {
-        "message": "Отмяна на модификацията(ите).",
-        "description": "[options] Notification after cancelling modification(s) to options"
-    },
-    "optReset": {
-        "message": "Опции Възстановяване на фабричните настройки, Записване за прилагане.",
-        "description": "[options] Notification after resetting options to factory settings"
+        "message": "Опциите са запазени. За някои настройки може да се наложи опресняване на страницата.",
+        "description": "[options] Toast notification shown after options are auto-saved."
     },
     "optPageGeneral": {
         "message": "Общи",
@@ -83,12 +55,8 @@
         "message": "Включване на Hover Zoom",
         "description": "[options] Enable Hover Zoom+ option"
     },
-    "optDarkMode": {
-        "message": "Тъмният режим",
-        "description": "[options] Enable dark mode for Options & Popup"
-    },
     "optSectionView": {
-        "message": "Прегледник",
+        "message": "Преглед",
         "description": "[options] Page section for viewer options"
     },
     "optSectionVideo": {
@@ -100,91 +68,91 @@
         "description": "[options] Page section for audio options"
     },
     "optZoomFactor": {
-        "message": "Уголемяване на приближени изображения от този коефициент:",
+        "message": "Увеличаване на изображенията с този коефициент:",
         "description": "[options] Adjust the size of zoomed images option"
     },
     "optZoomFactorUnitName": {
         "message": "пъти",
-        "description": "[options] Unit name (percentage) for zoomed images size option"
+        "description": "[options] Multiplier unit right after the zoom factor number (e.g. '2 times'), NOT clock time or percentage."
     },
     "optZoomFactorTooltip": {
         "message": "Умножаване на големината на увеличеното изображение по това число",
         "description": "[options] Tooltip for adjust the size of zoomed images option"
     },
     "optMaxWidth": {
-        "message": "Set max width of zoomed images:",
-        "description": "[options] Adjust the size of zoomed images option"
+        "message": "Максимална ширина на увеличените изображения:",
+        "description": "[options] Label before pixel input setting max width of zoomed images (0 = no limit)."
     },
     "optMaxWidthTooltip": {
-        "message": "Set max width of zoomed images by this amount (if 0 then no max width)",
-        "description": "[options] Tooltip for adjust the size of zoomed images option"
+        "message": "Задава максимална ширина на увеличените изображения (0 означава без ограничение)",
+        "description": "[options] Tooltip for max width of zoomed images option."
     },
     "optMaxHeight": {
-        "message": "Set max height of zoomed images:",
-        "description": "[options] Adjust the size of zoomed images option"
+        "message": "Максимална височина на увеличените изображения:",
+        "description": "[options] Label before pixel input setting max height of zoomed images (0 = no limit)."
     },
     "optMaxHeightTooltip": {
-        "message": "Set max height of zoomed images by this amount (if 0 then no max height)",
-        "description": "[options] Tooltip for adjust the size of zoomed images option"
+        "message": "Задава максимална височина на увеличените изображения (0 означава без ограничение)",
+        "description": "[options] Tooltip for max height of zoomed images option."
     },
     "optMaxSizeUnitName": {
         "message": "px",
-        "description": "[options] Unit name (px) for zoomed images size option"
+        "description": "[options] Unit badge ('px') for max width and max height inputs."
     },
     "optCaptionLocation": {
         "message": "Позиция на надписа:",
         "description": "[options] Adjust the position of the caption"
     },
     "optCaptionLocationTooltip": {
-        "message": "Показване на надписа над/под изображение, или без показването му въобще",
+        "message": "Показване на надписа над/под изображението или без показване",
         "description": "[options] Tooltip for adjusting the position of the caption"
     },
     "optCaptionLocationAbove": {
         "message": "Отгоре",
-        "description": "[options] Caption location option to put captions above the image"
+        "description": "[options] Caption dropdown option placing captions above the image. Keep identical to optDetailsLocationAbove."
     },
     "optCaptionLocationBelow": {
         "message": "Отдолу",
-        "description": "[options] Caption location option to put captions below the image"
+        "description": "[options] Caption dropdown option placing captions below the image. Keep identical to optDetailsLocationBelow."
     },
     "optCaptionLocationNone": {
         "message": "Без показване",
-        "description": "[options] Caption location option to disable captions"
+        "description": "[options] Caption dropdown option hiding captions completely. Keep identical to optDetailsLocationNone."
     },
     "optDetailsLocation": {
-        "message": "Подробности за позицията:",
+        "message": "Позиция на подробностите:",
         "description": "[options] Adjust the position of details"
     },
     "optDetailsLocationTooltip": {
-        "message": "Преглед на детайлите (размер, формат...) над/под изображението или изобщо не",
+        "message": "Показване на подробностите (размер, формат...) над/под изображението или без показване",
         "description": "[options] Tooltip for adjusting the position of details"
     },
     "optDetailsLocationAbove": {
         "message": "Отгоре",
-        "description": "[options] Details location option to put details above the image"
+        "description": "[options] Details dropdown option placing metadata above the image. Keep identical to optCaptionLocationAbove."
     },
     "optDetailsLocationBelow": {
         "message": "Отдолу",
-        "description": "[options] Details location option to put details below the image"
+        "description": "[options] Details dropdown option placing metadata below the image. Keep identical to optCaptionLocationBelow."
     },
     "optDetailsLocationNone": {
         "message": "Без показване",
-        "description": "[options] Details location option to disable details"
+        "description": "[options] Details dropdown option hiding metadata completely. Keep identical to optCaptionLocationNone."
     },
     "optFontOutline": {
         "message": "Контур на шрифта",
-        "description": "[options] Outline option"
+        "description": "[options] Checkbox label enabling white text with a thin black outline for caption and details legibility."
     },
     "optFontOutlineTooltip": {
-        "message": "Ако е отбелязано: използвайте бял шрифт + тънка черна рамка за заглавието и подробностите",
+        "message": "Ако е отметнато: използва бял шрифт и тънък черен контур за надписа и подробностите",
         "description": "[options] Tooltip for outline option"
     },
     "optMouseUnderlap": {
-        "message": "Разширение на увеличените картинки под показалеца на мишката",
-        "description": "[options] Extend zoomed images below the mouse cursor option"
+        "message": "Разширяване на увеличените изображения под курсора на мишката",
+        "description": "[options] Toggle allowing zoomed previews to extend underneath the mouse cursor (when unchecked, previews shrink to avoid covering the cursor)."
     },
     "optMouseUnderlapTooltip": {
-        "message": "Ако е размаркирано, увеличените изображения ще се преоразмеряват динамично",
+        "message": "Ако не е отметнато, увеличените изображения ще се преоразмеряват динамично",
         "description": "[options] Tooltip for extend zoomed images below the mouse cursor option"
     },
     "optHideMouseCursor": {
@@ -192,95 +160,95 @@
         "description": "[options] Hide mouse cursor option"
     },
     "optHideMouseCursorTooltip": {
-        "message": "Ако е маркирано, курсорът на мишката ще бъде скрит след забавяне",
+        "message": "Ако е отметнато, курсорът на мишката ще бъде скрит след зададеното забавяне",
         "description": "[options] Tooltip for hide mouse cursor option"
     },
     "optLockImageZoomFactorEnabled": {
-        "message": "Use zoom factor for lock image",
+        "message": "Използване на коефициента за увеличение при заключване",
         "description": "[options] Use zoom factor for lock image option"
     },
     "optLockImageZoomFactorEnabledTooltip": {
-        "message": "Pressing the 'Lock Image' action key twice will make the image zoom to 100% by default. Enabling this instead will make it zoom by the image factor amount",
-        "description": "[options] Tooltip for use zoom factor for lock image option"
+        "message": "Двукратното натискане на клавиша \"Заключване на изображение на екрана\" увеличава изображението до 100% по подразбиране. Включването на тази опция го увеличава с избрания коефициент",
+        "description": "[options] Tooltip for lock zoom factor option. Match the translated label of optLockImageKeyTitle."
     },
     "optLockImageZoomDefaultEnabled": {
-        "message": "Locked images start zoomed in",
+        "message": "Заключените изображения започват увеличени",
         "description": "[options] Locked images start zoomed in option"
     },
     "optLockImageZoomDefaultEnabledTooltip": {
-        "message": "Pressing the 'Lock Image' action key twice will make the image zoom by default. Enabling this instead will make it zoom by on first press",
-        "description": "[options] Tooltip for locked images start zoomed in option"
+        "message": "Двукратното натискане на клавиша \"Заключване на изображение на екрана\" увеличава изображението по подразбиране. Включването на тази опция го увеличава още при първото натискане",
+        "description": "[options] Tooltip for locked images start zoomed in option. Match the translated label of optLockImageKeyTitle."
     },
     "optPageActionEnabled": {
-        "message": "Change toolbar icon when images can be zoomed",
+        "message": "Промяна на иконата в лентата с инструменти при налични изображения",
         "description": "[options] Change toolbar icon option"
     },
     "optPageActionEnabledTooltip": {
-        "message": "Toolbar icon changes color when images can be zoomed",
-        "description": "[options] Tooltip for change toolbar icons option"
+        "message": "Иконата в лентата с инструменти променя цвета си, когато има изображения за увеличаване",
+        "description": "[options] Tooltip for change toolbar icon option."
     },
     "optShowWhileLoading": {
-        "message": "Показване на приближените изображения, докато се зареждат",
+        "message": "Показване на увеличените изображения, докато се зареждат",
         "description": "[options] Show zoomed pictures while loading option"
     },
     "optShowWhileLoadingTooltip": {
-        "message": "Приближеното изображение ще се покаже преди да е напълно заредено",
+        "message": "Увеличеното изображение ще се покаже преди да е напълно заредено",
         "description": "[options] Tooltip for show zoomed pictures while loading option"
     },
     "optShowHighRes": {
-        "message": "Показване на висока размерност на изображения, когато са налични",
+        "message": "Показване на изображения с висока резолюция, когато са налични",
         "description": "[options] Show high resolution pictures when available option"
     },
     "optShowHighResTooltip": {
-        "message": "Зареждането на изображенията може да трае повече време",
+        "message": "Зареждането на изображенията може да отнеме повече време",
         "description": "[options] Tooltip for show high resolution pictures when available option"
     },
     "optGalleriesMouseWheel": {
-        "message": "Използвайте колелцето на мишката за навигиране по албумите",
+        "message": "Използване на колелцето на мишката за навигация в албумите",
         "description": "[options] Use mousewheel to navigate albums option"
     },
     "optGalleriesMouseWheelTooltip": {
-        "message": "Навигиране по албума с помощта на колелцето на мишката",
+        "message": "Навигация в албума с колелцето на мишката",
         "description": "[options] Tooltip for use mousewheel to navigate albums option"
     },
     "optGalleriesLoopEnabled": {
-        "message": "Loop albums",
+        "message": "Зацикляне на албуми",
         "description": "[options] Loop albums option"
     },
     "optGalleriesLoopEnabledTooltip": {
-        "message": "When navigating past the end of an album, loop back to the start",
+        "message": "При достигане края на албума навигацията продължава от началото",
         "description": "[options] Tooltip for loop albums option"
     },
     "optDisableMouseWheelForVideo": {
-        "message": "Не ползвайте колелцето на мишката, за навигация във видео (клавишите за действия все още ще работят)",
-        "description": "[options] Allows you to scroll through albums with the mousewheel but does not change behavior of GFY/Videos"
+        "message": "Без използване на колелцето на мишката за навигация във видео (клавишите за действие ще продължат да работят)",
+        "description": "[options] NEGATED checkbox: when checked, scrolling the mouse wheel does NOT seek inside videos (album wheel navigation still works)."
     },
     "optDisableMouseWheelForVideoTooltip": {
-        "message": "Колелцето на мишката през албуми работи, но не прескача напред/назад във видеоклипове",
-        "description": "[options] Allows you to scroll through albums with the mousewheel but does not change behavior of GFY/Videos"
+        "message": "Превъртане през албуми без прескачане напред/назад във видеоклипове",
+        "description": "[options] Tooltip clarifying that checking this option disables wheel seeking in videos while keeping album wheel navigation enabled."
     },
     "optZoomVideos": {
-        "message": "Видеоклипове Zoom",
+        "message": "Увеличаване на видеоклипове",
         "description": "[options] Zoom videos option"
     },
     "optZoomVideosTooltip": {
-        "message": "Supported formats: 3gpp m4v mkv mp4 mpeg-dash ogv webm",
+        "message": "Поддържани формати: 3gpp m4v mkv mp4 mpeg-dash ogv webm",
         "description": "[options] Tooltip for zoom videos option"
     },
     "optVideoPositionStep": {
-        "message": "Употреба на клавиши напред/назад (или колелцето на мишката) за промяна на позицията на видео от",
+        "message": "Използване на клавишите за предишно/следващо (или колелцето на мишката) за промяна на позицията във видео с",
         "description": "[options] Changing video position amount option"
     },
     "optVideoPositionStepUnitName": {
         "message": "сек.",
-        "description": "[options] Unit name (seconds) for changing video position option"
+        "description": "[options] Short unit abbreviation for seconds next to video seek step input. Keep identical to optDurationUnitName."
     },
     "optVideoPositionStepTooltip": {
-        "message": "Прескачане на видеото назад или напред за толкова секунди",
+        "message": "Прескачане на видеото назад или напред с толкова секунди",
         "description": "[options] Tooltip for changing video position option"
     },
     "optMuteVideos": {
-        "message": "Заглушаване на видеоклипове при приближение",
+        "message": "Заглушаване на увеличените видеоклипове",
         "description": "[options] Mute zoomed videos option"
     },
     "optMuteVideosTooltip": {
@@ -288,23 +256,23 @@
         "description": "[options] Tooltip for mute zoomed videos option"
     },
     "optVideoTimestamp": {
-        "message": "Показване на времеви печат на видеоклипове",
+        "message": "Показване на времеви маркер на видеоклиповете",
         "description": "[options] Enable timestamp / video length on videos"
     },
     "optVideoTimestampTooltip": {
-        "message": "Активиране на времеви печат / дължина на видеоклипове",
+        "message": "Показване на текущо време / продължителност на видеоклиповете",
         "description": "[options] Tooltip for video length countdown on videos"
     },
     "optVideoPlaybackProgress": {
-        "message": "Show playback progress on videos",
+        "message": "Показване на напредъка на възпроизвеждане на видеоклипове",
         "description": "[options] Enable playback progress overlay on videos"
     },
     "optVideoPlaybackProgressTooltip": {
-        "message": "Show elapsed time, total duration, and a progress bar on videos",
+        "message": "Показва изминалото време, общата продължителност и лента за напредък на видеоклиповете",
         "description": "[options] Tooltip for video playback progress overlay"
     },
     "optVideoVolume": {
-        "message": "Силата на звука за незаглушени видеоклипове:",
+        "message": "Сила на звука за незаглушени видеоклипове:",
         "description": "[options] Audio volume for unmuted videos option"
     },
     "optVideoVolumeUnitName": {
@@ -312,7 +280,7 @@
         "description": "[options] Unit name (percentage) for video volume option"
     },
     "optVideoVolumeTooltip": {
-        "message": "Ако звукът на видеото не е напълно изключен, то задайте силата на звука до тази стойност (0-100)",
+        "message": "Ако видеото не е напълно заглушено, задайте силата на звука на този процент (0-100)",
         "description": "[options] Tooltip for audio volume for unmuted videos option"
     },
     "optPlayAudio": {
@@ -336,19 +304,19 @@
         "description": "[options] Tooltip for audio volume option"
     },
     "optEnableViewerShadow": {
-        "message": "Enable shadow behind image viewer",
+        "message": "Активиране на сянка зад прегледа на изображения",
         "description": "[options] Enable shadow behind image viewer option"
     },
     "optEnableViewerShadowTooltip": {
-        "message": "Adds a small shadow behind the zoomed image viewer, making it more visible from the background",
-        "description": "[options] Tooltip for enable shadow behind caption and details option"
+        "message": "Добавя лека сянка зад увеличеното изображение, за да се откроява по-добре от фона",
+        "description": "[options] Tooltip for enable shadow behind image viewer option."
     },
     "optEnableCaptionDetailShadow": {
-        "message": "Enable shadow behind caption and details",
+        "message": "Активиране на сянка зад надписа и подробностите",
         "description": "[options] Enable shadow behind caption and details option"
     },
     "optEnableCaptionDetailShadowTooltip": {
-        "message": "Adds a small shadow any captions or details, making it pop out more from the background",
+        "message": "Добавя лека сянка зад надписите и подробностите, за да се открояват по-добре от фона",
         "description": "[options] Tooltip for enable shadow behind caption and details option"
     },
     "optEnableAmbilight": {
@@ -356,11 +324,11 @@
         "description": "[options] Enable ambient light behind images option"
     },
     "optEnableAmbilightTooltip": {
-        "message": "Създаване на фин ефект на сияние, подобен на технологията Ambilight на Philips",
+        "message": "Създаване на фин ефект на сияние, подобен на технологията Philips Ambilight",
         "description": "[options] Tooltip for enable ambient light behind images option"
     },
     "optAmbilightHaloSize": {
-        "message": "Размер на ореола :",
+        "message": "Размер на ореола:",
         "description": "[options] Size of halo option"
     },
     "optAmbilightHaloSizeUnitName": {
@@ -368,11 +336,11 @@
         "description": "[options] Unit name (percentage) for halo size"
     },
     "optAmbilightHaloSizeTooltip": {
-        "message": "Размер на ореола около увеличеното изображение (0% : без ореол)",
+        "message": "Размер на ореола около увеличеното изображение (0%: без ореол)",
         "description": "[options] Tooltip for size of halo"
     },
     "optAmbilightBackgroundOpacity": {
-        "message": "Непрозрачност на фона :",
+        "message": "Непрозрачност на фона:",
         "description": "[options] Background opacity option"
     },
     "optAmbilightBackgroundOpacityUnitName": {
@@ -384,39 +352,39 @@
         "description": "[options] Tooltip for background opacity"
     },
     "optImagePaddingSize": {
-        "message": "Image padding size:",
+        "message": "Вътрешен отстъп на изображението:",
         "description": "[options] Adjust the zoomed image padding size option"
     },
     "optImagePaddingSizeUnitName": {
-        "message": "pixels",
-        "description": "[options] Unit name (pixels) for zoomed images padding option"
+        "message": "пиксели",
+        "description": "[options] Unit name (pixels) for image padding size. Keep identical to optFrameThicknessUnitName and optFontSizeUnitName."
     },
     "optImagePaddingSizeTooltip": {
-        "message": "Changes the padding size for zoomed images. Padding determines how close the image can get to the edge of the viewing window",
+        "message": "Променя отстъпа за увеличените изображения. Отстъпът определя колко близо до ръба на прозореца може да стигне изображението",
         "description": "[options] Tooltip for adjust the zoomed image padding size option"
     },
     "optFullZoomHidesDetailsCaptions": {
-        "message": "Full zoom key hides details and captions",
+        "message": "Клавишът за пълно увеличение скрива подробностите и надписите",
         "description": "[options] Full zoom key hides details and captions option"
     },
     "optFullZoomHidesDetailsCaptionsTooltip": {
-        "message": "When pressing full zoom, details and captions will be hidden, allowing the image able to expand more vertically",
+        "message": "При натискане на пълно увеличение подробностите и надписите се скриват, позволявайки изображението да се разшири повече вертикално",
         "description": "[options] Tooltip for full zoom key hides details and captions option"
     },
     "optStatusBarOverlap": {
-        "message": "Allow zoomed images to overlap the status bar",
+        "message": "Позволяване на увеличените изображения да покриват лентата на състоянието",
         "description": "[options] Allow zoomed images to overlap the status bar option"
     },
     "optStatusBarOverlapTooltip": {
-        "message": "Allow zoomed images to overlap the status bar, letting more of the window be used",
+        "message": "Позволява на увеличените изображения да покриват лентата на състоянието, използвайки повече от прозореца",
         "description": "[options] Tooltip for allow zoomed images to overlap the status bar option"
     },
     "optHScrollBarOverlap": {
-        "message": "Allow zoomed images to overlap the horizontal scroll bar",
+        "message": "Позволяване на увеличените изображения да покриват хоризонталната лента за превъртане",
         "description": "[options] Allow zoomed images to overlap the horizontal scroll bar option"
     },
     "optHScrollBarOverlapTooltip": {
-        "message": "Allow zoomed images to overlap the horizontal bar, letting more of the window be used",
+        "message": "Позволява на увеличените изображения да покриват хоризонталната лента за превъртане, използвайки повече от прозореца",
         "description": "[options] Tooltip for allow zoomed images to overlap the horizontal scroll bar option"
     },
     "optCenterImages": {
@@ -428,11 +396,11 @@
         "description": "[options] Tooltip for center images in the middle of the page option"
     },
     "optAutoLockImages": {
-        "message": "Automatically lock images",
+        "message": "Автоматично заключване на изображения",
         "description": "[options] Automatically lock images option"
     },
     "optAutoLockImagesTooltip": {
-        "message": "Automatically lock images when activating Hover Zoom+",
+        "message": "Автоматично заключва изображенията при активиране на Hover Zoom+",
         "description": "[options] Tooltip for automatically lock images option"
     },
     "optFrameBackgroundColor": {
@@ -443,25 +411,17 @@
         "message": "Цвят на фона на рамката, в която се появява изображението",
         "description": "[options] Tooltip for frame background color option"
     },
-    "optFrameBackgroundColorChooseText": {
-        "message": "Избор",
-        "description": "[options] Frame background color button - Select"
-    },
-    "optFrameBackgroundColorCancelText": {
-        "message": "Отказ",
-        "description": "[options] Frame background color button - Cancel"
-    },
     "optFrameThickness": {
         "message": "Дебелина на рамката:",
         "description": "[options] Frame thickness option"
     },
     "optFrameThicknessTooltip": {
-        "message": "Дебелина на рамката на изображението (0 : без рамка)",
+        "message": "Дебелина на рамката на изображението (0: без рамка)",
         "description": "[options] Tooltip for frame thickness option"
     },
     "optFrameThicknessUnitName": {
         "message": "пиксели",
-        "description": "[options] Unit name (pixel) for frame thickness"
+        "description": "[options] Unit name (pixels) for frame thickness. Keep identical to optImagePaddingSizeUnitName and optFontSizeUnitName."
     },
     "optFontSize": {
         "message": "Размер на шрифта:",
@@ -473,7 +433,7 @@
     },
     "optFontSizeUnitName": {
         "message": "пиксели",
-        "description": "[options] Unit name (pixel) for font size"
+        "description": "[options] Unit name (pixels) for font size. Keep identical to optImagePaddingSizeUnitName and optFrameThicknessUnitName."
     },
     "optSectionDelays": {
         "message": "Забавяния",
@@ -493,59 +453,59 @@
     },
     "optDurationUnitName": {
         "message": "сек.",
-        "description": "[options] Short form of \"second\" for delay duration"
+        "description": "[options] Short unit abbreviation for seconds next to delay inputs. Keep identical to optVideoPositionStepUnitName."
     },
     "optMouseClickHoldTime": {
-        "message": "Mouse click hold time:",
+        "message": "Време на задържане на бутон на мишката:",
         "description": "[options] Mouse click hold time option"
     },
     "optMouseClickHoldTimeTooltip": {
-        "message": "Amount of time required to hold a mouse click action key before the hold action is triggered",
+        "message": "Необходимо време за задържане на клавиш за действие с мишка, преди да се задейства действието",
         "description": "[options] Tooltip for mouse click hold time option"
     },
     "optClickHoldTimeUnit": {
-        "message": "milliseconds",
-        "description": "[options] Unit name (pixel) for hold time amount"
+        "message": "милисекунди",
+        "description": "[options] Unit name (milliseconds) for mouse click hold time. Keep identical to optScrollWheelCooldownUnit."
     },
     "optScrollWheelCooldown": {
-        "message": "Scrollwheel cooldown:",
+        "message": "Пауза между превъртания с колелцето:",
         "description": "[options] Mouse scroll wheel cooldown"
     },
     "optScrollWheelCooldownTooltip": {
-        "message": "Amount of time required between mouse scroll events before another action is triggered",
+        "message": "Минимално време между събитията от колелцето на мишката преди задействане на следващо действие",
         "description": "[options] Tooltip for mouse scrollwheel delay"
     },
     "optScrollWheelCooldownUnit": {
-        "message": "milliseconds",
-        "description": "[options] Unit name (pixel) for hold time amount"
+        "message": "милисекунди",
+        "description": "[options] Unit name (milliseconds) for scroll wheel cooldown. Keep identical to optClickHoldTimeUnit."
     },
     "optSectionZoomSpeed": {
-        "message": "Zoom speed",
+        "message": "Скорост на мащабиране",
         "description": "[options] Page section for zoom speed"
     },
     "optZoomSpeed_P1": {
-        "message": "When an image or video is locked on screen, it can be zoomed in or out using mouse wheel.",
-        "description": "[options] Zoom speed Part 1"
+        "message": "Когато изображение или видео е заключено на екрана, то може да се увеличава или намалява с колелцето на мишката.",
+        "description": "[options] Intro sentence under General -> Zoom speed explaining mouse wheel zoom while locked."
     },
     "optZoomSpeed_P2": {
-        "message": "press",
-        "description": "[options] Zoom speed Part 2"
+        "message": "натиснете",
+        "description": "[options] Inline text before keycap badges: 'press [+] or [Up] while scrolling to zoom faster'."
     },
     "optZoomSpeed_P3": {
-        "message": "or",
-        "description": "[options] Zoom speed Part 3"
+        "message": "или",
+        "description": "[options] Inline conjunction between two keycap badges: '[+] or [Up]'."
     },
     "optZoomSpeed_P4": {
-        "message": " while scrolling to zoom",
-        "description": "[options] Zoom speed Part 4"
+        "message": " докато превъртате, за да мащабирате",
+        "description": "[options] Inline fragment directly after a keycap badge and before bold 'faster'/'slower'. Keep leading space for space-delimited languages."
     },
     "optZoomSpeed_P41": {
-        "message": "faster",
-        "description": "[options] Zoom speed Part 41"
+        "message": "по-бързо",
+        "description": "[options] Bold text at end of '+' / 'Up' zoom speed bullet ('faster')."
     },
     "optZoomSpeed_P42": {
-        "message": "slower",
-        "description": "[options] Zoom speed Part 42"
+        "message": "по-бавно",
+        "description": "[options] Bold text at end of '-' / 'Down' zoom speed bullet ('slower')."
     },
     "optPagePlugins": {
         "message": "Приставки",
@@ -553,26 +513,26 @@
     },
     "optPlugins": {
         "message": "Включване/изключване на отделни приставки",
-        "description": "[options] Section which contains checkboxes for disabling plugins"
+        "description": "[options] Panel heading on Plugins tab for enabling or disabling site plugins."
     },
     "optPageSites": {
         "message": "Сайтове",
         "description": "[options] Page title for site options"
     },
     "optSectionSitesEnabled": {
-        "message": "URL адресите, за които Hover Zoom+ трябва да бъде включен",
-        "description": "[options] Page section for enabling extension for specific sites"
+        "message": "URL адреси, за които Hover Zoom+ трябва да бъде включен",
+        "description": "[options] Page section heading for enabling Hover Zoom+ on specific sites (whitelist mode)."
     },
     "optSectionSitesDisabled": {
-        "message": "URL адресите, за които Hover Zoom+ трябва да бъде изключен",
-        "description": "[options] Page section for enabling extension for specific sites"
+        "message": "URL адреси, за които Hover Zoom+ трябва да бъде изключен",
+        "description": "[options] Page section heading for disabling Hover Zoom+ on specific sites (blacklist mode)."
     },
     "optWhitelistMode": {
         "message": "Режим бял списък",
         "description": "[options] Whitelist mode checkbox"
     },
     "optWhitelistModeTooltip": {
-        "message": "Включване на Hover Zoom+ само за сайтовете вписани долу",
+        "message": "Включване на Hover Zoom+ само за сайтовете, посочени по-долу",
         "description": "[options] Tooltip for whitelist mode checkbox"
     },
     "optSitePlaceholder": {
@@ -580,7 +540,7 @@
         "description": "[options] Placeholder for a site url input box"
     },
     "optSiteDisclaimer": {
-        "message": "Имайте предвид, че филтрите за домейн могат да се застъпят. Например: ако сте филтрирали \"picasaweb.google.com\" и \"google.com\", то премахването на \"picasaweb.google.com\" няма да задейства пак уебалбумите на Picasa, тъй като той все още ще бъде изключен от филтъра \"google.com\".",
+        "message": "Имайте предвид, че филтрите за домейни могат да се припокриват. Пример: ако сте филтрирали \"picasaweb.google.com\" и \"google.com\", премахването на \"picasaweb.google.com\" няма да активира отново Picasa Web Albums, тъй като те все още ще бъдат изключени от филтъра \"google.com\".",
         "description": "[options] Disclaimer on the sites option page"
     },
     "optButtonAddSite": {
@@ -596,23 +556,23 @@
         "description": "[options] Page title for advanced options"
     },
     "optSectionAdvanced": {
-        "message": "Допълнителни опции",
+        "message": "Разширени опции",
         "description": "[options] Page section for advanced options"
     },
     "optAddToHistory": {
-        "message": "Добавяне на разглеждани картинки в историята на браузъра",
+        "message": "Добавяне на разгледаните изображения в историята на браузъра",
         "description": "[options] Add viewed pictures to the browser's history option"
     },
     "optAllowMediaSaving": {
-        "message": "Enable saving media with action key",
+        "message": "Активиране на запазване на медия с клавиш за действие",
         "description": "[options] Enable saving media with action key option"
     },
     "optFilterNSFW": {
-        "message": "Изключване на изображения NSFW (само за сайта Reddit)",
+        "message": "Изключване на NSFW изображения (само за Reddit)",
         "description": "[options] Exclude NSFW images (Reddit only) option"
     },
     "optAlwaysPreload": {
-        "message": "Автоматично презареждане на увеличените изображения",
+        "message": "Автоматично предварително зареждане на увеличените изображения",
         "description": "[options] Automatically preload zoomed images option"
     },
     "optEnableGalleries": {
@@ -620,23 +580,23 @@
         "description": "[options] Enable albums support option"
     },
     "optEnableNoFocusMsg": {
-        "message": "Активиране на съобщение за фокус върху клавишите за действие",
+        "message": "Активиране на съобщение за фокус на клавишите за действие",
         "description": "[options] Enable Action Keys focus overlay message option"
     },
     "optEnableNoFocusMsgTooltip": {
-        "message": "Понякога клавишите за действие изглеждат счупени, което обикновено се случва, когато страницата е загубила фокус. Ако опцията е маркирана, ще се покаже предупредително съобщение (само веднъж).",
+        "message": "Понякога клавишите за действие изглеждат неработещи, което обикновено се случва, когато страницата е загубила фокус. Ако опцията е отметната, ще се покаже предупредително съобщение (само веднъж).",
         "description": "[options] Tooltip for enable Action Keys focus overlay message option"
     },
     "optPicturesOpacity": {
-        "message": "Непрозрачност на приближени изображения:",
+        "message": "Непрозрачност на увеличените изображения:",
         "description": "[options] Zoomed pictures opacity option"
     },
     "optCaptionOpacity": {
-        "message": "Caption opacity:",
+        "message": "Непрозрачност на надписа:",
         "description": "[options] Caption opacity option"
     },
     "optDetailsOpacity": {
-        "message": "Details opacity:",
+        "message": "Непрозрачност на подробностите:",
         "description": "[options] Details opacity option"
     },
     "optOpacityUnitName": {
@@ -644,127 +604,119 @@
         "description": "[options] Unit name (percentage) for opacity option"
     },
     "optDetailsSelectorTooltip": {
-        "message": "Select which detail(s) should show, if details are displayed",
+        "message": "Изберете кои подробности да се показват, ако подробностите са включени",
         "description": "[options] Tooltip for details selector"
     },
     "optTitleBoxDetails": {
-        "message": "Detail(s) shown:",
+        "message": "Показани подробности:",
         "description": "[options] Title for details selector"
     },
     "optShowDetailHost": {
-        "message": "Host",
-        "description": "[options] Show Host Detail"
+        "message": "Хост",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays media domain/hostname."
     },
     "optShowDetailFilename": {
-        "message": "File Name",
-        "description": "[options] Show File Name Detail"
+        "message": "Име на файл",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays media file name."
     },
     "optShowDetailLastModified": {
-        "message": "Last Modified",
-        "description": "[options] Show Last Modified Detail"
+        "message": "Последна промяна",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays server Last-Modified timestamp."
     },
     "optShowDetailExtension": {
-        "message": "Extension",
-        "description": "[options] Show Extension Detail"
+        "message": "Разширение",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays FILE extension (e.g. .jpg, .mp4), NOT browser extension."
     },
     "optShowDetailContentLength": {
-        "message": "Content Length",
-        "description": "[options] Show Content Length Detail"
+        "message": "Размер на файла",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays file size (Content-Length)."
     },
     "optShowDetailDuration": {
-        "message": "Duration",
-        "description": "[options] Show Duration Detail"
+        "message": "Продължителност",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays video or audio duration."
     },
     "optShowDetailScale": {
-        "message": "Scale",
-        "description": "[options] Show Scale Detail"
+        "message": "Мащаб",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays display scale percentage relative to natural size."
     },
     "optShowDetailRatio": {
-        "message": "Ratio",
-        "description": "[options] Show Ratio Detail"
+        "message": "Съотношение",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays width-to-height aspect ratio."
     },
     "optShowDetailDimensions": {
-        "message": "Dimensions",
-        "description": "[options] Show Dimensions Detail"
+        "message": "Размери",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays pixel dimensions (width x height)."
     },
     "optBelowPositionOffset": {
-        "message": "Below position offset:",
+        "message": "Отместване на долната позиция:",
         "description": "[options] Below offset option"
     },
     "optBelowPositionOffsetTooltip": {
-        "message": "Amount to vertically offset the text in the below position (positive values move text down, negative values move text up)",
+        "message": "Вертикално отместване на текста в долната позиция (положителните стойности го местят надолу, отрицателните нагоре)",
         "description": "[options] Tooltip for below position offset"
     },
     "optAbovePositionOffset": {
-        "message": "Above position offset:",
+        "message": "Отместване на горната позиция:",
         "description": "[options] Above offset option"
     },
     "optAbovePositionOffsetTooltip": {
-        "message": "Amount to vertically offset the text in the above position (positive values move text up, negative values move text down)",
+        "message": "Вертикално отместване на текста в горната позиция (положителните стойности го местят нагоре, отрицателните надолу)",
         "description": "[options] Tooltip for above position offset"
     },
     "optOffsetUnitName": {
         "message": "px/%",
-        "description": "[options] Unit name (pixel) for offset amount"
-    },
-    "optBelowPositionOffsetUnit": {
-        "message": "Unit Type:",
-        "description": "[options] Set unit type for below offset"
+        "description": "[options] Unit badge showing pixels or percent ('px/%') for text offset input."
     },
     "optBelowPositionOffsetUnitTooltip": {
-        "message": "Choose between pixel or percentage based offset",
+        "message": "Избор между отместване в пиксели или в проценти",
         "description": "[options] Tooltip for setting unit for below position offset"
     },
     "optBelowPositionOffsetUnitPixel": {
         "message": "px",
-        "description": "[options] unit type pixel"
+        "description": "[options] Unit dropdown option: pixel ('px'). Keep identical to optAbovePositionOffsetUnitPixel."
     },
     "optBelowPositionOffsetUnitPercent": {
         "message": "%",
-        "description": "[options] Unit type percent"
-    },
-    "optAbovePositionOffsetUnit": {
-        "message": "Unit Type:",
-        "description": "[options] Set unit type for above offset"
+        "description": "[options] Unit dropdown option: percent ('%'). Keep identical to optAbovePositionOffsetUnitPercent."
     },
     "optAbovePositionOffsetUnitTooltip": {
-        "message": "Choose between pixel or percentage based offset",
+        "message": "Избор между отместване в пиксели или в проценти",
         "description": "[options] Tooltip for setting unit for above position offset"
     },
     "optAbovePositionOffsetUnitPixel": {
         "message": "px",
-        "description": "[options] unit type pixel"
+        "description": "[options] Unit dropdown option: pixel ('px'). Keep identical to optBelowPositionOffsetUnitPixel."
     },
     "optAbovePositionOffsetUnitPercent": {
         "message": "%",
-        "description": "[options] Unit type percent"
+        "description": "[options] Unit dropdown option: percent ('%'). Keep identical to optBelowPositionOffsetUnitPercent."
     },
     "optUseClipboardNameWhenSavingTooltip": {
-        "message": "Use the text in the clipboard as the file name when saving an image",
+        "message": "Използва текста от клипборда като име на файла при запазване на изображение",
         "description": "[options] Tooltip for use clipboard text as file name option"
     },
     "optUseClipboardNameWhenSaving": {
-        "message": "Use clipboard text as file name",
+        "message": "Използване на текста от клипборда като име на файл",
         "description": "[options] Use clipboard text as file name option"
     },
     "optDisplayImageLoaderTooltip": {
-        "message": "Показване на малко въртящо се колело при зареждане на изображението (зелено:зареждане, червено:грешка). Червеният спинър не е задължителен.",
+        "message": "Показване на малък индикатор при зареждане на изображението (зелено: зареждане, червено: грешка). Червеният индикатор не е задължителен.",
         "description": "[options] Tooltip for display image loader option"
     },
     "optDisplayImageLoader": {
-        "message": "Показване на червен спинър при неуспешно зареждане на изображение",
+        "message": "Показване на червен индикатор при неуспешно зареждане на изображение",
         "description": "[options] Display image loader option"
     },
     "optUseSeparateTabOrWindowForUnloadableUrlsTooltip": {
-        "message": "Полезно за HTTPS сайтове, като например Google Images, които предотвратяват зареждането на HTTP изображения.",
+        "message": "Полезно за HTTPS сайтове като Google Images, които блокират зареждането на HTTP изображения",
         "description": "[options] Tooltip for using separate tab or window for unloadable urls option"
     },
     "optUseSeparateTabOrWindowForUnloadableUrls": {
-        "message": "Опитайте се да отворите незареждащи се урни адреси в отделен файл:",
+        "message": "Опит за отваряне на незареждащи се URL адреси в отделен:",
         "description": "[options] Use separate tab or window for unloadable urls option"
     },
     "optUseSeparateTabForUnloadableUrls": {
-        "message": "Tab",
+        "message": "Раздел",
         "description": "[options] Use separate tab for unloadable urls option"
     },
     "optUseSeparateWindowForUnloadableUrls": {
@@ -772,88 +724,88 @@
         "description": "[options] Use separate window for unloadable urls option"
     },
     "optDownloadFolderTooltip": {
-        "message": "Ако е необходимо, ще бъдат създадени подпапки.",
+        "message": "Ако е необходимо, ще бъдат създадени подпапки",
         "description": "[options] Tooltip for download folder option"
     },
     "optDownloadFolderPlaceholder": {
-        "message": "Пример: животни/котки",
+        "message": "Пример: animals/cats",
         "description": "[options] Placeholder for download folder option"
     },
     "optDownloadFolder": {
-        "message": "Save images, videos & audios to folder: Downloads/",
-        "description": "[options] Download folder option"
+        "message": "Запазване на изображения, видео и аудио в папка: Downloads/",
+        "description": "[options] Label directly before subfolder input. Keep the literal 'Downloads/' prefix."
     },
     "optRenameDownloadsTooltip": {
-        "message": "Prefix original names of downloads with origin, size, duration and so on for easier management",
+        "message": "Добавя пред оригиналните имена на изтеглените файлове източник, размер, продължителност и други за по-лесно управление",
         "description": "[options] Tooltip for rename downloads option"
     },
     "optRenameDownloads": {
-        "message": "Rename saved files by adding:",
-        "description": "[options] Rename downloads option"
+        "message": "Преименуване на запазените файлове чрез добавяне на:",
+        "description": "[options] Label preceding five compact checkbox chips (origin, size, duration, index, caption) that prefix saved filenames."
     },
     "optAddDownloadOriginTooltip": {
-        "message": "Добавяне на произход (напр. www.deviantart.com)",
+        "message": "Добавяне на източник (напр. www.deviantart.com)",
         "description": "[options] Tooltip for add download origin option"
     },
     "optAddDownloadOrigin": {
-        "message": "произход",
-        "description": "[options] Add download origin option"
+        "message": "източник",
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends source hostname to saved filenames."
     },
     "optAddDownloadSizeTooltip": {
-        "message": "Добавете размер (ШхВ) в пиксели (напр. 1024x750)",
+        "message": "Добавяне на размер (ШxВ) в пиксели (напр. 1024x750)",
         "description": "[options] Tooltip for add download size option"
     },
     "optAddDownloadSize": {
         "message": "размер",
-        "description": "[options] Add download size option"
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends pixel dimensions (WxH) to saved filenames."
     },
     "optAddDownloadDurationTooltip": {
-        "message": "Добавяне на продължителността (hh mm ss) на видеоклипа (напр. 00 16 35)",
+        "message": "Добавяне на продължителност (чч мм сс) на видеото (напр. 00 16 35)",
         "description": "[options] Tooltip for add download duration option"
     },
     "optAddDownloadDuration": {
         "message": "продължителност",
-        "description": "[options] Add download duration option"
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends video duration to saved filenames."
     },
     "optAddDownloadIndexTooltip": {
-        "message": "Add index of image in gallery (e.g: third image out of ten: 03-10)",
+        "message": "Добавяне на индекс на изображението в галерията (напр.: трето изображение от десет: 03-10)",
         "description": "[options] Tooltip for add download index option"
     },
     "optAddDownloadIndex": {
-        "message": "index",
-        "description": "[options] Add download index option"
+        "message": "индекс",
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends gallery index (e.g. 03-10) to saved filenames."
     },
     "optAddDownloadCaptionTooltip": {
-        "message": "Add caption (e.g: Mona Lisa by Leonardo da Vinci)",
+        "message": "Добавяне на надпис (напр.: Мона Лиза от Леонардо да Винчи)",
         "description": "[options] Tooltip for add download caption option"
     },
     "optAddDownloadCaption": {
-        "message": "caption",
-        "description": "[options] Add download caption option"
+        "message": "надпис",
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends caption to saved filenames."
     },
     "optDownloadReplaceOriginalFilenameTooltip": {
-        "message": "Replace original filename or remove it if no value supplied (extension is preserved)",
+        "message": "Заменя оригиналното име на файла или го премахва, ако не е въведена стойност (разширението се запазва)",
         "description": "[options] Tooltip for replace original filename when downloading option"
     },
     "optDownloadReplaceOriginalFilenamePlaceholder": {
-        "message": "Example: fullsize_image",
-        "description": "[options] Placeholder for download folder option"
+        "message": "Пример: fullsize_image",
+        "description": "[options] Placeholder example for replacement filename (without extension)."
     },
     "optDownloadReplaceOriginalFilename": {
-        "message": "On save, replace original filename by:",
+        "message": "При запазване замяна на оригиналното име на файла с:",
         "description": "[options] Replace original filename when downloading option"
     },
     "optResetAllBannedImagesTooltip": {
-        "message": "After reset, all banned images, videos & audio tracks can be zoomed again",
+        "message": "След нулирането всички забранени изображения, видео и аудио записи ще могат отново да се увеличават",
         "description": "[options] Tooltip for reset all banned images option"
     },
     "optResetAllBannedImages": {
-        "message": "Reset all banned images, videos & audio tracks",
+        "message": "Нулиране на всички забранени изображения, видео и аудио записи",
         "description": "[options] Reset all banned images option"
     },
     "optButtonResetAllBannedImages": {
-        "message": "Първоначалност",
-        "description": "[options] Reset all banned images button"
+        "message": "Нулиране",
+        "description": "[options] Reset button label on Advanced tab next to banned media reset. Keep identical to optButtonReset."
     },
     "optSectionTroubleshooting": {
         "message": "Отстраняване на неизправности",
@@ -864,7 +816,7 @@
         "description": "[options] Tooltip for enable debug option"
     },
     "optEnableDebug": {
-        "message": "Активиране на регистрирането на грешки",
+        "message": "Активиране на регистриране за отстраняване на грешки",
         "description": "[options] Enable debug option"
     },
     "optSectionSupportedFormats": {
@@ -872,47 +824,47 @@
         "description": "[options] Page section for supported formats"
     },
     "optSupportedImageFormats": {
-        "message": "Снимки :",
-        "description": "[options] Page section for supported image formats"
+        "message": "Изображения:",
+        "description": "[options] Inline group label before supported image format chips on Advanced tab."
     },
     "optSupportedVideoFormats": {
         "message": "Видео:",
-        "description": "[options] Page section for supported video formats"
+        "description": "[options] Inline group label before supported video format chips on Advanced tab."
     },
     "optSupportedAudioFormats": {
         "message": "Аудио:",
-        "description": "[options] Page section for supported audio formats"
+        "description": "[options] Inline group label before supported audio format chips on Advanced tab."
     },
     "optSectionImportExportSettings": {
-        "message": "Import/Export",
+        "message": "Импортиране/Експортиране",
         "description": "[options] Page section for import/export"
     },
     "optSectionImportExportSettingsTooltip": {
-        "message": "Press export to get a string of your current settings. Press import to load your pasted settings",
-        "description": "[options] Tooltip for input and export options"
+        "message": "Натиснете експортиране, за да получите текущите си настройки като текст. Натиснете импортиране, за да заредите поставените настройки",
+        "description": "[options] Tooltip for import and export settings controls."
     },
     "optImportExportTextArea": {
-        "message": "Paste your saved settings here",
+        "message": "Поставете запазените си настройки тук",
         "description": "[options] Placeholder for import and export text area"
     },
     "optButtonImportSettings": {
-        "message": "Import",
+        "message": "Импортиране",
         "description": "[options] Import a save string from the textarea"
     },
     "optButtonExportSettings": {
-        "message": "Export",
+        "message": "Експортиране",
         "description": "[options] Export a save string into the textarea"
     },
     "optImport": {
-        "message": "Import Success!",
+        "message": "Успешно импортиране!",
         "description": "[options] Notification after successful import to options"
     },
     "optImportFailed": {
-        "message": "Import Failed",
+        "message": "Неуспешно импортиране",
         "description": "[options] Notification after failed import to options"
     },
     "optPageFAQ": {
-        "message": "ЧЕСТО ЗАДАВАНИ ВЪПРОСИ",
+        "message": "ЧЗВ",
         "description": "[options] Page title for FAQ"
     },
     "optSectionFAQ": {
@@ -920,19 +872,19 @@
         "description": "[options] Page section for Frequently Asked Questions"
     },
     "optFAQ_Q1": {
-        "message": "I edited some options, but I see no changes.",
+        "message": "Промених някои опции, но не виждам промени.",
         "description": "[options] FAQ Question 1"
     },
     "optFAQ_A1_AutoSave": {
-        "message": "Options are saved automatically as soon as you change them (no Save button needed).",
+        "message": "Опциите се запазват автоматично веднага след промяната им (не е необходим бутон Запазване).",
         "description": "[options] FAQ Answer 1 part 1 (auto-save)"
     },
     "optFAQ_Reload": {
-        "message": "Reload the page (F5) if a setting doesn't apply immediately.",
+        "message": "Презаредете страницата (F5), ако дадена настройка не се приложи веднага.",
         "description": "[options] FAQ generic reload hint"
     },
     "optFAQ_OpenSetting": {
-        "message": "Open setting",
+        "message": "Отваряне на настройката",
         "description": "[options] Link label in FAQ that jumps directly to a setting"
     },
     "optFAQ_Q2": {
@@ -940,24 +892,24 @@
         "description": "[options] FAQ Question 2"
     },
     "optFAQ_A2_1": {
-        "message": "В Опции -> Общи -> Забавяния активирайте \"Скриване на курсора на мишката\".",
-        "description": "[options] FAQ Answer 2 part 1"
+        "message": "В Опции -> Общи -> Забавяния активирайте \"Скриване на курсора на мишката\"",
+        "description": "[options] FAQ instruction referencing UI path. Match translated labels for optPageGeneral, optSectionDelays, and optHideMouseCursor (without the trailing 'after:')."
     },
     "optFAQ_Q3": {
-        "message": "Трябва HoverZoom+ да бъде активен само за някои сайтове.",
+        "message": "Искам HoverZoom+ да бъде активен само за определени сайтове.",
         "description": "[options] FAQ Question 3"
     },
     "optFAQ_A3_1": {
         "message": "Например, за да активирате HoverZoom+ в DeviantArt.com и 1X.com:",
-        "description": "[options] FAQ Answer 3 part 1"
+        "description": "[options] FAQ Answer 3 intro. Keep literal domain examples 'DeviantArt.com' and '1X.com'."
     },
     "optFAQ_A3_2": {
-        "message": "В Опции -> Сайтове активирайте \"Режим на бял списък\".",
-        "description": "[options] FAQ Answer 3 part 2"
+        "message": "В Опции -> Сайтове активирайте \"Режим бял списък\"",
+        "description": "[options] FAQ instruction referencing UI path. Match translated labels for optPageSites and optWhitelistMode."
     },
     "optFAQ_A3_3": {
-        "message": "Добавяне на DeviantArt.com и 1X.com към списъка с URL адреси (без значение на буквите)",
-        "description": "[options] FAQ Answer 3 part 3"
+        "message": "Добавете DeviantArt.com и 1X.com към списъка с URL адреси (без значение от малки/главни букви)",
+        "description": "[options] FAQ Answer 3 step. Keep literal domain examples 'DeviantArt.com' and '1X.com'."
     },
     "optFAQ_Q4": {
         "message": "Искам да увелича изображението или видеоклипа до първоначалния му размер, дори ако е по-голям от екрана.",
@@ -965,7 +917,7 @@
     },
     "optFAQ_A4_1": {
         "message": "Поставете курсора на мишката върху изображение или видеоклип, след което го заключете на екрана (клавиш за действие по подразбиране: \"L\")",
-        "description": "[options] FAQ Answer 4 part 1"
+        "description": "[options] FAQ Answer 4 step 1. Keep literal default lock key \"L\" unchanged."
     },
     "optFAQ_A4_2": {
         "message": "Изображението или видеоклипът вече се показват в пълен размер. Можете да увеличавате или намалявате изображението с помощта на колелцето на мишката.",
@@ -976,35 +928,31 @@
         "description": "[options] FAQ Question 5"
     },
     "optFAQ_A5_1": {
-        "message": "Понякога клавишите за действие изглеждат счупени, което обикновено се случва, когато страницата е загубила фокус.",
+        "message": "Понякога клавишите за действие изглеждат неработещи, което обикновено се случва, когато страницата е загубила фокус.",
         "description": "[options] FAQ Answer 5 part 1"
     },
     "optFAQ_A5_2": {
-        "message": "Просто щракнете навсякъде в страницата, за да възстановите фокуса.",
+        "message": "Просто щракнете навсякъде на страницата, за да възстановите фокуса.",
         "description": "[options] FAQ Answer 5 part 2"
     },
     "optFAQ_A5_3": {
-        "message": "В менюто Опции -> Разширени можете да активирате опцията \"Enable Action Keys focus overlay message\", за да получавате предупредително съобщение при загуба на фокус.",
-        "description": "[options] FAQ Answer 5 part 3"
+        "message": "В Опции -> Разширени можете да активирате \"Активиране на съобщение за фокус на клавишите за действие\", за да получавате предупредително съобщение при загуба на фокус.",
+        "description": "[options] FAQ instruction referencing UI path. Match translated labels for optPageAdvanced and optEnableNoFocusMsg."
     },
     "optFAQ_Q7": {
-        "message": "Задържам се над образ или видео, но понякога нищо не се случва!",
+        "message": "Посочвам изображение или видео, но понякога нищо не се случва!",
         "description": "[options] FAQ Question 7"
     },
     "optFAQ_A7": {
         "message": "Превъртете надолу или щракнете някъде из страницата, за да събудите HoverZoom+!",
         "description": "[options] FAQ Answer 7"
     },
-    "optPixelsUnitName": {
-        "message": "пиксели",
-        "description": "[options] Unit name (pixels)"
-    },
     "optActionKeyTitle": {
         "message": "Активиране на HoverZoom+",
         "description": "[options] Action key title"
     },
     "optActionKeyDescription": {
-        "message": "Ако е зададен клавиш, HoverZoom+ ще бъде активен само когато този клавиш е натиснат.",
+        "message": "Ако е зададен клавиш, HoverZoom+ ще бъде активен само докато този клавиш е задържан.",
         "description": "[options] Action key description"
     },
     "optToggleKeyTitle": {
@@ -1016,7 +964,7 @@
         "description": "[options] Action key description"
     },
     "optCloseKeyTitle": {
-        "message": "Затвори изображението",
+        "message": "Затваряне на изображението",
         "description": "[options] Action key title"
     },
     "optCloseKeyDescription": {
@@ -1032,11 +980,11 @@
         "description": "[options] Action key description"
     },
     "optBanKeyTitle": {
-        "message": "Ban image",
+        "message": "Забраняване на изображение",
         "description": "[options] Action key title"
     },
     "optBanKeyDescription": {
-        "message": "Holding this key down adds the zoomed image or video to ban list. Use it when you do not want an image or video to be zoomed again on this page.",
+        "message": "Задържането на този клавиш добавя увеличеното изображение или видео в списъка със забранени. Използвайте го, когато не искате дадено изображение или видео да се увеличава отново на тази страница.",
         "description": "[options] Action key description"
     },
     "optOpenImageInWindowKeyTitle": {
@@ -1048,11 +996,11 @@
         "description": "[options] Action key description"
     },
     "optOpenImageInTabKeyTitle": {
-        "message": "Отваряне на изображение в ново табло",
+        "message": "Отваряне на изображението в нов раздел",
         "description": "[options] Action key title"
     },
     "optOpenImageInTabKeyDescription": {
-        "message": "Натиснете този клавиш, за да отворите изображението или видеоклипа, който разглеждате в момента, в нов раздел. Натиснете отново този клавиш, за да затворите раздела. Клавишите Shift+ отварят изображението във фонов раздел.",
+        "message": "Натиснете този клавиш, за да отворите изображението или видеоклипа, който разглеждате в момента, в нов раздел. Натиснете отново този клавиш, за да затворите раздела. Shift+клавиш отваря изображението във фонов раздел.",
         "description": "[options] Action key description"
     },
     "optLockImageKeyTitle": {
@@ -1068,15 +1016,15 @@
         "description": "[options] Action key title"
     },
     "optSaveImageKeyDescription": {
-        "message": "Press this key to save the image or video you are currently viewing. (Requires 'Enable saving media with action key' to be checked)",
-        "description": "[options] Action key description"
+        "message": "Натиснете този клавиш, за да запазите изображението или видеото, което разглеждате в момента. (Изисква да е отметната опцията \"Активиране на запазване на медия с клавиш за действие\")",
+        "description": "[options] Action key description. Match the translated label for optAllowMediaSaving."
     },
     "optFullZoomKeyTitle": {
-        "message": "Активиране на пълно приближение",
+        "message": "Активиране на пълно увеличение",
         "description": "[options] Action key title"
     },
     "optFullZoomKeyDescription": {
-        "message": "Когато този клавиш е задържан натиснат, изображението се показва, използвайки цялото наличното пространство. Полезно само за изображения с висока резолюция.",
+        "message": "Когато този клавиш е задържан, изображението се показва, използвайки цялото налично пространство. Полезно само за изображения с висока резолюция.",
         "description": "[options] Action key description"
     },
     "optCopyImageKeyTitle": {
@@ -1119,20 +1067,20 @@
         "message": "Натиснете този клавиш, за да обръщате последователно изображението вертикално и хоризонтално. Удобно за четене на текстове и лога в огледални изображения или видеоклипове.",
         "description": "[options] Action key description"
     },
-    "optrotateImageKeyTitle": {
-        "message": "Rotate image",
-        "description": "[options] Action key title"
+    "optRotateImageKeyTitle": {
+        "message": "Завъртане на изображението",
+        "description": "[options] Action key title. Rotates the image or video."
     },
-    "optrotateImageKeyDescription": {
-        "message": "Press this key to rotate image.",
-        "description": "[options] Action key description"
+    "optRotateImageKeyDescription": {
+        "message": "Натиснете този клавиш, за да завъртите изображението.",
+        "description": "[options] Action key description. Rotates the image or video."
     },
     "optFooterSourceCode": {
         "message": "Изходен код",
         "description": "[options] Source code link in page footer"
     },
     "optFooterChangelog": {
-        "message": "Списък с промени",
+        "message": "Дневник на промените",
         "description": "[options] Changelog link in page footer"
     },
     "optFooterReportIssue": {
@@ -1140,63 +1088,63 @@
         "description": "[options] Report a bug link in page footer"
     },
     "optFooterVersionCopyright": {
-        "message": "Version $1 - © 2014-$2 Oleg Anashkin",
-        "description": "[options] Copyright and version number in page footer"
+        "message": "Версия $1 - © 2014-$2 Oleg Anashkin",
+        "description": "[options] Copyright and version line in sidebar footer. '$1' is version, '$2' is current year. Keep '$1', '$2', '2014-$2', and 'Oleg Anashkin' unchanged."
     },
     "msgClickPageToPlayVideo": {
-        "message": "щракнете където и да е на страницата, след което отново натиснете курсора",
-        "description": "User must interact with the document first to play video: https://goo.gl/xX8pDD"
+        "message": "щракнете където и да е на страницата, след което посочете отново",
+        "description": "[viewer] Overlay message shown when browser autoplay policy requires a click on the page before playing zoomed video."
     },
     "msgClickPageToActivateActionKeys": {
-        "message": "щракнете където и да е в страницата, за да активирате клавишите за действие.",
-        "description": "Action keys are active only if page is focused"
+        "message": "щракнете където и да е на страницата, за да активирате клавишите за действие",
+        "description": "[viewer] One-time overlay warning shown when the page lacks focus and action keys cannot fire."
     },
     "optTheme": {
-        "message": "Theme:",
+        "message": "Тема:",
         "description": "[options] Theme selector label"
     },
     "optThemeSystem": {
-        "message": "System",
+        "message": "Системна",
         "description": "[options] Follow operating system color scheme"
     },
     "optThemeLight": {
-        "message": "Light",
+        "message": "Светла",
         "description": "[options] Light color scheme"
     },
     "optThemeDark": {
-        "message": "Dark",
+        "message": "Тъмна",
         "description": "[options] Dark color scheme"
     },
     "optFilterPluginsPlaceholder": {
-        "message": "Filter plugins...",
+        "message": "Филтриране на приставки...",
         "description": "[options] Search placeholder for filtering plugins list"
     },
     "optPluginCount": {
-        "message": "$1 of $2 enabled",
-        "description": "[options] Count of enabled plugins out of total"
+        "message": "$1 от $2 активни",
+        "description": "[options] Counter in Plugins toolbar. '$1' is enabled count, '$2' is total count. Keep '$1' and '$2' unchanged."
     },
     "optButtonResetConfirm": {
-        "message": "Click again to confirm",
-        "description": "[options] Confirmation prompt shown on first click of Reset button"
+        "message": "Щракнете отново за потвърждение",
+        "description": "[popup] Inline confirmation label shown on Reset button after first click (2-click confirm)."
     },
     "optResetConfirmMessage": {
-        "message": "Reset all Hover Zoom+ options to factory defaults?",
-        "description": "[options] Confirmation dialog text before resetting all options to factory defaults"
+        "message": "Нулиране на всички опции на Hover Zoom+ до фабричните настройки?",
+        "description": "[options] Confirmation dialog body text before resetting all options to factory defaults."
     },
     "optResetDone": {
-        "message": "Options reset to factory settings.",
+        "message": "Опциите са нулирани до фабричните настройки.",
         "description": "[options] Notification after resetting options to factory settings"
     },
     "optButtonCopy": {
-        "message": "Copy",
+        "message": "Копиране",
         "description": "[options] Copy exported settings button label"
     },
     "optCopied": {
-        "message": "Copied to clipboard.",
+        "message": "Копирано в клипборда.",
         "description": "[options] Notification after copying exported settings"
     },
     "popUnavailableSite": {
-        "message": "Not available on this page",
-        "description": "[popup] Shown when per-site toggle cannot be used on browser internal pages"
+        "message": "Не е налично на тази страница",
+        "description": "[popup] Status text shown on browser internal pages (chrome://, about:, store pages) where the per-site toggle cannot be used."
     }
 }
