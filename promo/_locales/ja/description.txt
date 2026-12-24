@@ -1,5 +1,11 @@
-お気に入りのウェブサイト（Facebook、Amazonなど）で画像/動画を拡大表示できます。 この拡張機能は、対応しているウェブサイトにある画像上にマウスカーソルを置くと、フルサイズの画像をブラウザのウィンドウ内に収まる形で自動的に拡大して表示します。 この拡張機能は、対応しているウェブサイトにある画像上にマウスカーソルを置くと、フルサイズの画像をブラウザのウィンドウ内に収まる形で自動的に拡大して表示します。
+Hover your mouse over any image or video thumbnail to see it at full size, automatically scaled to fit your browser window. No need to click through links or open extra tabs just to view a picture.
 
-この拡張機能は、オリジナル版であるHoverZoneのオープンソース版であり、オリジナル版はマルウェアが仕掛けられていたためにストア上から削除されました。 このバージョンでは、全てのスパイウェアが削除されており、多くのバグが修正され、新しい機能が追加されました。 統計は一切取らない。 必要なパーミッションは、すべてのWebサイトのデータへのアクセス（フル画像の抽出）と、ブラウザ履歴へのアクセス、画像のダウンロード/保存、サイトごとの設定用のタブURLの取得の*オプション*パーミッションのみです。
+Features:
+- Works on over 350 websites (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr, and many more), plus direct image, video, and audio links anywhere on the web.
+- Supports multi-image galleries (scroll or use arrow keys to switch images) and inline video/audio playback.
+- Keyboard and mouse shortcuts to lock, zoom, and pan previews, save files, copy images or links, or require a hold key before zooming.
+- Disable the extension on specific sites, or switch to whitelist mode, directly from the toolbar popup.
 
-サイトのデザインが変わることがあり、その時は拡張機能を更新する必要があります。 サイトのデザインが変わることがあり、その時は拡張機能を更新する必要があります。 ズームが機能ない問題が発生した場合には、サポートタブまたはhttps://github.com/extesy/hoverzoom/issuesのページから報告してくださいますようお願い致します。
+Hover Zoom+ is free, open source, and does not collect any user data or analytics. Site access is used only to find and load full-size images and videos. Downloading files and adding viewed links to browser history use optional permissions that are only requested if you turn those features on.
+
+Websites sometimes change their layout, which can break zooming until the extension is updated. If something stops working, please report it in the Support tab or on GitHub: https://github.com/extesy/hoverzoom/issues
