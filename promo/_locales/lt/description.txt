@@ -1,11 +1,11 @@
-Hover your mouse over any image or video thumbnail to see it at full size, automatically scaled to fit your browser window. No need to click through links or open extra tabs just to view a picture.
+Užveskite pelės žymeklį ant bet kurios vaizdo ar vaizdo įrašo miniatiūros ir peržiūrėkite ją visu dydžiu, automatiškai pritaikytu prie naršyklės lango. Nebereikės spaudinėti nuorodų ar atidaryti papildomų skirtukų vien tam, kad pamatytumėte paveikslėlį.
 
-Features:
-- Works on over 350 websites (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr, and many more), plus direct image, video, and audio links anywhere on the web.
-- Supports multi-image galleries (scroll or use arrow keys to switch images) and inline video/audio playback.
-- Keyboard and mouse shortcuts to lock, zoom, and pan previews, save files, copy images or links, or require a hold key before zooming.
-- Disable the extension on specific sites, or switch to whitelist mode, directly from the toolbar popup.
+Galimybės:
+- Veikia daugiau nei 350 svetainių (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr ir daugelyje kitų), taip pat palaiko tiesiogines vaizdų, vaizdo ir garso įrašų nuorodas bet kur internete.
+- Palaiko kelių vaizdų galerijas (slinkite arba naudokite rodyklių klavišus vaizdams perjungti) ir tiesioginį vaizdo bei garso įrašų atkūrimą.
+- Klaviatūros ir pelės spartieji klavišai peržiūrai užrakinti, priartinti, slinkti, failams išsaugoti, vaizdams ar nuorodoms kopijuoti arba nustatyti klavišą, kurį reikia laikyti norint padidinti.
+- Išjunkite plėtinį konkrečiose svetainėse per įrankių juostos iššokantįjį langą arba įjunkite baltojo sąrašo režimą skiltyje Parinktys.
 
-Hover Zoom+ is free, open source, and does not collect any user data or analytics. Site access is used only to find and load full-size images and videos. Downloading files and adding viewed links to browser history use optional permissions that are only requested if you turn those features on.
+Hover Zoom+ yra nemokamas, atvirojo kodo ir nerenka jokių naudotojų duomenų ar statistikos. Prieiga prie svetainių naudojama tik viso dydžio vaizdams ir vaizdo įrašams rasti bei įkelti. Failų atsisiuntimui ir peržiūrėtų nuorodų įtraukimui į naršyklės istoriją naudojami pasirenkami leidimai, kurių prašoma tik įjungus šias funkcijas.
 
-Websites sometimes change their layout, which can break zooming until the extension is updated. If something stops working, please report it in the Support tab or on GitHub: https://github.com/extesy/hoverzoom/issues
+Svetainės kartais keičia savo išdėstymą, todėl didinimas gali laikinai neveikti, kol plėtinys bus atnaujintas. Jei kas nors nustojo veikti, praneškite apie tai skirtuke „Palaikymas“ arba GitHub: https://github.com/extesy/hoverzoom/issues
