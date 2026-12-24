@@ -1,11 +1,11 @@
-Hover your mouse over any image or video thumbnail to see it at full size, automatically scaled to fit your browser window. No need to click through links or open extra tabs just to view a picture.
+วางเมาส์เหนือภาพขนาดย่อของรูปภาพหรือวิดีโอใดก็ได้เพื่อดูขนาดเต็ม โดยระบบจะปรับขนาดให้พอดีกับหน้าต่างเบราว์เซอร์โดยอัตโนมัติ ไม่ต้องคลิกลิงก์หรือเปิดแท็บเพิ่มเพียงเพื่อดูรูปภาพ No need to click through links or open extra tabs just to view a picture.
 
-Features:
-- Works on over 350 websites (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr, and many more), plus direct image, video, and audio links anywhere on the web.
-- Supports multi-image galleries (scroll or use arrow keys to switch images) and inline video/audio playback.
-- Keyboard and mouse shortcuts to lock, zoom, and pan previews, save files, copy images or links, or require a hold key before zooming.
-- Disable the extension on specific sites, or switch to whitelist mode, directly from the toolbar popup.
+คุณสมบัติ:
+- ใช้งานได้กับเว็บไซต์มากกว่า 350 แห่ง (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr และอื่น ๆ อีกมากมาย) รวมถึงลิงก์รูปภาพ วิดีโอ และเสียงโดยตรงทุกที่บนเว็บ
+- รองรับแกลเลอรีหลายรูปภาพ (เลื่อนล้อเมาส์หรือใช้ปุ่มลูกศรเพื่อเปลี่ยนภาพ) และเล่นวิดีโอ/เสียงได้ทันที
+- ปุ่มลัดคีย์บอร์ดและเมาส์สำหรับล็อก ซูม และเลื่อนดูภาพตัวอย่าง บันทึกไฟล์ คัดลอกรูปภาพหรือลิงก์ หรือกำหนดให้ต้องกดปุ่มค้างไว้ก่อนซูม
+- ปิดใช้งานส่วนขยายในเฉพาะบางไซต์ หรือสลับเป็นโหมดรายการที่อนุญาต ได้โดยตรงจากป๊อปอัปบนแถบเครื่องมือ
 
 Hover Zoom+ is free, open source, and does not collect any user data or analytics. Site access is used only to find and load full-size images and videos. Downloading files and adding viewed links to browser history use optional permissions that are only requested if you turn those features on.
 
-Websites sometimes change their layout, which can break zooming until the extension is updated. If something stops working, please report it in the Support tab or on GitHub: https://github.com/extesy/hoverzoom/issues
+Websites sometimes change their layout, which can break zooming until the extension is updated. บางครั้งเว็บไซต์อาจเปลี่ยนรูปแบบหน้าเว็บ ซึ่งอาจทำให้การซูมใช้งานไม่ได้จนกว่าส่วนขยายจะได้รับการอัปเดต หากมีสิ่งใดหยุดทำงาน กรุณารายงานในแท็บ Support หรือบน GitHub: https://github.com/extesy/hoverzoom/issues
