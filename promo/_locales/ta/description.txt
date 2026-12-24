@@ -1,11 +1,11 @@
-Hover your mouse over any image or video thumbnail to see it at full size, automatically scaled to fit your browser window. No need to click through links or open extra tabs just to view a picture.
+எந்தவொரு படம் அல்லது வீடியோ சிறுபடத்தின் மீதும் சுட்டியை நகர்த்தி, அதை உங்கள் உலாவிச் சாளரத்திற்குப் பொருந்துமாறு தானாகவே அளவு மாற்றப்பட்டு முழு அளவில் காணலாம். ஒரு படத்தைப் பார்ப்பதற்காக இணைப்புகளைச் சொடுக்கவோ கூடுதல் தாவல்களைத் திறக்கவோ தேவையில்லை.
 
-Features:
-- Works on over 350 websites (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr, and many more), plus direct image, video, and audio links anywhere on the web.
-- Supports multi-image galleries (scroll or use arrow keys to switch images) and inline video/audio playback.
-- Keyboard and mouse shortcuts to lock, zoom, and pan previews, save files, copy images or links, or require a hold key before zooming.
-- Disable the extension on specific sites, or switch to whitelist mode, directly from the toolbar popup.
+அம்சங்கள்:
+- 350 க்கும் மேற்பட்ட இணையதளங்களில் (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr மற்றும் பல) வேலை செய்யும்; மேலும் இணையத்தில் எங்கிருந்தும் நேரடி படம், வீடியோ மற்றும் ஆடியோ இணைப்புகளையும் ஆதரிக்கும்.
+- பல படத் தொகுப்புகள் (படங்களை மாற்ற சுட்டிச் சக்கரத்தை உருட்டலாம் அல்லது அம்புக்குறி விசைகளைப் பயன்படுத்தலாம்) மற்றும் உள்ளமைக்கப்பட்ட வீடியோ/ஆடியோ இயக்கத்தை ஆதரிக்கிறது.
+- முன்னோட்டங்களைப் பூட்ட, பெரிதாக்க மற்றும் நகர்த்த, கோப்புகளைச் சேமிக்க, படங்கள் அல்லது இணைப்புகளை நகலெடுக்க, அல்லது பெரிதாக்கும் முன் ஒரு விசையைப் பிடித்திருக்க விசைப்பலகை மற்றும் சுட்டிக் குறுக்குவழிகள்.
+- கருவிப்பட்டை மேல்தோன்றும் சாளரத்திலிருந்து குறிப்பிட்ட தளங்களில் நீட்டிப்பை முடக்கலாம், அல்லது விருப்பங்களில் அனுமதிப் பட்டியல் பயன்முறைக்கு மாறலாம்.
 
-Hover Zoom+ is free, open source, and does not collect any user data or analytics. Site access is used only to find and load full-size images and videos. Downloading files and adding viewed links to browser history use optional permissions that are only requested if you turn those features on.
+Hover Zoom+ இலவசமானது, திறந்த மூலமானது, மேலும் எந்தப் பயனர் தரவையோ பகுப்பாய்வையோ சேகரிக்காது. முழு அளவிலான படங்கள் மற்றும் வீடியோக்களைக் கண்டறிந்து ஏற்றுவதற்கு மட்டுமே தள அணுகல் பயன்படுத்தப்படுகிறது. கோப்புகளைப் பதிவிறக்குவதும் பார்த்த இணைப்புகளை உலாவி வரலாற்றில் சேர்ப்பதும் விருப்ப அனுமதிகளைப் பயன்படுத்துகின்றன; அந்த அம்சங்களை நீங்கள் இயக்கினால் மட்டுமே அவை கோரப்படும்.
 
-Websites sometimes change their layout, which can break zooming until the extension is updated. If something stops working, please report it in the Support tab or on GitHub: https://github.com/extesy/hoverzoom/issues
+இணையதளங்கள் சில நேரங்களில் தங்கள் வடிவமைப்பை மாற்றுகின்றன; நீட்டிப்பு புதுப்பிக்கப்படும் வரை அது பெரிதாக்குவதைப் பாதிக்கலாம். ஏதேனும் வேலை செய்யாமல் போனால், ஆதரவுத் தாவலில் அல்லது GitHub இல் தெரிவிக்கவும்: https://github.com/extesy/hoverzoom/issues
