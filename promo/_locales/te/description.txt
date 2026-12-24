@@ -1,11 +1,11 @@
-Hover your mouse over any image or video thumbnail to see it at full size, automatically scaled to fit your browser window. No need to click through links or open extra tabs just to view a picture.
+ఏదైనా చిత్రం లేదా వీడియో థంబ్‌నెయిల్‌పై మౌస్ ఉంచి దాన్ని మీ బ్రౌజర్ విండోకు సరిపోయేలా పూర్తి పరిమాణంలో చూడండి. చిత్రాన్ని చూడటానికి లింక్‌లను క్లిక్ చేయాల్సిన లేదా అదనపు ట్యాబ్‌లను తెరవాల్సిన అవసరం లేదు.
 
-Features:
-- Works on over 350 websites (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr, and many more), plus direct image, video, and audio links anywhere on the web.
-- Supports multi-image galleries (scroll or use arrow keys to switch images) and inline video/audio playback.
-- Keyboard and mouse shortcuts to lock, zoom, and pan previews, save files, copy images or links, or require a hold key before zooming.
-- Disable the extension on specific sites, or switch to whitelist mode, directly from the toolbar popup.
+లక్షణాలు:
+- 350కు పైగా వెబ్‌సైట్లలో (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr, మరియు మరెన్నో), అలాగే వెబ్‌లో ఎక్కడైనా నేరుగా ఉన్న చిత్రం, వీడియో, ఆడియో లింక్‌లపై పనిచేస్తుంది.
+- బహుళ-చిత్ర గ్యాలరీలకు (చిత్రాలను మార్చడానికి స్క్రోల్ చేయండి లేదా బాణం కీలను ఉపయోగించండి) మరియు ఇన్‌లైన్ వీడియో/ఆడియో ప్లేబ్యాక్‌కు మద్దతు ఇస్తుంది.
+- ప్రివ్యూలను లాక్ చేయడానికి, జూమ్ చేయడానికి, పాన్ చేయడానికి, ఫైల్‌లను సేవ్ చేయడానికి, చిత్రాలు లేదా లింక్‌లను కాపీ చేయడానికి, లేదా జూమ్ చేయడానికి ముందు హోల్డ్ కీని ఉపయోగించడానికి కీబోర్డ్ మరియు మౌస్ షార్ట్‌కట్‌లు.
+- టూల్‌బార్ పాప్‌అప్ నుండి నిర్దిష్ట సైట్లలో ఎక్స్‌టెన్షన్‌ను నిలిపివేయండి, లేదా ఎంపికలలో వైట్‌లిస్ట్ మోడ్‌కు మారండి.
 
-Hover Zoom+ is free, open source, and does not collect any user data or analytics. Site access is used only to find and load full-size images and videos. Downloading files and adding viewed links to browser history use optional permissions that are only requested if you turn those features on.
+Hover Zoom+ ఉచితం, ఓపెన్ సోర్స్, మరియు ఏ వినియోగదారు డేటాను లేదా విశ్లేషణలను సేకరించదు. సైట్ యాక్సెస్ కేవలం పూర్తి-పరిమాణ చిత్రాలు మరియు వీడియోలను కనుగొని లోడ్ చేయడానికి మాత్రమే ఉపయోగించబడుతుంది. ఫైల్‌లను డౌన్‌లోడ్ చేయడం మరియు చూసిన లింక్‌లను బ్రౌజర్ చరిత్రకు జోడించడం వంటివి ఐచ్ఛిక అనుమతులను ఉపయోగిస్తాయి, మీరు ఆ ఫీచర్లను ఆన్ చేసినప్పుడు మాత్రమే అవి అడగబడతాయి.
 
-Websites sometimes change their layout, which can break zooming until the extension is updated. If something stops working, please report it in the Support tab or on GitHub: https://github.com/extesy/hoverzoom/issues
+వెబ్‌సైట్లు కొన్నిసార్లు తమ లేఅవుట్‌ను మారుస్తాయి, దీనివల్ల ఎక్స్‌టెన్షన్ అప్‌డేట్ అయ్యే వరకు జూమింగ్ పనిచేయకపోవచ్చు. ఏదైనా పనిచేయడం ఆగిపోతే, దయచేసి సపోర్ట్ ట్యాబ్‌లో లేదా GitHubలో తెలియజేయండి: https://github.com/extesy/hoverzoom/issues
