@@ -1,5 +1,11 @@
-Palielina attēlus/video visās jūsu iecienītākajās vietnēs (Facebook, Amazon u. c.). Novietojiet peles kursoru virs jebkura attēla atbalstītajā vietnē, un paplašinājums automātiski palielinās attēlu līdz to pilnajam izmēram, iekļaujoties pārlūka loga izmēros.
+Hover your mouse over any image or video thumbnail to see it at full size, automatically scaled to fit your browser window. No need to click through links or open extra tabs just to view a picture.
 
-Šī ir atvērtā pirmkoda HoverZoom paplašinājuma versija, kuras sākotnējā, oriģinālā, versija tās eksistēšanas beigās tika izplatīta ar ļaunprātīgu programmatūru un dzēsta no veikala. Šajā versijā dzēstas visas spiegprogrammatūras, novērstas daudzas kļūdas un pievienotas jaunas funkcijas. Paplašinājums nevāc jebkādus statistikas datus. Vienīgā nepieciešamā atļauja ir piekļuve visu vietņu datiem (lai iegūtu pilnus attēlus), un *pēc izvēles* var iedot piekļuvi pārlūka vēsturei, lejupielādēt/glabāt attēlus un iegūt cilņu vietņu saites balstoties uz konkrētās vietnes konfigurācijas.
+Features:
+- Works on over 350 websites (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr, and many more), plus direct image, video, and audio links anywhere on the web.
+- Supports multi-image galleries (scroll or use arrow keys to switch images) and inline video/audio playback.
+- Keyboard and mouse shortcuts to lock, zoom, and pan previews, save files, copy images or links, or require a hold key before zooming.
+- Disable the extension on specific sites, or switch to whitelist mode, directly from the toolbar popup.
 
-Dažreiz vietnes mēdz izmainīt dizainu, un, kad tas notiek, paplašinājumu nepieciešams atjaunināt. Lūdzu, ziņojiet par jebkādām problēmām, kas saistītas ar tālummaiņu, izmantojot Atbalsta cilni vai https://github.com/extesy/hoverzoom/issues vietni.
+Hover Zoom+ is free, open source, and does not collect any user data or analytics. Site access is used only to find and load full-size images and videos. Downloading files and adding viewed links to browser history use optional permissions that are only requested if you turn those features on.
+
+Websites sometimes change their layout, which can break zooming until the extension is updated. If something stops working, please report it in the Support tab or on GitHub: https://github.com/extesy/hoverzoom/issues
