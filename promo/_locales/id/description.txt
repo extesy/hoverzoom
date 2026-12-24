@@ -1,11 +1,11 @@
-Hover your mouse over any image or video thumbnail to see it at full size, automatically scaled to fit your browser window. No need to click through links or open extra tabs just to view a picture.
+Arahkan kursor mouse ke thumbnail gambar atau video mana pun untuk melihatnya dalam ukuran penuh, disesuaikan secara otomatis agar pas dengan jendela browser Anda. Tidak perlu mengeklik tautan atau membuka tab tambahan hanya untuk melihat gambar.
 
-Features:
-- Works on over 350 websites (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr, and many more), plus direct image, video, and audio links anywhere on the web.
-- Supports multi-image galleries (scroll or use arrow keys to switch images) and inline video/audio playback.
-- Keyboard and mouse shortcuts to lock, zoom, and pan previews, save files, copy images or links, or require a hold key before zooming.
-- Disable the extension on specific sites, or switch to whitelist mode, directly from the toolbar popup.
+Fitur:
+- Berfungsi di lebih dari 350 situs web (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr, dan banyak lagi), serta tautan langsung gambar, video, dan audio di seluruh web.
+- Mendukung galeri multi-gambar (gulir atau gunakan tombol panah untuk berpindah gambar) serta pemutaran video/audio langsung.
+- Pintasan keyboard dan mouse untuk mengunci, memperbesar, dan menggeser pratinjau, menyimpan file, menyalin gambar atau tautan, atau mewajibkan tombol tahan sebelum memperbesar.
+- Nonaktifkan ekstensi di situs tertentu dari popup bilah alat, atau beralih ke mode daftar putih di Opsi.
 
-Hover Zoom+ is free, open source, and does not collect any user data or analytics. Site access is used only to find and load full-size images and videos. Downloading files and adding viewed links to browser history use optional permissions that are only requested if you turn those features on.
+Hover Zoom+ gratis, bersumber terbuka, dan tidak mengumpulkan data pengguna maupun analitik apa pun. Akses situs hanya digunakan untuk mencari dan memuat gambar serta video ukuran penuh. Mengunduh file dan menambahkan tautan yang dilihat ke riwayat browser menggunakan izin opsional yang hanya diminta jika Anda mengaktifkan fitur tersebut.
 
-Websites sometimes change their layout, which can break zooming until the extension is updated. If something stops working, please report it in the Support tab or on GitHub: https://github.com/extesy/hoverzoom/issues
+Situs web terkadang mengubah tata letaknya, yang dapat mengganggu fitur perbesaran hingga ekstensi diperbarui. Jika ada sesuatu yang berhenti berfungsi, silakan laporkan di tab Dukungan atau di GitHub: https://github.com/extesy/hoverzoom/issues
