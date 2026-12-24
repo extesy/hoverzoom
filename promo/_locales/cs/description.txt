@@ -1,11 +1,11 @@
-Najeďte myší na libovolný obrázek nebo miniaturu videa a uvidíte ho v plné velikosti, automaticky zmenšeného tak, aby se vešel do okna prohlížeče. No need to click through links or open extra tabs just to view a picture.
+Najeďte myší na jakoukoli miniaturu obrázku nebo videa a zobrazte ji v plné velikosti, automaticky přizpůsobenou oknu prohlížeče. Nemusíte klikat na odkazy ani otevírat další karty, jen abyste si prohlédli obrázek.
 
-Features:
-- Works on over 350 websites (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr, and many more), plus direct image, video, and audio links anywhere on the web.
-- Supports multi-image galleries (scroll or use arrow keys to switch images) and inline video/audio playback.
-- Keyboard and mouse shortcuts to lock, zoom, and pan previews, save files, copy images or links, or require a hold key before zooming.
-- Zakázání rozšíření na konkrétních stránkách nebo přepnutí do režimu bílého seznamu přímo z vyskakovacího okna na panelu nástrojů.
+Funkce:
+- Funguje na více než 350 webech (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr a mnoho dalších) a také na přímých odkazech na obrázky, videa a zvuk kdekoli na webu.
+- Podporuje galerie s více obrázky (přepínejte obrázky kolečkem myši nebo šipkami) a přímé přehrávání videa a zvuku.
+- Klávesové zkratky a ovládání myší pro zamknutí, přibližování a posouvání náhledů, ukládání souborů, kopírování obrázků či odkazů nebo aktivaci zvětšení pouze při podržení klávesy.
+- Zakažte rozšíření na konkrétních webech z vyskakovacího okna na liště, nebo přepněte do režimu bílé listiny v Možnostech.
 
-Hover Zoom+ je zdarma, open source a neshromažďuje žádná uživatelská data ani analytické údaje. Přístup k webovým stránkám se využívá pouze k vyhledání a načtení obrázků a videí v plné velikosti. Stahování souborů a přidávání zobrazených odkazů do historie prohlížeče využívají volitelná oprávnění, která se vyžadují jen v případě, že tyto funkce zapnete.
+Hover Zoom+ je zdarma, má otevřený zdrojový kód a neshromažďuje žádná uživatelská data ani analytiku. Přístup k webům slouží pouze k vyhledávání a načítání obrázků a videí v plné velikosti. Stahování souborů a přidávání prohlížených odkazů do historie prohlížeče používají volitelná oprávnění, která jsou vyžadována pouze v případě, že tyto funkce zapnete.
 
-Webové stránky občas změní své rozložení, což může narušit přibližování, dokud nebude rozšíření aktualizováno. Pokud něco přestane fungovat, nahlaste to prosím na kartě Podpora nebo na GitHubu: https://github.com/extesy/hoverzoom/issues
+Weby občas mění své rozložení, což může dočasně narušit zvětšování až do aktualizace rozšíření. Pokud něco přestane fungovat, nahlaste to prosím na kartě Podpora nebo na stránce GitHub: https://github.com/extesy/hoverzoom/issues
