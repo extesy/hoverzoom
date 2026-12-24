@@ -1,11 +1,11 @@
-Hover your mouse over any image or video thumbnail to see it at full size, automatically scaled to fit your browser window. No need to click through links or open extra tabs just to view a picture.
+Survolez n'importe quelle miniature d'image ou de vidéo avec la souris pour l'afficher en taille réelle, automatiquement ajustée à la fenêtre de votre navigateur. Inutile de cliquer sur les liens ou d'ouvrir des onglets supplémentaires juste pour voir une image.
 
-Features:
-- Works on over 350 websites (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr, and many more), plus direct image, video, and audio links anywhere on the web.
-- Supports multi-image galleries (scroll or use arrow keys to switch images) and inline video/audio playback.
-- Keyboard and mouse shortcuts to lock, zoom, and pan previews, save files, copy images or links, or require a hold key before zooming.
-- Disable the extension on specific sites, or switch to whitelist mode, directly from the toolbar popup.
+Fonctionnalités :
+- Fonctionne sur plus de 350 sites Web (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr et bien d'autres), ainsi que sur les liens directs vers des images, vidéos et fichiers audio partout sur le Web.
+- Prend en charge les galeries multi-images (utilisez la molette ou les flèches pour changer d'image) et la lecture vidéo/audio intégrée.
+- Raccourcis clavier et souris pour verrouiller, zoomer et déplacer les aperçus, enregistrer des fichiers, copier des images ou des liens, ou exiger une touche maintenue avant de zoomer.
+- Désactivez l'extension sur certains sites, ou passez en mode liste blanche, directement depuis la fenêtre de la barre d'outils.
 
-Hover Zoom+ is free, open source, and does not collect any user data or analytics. Site access is used only to find and load full-size images and videos. Downloading files and adding viewed links to browser history use optional permissions that are only requested if you turn those features on.
+Hover Zoom+ est gratuit, open source et ne collecte aucune donnée utilisateur ni statistique. L'accès aux sites sert uniquement à trouver et charger les images et vidéos en taille réelle. Le téléchargement de fichiers et l'ajout des liens consultés à l'historique utilisent des autorisations facultatives demandées uniquement si vous activez ces fonctions.
 
-Websites sometimes change their layout, which can break zooming until the extension is updated. If something stops working, please report it in the Support tab or on GitHub: https://github.com/extesy/hoverzoom/issues
+Les sites Web modifient parfois leur mise en page, ce qui peut interrompre le zoom jusqu'à la mise à jour de l'extension. Si quelque chose ne fonctionne plus, signalez-le dans l'onglet Support ou sur GitHub : https://github.com/extesy/hoverzoom/issues
