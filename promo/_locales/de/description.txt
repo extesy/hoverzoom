@@ -1,11 +1,11 @@
-Hover your mouse over any image or video thumbnail to see it at full size, automatically scaled to fit your browser window. No need to click through links or open extra tabs just to view a picture.
+Bewegen Sie die Maus über ein beliebiges Bild- oder Videovorschaubild, um es in voller Größe zu sehen, automatisch skaliert für Ihr Browserfenster. Sie müssen keine Links anklicken oder zusätzliche Tabs öffnen, nur um ein Bild anzusehen.
 
-Features:
-- Works on over 350 websites (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr, and many more), plus direct image, video, and audio links anywhere on the web.
-- Supports multi-image galleries (scroll or use arrow keys to switch images) and inline video/audio playback.
-- Keyboard and mouse shortcuts to lock, zoom, and pan previews, save files, copy images or links, or require a hold key before zooming.
-- Disable the extension on specific sites, or switch to whitelist mode, directly from the toolbar popup.
+Funktionen:
+- Funktioniert auf über 350 Websites (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr und viele mehr) sowie mit direkten Bild-, Video- und Audiolinks überall im Web.
+- Unterstützt Galerien mit mehreren Bildern (zum Wechseln scrollen oder Pfeiltasten verwenden) sowie direkte Video- und Audiowiedergabe.
+- Tastatur- und Mauskürzel zum Sperren, Zoomen und Schwenken von Vorschauen, Speichern von Dateien, Kopieren von Bildern oder Links sowie für eine optionale Haltetaste vor dem Zoomen.
+- Erweiterung für bestimmte Websites deaktivieren oder in den Whitelist-Modus wechseln, direkt über das Symbolleisten-Popup.
 
-Hover Zoom+ is free, open source, and does not collect any user data or analytics. Site access is used only to find and load full-size images and videos. Downloading files and adding viewed links to browser history use optional permissions that are only requested if you turn those features on.
+Hover Zoom+ ist kostenlos, Open Source und erfasst keinerlei Nutzerdaten oder Analysen. Der Website-Zugriff dient ausschließlich dazu, Bilder und Videos in voller Größe zu finden und zu laden. Das Herunterladen von Dateien und das Hinzufügen angesehener Links zum Browserverlauf verwenden optionale Berechtigungen, die nur angefordert werden, wenn Sie diese Funktionen aktivieren.
 
-Websites sometimes change their layout, which can break zooming until the extension is updated. If something stops working, please report it in the Support tab or on GitHub: https://github.com/extesy/hoverzoom/issues
+Websites ändern manchmal ihr Layout, wodurch das Zoomen bis zu einem Update der Erweiterung unterbrochen werden kann. Wenn etwas nicht mehr funktioniert, melden Sie es bitte im Support-Tab oder auf GitHub: https://github.com/extesy/hoverzoom/issues
