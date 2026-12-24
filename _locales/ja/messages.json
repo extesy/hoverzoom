@@ -1,42 +1,26 @@
 {
     "extName": {
         "message": "Hover Zoom+",
-        "description": "Extension name"
+        "description": "Extension brand name displayed in toolbar, store listings, and headers. Do not translate."
     },
     "extShortName": {
         "message": "HoverZoom",
-        "description": "Short extension name"
+        "description": "Short internal extension name. Do not translate."
     },
     "extDescription": {
-        "message": "あなたのお気に入りのウェブサイト (Facebook，Amazonなど) 上の画像・ビデオをズームします。画像上にマウスカーソルを置くだけで画像を拡大できます。",
-        "description": "Extension description in Chrome webstore (max. 132 characters)"
-    },
-    "popDisableForAllSites": {
-        "message": "全てのWebサイトを無効化",
-        "description": "[popup] Disable the extension"
-    },
-    "popAllowPerSiteToggle": {
-        "message": "Webサイト毎に拡張機能を許可するか設定する",
-        "description": "[popup] Allow per-site extension configuration"
+        "message": "お気に入りのウェブサイト（Facebook、Amazonなど）の画像や動画を拡大表示。マウスカーソルを合わせるだけで簡単にズームできます。",
+        "description": "Short extension description for Chrome Web Store listing (strict max. 132 characters)."
     },
     "popDisableForSite": {
-        "message": "$1 を無効化",
-        "description": "[popup] Disables the extension for a specific site"
+        "message": "$1 で無効にする",
+        "description": "[popup] Toggle label in blacklist mode. '$1' is replaced with the current site hostname (e.g. reddit.com). Keep '$1' unchanged."
     },
     "popEnableForSite": {
-        "message": "$1 を有効化",
-        "description": "[popup] Enables the extension for a specific site"
-    },
-    "popPreloadImages": {
-        "message": "ズームした画像をプリロードする",
-        "description": "[popup] Preload zoomed images"
-    },
-    "popPreloadingImages": {
-        "message": "プリローディング中…",
-        "description": "[popup] Preloading zoomed images"
+        "message": "$1 で有効にする",
+        "description": "[popup] Toggle label in whitelist mode. '$1' is replaced with the current site hostname (e.g. reddit.com). Keep '$1' unchanged."
     },
     "popMoreOptions": {
-        "message": "他のオプション",
+        "message": "その他のオプション",
         "description": "[popup] More options"
     },
     "optTitle": {
@@ -45,54 +29,38 @@
     },
     "optButtonDisableAllPlugins": {
         "message": "すべて無効にする",
-        "description": "[options] disable all plugins button label"
+        "description": "[options] Button label on Plugins tab to disable all visible plugins. Use an antonym pair with optButtonEnableAllPlugins (Disable/Enable)."
     },
     "optButtonEnableAllPlugins": {
-        "message": "すべてを有効にする",
-        "description": "[options] enable all plugins button label"
-    },
-    "optButtonSave": {
-        "message": "保存",
-        "description": "[options] Save button label"
+        "message": "すべて有効にする",
+        "description": "[options] Button label on Plugins tab to enable all visible plugins. Use an antonym pair with optButtonDisableAllPlugins (Enable/Disable)."
     },
     "optButtonCancel": {
         "message": "キャンセル",
-        "description": "[options] Cancel button label"
+        "description": "[options] Cancel button label inside the Options reset confirmation dialog."
     },
     "optButtonReset": {
         "message": "リセット",
-        "description": "[options] Reset button label"
+        "description": "[options] Button label in Options sidebar footer, reset dialog, and Popup footer. Keep identical to optButtonResetAllBannedImages."
     },
     "optSaved": {
         "message": "オプションが保存されました。一部設定はページ更新が必要な場合があります。",
-        "description": "[options] Notification after saving options"
-    },
-    "optCancel": {
-        "message": "改造を中止する。",
-        "description": "[options] Notification after cancelling modification(s) to options"
-    },
-    "optReset": {
-        "message": "オプションで工場出荷時の設定に戻す、保存して適用する。",
-        "description": "[options] Notification after resetting options to factory settings"
+        "description": "[options] Toast notification shown after options are auto-saved."
     },
     "optPageGeneral": {
-        "message": "基本設定",
+        "message": "一般",
         "description": "[options] Page title for general options"
     },
     "optExtensionEnabled": {
         "message": "Hover Zoomを有効にする",
         "description": "[options] Enable Hover Zoom+ option"
     },
-    "optDarkMode": {
-        "message": "ダークモード",
-        "description": "[options] Enable dark mode for Options & Popup"
-    },
     "optSectionView": {
-        "message": "ビューア",
+        "message": "ビューアー",
         "description": "[options] Page section for viewer options"
     },
     "optSectionVideo": {
-        "message": "ビデオ",
+        "message": "動画",
         "description": "[options] Page section for video options"
     },
     "optSectionAudio": {
@@ -100,127 +68,127 @@
         "description": "[options] Page section for audio options"
     },
     "optZoomFactor": {
-        "message": "入力値に合わせて画像を拡大する",
+        "message": "ズーム画像の拡大倍率：",
         "description": "[options] Adjust the size of zoomed images option"
     },
     "optZoomFactorUnitName": {
         "message": "倍",
-        "description": "[options] Unit name (percentage) for zoomed images size option"
+        "description": "[options] Multiplier unit right after the zoom factor number (e.g. '2 times'), NOT clock time or percentage."
     },
     "optZoomFactorTooltip": {
-        "message": "ズームした画像のサイズにこの量を乗じる",
+        "message": "ズームした画像のサイズにこの倍率を掛けます",
         "description": "[options] Tooltip for adjust the size of zoomed images option"
     },
     "optMaxWidth": {
-        "message": "Set max width of zoomed images:",
-        "description": "[options] Adjust the size of zoomed images option"
+        "message": "ズーム画像の最大幅：",
+        "description": "[options] Label before pixel input setting max width of zoomed images (0 = no limit)."
     },
     "optMaxWidthTooltip": {
-        "message": "Set max width of zoomed images by this amount (if 0 then no max width)",
-        "description": "[options] Tooltip for adjust the size of zoomed images option"
+        "message": "ズーム画像の最大幅を設定します（0の場合は無制限）",
+        "description": "[options] Tooltip for max width of zoomed images option."
     },
     "optMaxHeight": {
-        "message": "Set max height of zoomed images:",
-        "description": "[options] Adjust the size of zoomed images option"
+        "message": "ズーム画像の最大高さ：",
+        "description": "[options] Label before pixel input setting max height of zoomed images (0 = no limit)."
     },
     "optMaxHeightTooltip": {
-        "message": "Set max height of zoomed images by this amount (if 0 then no max height)",
-        "description": "[options] Tooltip for adjust the size of zoomed images option"
+        "message": "ズーム画像の最大高さを設定します（0の場合は無制限）",
+        "description": "[options] Tooltip for max height of zoomed images option."
     },
     "optMaxSizeUnitName": {
         "message": "px",
-        "description": "[options] Unit name (px) for zoomed images size option"
+        "description": "[options] Unit badge ('px') for max width and max height inputs."
     },
     "optCaptionLocation": {
-        "message": "キャプション位置",
+        "message": "キャプションの位置：",
         "description": "[options] Adjust the position of the caption"
     },
     "optCaptionLocationTooltip": {
-        "message": "キャプションを画像の上に表示する/下に表示する、または全く表示しない",
+        "message": "キャプションを画像の上または下に表示するか、非表示にします",
         "description": "[options] Tooltip for adjusting the position of the caption"
     },
     "optCaptionLocationAbove": {
-        "message": "上記",
-        "description": "[options] Caption location option to put captions above the image"
+        "message": "上",
+        "description": "[options] Caption dropdown option placing captions above the image. Keep identical to optDetailsLocationAbove."
     },
     "optCaptionLocationBelow": {
-        "message": "以下",
-        "description": "[options] Caption location option to put captions below the image"
+        "message": "下",
+        "description": "[options] Caption dropdown option placing captions below the image. Keep identical to optDetailsLocationBelow."
     },
     "optCaptionLocationNone": {
         "message": "なし",
-        "description": "[options] Caption location option to disable captions"
+        "description": "[options] Caption dropdown option hiding captions completely. Keep identical to optDetailsLocationNone."
     },
     "optDetailsLocation": {
-        "message": "詳細な位置づけ。",
+        "message": "詳細情報の位置：",
         "description": "[options] Adjust the position of details"
     },
     "optDetailsLocationTooltip": {
-        "message": "詳細（サイズ、フォーマット...）を画像の上/下に表示する、または全く表示しない",
+        "message": "詳細情報（サイズ、形式など）を画像の上または下に表示するか、非表示にします",
         "description": "[options] Tooltip for adjusting the position of details"
     },
     "optDetailsLocationAbove": {
-        "message": "上記",
-        "description": "[options] Details location option to put details above the image"
+        "message": "上",
+        "description": "[options] Details dropdown option placing metadata above the image. Keep identical to optCaptionLocationAbove."
     },
     "optDetailsLocationBelow": {
-        "message": "以下",
-        "description": "[options] Details location option to put details below the image"
+        "message": "下",
+        "description": "[options] Details dropdown option placing metadata below the image. Keep identical to optCaptionLocationBelow."
     },
     "optDetailsLocationNone": {
         "message": "なし",
-        "description": "[options] Details location option to disable details"
+        "description": "[options] Details dropdown option hiding metadata completely. Keep identical to optCaptionLocationNone."
     },
     "optFontOutline": {
         "message": "フォントのアウトライン",
-        "description": "[options] Outline option"
+        "description": "[options] Checkbox label enabling white text with a thin black outline for caption and details legibility."
     },
     "optFontOutlineTooltip": {
-        "message": "チェックした場合：キャプションと詳細情報には白色フォントと細い黒枠を使用します。",
+        "message": "有効にすると、キャプションと詳細情報に白い文字と細い黒の縁取りを使用します",
         "description": "[options] Tooltip for outline option"
     },
     "optMouseUnderlap": {
-        "message": "ズームした画像をマウスカーソルの下に拡大する",
-        "description": "[options] Extend zoomed images below the mouse cursor option"
+        "message": "ズームした画像をマウスカーソルの下まで広げて表示する",
+        "description": "[options] Toggle allowing zoomed previews to extend underneath the mouse cursor (when unchecked, previews shrink to avoid covering the cursor)."
     },
     "optMouseUnderlapTooltip": {
-        "message": "チェックを外すと、ズームされた画像は動的にリサイズされます。",
+        "message": "チェックを外すと、カーソルに重ならないようズーム画像が動的にリサイズされます",
         "description": "[options] Tooltip for extend zoomed images below the mouse cursor option"
     },
     "optHideMouseCursor": {
-        "message": "マウスカーソルを非表示にした後",
+        "message": "指定時間後にマウスカーソルを非表示：",
         "description": "[options] Hide mouse cursor option"
     },
     "optHideMouseCursorTooltip": {
-        "message": "チェックした場合、マウスカーソルは遅延後に非表示になります。",
+        "message": "有効にすると、指定した待機時間後にマウスカーソルを非表示にします",
         "description": "[options] Tooltip for hide mouse cursor option"
     },
     "optLockImageZoomFactorEnabled": {
-        "message": "Use zoom factor for lock image",
+        "message": "画像ロック時に拡大倍率を使用する",
         "description": "[options] Use zoom factor for lock image option"
     },
     "optLockImageZoomFactorEnabledTooltip": {
-        "message": "Pressing the 'Lock Image' action key twice will make the image zoom to 100% by default. Enabling this instead will make it zoom by the image factor amount",
-        "description": "[options] Tooltip for use zoom factor for lock image option"
+        "message": "「画面に画像をロックする」アクションキーを2回押すと、通常は100%でズームされます。このオプションを有効にすると、設定した拡大倍率でズームされます。",
+        "description": "[options] Tooltip for lock zoom factor option. Match the translated label of optLockImageKeyTitle."
     },
     "optLockImageZoomDefaultEnabled": {
-        "message": "Locked images start zoomed in",
+        "message": "ロックした画像を最初からズーム状態で表示",
         "description": "[options] Locked images start zoomed in option"
     },
     "optLockImageZoomDefaultEnabledTooltip": {
-        "message": "Pressing the 'Lock Image' action key twice will make the image zoom by default. Enabling this instead will make it zoom by on first press",
-        "description": "[options] Tooltip for locked images start zoomed in option"
+        "message": "「画面に画像をロックする」アクションキーを2回押すと、通常はズームされます。このオプションを有効にすると、1回目の押下でズームされます。",
+        "description": "[options] Tooltip for locked images start zoomed in option. Match the translated label of optLockImageKeyTitle."
     },
     "optPageActionEnabled": {
-        "message": "Change toolbar icon when images can be zoomed",
+        "message": "画像をズームできるときにツールバーアイコンを変更する",
         "description": "[options] Change toolbar icon option"
     },
     "optPageActionEnabledTooltip": {
-        "message": "Toolbar icon changes color when images can be zoomed",
-        "description": "[options] Tooltip for change toolbar icons option"
+        "message": "画像をズームできるページで、ツールバーアイコンの色が変わります",
+        "description": "[options] Tooltip for change toolbar icon option."
     },
     "optShowWhileLoading": {
-        "message": "ロード中にズームした画像を表示する",
+        "message": "読み込み中にズーム画像を表示する",
         "description": "[options] Show zoomed pictures while loading option"
     },
     "optShowWhileLoadingTooltip": {
@@ -236,51 +204,51 @@
         "description": "[options] Tooltip for show high resolution pictures when available option"
     },
     "optGalleriesMouseWheel": {
-        "message": "アルバム表示にマウスホイールを利用する",
+        "message": "マウスホイールでアルバムを操作する",
         "description": "[options] Use mousewheel to navigate albums option"
     },
     "optGalleriesMouseWheelTooltip": {
-        "message": "アルバム表示にマウスホイールを利用できます",
+        "message": "マウスホイールでアルバム内の画像を切り替えます",
         "description": "[options] Tooltip for use mousewheel to navigate albums option"
     },
     "optGalleriesLoopEnabled": {
-        "message": "Loop albums",
+        "message": "アルバムをループ再生する",
         "description": "[options] Loop albums option"
     },
     "optGalleriesLoopEnabledTooltip": {
-        "message": "When navigating past the end of an album, loop back to the start",
+        "message": "アルバムの最後の画像の次へ進むと、最初の画像に戻ります",
         "description": "[options] Tooltip for loop albums option"
     },
     "optDisableMouseWheelForVideo": {
         "message": "動画内の移動にマウスホイールを使用しない（アクションキーは使用可能です）",
-        "description": "[options] Allows you to scroll through albums with the mousewheel but does not change behavior of GFY/Videos"
+        "description": "[options] NEGATED checkbox: when checked, scrolling the mouse wheel does NOT seek inside videos (album wheel navigation still works)."
     },
     "optDisableMouseWheelForVideoTooltip": {
-        "message": "アルバムのスクロールは可能ですが、ビデオの前方/後方へのジャンプはできません。",
-        "description": "[options] Allows you to scroll through albums with the mousewheel but does not change behavior of GFY/Videos"
+        "message": "アルバムのスクロールはできますが、動画の早送り・巻き戻しは行いません",
+        "description": "[options] Tooltip clarifying that checking this option disables wheel seeking in videos while keeping album wheel navigation enabled."
     },
     "optZoomVideos": {
-        "message": "ズーム映像",
+        "message": "動画をズーム",
         "description": "[options] Zoom videos option"
     },
     "optZoomVideosTooltip": {
-        "message": "Supported formats: 3gpp m4v mkv mp4 mpeg-dash ogv webm",
+        "message": "対応フォーマット：3gpp m4v mkv mp4 mpeg-dash ogv webm",
         "description": "[options] Tooltip for zoom videos option"
     },
     "optVideoPositionStep": {
-        "message": "前/次のアクションキー（またはマウスホイール）を使って、ビデオの位置を次のように変更します。",
+        "message": "前後のアクションキー（またはマウスホイール）で移動する動画の秒数",
         "description": "[options] Changing video position amount option"
     },
     "optVideoPositionStepUnitName": {
         "message": "秒",
-        "description": "[options] Unit name (seconds) for changing video position option"
+        "description": "[options] Short unit abbreviation for seconds next to video seek step input. Keep identical to optDurationUnitName."
     },
     "optVideoPositionStepTooltip": {
         "message": "動画をこの秒数だけ前後にスキップする",
         "description": "[options] Tooltip for changing video position option"
     },
     "optMuteVideos": {
-        "message": "拡大ビデオを消音する",
+        "message": "ズームした動画をミュートする",
         "description": "[options] Mute zoomed videos option"
     },
     "optMuteVideosTooltip": {
@@ -288,23 +256,23 @@
         "description": "[options] Tooltip for mute zoomed videos option"
     },
     "optVideoTimestamp": {
-        "message": "ビデオのタイムスタンプを表示する",
+        "message": "動画のタイムスタンプを表示する",
         "description": "[options] Enable timestamp / video length on videos"
     },
     "optVideoTimestampTooltip": {
-        "message": "動画にタイムスタンプや動画の長さを表示する機能",
+        "message": "動画に現在の再生位置と長さを表示します",
         "description": "[options] Tooltip for video length countdown on videos"
     },
     "optVideoPlaybackProgress": {
-        "message": "Show playback progress on videos",
+        "message": "動画に再生進行状況を表示する",
         "description": "[options] Enable playback progress overlay on videos"
     },
     "optVideoPlaybackProgressTooltip": {
-        "message": "Show elapsed time, total duration, and a progress bar on videos",
+        "message": "動画に経過時間、合計時間、プログレスバーを表示します",
         "description": "[options] Tooltip for video playback progress overlay"
     },
     "optVideoVolume": {
-        "message": "ミュートしていない動画の音声音量。",
+        "message": "ミュート解除時の動画の音量：",
         "description": "[options] Audio volume for unmuted videos option"
     },
     "optVideoVolumeUnitName": {
@@ -312,19 +280,19 @@
         "description": "[options] Unit name (percentage) for video volume option"
     },
     "optVideoVolumeTooltip": {
-        "message": "映像が完全にミュートされない場合は、この割合（0～100）で音量を設定してください。",
+        "message": "動画が完全にミュートされていない場合の音量を設定します（0-100）",
         "description": "[options] Tooltip for audio volume for unmuted videos option"
     },
     "optPlayAudio": {
-        "message": "MP3などのオーディオソースの再生",
+        "message": "MP3などのオーディオソースを再生する",
         "description": "[options] Play audio option"
     },
     "optPlayAudioTooltip": {
-        "message": "対応するフォーマットflac m4a mp3 oga ogg opus wav",
+        "message": "対応フォーマット：flac m4a mp3 oga ogg opus wav",
         "description": "[options] Tooltip for play audio option"
     },
     "optAudioVolume": {
-        "message": "オーディオの音量です。",
+        "message": "オーディオの音量：",
         "description": "[options] Audio volume option"
     },
     "optAudioVolumeUnitName": {
@@ -332,35 +300,35 @@
         "description": "[options] Unit name (percentage) for audio volume option"
     },
     "optAudioVolumeTooltip": {
-        "message": "音量をこの割合で設定する（0～100）",
+        "message": "音量をこの割合で設定します（0-100）",
         "description": "[options] Tooltip for audio volume option"
     },
     "optEnableViewerShadow": {
-        "message": "Enable shadow behind image viewer",
+        "message": "画像ビューアーの背後に影を表示する",
         "description": "[options] Enable shadow behind image viewer option"
     },
     "optEnableViewerShadowTooltip": {
-        "message": "Adds a small shadow behind the zoomed image viewer, making it more visible from the background",
-        "description": "[options] Tooltip for enable shadow behind caption and details option"
+        "message": "ズームした画像ビューアーの背後に小さな影を追加し、背景から見やすくします",
+        "description": "[options] Tooltip for enable shadow behind image viewer option."
     },
     "optEnableCaptionDetailShadow": {
-        "message": "Enable shadow behind caption and details",
+        "message": "キャプションと詳細情報の背後に影を表示する",
         "description": "[options] Enable shadow behind caption and details option"
     },
     "optEnableCaptionDetailShadowTooltip": {
-        "message": "Adds a small shadow any captions or details, making it pop out more from the background",
+        "message": "キャプションや詳細情報に小さな影を追加し、背景から浮かび上がって見やすくします",
         "description": "[options] Tooltip for enable shadow behind caption and details option"
     },
     "optEnableAmbilight": {
-        "message": "画像の背後にある環境光を有効にする",
+        "message": "画像の背後にアンビエントライトを有効にする",
         "description": "[options] Enable ambient light behind images option"
     },
     "optEnableAmbilightTooltip": {
-        "message": "フィリップスのAmbilight技術に似た繊細な輝き効果を生み出す",
+        "message": "Philips Ambilight技術のようなほのかな発光効果を表示します",
         "description": "[options] Tooltip for enable ambient light behind images option"
     },
     "optAmbilightHaloSize": {
-        "message": "光輪の大きさ:",
+        "message": "ハローの大きさ：",
         "description": "[options] Size of halo option"
     },
     "optAmbilightHaloSizeUnitName": {
@@ -368,11 +336,11 @@
         "description": "[options] Unit name (percentage) for halo size"
     },
     "optAmbilightHaloSizeTooltip": {
-        "message": "ズームした画像の周りのハローの大きさ（0％：ハローなし）",
+        "message": "ズーム画像の周囲のハローの大きさ（0%：なし）",
         "description": "[options] Tooltip for size of halo"
     },
     "optAmbilightBackgroundOpacity": {
-        "message": "背景の不透明度:",
+        "message": "背景の不透明度：",
         "description": "[options] Background opacity option"
     },
     "optAmbilightBackgroundOpacityUnitName": {
@@ -384,75 +352,67 @@
         "description": "[options] Tooltip for background opacity"
     },
     "optImagePaddingSize": {
-        "message": "Image padding size:",
+        "message": "画像の余白サイズ：",
         "description": "[options] Adjust the zoomed image padding size option"
     },
     "optImagePaddingSizeUnitName": {
-        "message": "pixels",
-        "description": "[options] Unit name (pixels) for zoomed images padding option"
+        "message": "ピクセル",
+        "description": "[options] Unit name (pixels) for image padding size. Keep identical to optFrameThicknessUnitName and optFontSizeUnitName."
     },
     "optImagePaddingSizeTooltip": {
-        "message": "Changes the padding size for zoomed images. Padding determines how close the image can get to the edge of the viewing window",
+        "message": "ズーム画像の周囲の余白サイズを変更します。ウィンドウの端までどれだけ近づけられるかが決まります",
         "description": "[options] Tooltip for adjust the zoomed image padding size option"
     },
     "optFullZoomHidesDetailsCaptions": {
-        "message": "Full zoom key hides details and captions",
+        "message": "フルズーム時に詳細情報とキャプションを非表示にする",
         "description": "[options] Full zoom key hides details and captions option"
     },
     "optFullZoomHidesDetailsCaptionsTooltip": {
-        "message": "When pressing full zoom, details and captions will be hidden, allowing the image able to expand more vertically",
+        "message": "フルズームキーを押している間、詳細情報とキャプションを非表示にし、画像を縦方向により大きく表示できるようにします",
         "description": "[options] Tooltip for full zoom key hides details and captions option"
     },
     "optStatusBarOverlap": {
-        "message": "Allow zoomed images to overlap the status bar",
+        "message": "ズーム画像がステータスバーに重なるのを許可する",
         "description": "[options] Allow zoomed images to overlap the status bar option"
     },
     "optStatusBarOverlapTooltip": {
-        "message": "Allow zoomed images to overlap the status bar, letting more of the window be used",
+        "message": "ズーム画像がステータスバーに重なるのを許可し、ウィンドウの領域をより広く使用できるようにします",
         "description": "[options] Tooltip for allow zoomed images to overlap the status bar option"
     },
     "optHScrollBarOverlap": {
-        "message": "Allow zoomed images to overlap the horizontal scroll bar",
+        "message": "ズーム画像が水平スクロールバーに重なるのを許可する",
         "description": "[options] Allow zoomed images to overlap the horizontal scroll bar option"
     },
     "optHScrollBarOverlapTooltip": {
-        "message": "Allow zoomed images to overlap the horizontal bar, letting more of the window be used",
+        "message": "ズーム画像が水平スクロールバーに重なるのを許可し、ウィンドウの領域をより広く使用できるようにします",
         "description": "[options] Tooltip for allow zoomed images to overlap the horizontal scroll bar option"
     },
     "optCenterImages": {
-        "message": "センター画像",
+        "message": "画像を中央に表示する",
         "description": "[options] Center images in the middle of the page option"
     },
     "optCenterImagesTooltip": {
-        "message": "画像がカーソルに追従するのではなく、中央に表示されるようになりました。",
+        "message": "カーソルに追従させず、画像を中央に表示します",
         "description": "[options] Tooltip for center images in the middle of the page option"
     },
     "optAutoLockImages": {
-        "message": "Automatically lock images",
+        "message": "画像を自動的にロックする",
         "description": "[options] Automatically lock images option"
     },
     "optAutoLockImagesTooltip": {
-        "message": "Automatically lock images when activating Hover Zoom+",
+        "message": "Hover Zoom+ を起動したときに画像を自動的にロックします",
         "description": "[options] Tooltip for automatically lock images option"
     },
     "optFrameBackgroundColor": {
-        "message": "フレームの背景色。",
+        "message": "フレームの背景色：",
         "description": "[options] Frame background color option"
     },
     "optFrameBackgroundColorTooltip": {
         "message": "画像が表示される枠の背景色",
         "description": "[options] Tooltip for frame background color option"
     },
-    "optFrameBackgroundColorChooseText": {
-        "message": "選択",
-        "description": "[options] Frame background color button - Select"
-    },
-    "optFrameBackgroundColorCancelText": {
-        "message": "キャンセル",
-        "description": "[options] Frame background color button - Cancel"
-    },
     "optFrameThickness": {
-        "message": "フレームの厚み。",
+        "message": "フレームの太さ：",
         "description": "[options] Frame thickness option"
     },
     "optFrameThicknessTooltip": {
@@ -461,10 +421,10 @@
     },
     "optFrameThicknessUnitName": {
         "message": "ピクセル",
-        "description": "[options] Unit name (pixel) for frame thickness"
+        "description": "[options] Unit name (pixels) for frame thickness. Keep identical to optImagePaddingSizeUnitName and optFontSizeUnitName."
     },
     "optFontSize": {
-        "message": "文字サイズ",
+        "message": "フォントサイズ：",
         "description": "[options] Font size option"
     },
     "optFontSizeTooltip": {
@@ -473,79 +433,79 @@
     },
     "optFontSizeUnitName": {
         "message": "ピクセル",
-        "description": "[options] Unit name (pixel) for font size"
+        "description": "[options] Unit name (pixels) for font size. Keep identical to optImagePaddingSizeUnitName and optFrameThicknessUnitName."
     },
     "optSectionDelays": {
         "message": "遅延",
         "description": "[options] Page section for delay options"
     },
     "optDisplayDelay": {
-        "message": "画像を表示するまでの遅延時間。",
+        "message": "画像を表示するまでの遅延：",
         "description": "[options] Delay before displaying a picture option"
     },
     "optDisplayDelayVideo": {
-        "message": "動画を表示するまでの遅延時間。",
+        "message": "動画を表示するまでの遅延：",
         "description": "[options] Delay before displaying a video option"
     },
     "optFadeDuration": {
-        "message": "フェードアニメーションの時間。",
+        "message": "フェードアニメーションの長さ：",
         "description": "[options] Fading animation duration option"
     },
     "optDurationUnitName": {
         "message": "秒",
-        "description": "[options] Short form of \"second\" for delay duration"
+        "description": "[options] Short unit abbreviation for seconds next to delay inputs. Keep identical to optVideoPositionStepUnitName."
     },
     "optMouseClickHoldTime": {
-        "message": "Mouse click hold time:",
+        "message": "マウスクリック長押し時間：",
         "description": "[options] Mouse click hold time option"
     },
     "optMouseClickHoldTimeTooltip": {
-        "message": "Amount of time required to hold a mouse click action key before the hold action is triggered",
+        "message": "マウスクリックのアクションキーを長押ししたとき、ホールド操作が発動するまでの時間",
         "description": "[options] Tooltip for mouse click hold time option"
     },
     "optClickHoldTimeUnit": {
-        "message": "milliseconds",
-        "description": "[options] Unit name (pixel) for hold time amount"
+        "message": "ミリ秒",
+        "description": "[options] Unit name (milliseconds) for mouse click hold time. Keep identical to optScrollWheelCooldownUnit."
     },
     "optScrollWheelCooldown": {
-        "message": "Scrollwheel cooldown:",
+        "message": "スクロールホイールのクールダウン：",
         "description": "[options] Mouse scroll wheel cooldown"
     },
     "optScrollWheelCooldownTooltip": {
-        "message": "Amount of time required between mouse scroll events before another action is triggered",
+        "message": "マウススクロールイベントの後に次の操作が発動するまでの待機時間",
         "description": "[options] Tooltip for mouse scrollwheel delay"
     },
     "optScrollWheelCooldownUnit": {
-        "message": "milliseconds",
-        "description": "[options] Unit name (pixel) for hold time amount"
+        "message": "ミリ秒",
+        "description": "[options] Unit name (milliseconds) for scroll wheel cooldown. Keep identical to optClickHoldTimeUnit."
     },
     "optSectionZoomSpeed": {
-        "message": "Zoom speed",
+        "message": "ズーム速度",
         "description": "[options] Page section for zoom speed"
     },
     "optZoomSpeed_P1": {
-        "message": "When an image or video is locked on screen, it can be zoomed in or out using mouse wheel.",
-        "description": "[options] Zoom speed Part 1"
+        "message": "画像や動画を画面にロックしているとき、マウスホイールで拡大・縮小できます。",
+        "description": "[options] Intro sentence under General -> Zoom speed explaining mouse wheel zoom while locked."
     },
     "optZoomSpeed_P2": {
-        "message": "press",
-        "description": "[options] Zoom speed Part 2"
+        "message": "スクロール時に",
+        "description": "[options] Inline text before keycap badges: 'press [+] or [Up] while scrolling to zoom faster'."
     },
     "optZoomSpeed_P3": {
-        "message": "or",
-        "description": "[options] Zoom speed Part 3"
+        "message": "または",
+        "description": "[options] Inline conjunction between two keycap badges: '[+] or [Up]'."
     },
     "optZoomSpeed_P4": {
-        "message": " while scrolling to zoom",
-        "description": "[options] Zoom speed Part 4"
+        "message": "を押すと",
+        "description": "[options] Inline fragment directly after a keycap badge and before bold 'faster'/'slower'. Keep leading space for space-delimited languages."
     },
     "optZoomSpeed_P41": {
-        "message": "faster",
-        "description": "[options] Zoom speed Part 41"
+        "message": "速くズームできます",
+        "description": "[options] Bold text at end of '+' / 'Up' zoom speed bullet ('faster')."
     },
     "optZoomSpeed_P42": {
-        "message": "slower",
-        "description": "[options] Zoom speed Part 42"
+        "message": "遅くズームできます",
+        "description": "[options] Bold text at end of '-' / 'Down' zoom speed bullet ('slower')."
     },
     "optPagePlugins": {
         "message": "プラグイン",
@@ -553,19 +513,19 @@
     },
     "optPlugins": {
         "message": "特定プラグインの有効化・無効化",
-        "description": "[options] Section which contains checkboxes for disabling plugins"
+        "description": "[options] Panel heading on Plugins tab for enabling or disabling site plugins."
     },
     "optPageSites": {
         "message": "サイト",
         "description": "[options] Page title for site options"
     },
     "optSectionSitesEnabled": {
-        "message": "Hover Zoom+を有効にする必要があるURL",
-        "description": "[options] Page section for enabling extension for specific sites"
+        "message": "Hover Zoom+を有効にするURL",
+        "description": "[options] Page section heading for enabling Hover Zoom+ on specific sites (whitelist mode)."
     },
     "optSectionSitesDisabled": {
-        "message": "Hover Zoom+を無効にする必要があるURL",
-        "description": "[options] Page section for enabling extension for specific sites"
+        "message": "Hover Zoom+を無効にするURL",
+        "description": "[options] Page section heading for disabling Hover Zoom+ on specific sites (blacklist mode)."
     },
     "optWhitelistMode": {
         "message": "ホワイトリストモード",
@@ -580,7 +540,7 @@
         "description": "[options] Placeholder for a site url input box"
     },
     "optSiteDisclaimer": {
-        "message": "ドメインフィルターは重複する可能性があることに注意してください。例: \"picasaweb.google.com\" と \"google.com\" をフィルタリングしている場合、\"picasaweb.google.com\" を削除しても \"google.com\" フィルターによって除外されているため、Picasa Web Albums は再アクティブ化されません。",
+        "message": "ドメインフィルターは重複する可能性があることに注意してください。例：\"picasaweb.google.com\" と \"google.com\" を登録している場合、\"picasaweb.google.com\" を削除しても \"google.com\" フィルターで除外されたままになるため、Picasa Web Albums は再び有効になりません。",
         "description": "[options] Disclaimer on the sites option page"
     },
     "optButtonAddSite": {
@@ -592,7 +552,7 @@
         "description": "[options] Page title for action key options"
     },
     "optPageAdvanced": {
-        "message": "アドバンスト",
+        "message": "詳細設定",
         "description": "[options] Page title for advanced options"
     },
     "optSectionAdvanced": {
@@ -604,7 +564,7 @@
         "description": "[options] Add viewed pictures to the browser's history option"
     },
     "optAllowMediaSaving": {
-        "message": "Enable saving media with action key",
+        "message": "アクションキーでメディアを保存できるようにする",
         "description": "[options] Enable saving media with action key option"
     },
     "optFilterNSFW": {
@@ -612,31 +572,31 @@
         "description": "[options] Exclude NSFW images (Reddit only) option"
     },
     "optAlwaysPreload": {
-        "message": "ズームした画像を自動的にプリロード",
+        "message": "ズームした画像を自動的にプリロードする",
         "description": "[options] Automatically preload zoomed images option"
     },
     "optEnableGalleries": {
-        "message": "アルバムサポートを有効にする",
+        "message": "アルバムのサポートを有効にする",
         "description": "[options] Enable albums support option"
     },
     "optEnableNoFocusMsg": {
-        "message": "Action Keysのフォーカスオーバーレイメッセージを有効にする",
+        "message": "アクションキーのフォーカス通知オーバーレイを有効にする",
         "description": "[options] Enable Action Keys focus overlay message option"
     },
     "optEnableNoFocusMsgTooltip": {
-        "message": "ページがフォーカスを失ったとき、Action Keyが壊れているように見えることがあります。このオプションをオンにすると、警告メッセージが表示されます（1回のみ）。",
+        "message": "ページがフォーカスを失うと、アクションキーが動作しないように見えることがあります。有効にすると警告メッセージを表示します（1回のみ）。",
         "description": "[options] Tooltip for enable Action Keys focus overlay message option"
     },
     "optPicturesOpacity": {
-        "message": "ズーム画像の不透明度。",
+        "message": "ズーム画像の不透明度：",
         "description": "[options] Zoomed pictures opacity option"
     },
     "optCaptionOpacity": {
-        "message": "Caption opacity:",
+        "message": "キャプションの不透明度：",
         "description": "[options] Caption opacity option"
     },
     "optDetailsOpacity": {
-        "message": "Details opacity:",
+        "message": "詳細情報の不透明度：",
         "description": "[options] Details opacity option"
     },
     "optOpacityUnitName": {
@@ -644,107 +604,99 @@
         "description": "[options] Unit name (percentage) for opacity option"
     },
     "optDetailsSelectorTooltip": {
-        "message": "Select which detail(s) should show, if details are displayed",
+        "message": "詳細情報を表示する場合に表示する項目を選択します",
         "description": "[options] Tooltip for details selector"
     },
     "optTitleBoxDetails": {
-        "message": "Detail(s) shown:",
+        "message": "表示する詳細情報：",
         "description": "[options] Title for details selector"
     },
     "optShowDetailHost": {
-        "message": "Host",
-        "description": "[options] Show Host Detail"
+        "message": "ホスト",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays media domain/hostname."
     },
     "optShowDetailFilename": {
-        "message": "File Name",
-        "description": "[options] Show File Name Detail"
+        "message": "ファイル名",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays media file name."
     },
     "optShowDetailLastModified": {
-        "message": "Last Modified",
-        "description": "[options] Show Last Modified Detail"
+        "message": "最終更新日時",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays server Last-Modified timestamp."
     },
     "optShowDetailExtension": {
-        "message": "Extension",
-        "description": "[options] Show Extension Detail"
+        "message": "拡張子",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays FILE extension (e.g. .jpg, .mp4), NOT browser extension."
     },
     "optShowDetailContentLength": {
-        "message": "Content Length",
-        "description": "[options] Show Content Length Detail"
+        "message": "ファイルサイズ",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays file size (Content-Length)."
     },
     "optShowDetailDuration": {
-        "message": "Duration",
-        "description": "[options] Show Duration Detail"
+        "message": "再生時間",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays video or audio duration."
     },
     "optShowDetailScale": {
-        "message": "Scale",
-        "description": "[options] Show Scale Detail"
+        "message": "倍率",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays display scale percentage relative to natural size."
     },
     "optShowDetailRatio": {
-        "message": "Ratio",
-        "description": "[options] Show Ratio Detail"
+        "message": "比率",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays width-to-height aspect ratio."
     },
     "optShowDetailDimensions": {
-        "message": "Dimensions",
-        "description": "[options] Show Dimensions Detail"
+        "message": "寸法",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays pixel dimensions (width x height)."
     },
     "optBelowPositionOffset": {
-        "message": "Below position offset:",
+        "message": "下表示の位置オフセット：",
         "description": "[options] Below offset option"
     },
     "optBelowPositionOffsetTooltip": {
-        "message": "Amount to vertically offset the text in the below position (positive values move text down, negative values move text up)",
+        "message": "下に表示するテキストの垂直オフセット量（正の値で下へ、負の値で上へ移動）",
         "description": "[options] Tooltip for below position offset"
     },
     "optAbovePositionOffset": {
-        "message": "Above position offset:",
+        "message": "上表示の位置オフセット：",
         "description": "[options] Above offset option"
     },
     "optAbovePositionOffsetTooltip": {
-        "message": "Amount to vertically offset the text in the above position (positive values move text up, negative values move text down)",
+        "message": "上に表示するテキストの垂直オフセット量（正の値で上へ、負の値で下へ移動）",
         "description": "[options] Tooltip for above position offset"
     },
     "optOffsetUnitName": {
         "message": "px/%",
-        "description": "[options] Unit name (pixel) for offset amount"
-    },
-    "optBelowPositionOffsetUnit": {
-        "message": "Unit Type:",
-        "description": "[options] Set unit type for below offset"
+        "description": "[options] Unit badge showing pixels or percent ('px/%') for text offset input."
     },
     "optBelowPositionOffsetUnitTooltip": {
-        "message": "Choose between pixel or percentage based offset",
+        "message": "オフセットの単位をピクセルまたはパーセントから選択",
         "description": "[options] Tooltip for setting unit for below position offset"
     },
     "optBelowPositionOffsetUnitPixel": {
         "message": "px",
-        "description": "[options] unit type pixel"
+        "description": "[options] Unit dropdown option: pixel ('px'). Keep identical to optAbovePositionOffsetUnitPixel."
     },
     "optBelowPositionOffsetUnitPercent": {
         "message": "%",
-        "description": "[options] Unit type percent"
-    },
-    "optAbovePositionOffsetUnit": {
-        "message": "Unit Type:",
-        "description": "[options] Set unit type for above offset"
+        "description": "[options] Unit dropdown option: percent ('%'). Keep identical to optAbovePositionOffsetUnitPercent."
     },
     "optAbovePositionOffsetUnitTooltip": {
-        "message": "Choose between pixel or percentage based offset",
+        "message": "オフセットの単位をピクセルまたはパーセントから選択",
         "description": "[options] Tooltip for setting unit for above position offset"
     },
     "optAbovePositionOffsetUnitPixel": {
         "message": "px",
-        "description": "[options] unit type pixel"
+        "description": "[options] Unit dropdown option: pixel ('px'). Keep identical to optBelowPositionOffsetUnitPixel."
     },
     "optAbovePositionOffsetUnitPercent": {
         "message": "%",
-        "description": "[options] Unit type percent"
+        "description": "[options] Unit dropdown option: percent ('%'). Keep identical to optBelowPositionOffsetUnitPercent."
     },
     "optUseClipboardNameWhenSavingTooltip": {
-        "message": "Use the text in the clipboard as the file name when saving an image",
+        "message": "画像を保存するとき、クリップボードのテキストをファイル名として使用します",
         "description": "[options] Tooltip for use clipboard text as file name option"
     },
     "optUseClipboardNameWhenSaving": {
-        "message": "Use clipboard text as file name",
+        "message": "クリップボードのテキストをファイル名に使用する",
         "description": "[options] Use clipboard text as file name option"
     },
     "optDisplayImageLoaderTooltip": {
@@ -756,11 +708,11 @@
         "description": "[options] Display image loader option"
     },
     "optUseSeparateTabOrWindowForUnloadableUrlsTooltip": {
-        "message": "Googleイメージなど、HTTPの画像を読み込まないHTTPSのサイトに便利です。",
+        "message": "Google Images など、HTTP画像の読み込みをブロックするHTTPSサイトで役立ちます",
         "description": "[options] Tooltip for using separate tab or window for unloadable urls option"
     },
     "optUseSeparateTabOrWindowForUnloadableUrls": {
-        "message": "ロードできないURLは別で開くようにしてください。",
+        "message": "読み込めないURLを別の場所で開く：",
         "description": "[options] Use separate tab or window for unloadable urls option"
     },
     "optUseSeparateTabForUnloadableUrls": {
@@ -768,7 +720,7 @@
         "description": "[options] Use separate tab for unloadable urls option"
     },
     "optUseSeparateWindowForUnloadableUrls": {
-        "message": "ウインドウ",
+        "message": "ウィンドウ",
         "description": "[options] Use separate window for unloadable urls option"
     },
     "optDownloadFolderTooltip": {
@@ -776,84 +728,84 @@
         "description": "[options] Tooltip for download folder option"
     },
     "optDownloadFolderPlaceholder": {
-        "message": "例：動物／猫",
+        "message": "例：animals/cats",
         "description": "[options] Placeholder for download folder option"
     },
     "optDownloadFolder": {
-        "message": "Save images, videos & audios to folder: Downloads/",
-        "description": "[options] Download folder option"
+        "message": "画像・動画・音声の保存先フォルダー：Downloads/",
+        "description": "[options] Label directly before subfolder input. Keep the literal 'Downloads/' prefix."
     },
     "optRenameDownloadsTooltip": {
-        "message": "Prefix original names of downloads with origin, size, duration and so on for easier management",
+        "message": "管理しやすいよう、元のファイル名の先頭に取得元、サイズ、再生時間などを付加します",
         "description": "[options] Tooltip for rename downloads option"
     },
     "optRenameDownloads": {
-        "message": "Rename saved files by adding:",
-        "description": "[options] Rename downloads option"
+        "message": "以下を追加して保存ファイル名を変更：",
+        "description": "[options] Label preceding five compact checkbox chips (origin, size, duration, index, caption) that prefix saved filenames."
     },
     "optAddDownloadOriginTooltip": {
-        "message": "原産地を追加（例：www.deviantart.com）",
+        "message": "取得元を追加（例：www.deviantart.com）",
         "description": "[options] Tooltip for add download origin option"
     },
     "optAddDownloadOrigin": {
-        "message": "原初",
-        "description": "[options] Add download origin option"
+        "message": "取得元",
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends source hostname to saved filenames."
     },
     "optAddDownloadSizeTooltip": {
         "message": "サイズ（WxH）をピクセル単位で追加する（例：1024x750）",
         "description": "[options] Tooltip for add download size option"
     },
     "optAddDownloadSize": {
-        "message": "大きさ",
-        "description": "[options] Add download size option"
+        "message": "サイズ",
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends pixel dimensions (WxH) to saved filenames."
     },
     "optAddDownloadDurationTooltip": {
-        "message": "ビデオのデュレーション（hh mm ss）を追加する（例：00 16 35）。",
+        "message": "動画の再生時間（hh mm ss）を追加（例：00 16 35）",
         "description": "[options] Tooltip for add download duration option"
     },
     "optAddDownloadDuration": {
-        "message": "存続期間",
-        "description": "[options] Add download duration option"
+        "message": "再生時間",
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends video duration to saved filenames."
     },
     "optAddDownloadIndexTooltip": {
-        "message": "Add index of image in gallery (e.g: third image out of ten: 03-10)",
+        "message": "ギャラリー内の画像の通し番号を追加（例：10枚中3枚目：03-10）",
         "description": "[options] Tooltip for add download index option"
     },
     "optAddDownloadIndex": {
-        "message": "index",
-        "description": "[options] Add download index option"
+        "message": "番号",
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends gallery index (e.g. 03-10) to saved filenames."
     },
     "optAddDownloadCaptionTooltip": {
-        "message": "Add caption (e.g: Mona Lisa by Leonardo da Vinci)",
+        "message": "キャプションを追加（例：レオナルド・ダ・ヴィンチのモナ・リザ）",
         "description": "[options] Tooltip for add download caption option"
     },
     "optAddDownloadCaption": {
-        "message": "caption",
-        "description": "[options] Add download caption option"
+        "message": "キャプション",
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends caption to saved filenames."
     },
     "optDownloadReplaceOriginalFilenameTooltip": {
-        "message": "Replace original filename or remove it if no value supplied (extension is preserved)",
+        "message": "元のファイル名を置き換えます。空欄の場合は元のファイル名を削除します（拡張子は保持されます）",
         "description": "[options] Tooltip for replace original filename when downloading option"
     },
     "optDownloadReplaceOriginalFilenamePlaceholder": {
-        "message": "Example: fullsize_image",
-        "description": "[options] Placeholder for download folder option"
+        "message": "例：fullsize_image",
+        "description": "[options] Placeholder example for replacement filename (without extension)."
     },
     "optDownloadReplaceOriginalFilename": {
-        "message": "On save, replace original filename by:",
+        "message": "保存時に元のファイル名を置換：",
         "description": "[options] Replace original filename when downloading option"
     },
     "optResetAllBannedImagesTooltip": {
-        "message": "After reset, all banned images, videos & audio tracks can be zoomed again",
+        "message": "リセットすると、ブロックしたすべての画像・動画・音声が再びズームできるようになります",
         "description": "[options] Tooltip for reset all banned images option"
     },
     "optResetAllBannedImages": {
-        "message": "Reset all banned images, videos & audio tracks",
+        "message": "ブロックしたすべての画像・動画・音声をリセット",
         "description": "[options] Reset all banned images option"
     },
     "optButtonResetAllBannedImages": {
         "message": "リセット",
-        "description": "[options] Reset all banned images button"
+        "description": "[options] Reset button label on Advanced tab next to banned media reset. Keep identical to optButtonReset."
     },
     "optSectionTroubleshooting": {
         "message": "トラブルシューティング",
@@ -864,7 +816,7 @@
         "description": "[options] Tooltip for enable debug option"
     },
     "optEnableDebug": {
-        "message": "デバッグロギングを有効にする",
+        "message": "デバッグログを有効にする",
         "description": "[options] Enable debug option"
     },
     "optSectionSupportedFormats": {
@@ -872,47 +824,47 @@
         "description": "[options] Page section for supported formats"
     },
     "optSupportedImageFormats": {
-        "message": "画像:",
-        "description": "[options] Page section for supported image formats"
+        "message": "画像：",
+        "description": "[options] Inline group label before supported image format chips on Advanced tab."
     },
     "optSupportedVideoFormats": {
-        "message": "ビデオ:",
-        "description": "[options] Page section for supported video formats"
+        "message": "動画：",
+        "description": "[options] Inline group label before supported video format chips on Advanced tab."
     },
     "optSupportedAudioFormats": {
-        "message": "オーディオ :",
-        "description": "[options] Page section for supported audio formats"
+        "message": "オーディオ：",
+        "description": "[options] Inline group label before supported audio format chips on Advanced tab."
     },
     "optSectionImportExportSettings": {
-        "message": "Import/Export",
+        "message": "インポート／エクスポート",
         "description": "[options] Page section for import/export"
     },
     "optSectionImportExportSettingsTooltip": {
-        "message": "Press export to get a string of your current settings. Press import to load your pasted settings",
-        "description": "[options] Tooltip for input and export options"
+        "message": "「エクスポート」を押すと現在の設定を文字列として取得できます。「インポート」を押すと貼り付けた設定を読み込みます",
+        "description": "[options] Tooltip for import and export settings controls."
     },
     "optImportExportTextArea": {
-        "message": "Paste your saved settings here",
+        "message": "保存した設定をここに貼り付けてください",
         "description": "[options] Placeholder for import and export text area"
     },
     "optButtonImportSettings": {
-        "message": "Import",
+        "message": "インポート",
         "description": "[options] Import a save string from the textarea"
     },
     "optButtonExportSettings": {
-        "message": "Export",
+        "message": "エクスポート",
         "description": "[options] Export a save string into the textarea"
     },
     "optImport": {
-        "message": "Import Success!",
+        "message": "インポートに成功しました！",
         "description": "[options] Notification after successful import to options"
     },
     "optImportFailed": {
-        "message": "Import Failed",
+        "message": "インポートに失敗しました",
         "description": "[options] Notification after failed import to options"
     },
     "optPageFAQ": {
-        "message": "よくあるご質問",
+        "message": "FAQ",
         "description": "[options] Page title for FAQ"
     },
     "optSectionFAQ": {
@@ -920,63 +872,63 @@
         "description": "[options] Page section for Frequently Asked Questions"
     },
     "optFAQ_Q1": {
-        "message": "I edited some options, but I see no changes.",
+        "message": "オプションを変更したのに、反映されません。",
         "description": "[options] FAQ Question 1"
     },
     "optFAQ_A1_AutoSave": {
-        "message": "Options are saved automatically as soon as you change them (no Save button needed).",
+        "message": "オプションは変更するとすぐに自動保存されます（保存ボタンは不要です）。",
         "description": "[options] FAQ Answer 1 part 1 (auto-save)"
     },
     "optFAQ_Reload": {
-        "message": "Reload the page (F5) if a setting doesn't apply immediately.",
+        "message": "設定がすぐに反映されない場合は、ページを再読み込み（F5）してください。",
         "description": "[options] FAQ generic reload hint"
     },
     "optFAQ_OpenSetting": {
-        "message": "Open setting",
+        "message": "設定を開く",
         "description": "[options] Link label in FAQ that jumps directly to a setting"
     },
     "optFAQ_Q2": {
-        "message": "ズームした画像や動画にマウスカーソルを非表示にしたい。",
+        "message": "ズームした画像や動画の上でマウスカーソルを非表示にしたい。",
         "description": "[options] FAQ Question 2"
     },
     "optFAQ_A2_1": {
-        "message": "オプション」→「一般」→「遅延」で、\"マウスカーソルを隠す \"を有効にする。",
-        "description": "[options] FAQ Answer 2 part 1"
+        "message": "「オプション」→「一般」→「遅延」で、「指定時間後にマウスカーソルを非表示」を有効にします。",
+        "description": "[options] FAQ instruction referencing UI path. Match translated labels for optPageGeneral, optSectionDelays, and optHideMouseCursor (without the trailing 'after:')."
     },
     "optFAQ_Q3": {
-        "message": "一部のサイトのみHoverZoom+を有効にしたいのですが、どうすればいいですか？",
+        "message": "一部のサイトでのみHoverZoom+を有効にしたい。",
         "description": "[options] FAQ Question 3"
     },
     "optFAQ_A3_1": {
-        "message": "例：DeviantArt.comと1X.comでHoverZoom+を有効にする。",
-        "description": "[options] FAQ Answer 3 part 1"
+        "message": "例：DeviantArt.com と 1X.com で HoverZoom+ を有効にする場合：",
+        "description": "[options] FAQ Answer 3 intro. Keep literal domain examples 'DeviantArt.com' and '1X.com'."
     },
     "optFAQ_A3_2": {
-        "message": "オプション」→「サイト」で、\"ホワイトリストモード \"を有効にする。",
-        "description": "[options] FAQ Answer 3 part 2"
+        "message": "「オプション」→「サイト」で、「ホワイトリストモード」を有効にします。",
+        "description": "[options] FAQ instruction referencing UI path. Match translated labels for optPageSites and optWhitelistMode."
     },
     "optFAQ_A3_3": {
-        "message": "DeviantArt.com と 1X.com を URL リストに追加（大文字と小文字は区別されません。）",
-        "description": "[options] FAQ Answer 3 part 3"
+        "message": "URL リストに DeviantArt.com と 1X.com を追加します（大文字と小文字は区別されません）",
+        "description": "[options] FAQ Answer 3 step. Keep literal domain examples 'DeviantArt.com' and '1X.com'."
     },
     "optFAQ_Q4": {
         "message": "画面より大きい画像や動画でも元のサイズに拡大したい。",
         "description": "[options] FAQ Question 4"
     },
     "optFAQ_A4_1": {
-        "message": "画像や動画にカーソルを合わせると、画面にロックされます（デフォルトのアクションキー：\"L\"）。",
-        "description": "[options] FAQ Answer 4 part 1"
+        "message": "画像や動画にカーソルを合わせてから、画面にロックします（デフォルトのアクションキー：\"L\"）。",
+        "description": "[options] FAQ Answer 4 step 1. Keep literal default lock key \"L\" unchanged."
     },
     "optFAQ_A4_2": {
-        "message": "画像や動画が原寸大で表示されるようになりました。マウスホイールで拡大・縮小ができます。",
+        "message": "これで画像や動画が原寸大で表示されます。マウスホイールで拡大・縮小できます。",
         "description": "[options] FAQ Answer 4 part 2"
     },
     "optFAQ_Q5": {
-        "message": "アクションキーが効かない",
+        "message": "アクションキーが動作しません！",
         "description": "[options] FAQ Question 5"
     },
     "optFAQ_A5_1": {
-        "message": "アクションキーが壊れているように見えることがありますが、これは通常、ページのフォーカスが外れたときに起こります。",
+        "message": "アクションキーが動作しないように見えることがありますが、これは通常、ページのフォーカスが外れているために起こります。",
         "description": "[options] FAQ Answer 5 part 1"
     },
     "optFAQ_A5_2": {
@@ -984,20 +936,16 @@
         "description": "[options] FAQ Answer 5 part 2"
     },
     "optFAQ_A5_3": {
-        "message": "オプション→詳細設定で、「Action Keysのフォーカスオーバーレイメッセージを有効にする」を有効にすると、フォーカスが外れたときに警告メッセージが表示されるようになります。",
-        "description": "[options] FAQ Answer 5 part 3"
+        "message": "「オプション」→「詳細設定」で、「アクションキーのフォーカス通知オーバーレイを有効にする」を有効にすると、フォーカスが外れたときに警告メッセージが表示されます。",
+        "description": "[options] FAQ instruction referencing UI path. Match translated labels for optPageAdvanced and optEnableNoFocusMsg."
     },
     "optFAQ_Q7": {
-        "message": "I hover an image or video but sometimes nothing happens!",
+        "message": "画像や動画にカーソルを合わせても、時々何も起きません！",
         "description": "[options] FAQ Question 7"
     },
     "optFAQ_A7": {
-        "message": "Scroll down or click anywhere on page to wake up HoverZoom+!",
+        "message": "下へスクロールするか、ページ上の任意の場所をクリックして HoverZoom+ を起動してください！",
         "description": "[options] FAQ Answer 7"
-    },
-    "optPixelsUnitName": {
-        "message": "ピクセル",
-        "description": "[options] Unit name (pixels)"
     },
     "optActionKeyTitle": {
         "message": "HoverZoom+を有効にする",
@@ -1008,7 +956,7 @@
         "description": "[options] Action key description"
     },
     "optToggleKeyTitle": {
-        "message": "トグル HoverZoom+",
+        "message": "HoverZoom+ の切り替え",
         "description": "[options] Action key title"
     },
     "optToggleKeyDescription": {
@@ -1032,11 +980,11 @@
         "description": "[options] Action key description"
     },
     "optBanKeyTitle": {
-        "message": "Ban image",
+        "message": "画像をブロックする",
         "description": "[options] Action key title"
     },
     "optBanKeyDescription": {
-        "message": "Holding this key down adds the zoomed image or video to ban list. Use it when you do not want an image or video to be zoomed again on this page.",
+        "message": "このキーを押し続けると、ズームした画像や動画をブロックリストに追加します。このページで二度とズームしたくない画像や動画に使用します。",
         "description": "[options] Action key description"
     },
     "optOpenImageInWindowKeyTitle": {
@@ -1052,7 +1000,7 @@
         "description": "[options] Action key title"
     },
     "optOpenImageInTabKeyDescription": {
-        "message": "このキーを押すと、現在閲覧している画像や動画を新しいタブで開きます。もう一度このキーを押すと、そのタブが閉じます。Shift+キーで、画像を背景のタブで開きます。",
+        "message": "このキーを押すと、現在閲覧している画像や動画を新しいタブで開きます。もう一度押すとタブを閉じます。Shift+キーでバックグラウンドのタブで開きます。",
         "description": "[options] Action key description"
     },
     "optLockImageKeyTitle": {
@@ -1068,15 +1016,15 @@
         "description": "[options] Action key title"
     },
     "optSaveImageKeyDescription": {
-        "message": "Press this key to save the image or video you are currently viewing. (Requires 'Enable saving media with action key' to be checked)",
-        "description": "[options] Action key description"
+        "message": "このキーを押すと、現在表示している画像や動画を保存します。（「アクションキーでメディアを保存できるようにする」を有効にする必要があります）",
+        "description": "[options] Action key description. Match the translated label for optAllowMediaSaving."
     },
     "optFullZoomKeyTitle": {
         "message": "フルズームを有効にする",
         "description": "[options] Action key title"
     },
     "optFullZoomKeyDescription": {
-        "message": "このキーを押している間、画像は使用可能なすべての領域を使用して表示されます。高解像度の写真にのみ有効です。",
+        "message": "このキーを押している間、使用可能なすべての領域を使って画像を表示します。高解像度の画像にのみ有効です。",
         "description": "[options] Action key description"
     },
     "optCopyImageKeyTitle": {
@@ -1084,7 +1032,7 @@
         "description": "[options] Action key title"
     },
     "optCopyImageKeyDescription": {
-        "message": "このキーが押されると、画像がクリップボードにコピーされます。",
+        "message": "このキーを押すと、画像をクリップボードにコピーします。",
         "description": "[options] Action key description"
     },
     "optCopyImageUrlKeyTitle": {
@@ -1092,11 +1040,11 @@
         "description": "[options] Action key title"
     },
     "optCopyImageUrlKeyDescription": {
-        "message": "このキーを押すと、画像やビデオの URL がクリップボードにコピーされます。",
+        "message": "このキーを押すと、画像や動画のURLをクリップボードにコピーします。",
         "description": "[options] Action key description"
     },
     "optPrevImgKeyTitle": {
-        "message": "前の画像をギャラリーで見る",
+        "message": "ギャラリーの前の画像を表示",
         "description": "[options] Action key title"
     },
     "optPrevImgKeyDescription": {
@@ -1104,7 +1052,7 @@
         "description": "[options] Action key description"
     },
     "optNextImgKeyTitle": {
-        "message": "次の画像をギャラリーで見る",
+        "message": "ギャラリーの次の画像を表示",
         "description": "[options] Action key title"
     },
     "optNextImgKeyDescription": {
@@ -1112,27 +1060,27 @@
         "description": "[options] Action key description"
     },
     "optFlipImageKeyTitle": {
-        "message": "フリップイメージ",
+        "message": "画像を反転",
         "description": "[options] Action key title"
     },
     "optFlipImageKeyDescription": {
-        "message": "このキーを押すと、画像が縦と横に交互に反転します。ミラーリングされた画像や動画内のテキストやロゴを読むのに便利です。",
+        "message": "このキーを押すと、画像が上下と左右に交互に反転します。反転した画像や動画内のテキストやロゴを読むのに便利です。",
         "description": "[options] Action key description"
     },
-    "optrotateImageKeyTitle": {
-        "message": "Rotate image",
-        "description": "[options] Action key title"
+    "optRotateImageKeyTitle": {
+        "message": "画像を回転",
+        "description": "[options] Action key title. Rotates the image or video."
     },
-    "optrotateImageKeyDescription": {
-        "message": "Press this key to rotate image.",
-        "description": "[options] Action key description"
+    "optRotateImageKeyDescription": {
+        "message": "このキーを押すと、画像を回転させます。",
+        "description": "[options] Action key description. Rotates the image or video."
     },
     "optFooterSourceCode": {
         "message": "ソースコード",
         "description": "[options] Source code link in page footer"
     },
     "optFooterChangelog": {
-        "message": "チェンジログ",
+        "message": "変更履歴",
         "description": "[options] Changelog link in page footer"
     },
     "optFooterReportIssue": {
@@ -1140,63 +1088,63 @@
         "description": "[options] Report a bug link in page footer"
     },
     "optFooterVersionCopyright": {
-        "message": "Version $1 - © 2014-$2 Oleg Anashkin",
-        "description": "[options] Copyright and version number in page footer"
+        "message": "バージョン $1 - © 2014-$2 Oleg Anashkin",
+        "description": "[options] Copyright and version line in sidebar footer. '$1' is version, '$2' is current year. Keep '$1', '$2', '2014-$2', and 'Oleg Anashkin' unchanged."
     },
     "msgClickPageToPlayVideo": {
-        "message": "ページ上の任意の場所をクリックし、もう一度カーソルを合わせます。",
-        "description": "User must interact with the document first to play video: https://goo.gl/xX8pDD"
+        "message": "ページ上の任意の場所をクリックしてから、もう一度カーソルを合わせてください",
+        "description": "[viewer] Overlay message shown when browser autoplay policy requires a click on the page before playing zoomed video."
     },
     "msgClickPageToActivateActionKeys": {
-        "message": "ページ上の任意の場所をクリックして、Action Keyを起動します。",
-        "description": "Action keys are active only if page is focused"
+        "message": "ページ上の任意の場所をクリックしてアクションキーを有効にしてください",
+        "description": "[viewer] One-time overlay warning shown when the page lacks focus and action keys cannot fire."
     },
     "optTheme": {
-        "message": "Theme:",
+        "message": "テーマ：",
         "description": "[options] Theme selector label"
     },
     "optThemeSystem": {
-        "message": "System",
+        "message": "システム",
         "description": "[options] Follow operating system color scheme"
     },
     "optThemeLight": {
-        "message": "Light",
+        "message": "ライト",
         "description": "[options] Light color scheme"
     },
     "optThemeDark": {
-        "message": "Dark",
+        "message": "ダーク",
         "description": "[options] Dark color scheme"
     },
     "optFilterPluginsPlaceholder": {
-        "message": "Filter plugins...",
+        "message": "プラグインを絞り込み...",
         "description": "[options] Search placeholder for filtering plugins list"
     },
     "optPluginCount": {
-        "message": "$1 of $2 enabled",
-        "description": "[options] Count of enabled plugins out of total"
+        "message": "$2 個中 $1 個有効",
+        "description": "[options] Counter in Plugins toolbar. '$1' is enabled count, '$2' is total count. Keep '$1' and '$2' unchanged."
     },
     "optButtonResetConfirm": {
-        "message": "Click again to confirm",
-        "description": "[options] Confirmation prompt shown on first click of Reset button"
+        "message": "もう一度クリックして確定",
+        "description": "[popup] Inline confirmation label shown on Reset button after first click (2-click confirm)."
     },
     "optResetConfirmMessage": {
-        "message": "Reset all Hover Zoom+ options to factory defaults?",
-        "description": "[options] Confirmation dialog text before resetting all options to factory defaults"
+        "message": "Hover Zoom+ のすべてのオプションを初期設定に戻しますか？",
+        "description": "[options] Confirmation dialog body text before resetting all options to factory defaults."
     },
     "optResetDone": {
-        "message": "Options reset to factory settings.",
+        "message": "オプションを初期設定に戻しました。",
         "description": "[options] Notification after resetting options to factory settings"
     },
     "optButtonCopy": {
-        "message": "Copy",
+        "message": "コピー",
         "description": "[options] Copy exported settings button label"
     },
     "optCopied": {
-        "message": "Copied to clipboard.",
+        "message": "クリップボードにコピーしました。",
         "description": "[options] Notification after copying exported settings"
     },
     "popUnavailableSite": {
-        "message": "Not available on this page",
-        "description": "[popup] Shown when per-site toggle cannot be used on browser internal pages"
+        "message": "このページでは利用できません",
+        "description": "[popup] Status text shown on browser internal pages (chrome://, about:, store pages) where the per-site toggle cannot be used."
     }
 }

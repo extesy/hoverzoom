@@ -1,5 +1,11 @@
-Zoom images/videos on all your favorite websites (Facebook, Amazon, etc). Hover your mouse over any image on the supported websites and the extension will automatically enlarge the image to its full size, making sure that it still fits into the browser window.
+ඕනෑම රූපයක් හෝ වීඩියෝ සිඟිති රූපයක් මත මවුසය ගෙන ගිය විට එය ඔබේ බ්‍රවුසර කවුළුවට ගැළපෙන පරිදි ස්වයංක්‍රීයව ප්‍රමාණය සකසා සම්පූර්ණ ප්‍රමාණයෙන් බලන්න. පින්තූරයක් බැලීමටම සබැඳි මත ක්ලික් කිරීමට හෝ අමතර ටැබ් විවෘත කිරීමට අවශ්‍ය නැත.
 
-This is an open source version of the original HoverZoom extension which is now overrun by malware and deleted from store. In this version all spyware has been removed, many bugs were fixed and new features were added. It doesn't collect any statistics whatsoever. The only permission it needs is to access data on all websites (to extract full images), and *optional* permissions to access browser history, download/save images or get tab urls for per-site configuration.
+විශේෂාංග:
+- වෙබ් අඩවි 350කට වැඩි ගණනක (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr සහ තවත් බොහෝ දේ) මෙන්ම වෙබයේ ඕනෑම තැනක ඇති සෘජු රූප, වීඩියෝ සහ ශ්‍රව්‍ය සබැඳි සඳහාද ක්‍රියා කරයි.
+- බහු-රූප ගැලරි (රූප මාරු කිරීමට අනුචලනය කරන්න හෝ ඊතල යතුරු භාවිත කරන්න) සහ පිටුව තුළම වීඩියෝ/ශ්‍රව්‍ය ධාවනය සඳහා සහාය දක්වයි.
+- පෙරදසුන් අගුළු දැමීමට, විශාලනය කිරීමට සහ එහා මෙහා ගෙන යාමට, ගොනු සුරැකීමට, රූප හෝ සබැඳි පිටපත් කිරීමට, හෝ විශාලනය කිරීමට පෙර යතුරක් ඔබාගෙන සිටීම අවශ්‍ය කිරීමට යතුරුපුවරු සහ මවුස කෙටිමං.
+- මෙවලම් තීරු උත්පතනයෙන් සෘජුවම නිශ්චිත අඩවිවල දිගුව අබල කරන්න, නැතහොත් අනුමත ලැයිස්තු ප්‍රකාරයට මාරු වන්න.
 
-Sometimes sites change design and when it happens, the extension needs to be updated. Please report any issues with zoom not working by using Support tab or https://github.com/extesy/hoverzoom/issues page.
+Hover Zoom+ නොමිලේ, විවෘත මූලාශ්‍ර වන අතර කිසිදු පරිශීලක දත්තයක් හෝ විශ්ලේෂණයක් රැස් නොකරයි. අඩවි ප්‍රවේශය භාවිත කරන්නේ සම්පූර්ණ ප්‍රමාණයේ රූප සහ වීඩියෝ සොයා පූරණය කිරීමට පමණි. ගොනු බාගැනීම සහ නැරඹූ සබැඳි බ්‍රවුසර ඉතිහාසයට එක් කිරීම සඳහා භාවිත කරන්නේ ඔබ එම විශේෂාංග සක්‍රිය කළහොත් පමණක් ඉල්ලා සිටින විකල්ප අවසරයන්ය.
+
+වෙබ් අඩවි සමහර විට ඒවායේ පිරිසැලසුම වෙනස් කරන අතර, දිගුව යාවත්කාලීන කරන තෙක් විශාලනය කිරීම අඩපණ විය හැකිය. යමක් ක්‍රියා කිරීම නතර වුවහොත්, කරුණාකර එය සහාය ටැබයෙහි හෝ GitHub හි වාර්තා කරන්න: https://github.com/extesy/hoverzoom/issues

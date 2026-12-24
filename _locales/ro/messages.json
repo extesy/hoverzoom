@@ -1,39 +1,23 @@
 {
     "extName": {
         "message": "Hover Zoom+",
-        "description": "Extension name"
+        "description": "Extension brand name displayed in toolbar, store listings, and headers. Do not translate."
     },
     "extShortName": {
         "message": "HoverZoom",
-        "description": "Short extension name"
+        "description": "Short internal extension name. Do not translate."
     },
     "extDescription": {
-        "message": "Mărește imaginile/videoclipurile de pe site-urile tale preferate. Treci cu mouse-ul peste o imagine pentru a o mări.",
-        "description": "Extension description in Chrome webstore (max. 132 characters)"
-    },
-    "popDisableForAllSites": {
-        "message": "Dezactivează pentru toate site-urile",
-        "description": "[popup] Disable the extension"
-    },
-    "popAllowPerSiteToggle": {
-        "message": "Permite configurarea extensiei per-site",
-        "description": "[popup] Allow per-site extension configuration"
+        "message": "Mărește imagini/videoclipuri pe site-urile preferate (Facebook, Amazon etc.). Treci cu mouse-ul peste imagine pentru a o mări.",
+        "description": "Short extension description for Chrome Web Store listing (strict max. 132 characters)."
     },
     "popDisableForSite": {
         "message": "Dezactivează pentru $1",
-        "description": "[popup] Disables the extension for a specific site"
+        "description": "[popup] Toggle label in blacklist mode. '$1' is replaced with the current site hostname (e.g. reddit.com). Keep '$1' unchanged."
     },
     "popEnableForSite": {
         "message": "Activează pentru $1",
-        "description": "[popup] Enables the extension for a specific site"
-    },
-    "popPreloadImages": {
-        "message": "Preîncarcă imaginile mărite",
-        "description": "[popup] Preload zoomed images"
-    },
-    "popPreloadingImages": {
-        "message": "Preîncărcare...",
-        "description": "[popup] Preloading zoomed images"
+        "description": "[popup] Toggle label in whitelist mode. '$1' is replaced with the current site hostname (e.g. reddit.com). Keep '$1' unchanged."
     },
     "popMoreOptions": {
         "message": "Mai multe opțiuni",
@@ -45,35 +29,23 @@
     },
     "optButtonDisableAllPlugins": {
         "message": "Dezactivează toate",
-        "description": "[options] disable all plugins button label"
+        "description": "[options] Button label on Plugins tab to disable all visible plugins. Use an antonym pair with optButtonEnableAllPlugins (Disable/Enable)."
     },
     "optButtonEnableAllPlugins": {
         "message": "Activează toate",
-        "description": "[options] enable all plugins button label"
-    },
-    "optButtonSave": {
-        "message": "Salvează",
-        "description": "[options] Save button label"
+        "description": "[options] Button label on Plugins tab to enable all visible plugins. Use an antonym pair with optButtonDisableAllPlugins (Enable/Disable)."
     },
     "optButtonCancel": {
         "message": "Anulează",
-        "description": "[options] Cancel button label"
+        "description": "[options] Cancel button label inside the Options reset confirmation dialog."
     },
     "optButtonReset": {
         "message": "Resetează",
-        "description": "[options] Reset button label"
+        "description": "[options] Button label in Options sidebar footer, reset dialog, and Popup footer. Keep identical to optButtonResetAllBannedImages."
     },
     "optSaved": {
         "message": "Opțiuni salvate. Unele setări ar putea necesita o reîmprospătare a paginii.",
-        "description": "[options] Notification after saving options"
-    },
-    "optCancel": {
-        "message": "Modificări anulate.",
-        "description": "[options] Notification after cancelling modification(s) to options"
-    },
-    "optReset": {
-        "message": "Opțiunile se resetează la setările din fabrică, salvează pentru a fi aplicate.",
-        "description": "[options] Notification after resetting options to factory settings"
+        "description": "[options] Toast notification shown after options are auto-saved."
     },
     "optPageGeneral": {
         "message": "General",
@@ -82,10 +54,6 @@
     "optExtensionEnabled": {
         "message": "Activează Hover Zoom",
         "description": "[options] Enable Hover Zoom+ option"
-    },
-    "optDarkMode": {
-        "message": "Modul întunecat",
-        "description": "[options] Enable dark mode for Options & Popup"
     },
     "optSectionView": {
         "message": "Vizualizator",
@@ -105,31 +73,31 @@
     },
     "optZoomFactorUnitName": {
         "message": "ori",
-        "description": "[options] Unit name (percentage) for zoomed images size option"
+        "description": "[options] Multiplier unit right after the zoom factor number (e.g. '2 times'), NOT clock time or percentage."
     },
     "optZoomFactorTooltip": {
         "message": "De câte ori va fi mărită o imagine",
         "description": "[options] Tooltip for adjust the size of zoomed images option"
     },
     "optMaxWidth": {
-        "message": "Set max width of zoomed images:",
-        "description": "[options] Adjust the size of zoomed images option"
+        "message": "Setează lățimea maximă a imaginilor mărite:",
+        "description": "[options] Label before pixel input setting max width of zoomed images (0 = no limit)."
     },
     "optMaxWidthTooltip": {
-        "message": "Set max width of zoomed images by this amount (if 0 then no max width)",
-        "description": "[options] Tooltip for adjust the size of zoomed images option"
+        "message": "Setează lățimea maximă a imaginilor mărite la această valoare (0 pentru fără limită)",
+        "description": "[options] Tooltip for max width of zoomed images option."
     },
     "optMaxHeight": {
-        "message": "Set max height of zoomed images:",
-        "description": "[options] Adjust the size of zoomed images option"
+        "message": "Setează înălțimea maximă a imaginilor mărite:",
+        "description": "[options] Label before pixel input setting max height of zoomed images (0 = no limit)."
     },
     "optMaxHeightTooltip": {
-        "message": "Set max height of zoomed images by this amount (if 0 then no max height)",
-        "description": "[options] Tooltip for adjust the size of zoomed images option"
+        "message": "Setează înălțimea maximă a imaginilor mărite la această valoare (0 pentru fără limită)",
+        "description": "[options] Tooltip for max height of zoomed images option."
     },
     "optMaxSizeUnitName": {
         "message": "px",
-        "description": "[options] Unit name (px) for zoomed images size option"
+        "description": "[options] Unit badge ('px') for max width and max height inputs."
     },
     "optCaptionLocation": {
         "message": "Poziția legendei:",
@@ -141,15 +109,15 @@
     },
     "optCaptionLocationAbove": {
         "message": "Deasupra",
-        "description": "[options] Caption location option to put captions above the image"
+        "description": "[options] Caption dropdown option placing captions above the image. Keep identical to optDetailsLocationAbove."
     },
     "optCaptionLocationBelow": {
         "message": "Dedesubt",
-        "description": "[options] Caption location option to put captions below the image"
+        "description": "[options] Caption dropdown option placing captions below the image. Keep identical to optDetailsLocationBelow."
     },
     "optCaptionLocationNone": {
         "message": "Fără",
-        "description": "[options] Caption location option to disable captions"
+        "description": "[options] Caption dropdown option hiding captions completely. Keep identical to optDetailsLocationNone."
     },
     "optDetailsLocation": {
         "message": "Poziția detaliilor:",
@@ -161,19 +129,19 @@
     },
     "optDetailsLocationAbove": {
         "message": "Deasupra",
-        "description": "[options] Details location option to put details above the image"
+        "description": "[options] Details dropdown option placing metadata above the image. Keep identical to optCaptionLocationAbove."
     },
     "optDetailsLocationBelow": {
         "message": "Dedesubt",
-        "description": "[options] Details location option to put details below the image"
+        "description": "[options] Details dropdown option placing metadata below the image. Keep identical to optCaptionLocationBelow."
     },
     "optDetailsLocationNone": {
         "message": "Fără",
-        "description": "[options] Details location option to disable details"
+        "description": "[options] Details dropdown option hiding metadata completely. Keep identical to optCaptionLocationNone."
     },
     "optFontOutline": {
         "message": "Contur font",
-        "description": "[options] Outline option"
+        "description": "[options] Checkbox label enabling white text with a thin black outline for caption and details legibility."
     },
     "optFontOutlineTooltip": {
         "message": "Dacă este bifat: folosește font alb + margine neagră subțire pentru legendă și detalii",
@@ -181,7 +149,7 @@
     },
     "optMouseUnderlap": {
         "message": "Extinde imaginile mărite sub cursorul mouse-ului",
-        "description": "[options] Extend zoomed images below the mouse cursor option"
+        "description": "[options] Toggle allowing zoomed previews to extend underneath the mouse cursor (when unchecked, previews shrink to avoid covering the cursor)."
     },
     "optMouseUnderlapTooltip": {
         "message": "Dacă nu este bifat, imaginile mărite vor fi redimensionate dinamic",
@@ -196,28 +164,28 @@
         "description": "[options] Tooltip for hide mouse cursor option"
     },
     "optLockImageZoomFactorEnabled": {
-        "message": "Use zoom factor for lock image",
+        "message": "Folosește factorul de zoom la blocarea imaginii",
         "description": "[options] Use zoom factor for lock image option"
     },
     "optLockImageZoomFactorEnabledTooltip": {
-        "message": "Pressing the 'Lock Image' action key twice will make the image zoom to 100% by default. Enabling this instead will make it zoom by the image factor amount",
-        "description": "[options] Tooltip for use zoom factor for lock image option"
+        "message": "Apăsarea de două ori a tastei de acțiune 'Blochează imaginea pe ecran' va mări imaginea la 100% în mod implicit. Activând această opțiune, se va mări cu factorul de zoom setat",
+        "description": "[options] Tooltip for lock zoom factor option. Match the translated label of optLockImageKeyTitle."
     },
     "optLockImageZoomDefaultEnabled": {
-        "message": "Locked images start zoomed in",
+        "message": "Imaginile blocate pornesc deja mărite",
         "description": "[options] Locked images start zoomed in option"
     },
     "optLockImageZoomDefaultEnabledTooltip": {
-        "message": "Pressing the 'Lock Image' action key twice will make the image zoom by default. Enabling this instead will make it zoom by on first press",
-        "description": "[options] Tooltip for locked images start zoomed in option"
+        "message": "Apăsarea de două ori a tastei de acțiune 'Blochează imaginea pe ecran' mărește imaginea în mod implicit. Activând această opțiune, se va mări de la prima apăsare",
+        "description": "[options] Tooltip for locked images start zoomed in option. Match the translated label of optLockImageKeyTitle."
     },
     "optPageActionEnabled": {
-        "message": "Change toolbar icon when images can be zoomed",
+        "message": "Schimbă pictograma din bara de instrumente când imaginile pot fi mărite",
         "description": "[options] Change toolbar icon option"
     },
     "optPageActionEnabledTooltip": {
-        "message": "Toolbar icon changes color when images can be zoomed",
-        "description": "[options] Tooltip for change toolbar icons option"
+        "message": "Pictograma din bara de instrumente își schimbă culoarea când imaginile pot fi mărite",
+        "description": "[options] Tooltip for change toolbar icon option."
     },
     "optShowWhileLoading": {
         "message": "Arată imaginile mărite în timpul încărcării",
@@ -244,36 +212,36 @@
         "description": "[options] Tooltip for use mousewheel to navigate albums option"
     },
     "optGalleriesLoopEnabled": {
-        "message": "Loop albums",
+        "message": "Repetă albumele în buclă",
         "description": "[options] Loop albums option"
     },
     "optGalleriesLoopEnabledTooltip": {
-        "message": "When navigating past the end of an album, loop back to the start",
+        "message": "La depășirea sfârșitului unui album, revine la început",
         "description": "[options] Tooltip for loop albums option"
     },
     "optDisableMouseWheelForVideo": {
         "message": "Nu folosi rotița mouse-ului pentru a derula videoclipuri (comenzile rapide vor funcționa în continuare)",
-        "description": "[options] Allows you to scroll through albums with the mousewheel but does not change behavior of GFY/Videos"
+        "description": "[options] NEGATED checkbox: when checked, scrolling the mouse wheel does NOT seek inside videos (album wheel navigation still works)."
     },
     "optDisableMouseWheelForVideoTooltip": {
-        "message": "Derulați prin albume dar nu săriți înainte/înapoi în videoclipuri",
-        "description": "[options] Allows you to scroll through albums with the mousewheel but does not change behavior of GFY/Videos"
+        "message": "Derulează prin albume, dar nu sări înainte/înapoi în videoclipuri",
+        "description": "[options] Tooltip clarifying that checking this option disables wheel seeking in videos while keeping album wheel navigation enabled."
     },
     "optZoomVideos": {
-        "message": "Videoclipuri cu zoom",
+        "message": "Mărește videoclipurile",
         "description": "[options] Zoom videos option"
     },
     "optZoomVideosTooltip": {
-        "message": "Supported formats: 3gpp m4v mkv mp4 mpeg-dash ogv webm",
+        "message": "Formate acceptate: 3gpp m4v mkv mp4 mpeg-dash ogv webm",
         "description": "[options] Tooltip for zoom videos option"
     },
     "optVideoPositionStep": {
-        "message": "Pasul de derulare in videoclipuri este de",
+        "message": "Folosește tastele de acțiune anterior/următor (sau rotița mouse-ului) pentru a derula videoclipul cu",
         "description": "[options] Changing video position amount option"
     },
     "optVideoPositionStepUnitName": {
         "message": "sec",
-        "description": "[options] Unit name (seconds) for changing video position option"
+        "description": "[options] Short unit abbreviation for seconds next to video seek step input. Keep identical to optDurationUnitName."
     },
     "optVideoPositionStepTooltip": {
         "message": "Derulează videoclipurile înainte/înapoi cu atâtea secunde",
@@ -284,7 +252,7 @@
         "description": "[options] Mute zoomed videos option"
     },
     "optMuteVideosTooltip": {
-        "message": "Dezactiveaza sunetul în videoclipurile mărite",
+        "message": "Dezactivează sunetul în videoclipurile mărite",
         "description": "[options] Tooltip for mute zoomed videos option"
     },
     "optVideoTimestamp": {
@@ -292,15 +260,15 @@
         "description": "[options] Enable timestamp / video length on videos"
     },
     "optVideoTimestampTooltip": {
-        "message": "Activeaza marcajul temporal/lungimea în videoclipuri",
+        "message": "Activează marcajul temporal / durata în videoclipuri",
         "description": "[options] Tooltip for video length countdown on videos"
     },
     "optVideoPlaybackProgress": {
-        "message": "Show playback progress on videos",
+        "message": "Arată progresul redării în videoclipuri",
         "description": "[options] Enable playback progress overlay on videos"
     },
     "optVideoPlaybackProgressTooltip": {
-        "message": "Show elapsed time, total duration, and a progress bar on videos",
+        "message": "Afișează timpul scurs, durata totală și o bară de progres pe videoclipuri",
         "description": "[options] Tooltip for video playback progress overlay"
     },
     "optVideoVolume": {
@@ -332,23 +300,23 @@
         "description": "[options] Unit name (percentage) for audio volume option"
     },
     "optAudioVolumeTooltip": {
-        "message": "Setați volumul la acest procent (0-100)",
+        "message": "Setează volumul la acest procent (0-100)",
         "description": "[options] Tooltip for audio volume option"
     },
     "optEnableViewerShadow": {
-        "message": "Enable shadow behind image viewer",
+        "message": "Activează umbra în spatele vizualizatorului de imagini",
         "description": "[options] Enable shadow behind image viewer option"
     },
     "optEnableViewerShadowTooltip": {
-        "message": "Adds a small shadow behind the zoomed image viewer, making it more visible from the background",
-        "description": "[options] Tooltip for enable shadow behind caption and details option"
+        "message": "Adaugă o umbră discretă în spatele vizualizatorului, evidențiindu-l mai bine pe fundal",
+        "description": "[options] Tooltip for enable shadow behind image viewer option."
     },
     "optEnableCaptionDetailShadow": {
-        "message": "Enable shadow behind caption and details",
+        "message": "Activează umbra în spatele legendei și detaliilor",
         "description": "[options] Enable shadow behind caption and details option"
     },
     "optEnableCaptionDetailShadowTooltip": {
-        "message": "Adds a small shadow any captions or details, making it pop out more from the background",
+        "message": "Adaugă o umbră discretă legendelor și detaliilor, făcându-le să iasă mai bine în evidență pe fundal",
         "description": "[options] Tooltip for enable shadow behind caption and details option"
     },
     "optEnableAmbilight": {
@@ -360,7 +328,7 @@
         "description": "[options] Tooltip for enable ambient light behind images option"
     },
     "optAmbilightHaloSize": {
-        "message": "Marime efect:",
+        "message": "Mărime halo:",
         "description": "[options] Size of halo option"
     },
     "optAmbilightHaloSizeUnitName": {
@@ -368,11 +336,11 @@
         "description": "[options] Unit name (percentage) for halo size"
     },
     "optAmbilightHaloSizeTooltip": {
-        "message": "Mărimea efectului de halo în jurul imaginii mărite (0% : fără)",
+        "message": "Mărimea efectului de halo în jurul imaginii mărite (0%: fără halo)",
         "description": "[options] Tooltip for size of halo"
     },
     "optAmbilightBackgroundOpacity": {
-        "message": "Opacitate fundal :",
+        "message": "Opacitate fundal:",
         "description": "[options] Background opacity option"
     },
     "optAmbilightBackgroundOpacityUnitName": {
@@ -380,43 +348,43 @@
         "description": "[options] Unit name (percentage) for background opacity"
     },
     "optAmbilightBackgroundOpacityTooltip": {
-        "message": "0% : transparent, 100% : negru",
+        "message": "0%: transparent, 100%: negru",
         "description": "[options] Tooltip for background opacity"
     },
     "optImagePaddingSize": {
-        "message": "Image padding size:",
+        "message": "Dimensiune spațiere imagine:",
         "description": "[options] Adjust the zoomed image padding size option"
     },
     "optImagePaddingSizeUnitName": {
         "message": "pixeli",
-        "description": "[options] Unit name (pixels) for zoomed images padding option"
+        "description": "[options] Unit name (pixels) for image padding size. Keep identical to optFrameThicknessUnitName and optFontSizeUnitName."
     },
     "optImagePaddingSizeTooltip": {
-        "message": "Changes the padding size for zoomed images. Padding determines how close the image can get to the edge of the viewing window",
+        "message": "Modifică spațierea din jurul imaginilor mărite. Aceasta determină cât de aproape poate ajunge imaginea de marginea ferestrei",
         "description": "[options] Tooltip for adjust the zoomed image padding size option"
     },
     "optFullZoomHidesDetailsCaptions": {
-        "message": "Full zoom key hides details and captions",
+        "message": "Tasta de mărire maximă ascunde detaliile și legendele",
         "description": "[options] Full zoom key hides details and captions option"
     },
     "optFullZoomHidesDetailsCaptionsTooltip": {
-        "message": "When pressing full zoom, details and captions will be hidden, allowing the image able to expand more vertically",
+        "message": "La apăsarea tastei de mărire maximă, detaliile și legendele sunt ascunse, permițând imaginii să se extindă mai mult pe verticală",
         "description": "[options] Tooltip for full zoom key hides details and captions option"
     },
     "optStatusBarOverlap": {
-        "message": "Allow zoomed images to overlap the status bar",
+        "message": "Permite imaginilor mărite să acopere bara de stare",
         "description": "[options] Allow zoomed images to overlap the status bar option"
     },
     "optStatusBarOverlapTooltip": {
-        "message": "Allow zoomed images to overlap the status bar, letting more of the window be used",
+        "message": "Permite imaginilor mărite să se suprapună peste bara de stare, folosind mai mult spațiu din fereastră",
         "description": "[options] Tooltip for allow zoomed images to overlap the status bar option"
     },
     "optHScrollBarOverlap": {
-        "message": "Allow zoomed images to overlap the horizontal scroll bar",
+        "message": "Permite imaginilor mărite să acopere bara de derulare orizontală",
         "description": "[options] Allow zoomed images to overlap the horizontal scroll bar option"
     },
     "optHScrollBarOverlapTooltip": {
-        "message": "Allow zoomed images to overlap the horizontal bar, letting more of the window be used",
+        "message": "Permite imaginilor mărite să se suprapună peste bara de derulare orizontală, folosind mai mult spațiu din fereastră",
         "description": "[options] Tooltip for allow zoomed images to overlap the horizontal scroll bar option"
     },
     "optCenterImages": {
@@ -428,11 +396,11 @@
         "description": "[options] Tooltip for center images in the middle of the page option"
     },
     "optAutoLockImages": {
-        "message": "Automatically lock images",
+        "message": "Blochează automat imaginile",
         "description": "[options] Automatically lock images option"
     },
     "optAutoLockImagesTooltip": {
-        "message": "Automatically lock images when activating Hover Zoom+",
+        "message": "Blochează automat imaginile la activarea Hover Zoom+",
         "description": "[options] Tooltip for automatically lock images option"
     },
     "optFrameBackgroundColor": {
@@ -443,25 +411,17 @@
         "message": "Culoare de fundal pentru cadrul în care apare imaginea",
         "description": "[options] Tooltip for frame background color option"
     },
-    "optFrameBackgroundColorChooseText": {
-        "message": "Selectează",
-        "description": "[options] Frame background color button - Select"
-    },
-    "optFrameBackgroundColorCancelText": {
-        "message": "Anulează",
-        "description": "[options] Frame background color button - Cancel"
-    },
     "optFrameThickness": {
         "message": "Grosime cadru:",
         "description": "[options] Frame thickness option"
     },
     "optFrameThicknessTooltip": {
-        "message": "Grosimea cadrului în care apare imaginea (0 : fără)",
+        "message": "Grosimea marginii cadrului în care apare imaginea (0: fără cadru)",
         "description": "[options] Tooltip for frame thickness option"
     },
     "optFrameThicknessUnitName": {
         "message": "pixeli",
-        "description": "[options] Unit name (pixel) for frame thickness"
+        "description": "[options] Unit name (pixels) for frame thickness. Keep identical to optImagePaddingSizeUnitName and optFontSizeUnitName."
     },
     "optFontSize": {
         "message": "Dimensiune font:",
@@ -473,14 +433,14 @@
     },
     "optFontSizeUnitName": {
         "message": "pixeli",
-        "description": "[options] Unit name (pixel) for font size"
+        "description": "[options] Unit name (pixels) for font size. Keep identical to optImagePaddingSizeUnitName and optFrameThicknessUnitName."
     },
     "optSectionDelays": {
         "message": "Întârzieri",
         "description": "[options] Page section for delay options"
     },
     "optDisplayDelay": {
-        "message": "Întârziere înainte de afişarea unei imagini:",
+        "message": "Întârziere înainte de afișarea unei imagini:",
         "description": "[options] Delay before displaying a picture option"
     },
     "optDisplayDelayVideo": {
@@ -493,59 +453,59 @@
     },
     "optDurationUnitName": {
         "message": "sec",
-        "description": "[options] Short form of \"second\" for delay duration"
+        "description": "[options] Short unit abbreviation for seconds next to delay inputs. Keep identical to optVideoPositionStepUnitName."
     },
     "optMouseClickHoldTime": {
-        "message": "Mouse click hold time:",
+        "message": "Durată menținere clic mouse:",
         "description": "[options] Mouse click hold time option"
     },
     "optMouseClickHoldTimeTooltip": {
-        "message": "Amount of time required to hold a mouse click action key before the hold action is triggered",
+        "message": "Timpul necesar pentru a ține apăsat butonul mouse-ului înainte de declanșarea acțiunii de menținere",
         "description": "[options] Tooltip for mouse click hold time option"
     },
     "optClickHoldTimeUnit": {
-        "message": "milliseconds",
-        "description": "[options] Unit name (pixel) for hold time amount"
+        "message": "milisecunde",
+        "description": "[options] Unit name (milliseconds) for mouse click hold time. Keep identical to optScrollWheelCooldownUnit."
     },
     "optScrollWheelCooldown": {
-        "message": "Scrollwheel cooldown:",
+        "message": "Timp de așteptare pentru rotița mouse-ului:",
         "description": "[options] Mouse scroll wheel cooldown"
     },
     "optScrollWheelCooldownTooltip": {
-        "message": "Amount of time required between mouse scroll events before another action is triggered",
+        "message": "Intervalul minim necesar între două acțiuni declanșate de rotița mouse-ului",
         "description": "[options] Tooltip for mouse scrollwheel delay"
     },
     "optScrollWheelCooldownUnit": {
-        "message": "milliseconds",
-        "description": "[options] Unit name (pixel) for hold time amount"
+        "message": "milisecunde",
+        "description": "[options] Unit name (milliseconds) for scroll wheel cooldown. Keep identical to optClickHoldTimeUnit."
     },
     "optSectionZoomSpeed": {
-        "message": "Zoom speed",
+        "message": "Viteză de zoom",
         "description": "[options] Page section for zoom speed"
     },
     "optZoomSpeed_P1": {
-        "message": "When an image or video is locked on screen, it can be zoomed in or out using mouse wheel.",
-        "description": "[options] Zoom speed Part 1"
+        "message": "Când o imagine sau un videoclip este blocat pe ecran, poți mări sau micșora folosind rotița mouse-ului.",
+        "description": "[options] Intro sentence under General -> Zoom speed explaining mouse wheel zoom while locked."
     },
     "optZoomSpeed_P2": {
-        "message": "press",
-        "description": "[options] Zoom speed Part 2"
+        "message": "apasă",
+        "description": "[options] Inline text before keycap badges: 'press [+] or [Up] while scrolling to zoom faster'."
     },
     "optZoomSpeed_P3": {
-        "message": "or",
-        "description": "[options] Zoom speed Part 3"
+        "message": "sau",
+        "description": "[options] Inline conjunction between two keycap badges: '[+] or [Up]'."
     },
     "optZoomSpeed_P4": {
-        "message": " while scrolling to zoom",
-        "description": "[options] Zoom speed Part 4"
+        "message": " în timp ce derulezi pentru a face zoom",
+        "description": "[options] Inline fragment directly after a keycap badge and before bold 'faster'/'slower'. Keep leading space for space-delimited languages."
     },
     "optZoomSpeed_P41": {
-        "message": "faster",
-        "description": "[options] Zoom speed Part 41"
+        "message": "mai repede",
+        "description": "[options] Bold text at end of '+' / 'Up' zoom speed bullet ('faster')."
     },
     "optZoomSpeed_P42": {
-        "message": "slower",
-        "description": "[options] Zoom speed Part 42"
+        "message": "mai încet",
+        "description": "[options] Bold text at end of '-' / 'Down' zoom speed bullet ('slower')."
     },
     "optPagePlugins": {
         "message": "Module",
@@ -553,7 +513,7 @@
     },
     "optPlugins": {
         "message": "Activează/dezactivează module specifice",
-        "description": "[options] Section which contains checkboxes for disabling plugins"
+        "description": "[options] Panel heading on Plugins tab for enabling or disabling site plugins."
     },
     "optPageSites": {
         "message": "Site-uri",
@@ -561,11 +521,11 @@
     },
     "optSectionSitesEnabled": {
         "message": "URL-uri pentru care Hover Zoom+ trebuie să fie activat",
-        "description": "[options] Page section for enabling extension for specific sites"
+        "description": "[options] Page section heading for enabling Hover Zoom+ on specific sites (whitelist mode)."
     },
     "optSectionSitesDisabled": {
         "message": "URL-uri pentru care Hover Zoom+ trebuie să fie dezactivat",
-        "description": "[options] Page section for enabling extension for specific sites"
+        "description": "[options] Page section heading for disabling Hover Zoom+ on specific sites (blacklist mode)."
     },
     "optWhitelistMode": {
         "message": "Mod listă albă",
@@ -580,7 +540,7 @@
         "description": "[options] Placeholder for a site url input box"
     },
     "optSiteDisclaimer": {
-        "message": "Filtrele de domeniu se pot suprapune. De exemplu: dacă există filtrele \"picasaweb.google.com\" și \"google.com\", ștergerea primului nu va reactiva Albumele Web Picasa, deoarece vor rămâne blocate de al doilea filtru.",
+        "message": "Filtrele de domeniu se pot suprapune. De exemplu: dacă există filtrele \"picasaweb.google.com\" și \"google.com\", eliminarea \"picasaweb.google.com\" nu va reactiva Albumele Web Picasa, deoarece acestea vor rămâne excluse de filtrul \"google.com\".",
         "description": "[options] Disclaimer on the sites option page"
     },
     "optButtonAddSite": {
@@ -588,7 +548,7 @@
         "description": "[options] Button for adding a site on sites option page"
     },
     "optPageActionKeys": {
-        "message": "Comenzi rapide",
+        "message": "Taste de acțiune",
         "description": "[options] Page title for action key options"
     },
     "optPageAdvanced": {
@@ -604,7 +564,7 @@
         "description": "[options] Add viewed pictures to the browser's history option"
     },
     "optAllowMediaSaving": {
-        "message": "Enable saving media with action key",
+        "message": "Activează salvarea fișierelor media cu tasta de acțiune",
         "description": "[options] Enable saving media with action key option"
     },
     "optFilterNSFW": {
@@ -620,11 +580,11 @@
         "description": "[options] Enable albums support option"
     },
     "optEnableNoFocusMsg": {
-        "message": "Activați mesajul de suprapunere a focalizării tastelor de acțiune",
+        "message": "Activează mesajul de focalizare pentru tastele de acțiune",
         "description": "[options] Enable Action Keys focus overlay message option"
     },
     "optEnableNoFocusMsgTooltip": {
-        "message": "Uneori, tastele de acțiune par să fie întrerupte, ceea ce se întâmplă de obicei atunci când pagina a pierdut focalizarea. Dacă opțiunea este bifată, va fi afișat un mesaj de avertizare (o singură dată).",
+        "message": "Uneori, tastele de acțiune par să nu funcționeze; acest lucru se întâmplă de obicei când pagina a pierdut focalizarea. Dacă opțiunea este bifată, se va afișa un mesaj de avertizare (o singură dată).",
         "description": "[options] Tooltip for enable Action Keys focus overlay message option"
     },
     "optPicturesOpacity": {
@@ -632,11 +592,11 @@
         "description": "[options] Zoomed pictures opacity option"
     },
     "optCaptionOpacity": {
-        "message": "Caption opacity:",
+        "message": "Opacitate legendă:",
         "description": "[options] Caption opacity option"
     },
     "optDetailsOpacity": {
-        "message": "Details opacity:",
+        "message": "Opacitate detalii:",
         "description": "[options] Details opacity option"
     },
     "optOpacityUnitName": {
@@ -644,115 +604,107 @@
         "description": "[options] Unit name (percentage) for opacity option"
     },
     "optDetailsSelectorTooltip": {
-        "message": "Select which detail(s) should show, if details are displayed",
+        "message": "Selectează ce detalii să fie afișate, dacă detaliile sunt activate",
         "description": "[options] Tooltip for details selector"
     },
     "optTitleBoxDetails": {
-        "message": "Detail(s) shown:",
+        "message": "Detalii afișate:",
         "description": "[options] Title for details selector"
     },
     "optShowDetailHost": {
-        "message": "Host",
-        "description": "[options] Show Host Detail"
+        "message": "Gazdă",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays media domain/hostname."
     },
     "optShowDetailFilename": {
-        "message": "File Name",
-        "description": "[options] Show File Name Detail"
+        "message": "Nume fișier",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays media file name."
     },
     "optShowDetailLastModified": {
-        "message": "Last Modified",
-        "description": "[options] Show Last Modified Detail"
+        "message": "Ultima modificare",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays server Last-Modified timestamp."
     },
     "optShowDetailExtension": {
-        "message": "Extension",
-        "description": "[options] Show Extension Detail"
+        "message": "Extensie fișier",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays FILE extension (e.g. .jpg, .mp4), NOT browser extension."
     },
     "optShowDetailContentLength": {
-        "message": "Content Length",
-        "description": "[options] Show Content Length Detail"
+        "message": "Dimensiune fișier",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays file size (Content-Length)."
     },
     "optShowDetailDuration": {
-        "message": "Duration",
-        "description": "[options] Show Duration Detail"
+        "message": "Durată",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays video or audio duration."
     },
     "optShowDetailScale": {
-        "message": "Scale",
-        "description": "[options] Show Scale Detail"
+        "message": "Scară",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays display scale percentage relative to natural size."
     },
     "optShowDetailRatio": {
-        "message": "Ratio",
-        "description": "[options] Show Ratio Detail"
+        "message": "Raport",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays width-to-height aspect ratio."
     },
     "optShowDetailDimensions": {
-        "message": "Dimensions",
-        "description": "[options] Show Dimensions Detail"
+        "message": "Dimensiuni",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays pixel dimensions (width x height)."
     },
     "optBelowPositionOffset": {
-        "message": "Below position offset:",
+        "message": "Decalaj poziție jos:",
         "description": "[options] Below offset option"
     },
     "optBelowPositionOffsetTooltip": {
-        "message": "Amount to vertically offset the text in the below position (positive values move text down, negative values move text up)",
+        "message": "Distanța de decalare verticală a textului în poziția de jos (valorile pozitive îl mută în jos, cele negative în sus)",
         "description": "[options] Tooltip for below position offset"
     },
     "optAbovePositionOffset": {
-        "message": "Above position offset:",
+        "message": "Decalaj poziție sus:",
         "description": "[options] Above offset option"
     },
     "optAbovePositionOffsetTooltip": {
-        "message": "Amount to vertically offset the text in the above position (positive values move text up, negative values move text down)",
+        "message": "Distanța de decalare verticală a textului în poziția de sus (valorile pozitive îl mută în sus, cele negative în jos)",
         "description": "[options] Tooltip for above position offset"
     },
     "optOffsetUnitName": {
         "message": "px/%",
-        "description": "[options] Unit name (pixel) for offset amount"
-    },
-    "optBelowPositionOffsetUnit": {
-        "message": "Unit Type:",
-        "description": "[options] Set unit type for below offset"
+        "description": "[options] Unit badge showing pixels or percent ('px/%') for text offset input."
     },
     "optBelowPositionOffsetUnitTooltip": {
-        "message": "Choose between pixel or percentage based offset",
+        "message": "Alege între decalaj în pixeli sau în procente",
         "description": "[options] Tooltip for setting unit for below position offset"
     },
     "optBelowPositionOffsetUnitPixel": {
         "message": "px",
-        "description": "[options] unit type pixel"
+        "description": "[options] Unit dropdown option: pixel ('px'). Keep identical to optAbovePositionOffsetUnitPixel."
     },
     "optBelowPositionOffsetUnitPercent": {
         "message": "%",
-        "description": "[options] Unit type percent"
-    },
-    "optAbovePositionOffsetUnit": {
-        "message": "Unit Type:",
-        "description": "[options] Set unit type for above offset"
+        "description": "[options] Unit dropdown option: percent ('%'). Keep identical to optAbovePositionOffsetUnitPercent."
     },
     "optAbovePositionOffsetUnitTooltip": {
-        "message": "Choose between pixel or percentage based offset",
+        "message": "Alege între decalaj în pixeli sau în procente",
         "description": "[options] Tooltip for setting unit for above position offset"
     },
     "optAbovePositionOffsetUnitPixel": {
         "message": "px",
-        "description": "[options] unit type pixel"
+        "description": "[options] Unit dropdown option: pixel ('px'). Keep identical to optBelowPositionOffsetUnitPixel."
     },
     "optAbovePositionOffsetUnitPercent": {
         "message": "%",
-        "description": "[options] Unit type percent"
+        "description": "[options] Unit dropdown option: percent ('%'). Keep identical to optBelowPositionOffsetUnitPercent."
     },
     "optUseClipboardNameWhenSavingTooltip": {
-        "message": "Use the text in the clipboard as the file name when saving an image",
+        "message": "Folosește textul din clipboard ca nume de fișier la salvarea unei imagini",
         "description": "[options] Tooltip for use clipboard text as file name option"
     },
     "optUseClipboardNameWhenSaving": {
-        "message": "Use clipboard text as file name",
+        "message": "Folosește textul din clipboard ca nume de fișier",
         "description": "[options] Use clipboard text as file name option"
     },
     "optDisplayImageLoaderTooltip": {
-        "message": "Afișează un spinner în timp ce pagina se încarcă (verde:încărcare, roșu:eroare). Spinner-ul roșu este opțional.",
+        "message": "Afișează un indicator rotativ în timp ce imaginea se încarcă (verde: încărcare, roșu: eroare). Indicatorul roșu este opțional.",
         "description": "[options] Tooltip for display image loader option"
     },
     "optDisplayImageLoader": {
-        "message": "Afișează un spinner roșu când încărcarea imaginii eșuează",
+        "message": "Afișează un indicator rotativ roșu când încărcarea imaginii eșuează",
         "description": "[options] Display image loader option"
     },
     "optUseSeparateTabOrWindowForUnloadableUrlsTooltip": {
@@ -776,20 +728,20 @@
         "description": "[options] Tooltip for download folder option"
     },
     "optDownloadFolderPlaceholder": {
-        "message": "Exemplu: animale/pisici",
+        "message": "Exemplu: animals/cats",
         "description": "[options] Placeholder for download folder option"
     },
     "optDownloadFolder": {
-        "message": "Save images, videos & audios to folder: Downloads/",
-        "description": "[options] Download folder option"
+        "message": "Salvează imaginile, videoclipurile și fișierele audio în folderul: Downloads/",
+        "description": "[options] Label directly before subfolder input. Keep the literal 'Downloads/' prefix."
     },
     "optRenameDownloadsTooltip": {
-        "message": "Prefix original names of downloads with origin, size, duration and so on for easier management",
+        "message": "Adaugă la începutul numelui original al fișierelor descărcate originea, dimensiunea, durata etc. pentru o gestionare mai ușoară",
         "description": "[options] Tooltip for rename downloads option"
     },
     "optRenameDownloads": {
-        "message": "Rename saved files by adding:",
-        "description": "[options] Rename downloads option"
+        "message": "Redenumește fișierele salvate adăugând:",
+        "description": "[options] Label preceding five compact checkbox chips (origin, size, duration, index, caption) that prefix saved filenames."
     },
     "optAddDownloadOriginTooltip": {
         "message": "Adaugă originea (ex. www.deviantart.com)",
@@ -797,15 +749,15 @@
     },
     "optAddDownloadOrigin": {
         "message": "originea",
-        "description": "[options] Add download origin option"
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends source hostname to saved filenames."
     },
     "optAddDownloadSizeTooltip": {
-        "message": "Adaugă dimensiunea (L x l) în pixeli (de ex. 1024x750)",
+        "message": "Adaugă dimensiunea (L x Î) în pixeli (de ex. 1024x750)",
         "description": "[options] Tooltip for add download size option"
     },
     "optAddDownloadSize": {
         "message": "dimensiunea",
-        "description": "[options] Add download size option"
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends pixel dimensions (WxH) to saved filenames."
     },
     "optAddDownloadDurationTooltip": {
         "message": "Adaugă durata (h mm ss) videoclipului (ex. 00 16 35)",
@@ -813,58 +765,58 @@
     },
     "optAddDownloadDuration": {
         "message": "durata",
-        "description": "[options] Add download duration option"
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends video duration to saved filenames."
     },
     "optAddDownloadIndexTooltip": {
-        "message": "Add index of image in gallery (e.g: third image out of ten: 03-10)",
+        "message": "Adaugă indexul imaginii din galerie (de ex.: a treia imagine din zece: 03-10)",
         "description": "[options] Tooltip for add download index option"
     },
     "optAddDownloadIndex": {
-        "message": "index",
-        "description": "[options] Add download index option"
+        "message": "indexul",
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends gallery index (e.g. 03-10) to saved filenames."
     },
     "optAddDownloadCaptionTooltip": {
-        "message": "Add caption (e.g: Mona Lisa by Leonardo da Vinci)",
+        "message": "Adaugă legenda (de ex.: Mona Lisa de Leonardo da Vinci)",
         "description": "[options] Tooltip for add download caption option"
     },
     "optAddDownloadCaption": {
-        "message": "caption",
-        "description": "[options] Add download caption option"
+        "message": "legenda",
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends caption to saved filenames."
     },
     "optDownloadReplaceOriginalFilenameTooltip": {
-        "message": "Replace original filename or remove it if no value supplied (extension is preserved)",
+        "message": "Înlocuiește numele original al fișierului sau elimină-l dacă nu se specifică nimic (extensia este păstrată)",
         "description": "[options] Tooltip for replace original filename when downloading option"
     },
     "optDownloadReplaceOriginalFilenamePlaceholder": {
-        "message": "Example: fullsize_image",
-        "description": "[options] Placeholder for download folder option"
+        "message": "Exemplu: fullsize_image",
+        "description": "[options] Placeholder example for replacement filename (without extension)."
     },
     "optDownloadReplaceOriginalFilename": {
-        "message": "On save, replace original filename by:",
+        "message": "La salvare, înlocuiește numele original al fișierului cu:",
         "description": "[options] Replace original filename when downloading option"
     },
     "optResetAllBannedImagesTooltip": {
-        "message": "After reset, all banned images, videos & audio tracks can be zoomed again",
+        "message": "După resetare, toate imaginile, videoclipurile și pistele audio interzise vor putea fi mărite din nou",
         "description": "[options] Tooltip for reset all banned images option"
     },
     "optResetAllBannedImages": {
-        "message": "Reset all banned images, videos & audio tracks",
+        "message": "Resetează toate imaginile, videoclipurile și pistele audio interzise",
         "description": "[options] Reset all banned images option"
     },
     "optButtonResetAllBannedImages": {
         "message": "Resetează",
-        "description": "[options] Reset all banned images button"
+        "description": "[options] Reset button label on Advanced tab next to banned media reset. Keep identical to optButtonReset."
     },
     "optSectionTroubleshooting": {
         "message": "Depanare",
         "description": "[options] Page section for troubleshooting"
     },
     "optEnableDebugTooltip": {
-        "message": "Afișează mesajele de depanare în consola browser-ului (pentru a deschide consola: apăsați F12)",
+        "message": "Afișează mesajele de depanare în consola browser-ului (pentru a deschide consola: apasă F12)",
         "description": "[options] Tooltip for enable debug option"
     },
     "optEnableDebug": {
-        "message": "Activați jurnalizarea de depanare",
+        "message": "Activează jurnalizarea de depanare",
         "description": "[options] Enable debug option"
     },
     "optSectionSupportedFormats": {
@@ -872,43 +824,43 @@
         "description": "[options] Page section for supported formats"
     },
     "optSupportedImageFormats": {
-        "message": "Imagini :",
-        "description": "[options] Page section for supported image formats"
+        "message": "Imagini:",
+        "description": "[options] Inline group label before supported image format chips on Advanced tab."
     },
     "optSupportedVideoFormats": {
-        "message": "Video :",
-        "description": "[options] Page section for supported video formats"
+        "message": "Video:",
+        "description": "[options] Inline group label before supported video format chips on Advanced tab."
     },
     "optSupportedAudioFormats": {
-        "message": "Audio :",
-        "description": "[options] Page section for supported audio formats"
+        "message": "Audio:",
+        "description": "[options] Inline group label before supported audio format chips on Advanced tab."
     },
     "optSectionImportExportSettings": {
         "message": "Import/Export",
         "description": "[options] Page section for import/export"
     },
     "optSectionImportExportSettingsTooltip": {
-        "message": "Press export to get a string of your current settings. Press import to load your pasted settings",
-        "description": "[options] Tooltip for input and export options"
+        "message": "Apasă Exportă pentru a obține un text cu setările curente. Apasă Importă pentru a încărca setările lipite",
+        "description": "[options] Tooltip for import and export settings controls."
     },
     "optImportExportTextArea": {
-        "message": "Paste your saved settings here",
+        "message": "Lipește aici setările salvate",
         "description": "[options] Placeholder for import and export text area"
     },
     "optButtonImportSettings": {
-        "message": "Import",
+        "message": "Importă",
         "description": "[options] Import a save string from the textarea"
     },
     "optButtonExportSettings": {
-        "message": "Export",
+        "message": "Exportă",
         "description": "[options] Export a save string into the textarea"
     },
     "optImport": {
-        "message": "Import Success!",
+        "message": "Import reușit!",
         "description": "[options] Notification after successful import to options"
     },
     "optImportFailed": {
-        "message": "Import Failed",
+        "message": "Import eșuat",
         "description": "[options] Notification after failed import to options"
     },
     "optPageFAQ": {
@@ -920,19 +872,19 @@
         "description": "[options] Page section for Frequently Asked Questions"
     },
     "optFAQ_Q1": {
-        "message": "I edited some options, but I see no changes.",
+        "message": "Am modificat câteva opțiuni, dar nu văd nicio schimbare.",
         "description": "[options] FAQ Question 1"
     },
     "optFAQ_A1_AutoSave": {
-        "message": "Options are saved automatically as soon as you change them (no Save button needed).",
+        "message": "Opțiunile se salvează automat de îndată ce le modifici (nu este nevoie de butonul Salvează).",
         "description": "[options] FAQ Answer 1 part 1 (auto-save)"
     },
     "optFAQ_Reload": {
-        "message": "Reload the page (F5) if a setting doesn't apply immediately.",
+        "message": "Reîncarcă pagina (F5) dacă o setare nu se aplică imediat.",
         "description": "[options] FAQ generic reload hint"
     },
     "optFAQ_OpenSetting": {
-        "message": "Open setting",
+        "message": "Deschide setarea",
         "description": "[options] Link label in FAQ that jumps directly to a setting"
     },
     "optFAQ_Q2": {
@@ -940,8 +892,8 @@
         "description": "[options] FAQ Question 2"
     },
     "optFAQ_A2_1": {
-        "message": "În Opțiuni -> General -> Întârzieri, activați \"Ascundeți cursorul mouse-ului\".",
-        "description": "[options] FAQ Answer 2 part 1"
+        "message": "În Opțiuni -> General -> Întârzieri, activează \"Ascunde cursorul mouse-ului după:\"",
+        "description": "[options] FAQ instruction referencing UI path. Match translated labels for optPageGeneral, optSectionDelays, and optHideMouseCursor (without the trailing 'after:')."
     },
     "optFAQ_Q3": {
         "message": "Am nevoie ca HoverZoom+ să fie activ doar pentru anumite site-uri.",
@@ -949,26 +901,26 @@
     },
     "optFAQ_A3_1": {
         "message": "De exemplu, pentru a activa HoverZoom+ pe DeviantArt.com & 1X.com:",
-        "description": "[options] FAQ Answer 3 part 1"
+        "description": "[options] FAQ Answer 3 intro. Keep literal domain examples 'DeviantArt.com' and '1X.com'."
     },
     "optFAQ_A3_2": {
-        "message": "În Opțiuni -> Site-uri, activați \"Modul listă albă\".",
-        "description": "[options] FAQ Answer 3 part 2"
+        "message": "În Opțiuni -> Site-uri, activează \"Mod listă albă\"",
+        "description": "[options] FAQ instruction referencing UI path. Match translated labels for optPageSites and optWhitelistMode."
     },
     "optFAQ_A3_3": {
-        "message": "Adăugați DeviantArt.com & 1X.com la lista de URL-uri (nu ține cont de majuscule și minuscule)",
-        "description": "[options] FAQ Answer 3 part 3"
+        "message": "Adaugă DeviantArt.com și 1X.com în lista de URL-uri (nu ține cont de majuscule/minuscule)",
+        "description": "[options] FAQ Answer 3 step. Keep literal domain examples 'DeviantArt.com' and '1X.com'."
     },
     "optFAQ_Q4": {
         "message": "Vreau să măresc o imagine sau un videoclip la dimensiunea sa originală, chiar dacă este mai mare decât ecranul.",
         "description": "[options] FAQ Question 4"
     },
     "optFAQ_A4_1": {
-        "message": "Treceți peste o imagine sau un videoclip, apoi blocați-l pe ecran (tasta de acțiune implicită: \"L\")",
-        "description": "[options] FAQ Answer 4 part 1"
+        "message": "Treci cu mouse-ul peste o imagine sau un videoclip, apoi blochează-l pe ecran (tasta de acțiune implicită: \"L\")",
+        "description": "[options] FAQ Answer 4 step 1. Keep literal default lock key \"L\" unchanged."
     },
     "optFAQ_A4_2": {
-        "message": "Imaginea sau videoclipul este acum afișată la dimensiune completă. Puteți mări sau micșora imaginea cu ajutorul rotiței mouse-ului.",
+        "message": "Imaginea sau videoclipul apare acum la dimensiune completă. Poți mări sau micșora cu ajutorul rotiței mouse-ului.",
         "description": "[options] FAQ Answer 4 part 2"
     },
     "optFAQ_Q5": {
@@ -976,39 +928,35 @@
         "description": "[options] FAQ Question 5"
     },
     "optFAQ_A5_1": {
-        "message": "Uneori, tastele de acțiune par să fie întrerupte, ceea ce se întâmplă de obicei atunci când pagina a pierdut focalizarea.",
+        "message": "Uneori, tastele de acțiune par să nu funcționeze; acest lucru se întâmplă de obicei când pagina a pierdut focalizarea.",
         "description": "[options] FAQ Answer 5 part 1"
     },
     "optFAQ_A5_2": {
-        "message": "Trebuie doar să faceți clic oriunde pe pagină pentru a vă recăpăta concentrarea.",
+        "message": "Dă clic oriunde pe pagină pentru a reda focalizarea.",
         "description": "[options] FAQ Answer 5 part 2"
     },
     "optFAQ_A5_3": {
-        "message": "În Opțiuni -> Avansat, puteți activa \"Enable Action Keys focus overlay message\" (Activează mesajul de suprapunere a focalizării tastelor de acțiune), astfel încât veți primi un mesaj de avertizare atunci când se pierde focalizarea.",
-        "description": "[options] FAQ Answer 5 part 3"
+        "message": "În Opțiuni -> Avansat, poți activa \"Activează mesajul de focalizare pentru tastele de acțiune\", astfel încât să primești un mesaj de avertizare când se pierde focalizarea.",
+        "description": "[options] FAQ instruction referencing UI path. Match translated labels for optPageAdvanced and optEnableNoFocusMsg."
     },
     "optFAQ_Q7": {
-        "message": "I hover an image or video but sometimes nothing happens!",
+        "message": "Trec cu mouse-ul peste o imagine sau un videoclip, dar uneori nu se întâmplă nimic!",
         "description": "[options] FAQ Question 7"
     },
     "optFAQ_A7": {
-        "message": "Scroll down or click anywhere on page to wake up HoverZoom+!",
+        "message": "Derulează în jos sau dă clic oriunde pe pagină pentru a trezi HoverZoom+!",
         "description": "[options] FAQ Answer 7"
     },
-    "optPixelsUnitName": {
-        "message": "pixeli",
-        "description": "[options] Unit name (pixels)"
-    },
     "optActionKeyTitle": {
-        "message": "Activați HoverZoom+",
+        "message": "Activează HoverZoom+",
         "description": "[options] Action key title"
     },
     "optActionKeyDescription": {
-        "message": "Dacă este setată o tastă, HoverZoom+ va fi activă numai atunci când această tastă este ținută apăsată.",
+        "message": "Dacă este setată o tastă, HoverZoom+ va fi activ numai când această tastă este ținută apăsată.",
         "description": "[options] Action key description"
     },
     "optToggleKeyTitle": {
-        "message": "Comutați HoverZoom+",
+        "message": "Comută HoverZoom+",
         "description": "[options] Action key title"
     },
     "optToggleKeyDescription": {
@@ -1016,11 +964,11 @@
         "description": "[options] Action key description"
     },
     "optCloseKeyTitle": {
-        "message": "Închideți imaginea",
+        "message": "Închide imaginea",
         "description": "[options] Action key title"
     },
     "optCloseKeyDescription": {
-        "message": "Apăsați această tastă pentru a închide imaginea sau videoclipul cu zoom.",
+        "message": "Apasă această tastă pentru a închide imaginea sau videoclipul mărit.",
         "description": "[options] Action key description"
     },
     "optHideKeyTitle": {
@@ -1028,15 +976,15 @@
         "description": "[options] Action key title"
     },
     "optHideKeyDescription": {
-        "message": "Dacă țineți apăsată această tastă, se ascunde imaginea sau videoclipul cu zoom. Utilizați-o atunci când imaginea ascunde elemente care sunt afișate și la trecerea mouse-ului.",
+        "message": "Ținerea apăsată a acestei taste ascunde imaginea sau videoclipul mărit. Folosește-o când imaginea acoperă elemente afișate și la trecerea mouse-ului.",
         "description": "[options] Action key description"
     },
     "optBanKeyTitle": {
-        "message": "Ban image",
+        "message": "Interzice imaginea",
         "description": "[options] Action key title"
     },
     "optBanKeyDescription": {
-        "message": "Holding this key down adds the zoomed image or video to ban list. Use it when you do not want an image or video to be zoomed again on this page.",
+        "message": "Ținerea apăsată a acestei taste adaugă imaginea sau videoclipul mărit în lista de interdicții. Folosește-o când nu dorești ca o imagine sau un videoclip să mai fie mărit pe această pagină.",
         "description": "[options] Action key description"
     },
     "optOpenImageInWindowKeyTitle": {
@@ -1044,7 +992,7 @@
         "description": "[options] Action key title"
     },
     "optOpenImageInWindowKeyDescription": {
-        "message": "Apăsați această tastă pentru a deschide imaginea sau videoclipul pe care îl vizualizați în prezent într-o fereastră nouă. Apăsați din nou această tastă pentru a închide fereastra.",
+        "message": "Apasă această tastă pentru a deschide imaginea sau videoclipul vizualizat într-o fereastră nouă. Apasă din nou pentru a închide fereastra.",
         "description": "[options] Action key description"
     },
     "optOpenImageInTabKeyTitle": {
@@ -1052,7 +1000,7 @@
         "description": "[options] Action key title"
     },
     "optOpenImageInTabKeyDescription": {
-        "message": "Apăsați această tastă pentru a deschide imaginea sau videoclipul pe care îl vizualizați în prezent într-o filă nouă. Apăsați din nou această tastă pentru a închide fila. Tasta Shift+ deschide imaginea într-o filă din fundal.",
+        "message": "Apasă această tastă pentru a deschide imaginea sau videoclipul vizualizat într-o filă nouă. Apasă din nou pentru a închide fila. Shift+tasta deschide imaginea într-o filă din fundal.",
         "description": "[options] Action key description"
     },
     "optLockImageKeyTitle": {
@@ -1060,7 +1008,7 @@
         "description": "[options] Action key title"
     },
     "optLockImageKeyDescription": {
-        "message": "Apăsați această tastă pentru a bloca imaginea sau videoclipul în centrul paginii, permițându-vă să faceți zoom și să vă deplasați. Apăsați tasta de închidere sau faceți clic în afara imaginii pentru a o debloca.",
+        "message": "Apasă această tastă pentru a bloca imaginea sau videoclipul în centrul paginii, putând să mărești și să te deplasezi. Apasă tasta de închidere sau dă clic în afara imaginii pentru a o debloca.",
         "description": "[options] Action key description"
     },
     "optSaveImageKeyTitle": {
@@ -1068,31 +1016,31 @@
         "description": "[options] Action key title"
     },
     "optSaveImageKeyDescription": {
-        "message": "Press this key to save the image or video you are currently viewing. (Requires 'Enable saving media with action key' to be checked)",
-        "description": "[options] Action key description"
+        "message": "Apasă această tastă pentru a salva imaginea sau videoclipul vizualizat. (Necesită bifarea opțiunii 'Activează salvarea fișierelor media cu tasta de acțiune')",
+        "description": "[options] Action key description. Match the translated label for optAllowMediaSaving."
     },
     "optFullZoomKeyTitle": {
         "message": "Activează mărirea maximă",
         "description": "[options] Action key title"
     },
     "optFullZoomKeyDescription": {
-        "message": "Cât timp această tastă este apăsată, imaginea va fi mărită folosind tot spațiul disponibil. Utilă doar pentru imagini de înalta rezoluție.",
+        "message": "Cât timp această tastă este ținută apăsată, imaginea va fi afișată folosind tot spațiul disponibil. Utilă doar pentru imagini de înaltă rezoluție.",
         "description": "[options] Action key description"
     },
     "optCopyImageKeyTitle": {
-        "message": "Copiază imaginea pe clipboard",
+        "message": "Copiază imaginea în clipboard",
         "description": "[options] Action key title"
     },
     "optCopyImageKeyDescription": {
-        "message": "Apăsarea acestei taste copiază imaginea pe clipboard.",
+        "message": "Apăsarea acestei taste copiază imaginea în clipboard.",
         "description": "[options] Action key description"
     },
     "optCopyImageUrlKeyTitle": {
-        "message": "Copiază URL-ul imaginii pe clipboard",
+        "message": "Copiază URL-ul imaginii în clipboard",
         "description": "[options] Action key title"
     },
     "optCopyImageUrlKeyDescription": {
-        "message": "Apăsarea acestei taste copiază URL-ul imaginii/videoclipului pe clipboard.",
+        "message": "Apăsarea acestei taste copiază URL-ul imaginii/videoclipului în clipboard.",
         "description": "[options] Action key description"
     },
     "optPrevImgKeyTitle": {
@@ -1116,16 +1064,16 @@
         "description": "[options] Action key title"
     },
     "optFlipImageKeyDescription": {
-        "message": "Apăsarea acestei taste oglindește alternativ imaginea vertical și orizontal. Util pentru citit în imagini/videoclipuri oglindite.",
+        "message": "Apăsarea acestei taste oglindește alternativ imaginea vertical și orizontal. Util pentru citirea textelor și siglelor în imagini sau videoclipuri oglindite.",
         "description": "[options] Action key description"
     },
-    "optrotateImageKeyTitle": {
-        "message": "Rotate image",
-        "description": "[options] Action key title"
+    "optRotateImageKeyTitle": {
+        "message": "Rotește imaginea",
+        "description": "[options] Action key title. Rotates the image or video."
     },
-    "optrotateImageKeyDescription": {
-        "message": "Press this key to rotate image.",
-        "description": "[options] Action key description"
+    "optRotateImageKeyDescription": {
+        "message": "Apasă această tastă pentru a roti imaginea.",
+        "description": "[options] Action key description. Rotates the image or video."
     },
     "optFooterSourceCode": {
         "message": "Cod sursă",
@@ -1140,63 +1088,63 @@
         "description": "[options] Report a bug link in page footer"
     },
     "optFooterVersionCopyright": {
-        "message": "Version $1 - © 2014-$2 Oleg Anashkin",
-        "description": "[options] Copyright and version number in page footer"
+        "message": "Versiunea $1 - © 2014-$2 Oleg Anashkin",
+        "description": "[options] Copyright and version line in sidebar footer. '$1' is version, '$2' is current year. Keep '$1', '$2', '2014-$2', and 'Oleg Anashkin' unchanged."
     },
     "msgClickPageToPlayVideo": {
-        "message": "dă click oriunde pe pagină și mută cursorul înapoi",
-        "description": "User must interact with the document first to play video: https://goo.gl/xX8pDD"
+        "message": "dă clic oriunde pe pagină, apoi treci din nou cu mouse-ul peste imagine",
+        "description": "[viewer] Overlay message shown when browser autoplay policy requires a click on the page before playing zoomed video."
     },
     "msgClickPageToActivateActionKeys": {
-        "message": "faceți clic oriunde pe pagină pentru a activa cheile de acțiune",
-        "description": "Action keys are active only if page is focused"
+        "message": "dă clic oriunde pe pagină pentru a activa tastele de acțiune",
+        "description": "[viewer] One-time overlay warning shown when the page lacks focus and action keys cannot fire."
     },
     "optTheme": {
-        "message": "Theme:",
+        "message": "Temă:",
         "description": "[options] Theme selector label"
     },
     "optThemeSystem": {
-        "message": "System",
+        "message": "Sistem",
         "description": "[options] Follow operating system color scheme"
     },
     "optThemeLight": {
-        "message": "Light",
+        "message": "Luminoasă",
         "description": "[options] Light color scheme"
     },
     "optThemeDark": {
-        "message": "Dark",
+        "message": "Întunecată",
         "description": "[options] Dark color scheme"
     },
     "optFilterPluginsPlaceholder": {
-        "message": "Filter plugins...",
+        "message": "Filtrează modulele...",
         "description": "[options] Search placeholder for filtering plugins list"
     },
     "optPluginCount": {
-        "message": "$1 of $2 enabled",
-        "description": "[options] Count of enabled plugins out of total"
+        "message": "$1 din $2 activate",
+        "description": "[options] Counter in Plugins toolbar. '$1' is enabled count, '$2' is total count. Keep '$1' and '$2' unchanged."
     },
     "optButtonResetConfirm": {
-        "message": "Click again to confirm",
-        "description": "[options] Confirmation prompt shown on first click of Reset button"
+        "message": "Dă clic din nou pentru confirmare",
+        "description": "[popup] Inline confirmation label shown on Reset button after first click (2-click confirm)."
     },
     "optResetConfirmMessage": {
-        "message": "Reset all Hover Zoom+ options to factory defaults?",
-        "description": "[options] Confirmation dialog text before resetting all options to factory defaults"
+        "message": "Resetezi toate opțiunile Hover Zoom+ la setările din fabrică?",
+        "description": "[options] Confirmation dialog body text before resetting all options to factory defaults."
     },
     "optResetDone": {
-        "message": "Options reset to factory settings.",
+        "message": "Opțiunile au fost resetate la setările din fabrică.",
         "description": "[options] Notification after resetting options to factory settings"
     },
     "optButtonCopy": {
-        "message": "Copy",
+        "message": "Copiază",
         "description": "[options] Copy exported settings button label"
     },
     "optCopied": {
-        "message": "Copied to clipboard.",
+        "message": "Copiat în clipboard.",
         "description": "[options] Notification after copying exported settings"
     },
     "popUnavailableSite": {
-        "message": "Not available on this page",
-        "description": "[popup] Shown when per-site toggle cannot be used on browser internal pages"
+        "message": "Indisponibil pe această pagină",
+        "description": "[popup] Status text shown on browser internal pages (chrome://, about:, store pages) where the per-site toggle cannot be used."
     }
 }

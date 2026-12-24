@@ -1,5 +1,11 @@
-Zooma in bilder/videor på alla dina favoritwebbplatser (Facebook, Amazon osv.). För musen över en bild på hemsidor som stöds så förstorar tillägget bilden automatiskt och ser även till att den passar in i webbläsarfönstret.
+Håll muspekaren över valfri bild- eller videominiatyr för att se den i full storlek, automatiskt skalad för att passa webbläsarfönstret. Du behöver inte klicka dig igenom länkar eller öppna extra flikar bara för att titta på en bild.
 
-Detta är en open source-version av det ursprungliga HoverZoom tillägget som nu är full med virus och borttagen från butiken. I denna version har alla spionprogram tagits bort, många buggar har åtgärdats och nya funktioner har lagts till. Den samlar inte in någon som helst statistik. Den enda behörighet som behövs är att få tillgång till data på alla webbplatser (för att ta fram fullständiga bilder), och *alternativa* behörigheter för att få tillgång till webbläsarhistorik, ladda ner/spara bilder eller hämta tabb-urls för konfiguration per webbplats.
+Funktioner:
+- Fungerar på över 350 webbplatser (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr och många fler), samt direkta bild-, video- och ljudlänkar överallt på webben.
+- Stöder gallerier med flera bilder (skrolla eller använd piltangenterna för att byta bild) och direkt uppspelning av video och ljud.
+- Tangentbords- och musgenvägar för att låsa, zooma och panorera förhandsvisningar, spara filer, kopiera bilder eller länkar, eller kräva en hålltangent innan zoomning.
+- Inaktivera tillägget på specifika webbplatser, eller byt till vitlistningsläge, direkt från popupfönstret i verktygsfältet.
 
-Ibland ändrar webbplatser sin utformning och när det sker måste tillägget uppdateras. Vänligen rapportera eventuella problem med zoom med hjälp av fliken Support eller via https://github.com/extesy/hoverzoom/issues.
+Hover Zoom+ är gratis, har öppen källkod och samlar inte in någon användardata eller analys. Webbplatsåtkomst används bara för att hitta och ladda bilder och videor i full storlek. Nedladdning av filer och att lägga till visade länkar i webbläsarens historik använder valfria behörigheter som bara begärs om du slår på de funktionerna.
+
+Webbplatser ändrar ibland sin layout, vilket kan göra att zoomningen slutar fungera tills tillägget uppdateras. Om något slutar fungera kan du rapportera det på fliken Support eller på GitHub: https://github.com/extesy/hoverzoom/issues

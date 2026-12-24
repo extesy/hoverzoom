@@ -1,5 +1,11 @@
-Zoom images/videos on all your favorite websites (Facebook, Amazon, etc). Hold musen over et bilde på det støttede nettsteder, og utvidelsen vil automatisk forstørre bildet til sin fulle størrelse, noe som gjør at det fortsatt passer inn i nettleser-vinduet.
+Hold musen over et hvilket som helst miniatyrbilde av et bilde eller en video for å se det i full størrelse, automatisk skalert for å passe til nettleservinduet ditt. Du trenger ikke å klikke deg gjennom lenker eller åpne ekstra faner bare for å se et bilde.
 
-Dette er en åpen kildekode-versjon av den opprinnelige HoverZoom extension som nå er overtatt av malware og slettet fra butikken. I denne versjonen alt spyware har blitt fjernet, mange feil ble fikset og nye funksjoner ble lagt til. It doesn't collect any statistics whatsoever. The only permission it needs is to access data on all websites (to extract full images), and *optional* permissions to access browser history, download/save images or get tab urls for per-site configuration.
+Funksjoner:
+- Fungerer på over 350 nettsteder (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr og mange flere), i tillegg til direkte lenker til bilder, videoer og lyd hvor som helst på nettet.
+- Støtter bildegallerier (rull eller bruk piltastene for å bytte bilde) og innebygd video- og lydavspilling.
+- Tastatur- og mussnarveier for å låse, zoome og panorere forhåndsvisninger, lagre filer, kopiere bilder eller lenker, eller kreve at en tast holdes inne før zooming.
+- Deaktiver utvidelsen på bestemte nettsteder, eller bytt til hvitelistingsmodus, direkte fra verktøylinjeikonet.
 
-Sometimes sites change design and when it happens, the extension needs to be updated. Vennligst rapportere eventuelle problemer med zoom fungerer ikke ved hjelp av kategorien Støtte eller https://github.com/extesy/hoverzoom/issues -siden.
+Hover Zoom+ er gratis, har åpen kildekode og samler ikke inn noen brukerdata eller analyser. Tilgang til nettsteder brukes bare til å finne og laste inn bilder og videoer i full størrelse. Nedlasting av filer og lagring av viste lenker i nettleserloggen bruker valgfrie tillatelser som bare forespørres hvis du slår på disse funksjonene.
+
+Nettsteder endrer av og til utformingen sin, noe som kan gjøre at zoomingen slutter å fungere til utvidelsen er oppdatert. Hvis noe slutter å fungere, ber vi deg melde fra om det under fanen Support eller på GitHub: https://github.com/extesy/hoverzoom/issues

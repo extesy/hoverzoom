@@ -1,5 +1,11 @@
-Zoom images/videos on all your favorite websites (Facebook, Amazon, etc). Hover your mouse over any image on the supported websites and the extension will automatically enlarge the image to its full size, making sure that it still fits into the browser window.
+ಯಾವುದೇ ಚಿತ್ರ ಅಥವಾ ವೀಡಿಯೊ ಥಂಬ್‌ನೇಲ್ ಮೇಲೆ ನಿಮ್ಮ ಮೌಸ್ ಹೋವರ್ ಮಾಡಿ ಅದನ್ನು ಪೂರ್ಣ ಗಾತ್ರದಲ್ಲಿ ನೋಡಿ; ಅದು ನಿಮ್ಮ ಬ್ರೌಸರ್ ವಿಂಡೋಗೆ ಹೊಂದಿಕೊಳ್ಳುವಂತೆ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಗಾತ್ರ ಹೊಂದಿಸುತ್ತದೆ. ಚಿತ್ರವನ್ನು ನೋಡಲು ಲಿಂಕ್‌ಗಳ ಮೇಲೆ ಕ್ಲಿಕ್ ಮಾಡುವ ಅಥವಾ ಹೆಚ್ಚುವರಿ ಟ್ಯಾಬ್‌ಗಳನ್ನು ತೆರೆಯುವ ಅಗತ್ಯವಿಲ್ಲ.
 
-This is an open source version of the original HoverZoom extension which is now overrun by malware and deleted from store. In this version all spyware has been removed, many bugs were fixed and new features were added. It doesn't collect any statistics whatsoever. The only permission it needs is to access data on all websites (to extract full images), and *optional* permissions to access browser history, download/save images or get tab urls for per-site configuration.
+ವೈಶಿಷ್ಟ್ಯಗಳು:
+- 350 ಕ್ಕೂ ಹೆಚ್ಚು ವೆಬ್‌ಸೈಟ್‌ಗಳಲ್ಲಿ (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr ಮತ್ತು ಇನ್ನೂ ಹಲವು), ಹಾಗೆಯೇ ವೆಬ್‌ನಲ್ಲಿ ಎಲ್ಲೆಡೆಯೂ ಇರುವ ನೇರ ಚಿತ್ರ, ವೀಡಿಯೊ ಮತ್ತು ಆಡಿಯೊ ಲಿಂಕ್‌ಗಳಲ್ಲಿ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ.
+- ಬಹು-ಚಿತ್ರ ಗ್ಯಾಲರಿಗಳು (ಚಿತ್ರಗಳನ್ನು ಬದಲಾಯಿಸಲು ಸ್ಕ್ರಾಲ್ ಮಾಡಿ ಅಥವಾ ಆರೋ ಕೀಗಳನ್ನು ಬಳಸಿ) ಮತ್ತು ಇನ್‌ಲೈನ್ ವೀಡಿಯೊ/ಆಡಿಯೊ ಪ್ಲೇಬ್ಯಾಕ್ ಅನ್ನು ಬೆಂಬಲಿಸುತ್ತದೆ.
+- ಪೂರ್ವವೀಕ್ಷಣೆಗಳನ್ನು ಲಾಕ್ ಮಾಡಲು, ಜೂಮ್ ಮಾಡಲು ಮತ್ತು ಪ್ಯಾನ್ ಮಾಡಲು, ಫೈಲ್‌ಗಳನ್ನು ಉಳಿಸಲು, ಚಿತ್ರಗಳು ಅಥವಾ ಲಿಂಕ್‌ಗಳನ್ನು ನಕಲಿಸಲು, ಅಥವಾ ಜೂಮ್ ಮಾಡುವ ಮೊದಲು ಹೋಲ್ಡ್ ಕೀ ಅಗತ್ಯವಿರಿಸಲು ಕೀಬೋರ್ಡ್ ಮತ್ತು ಮೌಸ್ ಶಾರ್ಟ್‌ಕಟ್‌ಗಳು.
+- ಟೂಲ್‌ಬಾರ್ ಪಾಪ್‌ಅಪ್‌ನಿಂದ ನೇರವಾಗಿ ನಿರ್ದಿಷ್ಟ ಸೈಟ್‌ಗಳಲ್ಲಿ ವಿಸ್ತರಣೆಯನ್ನು ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಿ, ಅಥವಾ ವೈಟ್‌ಲಿಸ್ಟ್ ಮೋಡ್‌ಗೆ ಬದಲಾಯಿಸಿ.
 
-Sometimes sites change design and when it happens, the extension needs to be updated. Please report any issues with zoom not working by using Support tab or https://github.com/extesy/hoverzoom/issues page.
+Hover Zoom+ ಉಚಿತವಾಗಿದೆ, ಓಪನ್ ಸೋರ್ಸ್ ಆಗಿದೆ, ಮತ್ತು ಯಾವುದೇ ಬಳಕೆದಾರರ ಡೇಟಾ ಅಥವಾ ಅನಾಲಿಟಿಕ್ಸ್ ಸಂಗ್ರಹಿಸುವುದಿಲ್ಲ. ಸೈಟ್ ಪ್ರವೇಶವನ್ನು ಪೂರ್ಣ-ಗಾತ್ರದ ಚಿತ್ರಗಳು ಮತ್ತು ವೀಡಿಯೊಗಳನ್ನು ಹುಡುಕಲು ಮತ್ತು ಲೋಡ್ ಮಾಡಲು ಮಾತ್ರ ಬಳಸಲಾಗುತ್ತದೆ. ಫೈಲ್‌ಗಳನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡುವುದು ಮತ್ತು ವೀಕ್ಷಿಸಿದ ಲಿಂಕ್‌ಗಳನ್ನು ಬ್ರೌಸರ್ ಇತಿಹಾಸಕ್ಕೆ ಸೇರಿಸುವುದು ನೀವು ಆ ವೈಶಿಷ್ಟ್ಯಗಳನ್ನು ಆನ್ ಮಾಡಿದರೆ ಮಾತ್ರ ವಿನಂತಿಸಲಾಗುವ ಐಚ್ಛಿಕ ಅನುಮತಿಗಳನ್ನು ಬಳಸುತ್ತದೆ.
+
+ವೆಬ್‌ಸೈಟ್‌ಗಳು ಕೆಲವೊಮ್ಮೆ ತಮ್ಮ ಲೇಔಟ್ ಅನ್ನು ಬದಲಾಯಿಸುತ್ತವೆ, ಇದರಿಂದ ವಿಸ್ತರಣೆಯನ್ನು ಅಪ್‌ಡೇಟ್ ಮಾಡುವವರೆಗೆ ಜೂಮಿಂಗ್ ನಿಲ್ಲಬಹುದು. ಏನಾದರೂ ಕೆಲಸ ಮಾಡುವುದನ್ನು ನಿಲ್ಲಿಸಿದರೆ, ದಯವಿಟ್ಟು Support ಟ್ಯಾಬ್‌ನಲ್ಲಿ ಅಥವಾ GitHub ನಲ್ಲಿ ವರದಿ ಮಾಡಿ: https://github.com/extesy/hoverzoom/issues

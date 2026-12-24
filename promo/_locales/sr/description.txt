@@ -1,5 +1,11 @@
-Zoom images/videos on all your favorite websites (Facebook, Amazon, etc). Hover your mouse over any image on the supported websites and the extension will automatically enlarge the image to its full size, making sure that it still fits into the browser window.
+Пређите мишем преко било које умањене слике или видео-сличице да бисте их видели у пуној величини, аутоматски прилагођене прозору прегледача. Нема потребе да кликћете на линкове или отварате додатне картице само да бисте погледали слику.
 
-This is an open source version of the original HoverZoom extension which is now overrun by malware and deleted from store. In this version all spyware has been removed, many bugs were fixed and new features were added. It doesn't collect any statistics whatsoever. The only permission it needs is to access data on all websites (to extract full images), and *optional* permissions to access browser history, download/save images or get tab urls for per-site configuration.
+Функције:
+- Ради на преко 350 веб-сајтова (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr и многим другим), као и са директним линковима до слика, видео-снимака и аудио-фајлова било где на вебу.
+- Подржава галерије са више слика (скролујте или користите тастере са стрелицама за промену слика) и директну репродукцију видеа и звука.
+- Пречице на тастатури и мишу за закључавање, зумирање и померање прегледа, чување фајлова, копирање слика или линкова, или захтевање држања тастера пре зумирања.
+- Онемогућите проширење на одређеним сајтовима или пређите на режим беле листе директно из искачућег прозора на траци са алаткама.
 
-Sometimes sites change design and when it happens, the extension needs to be updated. Please report any issues with zoom not working by using Support tab or https://github.com/extesy/hoverzoom/issues page.
+Hover Zoom+ је бесплатан, отвореног кода и не прикупља никакве корисничке податке нити аналитику. Приступ сајтовима се користи искључиво за проналажење и учитавање слика и видео-снимака у пуној величини. Преузимање фајлова и додавање прегледаних линкова у историју прегледача користе опционалне дозволе које се траже само ако укључите те функције.
+
+Веб-сајтови понекад мењају свој распоред, што може да поквари зумирање док се проширење не ажурира. Ако нешто престане да ради, пријавите то на картици Подршка или на платформи GitHub: https://github.com/extesy/hoverzoom/issues

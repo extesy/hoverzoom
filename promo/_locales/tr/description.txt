@@ -1,5 +1,11 @@
-Tüm favori web sitelerinizde (Facebook, Amazon, vb.) Görüntüleri/videoları yakınlaştırın. Desteklenen sitelerde farenizi herhangi bir resmin üzerine getirin ve uzantı otomatik olarak resmi tarayıcı pencerenizden taşmayacak şekilde tam boyutuna yakınlaştırsın.
+Fare imlecinizi herhangi bir resim veya video küçük resminin üzerine getirerek tarayıcı pencerenize otomatik olarak sığdırılmış tam boyutunu görün. Bir resmi görüntülemek için bağlantılara tıklamanıza veya fazladan sekme açmanıza gerek yok.
 
-Bu uzantı şu anda kötü amaçlı yazılımlar taşıyan ve mağazadan silinen orijinal HoverZoom uzantısının açık kaynak kodlu sürümüdür. Bu sürümde tüm kötü amaçlı yazılımlar silindi, birçok hata giderildi ve yeni özellikler eklendi. İstatiksel hiçbir veri toplamaz. ihtiyacı olan tek izin, tüm web sitelerindeki verilere erişmek (tam görüntüleri çıkarmak için) ve tarayıcı geçmişine erişmek, görüntüleri indirmek/kaydetmek veya site başına yapılandırma için sekme URL'leri almak için *isteğe bağlı* izinlerdir.
+Özellikler:
+- 350'den fazla web sitesinde (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr ve daha fazlası) ve web'in her yerindeki doğrudan resim, video ve ses bağlantılarında çalışır.
+- Çoklu resim galerilerini (resimler arasında geçiş yapmak için kaydırın veya ok tuşlarını kullanın) ve satır içi video/ses oynatmayı destekler.
+- Önizlemeleri kilitlemek, yakınlaştırmak ve kaydırmak, dosya kaydetmek, resim veya bağlantı kopyalamak ya da yakınlaştırmadan önce basılı tutma tuşu zorunlu kılmak için klavye ve fare kısayolları.
+- Doğrudan araç çubuğu açılır penceresinden uzantıyı belirli sitelerde devre dışı bırakın veya beyaz liste moduna geçin.
 
-Bazen siteler çalışma stilini değiştirir ve bu olduğunda uzantının güncellenmesi gerekir. Lütfen destek sekmesini veya https://github.com/extesy/hoverzoom/issues sayfasını kullanarak yakınlaştırma ile ilgili sorunları bildirin.
+Hover Zoom+ ücretsizdir, açık kaynaklıdır ve hiçbir kullanıcı verisi veya analiz verisi toplamaz. Site erişimi yalnızca tam boyutlu resimleri ve videoları bulup yüklemek için kullanılır. Dosya indirme ve görüntülenen bağlantıları tarayıcı geçmişine ekleme özellikleri, yalnızca bu özellikleri açarsanız istenen isteğe bağlı izinleri kullanır.
+
+Web siteleri bazen düzenlerini değiştirir ve bu durum uzantı güncellenene kadar yakınlaştırmanın bozulmasına yol açabilir. Bir şey çalışmayı durdurursa lütfen Destek sekmesinden veya GitHub üzerinden bildirin: https://github.com/extesy/hoverzoom/issues

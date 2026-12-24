@@ -1,5 +1,11 @@
-Povećajte slike/videozapise sa svih vaših omiljenih stranica (Facebook, Amazon, itd.). Postavite svoj miš iznad bilo koje slike na podržanoj web stranici i proširenje će automatski povećati sliku na svoju punu veličinu, pazeći da ipak još stane u prozor preglednika.
+Postavite pokazivač miša iznad bilo koje sličice slike ili videozapisa za prikaz u punoj veličini, automatski prilagođen prozoru preglednika. Nema potrebe za klikanjem poveznica ili otvaranjem dodatnih kartica samo da biste pogledali sliku.
 
-Ovo je open source verzija od originalnog HoverZoom proširenja koje trenutno zaraženo s virusima i uklonjeno iz trgovine. U ovoj verziji svi virusi su uklonjeni, mnoge greške su ispravljene i dodane su nove funkcije. Ne prikuplja nikakve statističke podatke. Jedino dopuštenje koje je potrebno je pristup podatcima na svim web stranicama (kako bi pronašao pune slike), i *opcionalno* dopuštenje za pristup povijesti preglednika, preuzimanje/spremanje slika ili url karticama za po stranici postavke.
+Značajke:
+- Radi na više od 350 web-stranica (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr i mnoge druge), kao i na izravnim poveznicama na slike, videozapise i zvuk bilo gdje na webu.
+- Podržava galerije s više slika (pomicanje kotačićem ili tipkama sa strelicama za promjenu slika) te ugrađenu reprodukciju videozapisa i zvuka.
+- Prečaci tipkovnicom i mišem za zaključavanje, zumiranje i pomicanje pregleda, spremanje datoteka, kopiranje slika ili poveznica ili zahtijevanje držanja tipke prije zumiranja.
+- Onemogućite proširenje na određenim stranicama ili se prebacite na Whitelist način izravno iz skočnog prozora na alatnoj traci.
 
-Ponekad stranice promijene dizajn, kada se to dogodi potrebno je ažurirati proširenje. Molimo vas, prijavite bilo koji problem sa ne funkcioniranjem zumiranja koristeći karticu Podrška ili na stranici https://github.com/extesy/hoverzoom/issues page.
+Hover Zoom+ je besplatan, otvorenog koda i ne prikuplja nikakve korisničke podatke ni analitiku. Pristup stranicama koristi se isključivo za pronalaženje i učitavanje slika i videozapisa u punoj veličini. Preuzimanje datoteka i dodavanje pregledanih poveznica u povijest preglednika koriste opcionalna dopuštenja koja se traže samo ako uključite te značajke.
+
+Web-stranice ponekad mijenjaju svoj izgled, što može privremeno onemogućiti zumiranje dok se proširenje ne ažurira. Ako nešto prestane raditi, prijavite to na kartici Podrška ili na GitHub stranicama: https://github.com/extesy/hoverzoom/issues

@@ -1,5 +1,11 @@
-Zoom images/videos on all your favorite websites (Facebook, Amazon, etc). Hover your mouse over any image on the supported websites and the extension will automatically enlarge the image to its full size, making sure that it still fits into the browser window.
+Passa el ratolí per sobre de qualsevol miniatura d'imatge o de vídeo per veure-la a mida completa, escalada automàticament per ajustar-se a la finestra del navegador. No cal fer clic als enllaços ni obrir pestanyes addicionals només per veure una imatge.
 
-This is an open source version of the original HoverZoom extension which is now overrun by malware and deleted from store. In this version all spyware has been removed, many bugs were fixed and new features were added. It doesn't collect any statistics whatsoever. The only permission it needs is to access data on all websites (to extract full images), and *optional* permissions to access browser history, download/save images or get tab urls for per-site configuration.
+Funcions:
+- Funciona en més de 350 llocs web (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr i molts més), a més d'enllaços directes d'imatge, vídeo i àudio a qualsevol lloc del web.
+- Admet galeries de diverses imatges (desplaça la roda o fes servir les tecles de fletxa per canviar d'imatge) i reproducció integrada de vídeo i àudio.
+- Dreceres de teclat i ratolí per bloquejar, ampliar i desplaçar les previsualitzacions, desar fitxers, copiar imatges o enllaços o exigir mantenir premuda una tecla abans de fer zoom.
+- Desactiva l'extensió en llocs concrets, o canvia al mode de llista blanca, directament des de la finestra emergent de la barra d'eines.
 
-Sometimes sites change design and when it happens, the extension needs to be updated. Please report any issues with zoom not working by using Support tab or https://github.com/extesy/hoverzoom/issues page.
+Hover Zoom+ és gratuït, de codi obert i no recull cap dada d'usuari ni d'analítica. L'accés als llocs web només s'utilitza per trobar i carregar imatges i vídeos a mida completa. La baixada de fitxers i l'addició d'enllaços vistos a l'historial del navegador fan servir permisos opcionals que només es demanen si actives aquestes funcions.
+
+De vegades els llocs web canvien el seu disseny, cosa que pot fer que el zoom deixi de funcionar fins que s'actualitzi l'extensió. Si alguna cosa deixa de funcionar, informa'n a la pestanya d'assistència o a GitHub: https://github.com/extesy/hoverzoom/issues

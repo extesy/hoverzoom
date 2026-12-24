@@ -1,310 +1,278 @@
 {
     "extName": {
         "message": "Hover Zoom+",
-        "description": "Extension name"
+        "description": "Extension brand name displayed in toolbar, store listings, and headers. Do not translate."
     },
     "extShortName": {
         "message": "HoverZoom",
-        "description": "Short extension name"
+        "description": "Short internal extension name. Do not translate."
     },
     "extDescription": {
-        "message": "Zoom images/videos on all your favorite websites (Facebook, Amazon, etc). Simply hover your mouse over the image to enlarge it.",
-        "description": "Extension description in Chrome webstore (max. 132 characters)"
-    },
-    "popDisableForAllSites": {
-        "message": "Disable for all sites",
-        "description": "[popup] Disable the extension"
-    },
-    "popAllowPerSiteToggle": {
-        "message": "Allow per-site extension configuration",
-        "description": "[popup] Allow per-site extension configuration"
+        "message": "በሚወዷቸው ድር ጣቢያዎች ሁሉ ላይ (Facebook, Amazon ወዘተ) ምስሎችን/ቪዲዮዎችን ያጉሉ። ምስሉን ለማጉላት መዳፊትዎን በላዩ ላይ ያሳርፉ።",
+        "description": "Short extension description for Chrome Web Store listing (strict max. 132 characters)."
     },
     "popDisableForSite": {
-        "message": "Disable for $1",
-        "description": "[popup] Disables the extension for a specific site"
+        "message": "ለ$1 አሰናክል",
+        "description": "[popup] Toggle label in blacklist mode. '$1' is replaced with the current site hostname (e.g. reddit.com). Keep '$1' unchanged."
     },
     "popEnableForSite": {
-        "message": "Enable for $1",
-        "description": "[popup] Enables the extension for a specific site"
-    },
-    "popPreloadImages": {
-        "message": "Preload zoomed images",
-        "description": "[popup] Preload zoomed images"
-    },
-    "popPreloadingImages": {
-        "message": "Preloading...",
-        "description": "[popup] Preloading zoomed images"
+        "message": "ለ$1 አንቃ",
+        "description": "[popup] Toggle label in whitelist mode. '$1' is replaced with the current site hostname (e.g. reddit.com). Keep '$1' unchanged."
     },
     "popMoreOptions": {
-        "message": "More options",
+        "message": "ተጨማሪ አማራጮች",
         "description": "[popup] More options"
     },
     "optTitle": {
-        "message": "Hover Zoom+ Options",
+        "message": "የHover Zoom+ አማራጮች",
         "description": "[options] Page title"
     },
     "optButtonDisableAllPlugins": {
-        "message": "Disable all",
-        "description": "[options] disable all plugins button label"
+        "message": "ሁሉንም አሰናክል",
+        "description": "[options] Button label on Plugins tab to disable all visible plugins. Use an antonym pair with optButtonEnableAllPlugins (Disable/Enable)."
     },
     "optButtonEnableAllPlugins": {
-        "message": "Enable all",
-        "description": "[options] enable all plugins button label"
-    },
-    "optButtonSave": {
-        "message": "Save",
-        "description": "[options] Save button label"
+        "message": "ሁሉንም አንቃ",
+        "description": "[options] Button label on Plugins tab to enable all visible plugins. Use an antonym pair with optButtonDisableAllPlugins (Enable/Disable)."
     },
     "optButtonCancel": {
-        "message": "Cancel",
-        "description": "[options] Cancel button label"
+        "message": "ሰርዝ",
+        "description": "[options] Cancel button label inside the Options reset confirmation dialog."
     },
     "optButtonReset": {
-        "message": "Reset",
-        "description": "[options] Reset button label"
+        "message": "ዳግም አስጀምር",
+        "description": "[options] Button label in Options sidebar footer, reset dialog, and Popup footer. Keep identical to optButtonResetAllBannedImages."
     },
     "optSaved": {
-        "message": "Options saved. Some settings might need a page refresh.",
-        "description": "[options] Notification after saving options"
-    },
-    "optCancel": {
-        "message": "Modification(s) cancelled.",
-        "description": "[options] Notification after cancelling modification(s) to options"
-    },
-    "optReset": {
-        "message": "Options reset to factory settings, save to apply.",
-        "description": "[options] Notification after resetting options to factory settings"
+        "message": "አማራጮች ተቀምጠዋል። አንዳንድ ቅንብሮች ገጹን እንደገና መጫን ሊያስፈልጋቸው ይችላል።",
+        "description": "[options] Toast notification shown after options are auto-saved."
     },
     "optPageGeneral": {
-        "message": "General",
+        "message": "አጠቃላይ",
         "description": "[options] Page title for general options"
     },
     "optExtensionEnabled": {
-        "message": "Enable Hover Zoom",
+        "message": "Hover Zoomን አንቃ",
         "description": "[options] Enable Hover Zoom+ option"
     },
-    "optDarkMode": {
-        "message": "Dark mode",
-        "description": "[options] Enable dark mode for Options & Popup"
-    },
     "optSectionView": {
-        "message": "Viewer",
+        "message": "ማሳያ",
         "description": "[options] Page section for viewer options"
     },
     "optSectionVideo": {
-        "message": "Video",
+        "message": "ቪዲዮ",
         "description": "[options] Page section for video options"
     },
     "optSectionAudio": {
-        "message": "Audio",
+        "message": "ድምጽ",
         "description": "[options] Page section for audio options"
     },
     "optZoomFactor": {
-        "message": "Enlarge zoomed images by this factor:",
+        "message": "የጎሉ ምስሎችን በዚህ መጠን አሳድግ:",
         "description": "[options] Adjust the size of zoomed images option"
     },
     "optZoomFactorUnitName": {
-        "message": "times",
-        "description": "[options] Unit name (percentage) for zoomed images size option"
+        "message": "እጥፍ",
+        "description": "[options] Multiplier unit right after the zoom factor number (e.g. '2 times'), NOT clock time or percentage."
     },
     "optZoomFactorTooltip": {
-        "message": "Multiply the size of zoomed images by this amount",
+        "message": "የጎሉ ምስሎችን መጠን በዚህ መጠን ያባዙ",
         "description": "[options] Tooltip for adjust the size of zoomed images option"
     },
     "optMaxWidth": {
-        "message": "Set max width of zoomed images:",
-        "description": "[options] Adjust the size of zoomed images option"
+        "message": "የጎሉ ምስሎችን ከፍተኛ ስፋት አዘጋጅ:",
+        "description": "[options] Label before pixel input setting max width of zoomed images (0 = no limit)."
     },
     "optMaxWidthTooltip": {
-        "message": "Set max width of zoomed images by this amount (if 0 then no max width)",
-        "description": "[options] Tooltip for adjust the size of zoomed images option"
+        "message": "የጎሉ ምስሎችን ከፍተኛ ስፋት በዚህ መጠን ያዘጋጁ (0 ከሆነ ምንም ከፍተኛ ስፋት የለም)",
+        "description": "[options] Tooltip for max width of zoomed images option."
     },
     "optMaxHeight": {
-        "message": "Set max height of zoomed images:",
-        "description": "[options] Adjust the size of zoomed images option"
+        "message": "የጎሉ ምስሎችን ከፍተኛ ቁመት አዘጋጅ:",
+        "description": "[options] Label before pixel input setting max height of zoomed images (0 = no limit)."
     },
     "optMaxHeightTooltip": {
-        "message": "Set max height of zoomed images by this amount (if 0 then no max height)",
-        "description": "[options] Tooltip for adjust the size of zoomed images option"
+        "message": "የጎሉ ምስሎችን ከፍተኛ ቁመት በዚህ መጠን ያዘጋጁ (0 ከሆነ ምንም ከፍተኛ ቁመት የለም)",
+        "description": "[options] Tooltip for max height of zoomed images option."
     },
     "optMaxSizeUnitName": {
         "message": "px",
-        "description": "[options] Unit name (px) for zoomed images size option"
+        "description": "[options] Unit badge ('px') for max width and max height inputs."
     },
     "optCaptionLocation": {
-        "message": "Caption position:",
+        "message": "የመግለጫ ጽሑፍ ቦታ:",
         "description": "[options] Adjust the position of the caption"
     },
     "optCaptionLocationTooltip": {
-        "message": "View the caption above/below the image, or not at all",
+        "message": "መግለጫ ጽሑፉን ከምስሉ በላይ/በታች ይመልከቱ ወይም ጨርሶ አያሳዩ",
         "description": "[options] Tooltip for adjusting the position of the caption"
     },
     "optCaptionLocationAbove": {
-        "message": "Above",
-        "description": "[options] Caption location option to put captions above the image"
+        "message": "ከላይ",
+        "description": "[options] Caption dropdown option placing captions above the image. Keep identical to optDetailsLocationAbove."
     },
     "optCaptionLocationBelow": {
-        "message": "Below",
-        "description": "[options] Caption location option to put captions below the image"
+        "message": "ከታች",
+        "description": "[options] Caption dropdown option placing captions below the image. Keep identical to optDetailsLocationBelow."
     },
     "optCaptionLocationNone": {
-        "message": "None",
-        "description": "[options] Caption location option to disable captions"
+        "message": "ምንም",
+        "description": "[options] Caption dropdown option hiding captions completely. Keep identical to optDetailsLocationNone."
     },
     "optDetailsLocation": {
-        "message": "Details position:",
+        "message": "የዝርዝሮች ቦታ:",
         "description": "[options] Adjust the position of details"
     },
     "optDetailsLocationTooltip": {
-        "message": "View details (size, format...) above/below the image, or not at all",
+        "message": "ዝርዝሮችን (መጠን፣ ቅርጸት...) ከምስሉ በላይ/በታች ይመልከቱ ወይም ጨርሶ አያሳዩ",
         "description": "[options] Tooltip for adjusting the position of details"
     },
     "optDetailsLocationAbove": {
-        "message": "Above",
-        "description": "[options] Details location option to put details above the image"
+        "message": "ከላይ",
+        "description": "[options] Details dropdown option placing metadata above the image. Keep identical to optCaptionLocationAbove."
     },
     "optDetailsLocationBelow": {
-        "message": "Below",
-        "description": "[options] Details location option to put details below the image"
+        "message": "ከታች",
+        "description": "[options] Details dropdown option placing metadata below the image. Keep identical to optCaptionLocationBelow."
     },
     "optDetailsLocationNone": {
-        "message": "None",
-        "description": "[options] Details location option to disable details"
+        "message": "ምንም",
+        "description": "[options] Details dropdown option hiding metadata completely. Keep identical to optCaptionLocationNone."
     },
     "optFontOutline": {
-        "message": "Font outline",
-        "description": "[options] Outline option"
+        "message": "የፊደል ጠርዝ መስመር",
+        "description": "[options] Checkbox label enabling white text with a thin black outline for caption and details legibility."
     },
     "optFontOutlineTooltip": {
-        "message": "If checked: use white font + thin black border for caption & details",
+        "message": "ከተመረጠ: ለመግለጫ ጽሑፍ እና ዝርዝሮች ነጭ ፊደል + ቀጭን ጥቁር ጠርዝ ይጠቀሙ",
         "description": "[options] Tooltip for outline option"
     },
     "optMouseUnderlap": {
-        "message": "Extend zoomed images below the mouse cursor",
-        "description": "[options] Extend zoomed images below the mouse cursor option"
+        "message": "የጎሉ ምስሎች ከመዳፊት ጠቋሚው በታች እንዲዘረጉ አድርግ",
+        "description": "[options] Toggle allowing zoomed previews to extend underneath the mouse cursor (when unchecked, previews shrink to avoid covering the cursor)."
     },
     "optMouseUnderlapTooltip": {
-        "message": "If unchecked, zoomed images will be resized dynamically",
+        "message": "ካልተመረጠ የጎሉ ምስሎች መጠናቸው በተለዋዋጭነት ይስተካከላል",
         "description": "[options] Tooltip for extend zoomed images below the mouse cursor option"
     },
     "optHideMouseCursor": {
-        "message": "Hide mouse cursor after:",
+        "message": "የመዳፊት ጠቋሚን ከዚህ በኋላ ደብቅ:",
         "description": "[options] Hide mouse cursor option"
     },
     "optHideMouseCursorTooltip": {
-        "message": "If checked, mouse cursor will be hidden after delay",
+        "message": "ከተመረጠ የመዳፊት ጠቋሚው ከመዘግየት በኋላ ይደበቃል",
         "description": "[options] Tooltip for hide mouse cursor option"
     },
     "optLockImageZoomFactorEnabled": {
-        "message": "Use zoom factor for lock image",
+        "message": "ምስል ለመቆለፍ የማጉያ መጠንን ተጠቀም",
         "description": "[options] Use zoom factor for lock image option"
     },
     "optLockImageZoomFactorEnabledTooltip": {
-        "message": "Pressing the 'Lock Image' action key twice will make the image zoom to 100% by default. Enabling this instead will make it zoom by the image factor amount",
-        "description": "[options] Tooltip for use zoom factor for lock image option"
+        "message": "የ'ምስል ቆልፍ' የተግባር ቁልፍን ሁለት ጊዜ መጫን በነባሪነት ምስሉን ወደ 100% ያጎላዋል። ይህን ማንቃት ግን በምስል ማጉያ መጠኑ እንዲጎላ ያደርገዋል",
+        "description": "[options] Tooltip for lock zoom factor option. Match the translated label of optLockImageKeyTitle."
     },
     "optLockImageZoomDefaultEnabled": {
-        "message": "Locked images start zoomed in",
+        "message": "የተቆለፉ ምስሎች ጎልተው ይጀምራሉ",
         "description": "[options] Locked images start zoomed in option"
     },
     "optLockImageZoomDefaultEnabledTooltip": {
-        "message": "Pressing the 'Lock Image' action key twice will make the image zoom by default. Enabling this instead will make it zoom by on first press",
-        "description": "[options] Tooltip for locked images start zoomed in option"
+        "message": "የ'ምስል ቆልፍ' የተግባር ቁልፍን ሁለት ጊዜ መጫን በነባሪነት ምስሉን ያጎላዋል። ይህን ማንቃት ግን በመጀመሪያው መጫን እንዲጎላ ያደርገዋል",
+        "description": "[options] Tooltip for locked images start zoomed in option. Match the translated label of optLockImageKeyTitle."
     },
     "optPageActionEnabled": {
-        "message": "Change toolbar icon when images can be zoomed",
+        "message": "ምስሎች ሊጎሉ በሚችሉበት ጊዜ የመሳሪያ አሞሌ አዶውን ቀይር",
         "description": "[options] Change toolbar icon option"
     },
     "optPageActionEnabledTooltip": {
-        "message": "Toolbar icon changes color when images can be zoomed",
-        "description": "[options] Tooltip for change toolbar icons option"
+        "message": "ምስሎች ሊጎሉ በሚችሉበት ጊዜ የመሳሪያ አሞሌ አዶው ቀለሙን ይቀይራል",
+        "description": "[options] Tooltip for change toolbar icon option."
     },
     "optShowWhileLoading": {
-        "message": "Show zoomed pictures while loading",
+        "message": "በመጫን ላይ እያሉ የጎሉ ምስሎችን አሳይ",
         "description": "[options] Show zoomed pictures while loading option"
     },
     "optShowWhileLoadingTooltip": {
-        "message": "Zoomed image will be displayed before it is fully loaded",
+        "message": "የጎላው ምስል ሙሉ በሙሉ ከመጫኑ በፊት ይታያል",
         "description": "[options] Tooltip for show zoomed pictures while loading option"
     },
     "optShowHighRes": {
-        "message": "Show high resolution pictures when available",
+        "message": "ሲገኙ ከፍተኛ ጥራት ያላቸውን ምስሎች አሳይ",
         "description": "[options] Show high resolution pictures when available option"
     },
     "optShowHighResTooltip": {
-        "message": "Pictures may take more time to load",
+        "message": "ምስሎች ለመጫን ተጨማሪ ጊዜ ሊወስዱ ይችላሉ",
         "description": "[options] Tooltip for show high resolution pictures when available option"
     },
     "optGalleriesMouseWheel": {
-        "message": "Use mousewheel to navigate albums",
+        "message": "አልበሞችን ለማሰስ የመዳፊት ጎማውን ተጠቀም",
         "description": "[options] Use mousewheel to navigate albums option"
     },
     "optGalleriesMouseWheelTooltip": {
-        "message": "Navigate album with the mouse wheel",
+        "message": "አልበሙን በመዳፊት ጎማው ያስሱ",
         "description": "[options] Tooltip for use mousewheel to navigate albums option"
     },
     "optGalleriesLoopEnabled": {
-        "message": "Loop albums",
+        "message": "አልበሞችን መልሰህ አዙር",
         "description": "[options] Loop albums option"
     },
     "optGalleriesLoopEnabledTooltip": {
-        "message": "When navigating past the end of an album, loop back to the start",
+        "message": "ከአልበም መጨረሻ በላይ ሲያስሱ ወደ መጀመሪያው ይመለሱ",
         "description": "[options] Tooltip for loop albums option"
     },
     "optDisableMouseWheelForVideo": {
-        "message": "Don't use mousewheel to navigate within video (action keys will still work)",
-        "description": "[options] Allows you to scroll through albums with the mousewheel but does not change behavior of GFY/Videos"
+        "message": "በቪዲዮ ውስጥ ለማሰስ የመዳፊት ጎማውን አትጠቀም (የተግባር ቁልፎች አሁንም ይሰራሉ)",
+        "description": "[options] NEGATED checkbox: when checked, scrolling the mouse wheel does NOT seek inside videos (album wheel navigation still works)."
     },
     "optDisableMouseWheelForVideoTooltip": {
-        "message": "Scroll through albums but don't jump forward/backward in videos",
-        "description": "[options] Allows you to scroll through albums with the mousewheel but does not change behavior of GFY/Videos"
+        "message": "በአልበሞች ውስጥ ይሸብልሉ ነገር ግን በቪዲዮዎች ውስጥ ወደ ፊት/ወደ ኋላ አይዝለሉ",
+        "description": "[options] Tooltip clarifying that checking this option disables wheel seeking in videos while keeping album wheel navigation enabled."
     },
     "optZoomVideos": {
-        "message": "Zoom videos",
+        "message": "ቪዲዮዎችን አጉላ",
         "description": "[options] Zoom videos option"
     },
     "optZoomVideosTooltip": {
-        "message": "Supported formats: 3gpp m4v mkv mp4 mpeg-dash ogv webm",
+        "message": "የሚደገፉ ቅርጸቶች: 3gpp m4v mkv mp4 mpeg-dash ogv webm",
         "description": "[options] Tooltip for zoom videos option"
     },
     "optVideoPositionStep": {
-        "message": "Use prev/next action keys (or mousewheel) to change video position by",
+        "message": "የቪዲዮ አቀማመጥን በሚከተለው ለመቀየር የቀደመ/ቀጣይ የተግባር ቁልፎችን (ወይም የመዳፊት ጎማውን) ተጠቀም",
         "description": "[options] Changing video position amount option"
     },
     "optVideoPositionStepUnitName": {
-        "message": "sec",
-        "description": "[options] Unit name (seconds) for changing video position option"
+        "message": "ሴኮንድ",
+        "description": "[options] Short unit abbreviation for seconds next to video seek step input. Keep identical to optDurationUnitName."
     },
     "optVideoPositionStepTooltip": {
-        "message": "Skip video back or forth for this amount of seconds",
+        "message": "ቪዲዮውን በዚህ የሴኮንድ መጠን ወደ ኋላ ወይም ወደ ፊት ይዝለሉ",
         "description": "[options] Tooltip for changing video position option"
     },
     "optMuteVideos": {
-        "message": "Mute zoomed videos",
+        "message": "የጎሉ ቪዲዮዎችን ድምጽ አጥፋ",
         "description": "[options] Mute zoomed videos option"
     },
     "optMuteVideosTooltip": {
-        "message": "Disable sound in zoomed videos",
+        "message": "በጎሉ ቪዲዮዎች ውስጥ ድምጽን ያሰናክሉ",
         "description": "[options] Tooltip for mute zoomed videos option"
     },
     "optVideoTimestamp": {
-        "message": "Show timestamp on videos",
+        "message": "በቪዲዮዎች ላይ የጊዜ ማህተም አሳይ",
         "description": "[options] Enable timestamp / video length on videos"
     },
     "optVideoTimestampTooltip": {
-        "message": "Enable timestamp / video length on videos",
+        "message": "በቪዲዮዎች ላይ የጊዜ ማህተም / የቪዲዮ ርዝመትን ያንቁ",
         "description": "[options] Tooltip for video length countdown on videos"
     },
     "optVideoPlaybackProgress": {
-        "message": "Show playback progress on videos",
+        "message": "በቪዲዮዎች ላይ የመጫወት ሂደትን አሳይ",
         "description": "[options] Enable playback progress overlay on videos"
     },
     "optVideoPlaybackProgressTooltip": {
-        "message": "Show elapsed time, total duration, and a progress bar on videos",
+        "message": "በቪዲዮዎች ላይ ያለፈውን ጊዜ፣ ጠቅላላ ቆይታ እና የሂደት አሞሌ ያሳዩ",
         "description": "[options] Tooltip for video playback progress overlay"
     },
     "optVideoVolume": {
-        "message": "Audio volume for unmuted videos:",
+        "message": "ድምጽ ላልጠፋባቸው ቪዲዮዎች የድምጽ መጠን:",
         "description": "[options] Audio volume for unmuted videos option"
     },
     "optVideoVolumeUnitName": {
@@ -312,19 +280,19 @@
         "description": "[options] Unit name (percentage) for video volume option"
     },
     "optVideoVolumeTooltip": {
-        "message": "If the video is not completely muted, set the volume to this percentage (0-100)",
+        "message": "ቪዲዮው ሙሉ በሙሉ ድምጽ ካልጠፋ፣ ድምጹን ወደዚህ መቶኛ (0-100) ያዘጋጁ",
         "description": "[options] Tooltip for audio volume for unmuted videos option"
     },
     "optPlayAudio": {
-        "message": "Play audio sources such as MP3",
+        "message": "እንደ MP3 ያሉ የድምጽ ምንጮችን አጫውት",
         "description": "[options] Play audio option"
     },
     "optPlayAudioTooltip": {
-        "message": "Supported formats: flac m4a mp3 oga ogg opus wav",
+        "message": "የሚደገፉ ቅርጸቶች: flac m4a mp3 oga ogg opus wav",
         "description": "[options] Tooltip for play audio option"
     },
     "optAudioVolume": {
-        "message": "Audio volume:",
+        "message": "የድምጽ መጠን:",
         "description": "[options] Audio volume option"
     },
     "optAudioVolumeUnitName": {
@@ -332,35 +300,35 @@
         "description": "[options] Unit name (percentage) for audio volume option"
     },
     "optAudioVolumeTooltip": {
-        "message": "Set the volume to this percentage (0-100)",
+        "message": "ድምጹን ወደዚህ መቶኛ (0-100) ያዘጋጁ",
         "description": "[options] Tooltip for audio volume option"
     },
     "optEnableViewerShadow": {
-        "message": "Enable shadow behind image viewer",
+        "message": "ከምስል ማሳያው በስተጀርባ ጥላ አንቃ",
         "description": "[options] Enable shadow behind image viewer option"
     },
     "optEnableViewerShadowTooltip": {
-        "message": "Adds a small shadow behind the zoomed image viewer, making it more visible from the background",
-        "description": "[options] Tooltip for enable shadow behind caption and details option"
+        "message": "የጎላው ምስል ማሳያ ከዳራው ይበልጥ እንዲታይ ከበስተጀርባ ትንሽ ጥላ ያክላል",
+        "description": "[options] Tooltip for enable shadow behind image viewer option."
     },
     "optEnableCaptionDetailShadow": {
-        "message": "Enable shadow behind caption and details",
+        "message": "ከመግለጫ ጽሑፍ እና ዝርዝሮች በስተጀርባ ጥላ አንቃ",
         "description": "[options] Enable shadow behind caption and details option"
     },
     "optEnableCaptionDetailShadowTooltip": {
-        "message": "Adds a small shadow any captions or details, making it pop out more from the background",
+        "message": "ማንኛውም መግለጫ ጽሑፍ ወይም ዝርዝር ከዳራው ይበልጥ ጎልቶ እንዲታይ ከበስተጀርባ ትንሽ ጥላ ያክላል",
         "description": "[options] Tooltip for enable shadow behind caption and details option"
     },
     "optEnableAmbilight": {
-        "message": "Enable ambient light behind images",
+        "message": "ከምስሎች በስተጀርባ የከባቢ ብርሃንን አንቃ",
         "description": "[options] Enable ambient light behind images option"
     },
     "optEnableAmbilightTooltip": {
-        "message": "Create a subtle glow effect similar to Philips Ambilight technology",
+        "message": "ከPhilips Ambilight ቴክኖሎጂ ጋር የሚመሳሰል ረቂቅ የብርሃን ነጸብራቅ ይፍጠሩ",
         "description": "[options] Tooltip for enable ambient light behind images option"
     },
     "optAmbilightHaloSize": {
-        "message": "Size of halo :",
+        "message": "የብርሃን ክበብ መጠን:",
         "description": "[options] Size of halo option"
     },
     "optAmbilightHaloSizeUnitName": {
@@ -368,11 +336,11 @@
         "description": "[options] Unit name (percentage) for halo size"
     },
     "optAmbilightHaloSizeTooltip": {
-        "message": "Size of halo around zoomed image (0% : no halo)",
+        "message": "በጎላው ምስል ዙሪያ ያለው የብርሃን ክበብ መጠን (0%: ምንም ክበብ የለም)",
         "description": "[options] Tooltip for size of halo"
     },
     "optAmbilightBackgroundOpacity": {
-        "message": "Background opacity :",
+        "message": "የዳራ ግልጽነት:",
         "description": "[options] Background opacity option"
     },
     "optAmbilightBackgroundOpacityUnitName": {
@@ -380,263 +348,255 @@
         "description": "[options] Unit name (percentage) for background opacity"
     },
     "optAmbilightBackgroundOpacityTooltip": {
-        "message": "0% : transparent, 100% : black",
+        "message": "0%: ግልጽ፣ 100%: ጥቁር",
         "description": "[options] Tooltip for background opacity"
     },
     "optImagePaddingSize": {
-        "message": "Image padding size:",
+        "message": "የምስል ውስጣዊ ክፍተት መጠን:",
         "description": "[options] Adjust the zoomed image padding size option"
     },
     "optImagePaddingSizeUnitName": {
-        "message": "pixels",
-        "description": "[options] Unit name (pixels) for zoomed images padding option"
+        "message": "ፒክስል",
+        "description": "[options] Unit name (pixels) for image padding size. Keep identical to optFrameThicknessUnitName and optFontSizeUnitName."
     },
     "optImagePaddingSizeTooltip": {
-        "message": "Changes the padding size for zoomed images. Padding determines how close the image can get to the edge of the viewing window",
+        "message": "የጎሉ ምስሎችን ውስጣዊ ክፍተት መጠን ይቀይራል። ውስጣዊ ክፍተቱ ምስሉ ወደ መመልከቻ መስኮቱ ጠርዝ ምን ያህል ሊቀርብ እንደሚችል ይወስናል",
         "description": "[options] Tooltip for adjust the zoomed image padding size option"
     },
     "optFullZoomHidesDetailsCaptions": {
-        "message": "Full zoom key hides details and captions",
+        "message": "ሙሉ ማጉላት ቁልፍ ዝርዝሮችን እና መግለጫ ጽሑፎችን ይደብቃል",
         "description": "[options] Full zoom key hides details and captions option"
     },
     "optFullZoomHidesDetailsCaptionsTooltip": {
-        "message": "When pressing full zoom, details and captions will be hidden, allowing the image able to expand more vertically",
+        "message": "ሙሉ ማጉላትን ሲጫኑ ዝርዝሮች እና መግለጫ ጽሑፎች ይደበቃሉ፣ ይህም ምስሉ በአቀባዊ የበለጠ እንዲሰፋ ያስችለዋል",
         "description": "[options] Tooltip for full zoom key hides details and captions option"
     },
     "optStatusBarOverlap": {
-        "message": "Allow zoomed images to overlap the status bar",
+        "message": "የጎሉ ምስሎች የሁኔታ አሞሌውን እንዲሸፍኑ ፍቀድ",
         "description": "[options] Allow zoomed images to overlap the status bar option"
     },
     "optStatusBarOverlapTooltip": {
-        "message": "Allow zoomed images to overlap the status bar, letting more of the window be used",
+        "message": "የበለጠ የመስኮቱ ክፍል ጥቅም ላይ እንዲውል የጎሉ ምስሎች የሁኔታ አሞሌውን እንዲሸፍኑ ይፍቀዱ",
         "description": "[options] Tooltip for allow zoomed images to overlap the status bar option"
     },
     "optHScrollBarOverlap": {
-        "message": "Allow zoomed images to overlap the horizontal scroll bar",
+        "message": "የጎሉ ምስሎች አግድም የማሸብለያ አሞሌውን እንዲሸፍኑ ፍቀድ",
         "description": "[options] Allow zoomed images to overlap the horizontal scroll bar option"
     },
     "optHScrollBarOverlapTooltip": {
-        "message": "Allow zoomed images to overlap the horizontal bar, letting more of the window be used",
+        "message": "የበለጠ የመስኮቱ ክፍል ጥቅም ላይ እንዲውል የጎሉ ምስሎች አግድም አሞሌውን እንዲሸፍኑ ይፍቀዱ",
         "description": "[options] Tooltip for allow zoomed images to overlap the horizontal scroll bar option"
     },
     "optCenterImages": {
-        "message": "Center images",
+        "message": "ምስሎችን መሃል ላይ አድርግ",
         "description": "[options] Center images in the middle of the page option"
     },
     "optCenterImagesTooltip": {
-        "message": "Center images as opposed to having them follow the cursor",
+        "message": "ምስሎች ጠቋሚውን ከመከተል ይልቅ መሃል ላይ እንዲሆኑ ያድርጉ",
         "description": "[options] Tooltip for center images in the middle of the page option"
     },
     "optAutoLockImages": {
-        "message": "Automatically lock images",
+        "message": "ምስሎችን በራስ-ሰር ቆልፍ",
         "description": "[options] Automatically lock images option"
     },
     "optAutoLockImagesTooltip": {
-        "message": "Automatically lock images when activating Hover Zoom+",
+        "message": "Hover Zoom+ን ሲያነቁ ምስሎችን በራስ-ሰር ይቆልፉ",
         "description": "[options] Tooltip for automatically lock images option"
     },
     "optFrameBackgroundColor": {
-        "message": "Frame background color:",
+        "message": "የክፈፍ ዳራ ቀለም:",
         "description": "[options] Frame background color option"
     },
     "optFrameBackgroundColorTooltip": {
-        "message": "Background color for the frame the image appears in",
+        "message": "ምስሉ የሚታይበት የክፈፍ ዳራ ቀለም",
         "description": "[options] Tooltip for frame background color option"
     },
-    "optFrameBackgroundColorChooseText": {
-        "message": "Select",
-        "description": "[options] Frame background color button - Select"
-    },
-    "optFrameBackgroundColorCancelText": {
-        "message": "Cancel",
-        "description": "[options] Frame background color button - Cancel"
-    },
     "optFrameThickness": {
-        "message": "Frame thickness:",
+        "message": "የክፈፍ ውፍረት:",
         "description": "[options] Frame thickness option"
     },
     "optFrameThicknessTooltip": {
-        "message": "Thickness of border for the frame the image appears in (0 : no frame)",
+        "message": "ምስሉ የሚታይበት የክፈፍ ጠርዝ ውፍረት (0: ክፈፍ የለም)",
         "description": "[options] Tooltip for frame thickness option"
     },
     "optFrameThicknessUnitName": {
-        "message": "pixels",
-        "description": "[options] Unit name (pixel) for frame thickness"
+        "message": "ፒክስል",
+        "description": "[options] Unit name (pixels) for frame thickness. Keep identical to optImagePaddingSizeUnitName and optFontSizeUnitName."
     },
     "optFontSize": {
-        "message": "Font size:",
+        "message": "የፊደል መጠን:",
         "description": "[options] Font size option"
     },
     "optFontSizeTooltip": {
-        "message": "Size of font used for captions & details",
+        "message": "ለመግለጫ ጽሑፎች እና ዝርዝሮች ጥቅም ላይ የሚውል የፊደል መጠን",
         "description": "[options] Tooltip for font size option"
     },
     "optFontSizeUnitName": {
-        "message": "pixels",
-        "description": "[options] Unit name (pixel) for font size"
+        "message": "ፒክስል",
+        "description": "[options] Unit name (pixels) for font size. Keep identical to optImagePaddingSizeUnitName and optFrameThicknessUnitName."
     },
     "optSectionDelays": {
-        "message": "Delays",
+        "message": "መዘግየቶች",
         "description": "[options] Page section for delay options"
     },
     "optDisplayDelay": {
-        "message": "Delay before displaying a picture:",
+        "message": "ምስል ከመታየቱ በፊት ያለው መዘግየት:",
         "description": "[options] Delay before displaying a picture option"
     },
     "optDisplayDelayVideo": {
-        "message": "Delay before displaying a video:",
+        "message": "ቪዲዮ ከመታየቱ በፊት ያለው መዘግየት:",
         "description": "[options] Delay before displaying a video option"
     },
     "optFadeDuration": {
-        "message": "Fading animation duration:",
+        "message": "የመደብዘዝ እነማ ቆይታ:",
         "description": "[options] Fading animation duration option"
     },
     "optDurationUnitName": {
-        "message": "sec",
-        "description": "[options] Short form of \"second\" for delay duration"
+        "message": "ሴኮንድ",
+        "description": "[options] Short unit abbreviation for seconds next to delay inputs. Keep identical to optVideoPositionStepUnitName."
     },
     "optMouseClickHoldTime": {
-        "message": "Mouse click hold time:",
+        "message": "የመዳፊት ጠቅታ መያዣ ጊዜ:",
         "description": "[options] Mouse click hold time option"
     },
     "optMouseClickHoldTimeTooltip": {
-        "message": "Amount of time required to hold a mouse click action key before the hold action is triggered",
+        "message": "የመያዝ ተግባሩ ከመነሳቱ በፊት የመዳፊት ጠቅታ የተግባር ቁልፍን ተጭኖ መያዝ የሚያስፈልግ ጊዜ",
         "description": "[options] Tooltip for mouse click hold time option"
     },
     "optClickHoldTimeUnit": {
-        "message": "milliseconds",
-        "description": "[options] Unit name (pixel) for hold time amount"
+        "message": "ሚሊሴኮንድ",
+        "description": "[options] Unit name (milliseconds) for mouse click hold time. Keep identical to optScrollWheelCooldownUnit."
     },
     "optScrollWheelCooldown": {
-        "message": "Scrollwheel cooldown:",
+        "message": "የማሸብለያ ጎማ የማረፊያ ጊዜ:",
         "description": "[options] Mouse scroll wheel cooldown"
     },
     "optScrollWheelCooldownTooltip": {
-        "message": "Amount of time required between mouse scroll events before another action is triggered",
+        "message": "ሌላ ተግባር ከመነሳቱ በፊት በመዳፊት ማሸብለል ክስተቶች መካከል የሚያስፈልግ ጊዜ",
         "description": "[options] Tooltip for mouse scrollwheel delay"
     },
     "optScrollWheelCooldownUnit": {
-        "message": "milliseconds",
-        "description": "[options] Unit name (pixel) for hold time amount"
+        "message": "ሚሊሴኮንድ",
+        "description": "[options] Unit name (milliseconds) for scroll wheel cooldown. Keep identical to optClickHoldTimeUnit."
     },
     "optSectionZoomSpeed": {
-        "message": "Zoom speed",
+        "message": "የማጉላት ፍጥነት",
         "description": "[options] Page section for zoom speed"
     },
     "optZoomSpeed_P1": {
-        "message": "When an image or video is locked on screen, it can be zoomed in or out using mouse wheel.",
-        "description": "[options] Zoom speed Part 1"
+        "message": "ምስል ወይም ቪዲዮ በስክሪኑ ላይ ሲቆለፍ፣ የመዳፊት ጎማውን በመጠቀም ማጉላት ወይም ማሳነስ ይቻላል።",
+        "description": "[options] Intro sentence under General -> Zoom speed explaining mouse wheel zoom while locked."
     },
     "optZoomSpeed_P2": {
-        "message": "press",
-        "description": "[options] Zoom speed Part 2"
+        "message": "ይጫኑ",
+        "description": "[options] Inline text before keycap badges: 'press [+] or [Up] while scrolling to zoom faster'."
     },
     "optZoomSpeed_P3": {
-        "message": "or",
-        "description": "[options] Zoom speed Part 3"
+        "message": "ወይም",
+        "description": "[options] Inline conjunction between two keycap badges: '[+] or [Up]'."
     },
     "optZoomSpeed_P4": {
-        "message": " while scrolling to zoom",
-        "description": "[options] Zoom speed Part 4"
+        "message": " ሲያሽከረክሩ ለማጉላት",
+        "description": "[options] Inline fragment directly after a keycap badge and before bold 'faster'/'slower'. Keep leading space for space-delimited languages."
     },
     "optZoomSpeed_P41": {
-        "message": "faster",
-        "description": "[options] Zoom speed Part 41"
+        "message": "በፍጥነት",
+        "description": "[options] Bold text at end of '+' / 'Up' zoom speed bullet ('faster')."
     },
     "optZoomSpeed_P42": {
-        "message": "slower",
-        "description": "[options] Zoom speed Part 42"
+        "message": "በዝግታ",
+        "description": "[options] Bold text at end of '-' / 'Down' zoom speed bullet ('slower')."
     },
     "optPagePlugins": {
-        "message": "Plugins",
+        "message": "ተሰኪዎች",
         "description": "[options] Page title for plugin options"
     },
     "optPlugins": {
-        "message": "Enable/disable specific plugins",
-        "description": "[options] Section which contains checkboxes for disabling plugins"
+        "message": "የተወሰኑ ተሰኪዎችን አንቃ/አሰናክል",
+        "description": "[options] Panel heading on Plugins tab for enabling or disabling site plugins."
     },
     "optPageSites": {
-        "message": "Sites",
+        "message": "ድር ጣቢያዎች",
         "description": "[options] Page title for site options"
     },
     "optSectionSitesEnabled": {
-        "message": "URLs for which Hover Zoom+ must be enabled",
-        "description": "[options] Page section for enabling extension for specific sites"
+        "message": "Hover Zoom+ መንቃት ያለበት URLዎች",
+        "description": "[options] Page section heading for enabling Hover Zoom+ on specific sites (whitelist mode)."
     },
     "optSectionSitesDisabled": {
-        "message": "URLs for which Hover Zoom+ must be disabled",
-        "description": "[options] Page section for enabling extension for specific sites"
+        "message": "Hover Zoom+ መሰናከል ያለበት URLዎች",
+        "description": "[options] Page section heading for disabling Hover Zoom+ on specific sites (blacklist mode)."
     },
     "optWhitelistMode": {
-        "message": "Whitelist mode",
+        "message": "የተፈቀዱ ዝርዝር ሁነታ",
         "description": "[options] Whitelist mode checkbox"
     },
     "optWhitelistModeTooltip": {
-        "message": "Only enable Hover Zoom+ for the sites listed below",
+        "message": "Hover Zoom+ን ከታች ለተዘረዘሩት ድር ጣቢያዎች ብቻ ያንቁ",
         "description": "[options] Tooltip for whitelist mode checkbox"
     },
     "optSitePlaceholder": {
-        "message": "Examples: facebook.com, google.com/reader",
+        "message": "ምሳሌዎች: facebook.com, google.com/reader",
         "description": "[options] Placeholder for a site url input box"
     },
     "optSiteDisclaimer": {
-        "message": "Be aware that domain filters can overlap. Example: if you have filtered \"picasaweb.google.com\" and \"google.com\", removing \"picasaweb.google.com\" will not reactivate Picasa Web Albums, as it will still be excluded by the \"google.com\" filter.",
+        "message": "የጎራ ማጣሪያዎች ሊደራረቡ እንደሚችሉ ያስታውሱ። ምሳሌ: \"picasaweb.google.com\" እና \"google.com\"ን ካጣሩ፣ \"picasaweb.google.com\"ን ማስወገድ Picasa Web Albumsን እንደገና አያነቃውም፣ ምክንያቱም አሁንም በ\"google.com\" ማጣሪያ ተገልሎ ይቆያል።",
         "description": "[options] Disclaimer on the sites option page"
     },
     "optButtonAddSite": {
-        "message": "Add",
+        "message": "አክል",
         "description": "[options] Button for adding a site on sites option page"
     },
     "optPageActionKeys": {
-        "message": "Action keys",
+        "message": "የተግባር ቁልፎች",
         "description": "[options] Page title for action key options"
     },
     "optPageAdvanced": {
-        "message": "Advanced",
+        "message": "የላቀ",
         "description": "[options] Page title for advanced options"
     },
     "optSectionAdvanced": {
-        "message": "Advanced options",
+        "message": "የላቁ አማራጮች",
         "description": "[options] Page section for advanced options"
     },
     "optAddToHistory": {
-        "message": "Add viewed pictures to the browser's history",
+        "message": "የታዩ ምስሎችን ወደ አሳሹ ታሪክ አክል",
         "description": "[options] Add viewed pictures to the browser's history option"
     },
     "optAllowMediaSaving": {
-        "message": "Enable saving media with action key",
+        "message": "ሚዲያ ማስቀመጥን ፍቀድ",
         "description": "[options] Enable saving media with action key option"
     },
     "optFilterNSFW": {
-        "message": "Exclude NSFW images (Reddit only)",
+        "message": "NSFW ምስሎችን አግልል (Reddit ብቻ)",
         "description": "[options] Exclude NSFW images (Reddit only) option"
     },
     "optAlwaysPreload": {
-        "message": "Automatically preload zoomed images",
+        "message": "የጎሉ ምስሎችን በራስ-ሰር አስቀድሞ ጫን",
         "description": "[options] Automatically preload zoomed images option"
     },
     "optEnableGalleries": {
-        "message": "Enable albums support",
+        "message": "የአልበም ድጋፍን አንቃ",
         "description": "[options] Enable albums support option"
     },
     "optEnableNoFocusMsg": {
-        "message": "Enable Action Keys focus overlay message",
+        "message": "በትኩረት ላይ ያልሆነ መልዕክትን አንቃ",
         "description": "[options] Enable Action Keys focus overlay message option"
     },
     "optEnableNoFocusMsgTooltip": {
-        "message": "Sometimes Action Keys seem to be broken, this usually happens when page has lost focus. If option is checked, a warning message will be displayed (only once).",
+        "message": "አንዳንድ ጊዜ የተግባር ቁልፎች የማይሰሩ ይመስላሉ፣ ይህ ብዙውን ጊዜ የሚከሰተው ገጹ ትኩረት ሲያጣ ነው። ይህ አማራጭ ከተመረጠ፣ የማስጠንቀቂያ መልዕክት ይታያል (አንድ ጊዜ ብቻ)።",
         "description": "[options] Tooltip for enable Action Keys focus overlay message option"
     },
     "optPicturesOpacity": {
-        "message": "Zoomed pictures opacity:",
+        "message": "የጎሉ ምስሎች ግልጽነት:",
         "description": "[options] Zoomed pictures opacity option"
     },
     "optCaptionOpacity": {
-        "message": "Caption opacity:",
+        "message": "የመግለጫ ጽሑፍ ግልጽነት:",
         "description": "[options] Caption opacity option"
     },
     "optDetailsOpacity": {
-        "message": "Details opacity:",
+        "message": "የዝርዝሮች ግልጽነት:",
         "description": "[options] Details opacity option"
     },
     "optOpacityUnitName": {
@@ -644,559 +604,547 @@
         "description": "[options] Unit name (percentage) for opacity option"
     },
     "optDetailsSelectorTooltip": {
-        "message": "Select which detail(s) should show, if details are displayed",
+        "message": "ዝርዝሮች የሚታዩ ከሆነ የትኞቹ ዝርዝሮች መታየት እንዳለባቸው ይምረጡ",
         "description": "[options] Tooltip for details selector"
     },
     "optTitleBoxDetails": {
-        "message": "Detail(s) shown:",
+        "message": "የሚታዩ ዝርዝሮች:",
         "description": "[options] Title for details selector"
     },
     "optShowDetailHost": {
-        "message": "Host",
-        "description": "[options] Show Host Detail"
+        "message": "አስተናጋጅ",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays media domain/hostname."
     },
     "optShowDetailFilename": {
-        "message": "File Name",
-        "description": "[options] Show File Name Detail"
+        "message": "የፋይል ስም",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays media file name."
     },
     "optShowDetailLastModified": {
-        "message": "Last Modified",
-        "description": "[options] Show Last Modified Detail"
+        "message": "ለመጨረሻ ጊዜ የተሻሻለ",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays server Last-Modified timestamp."
     },
     "optShowDetailExtension": {
-        "message": "Extension",
-        "description": "[options] Show Extension Detail"
+        "message": "የፋይል ቅጥያ",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays FILE extension (e.g. .jpg, .mp4), NOT browser extension."
     },
     "optShowDetailContentLength": {
-        "message": "Content Length",
-        "description": "[options] Show Content Length Detail"
+        "message": "የይዘት መጠን",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays file size (Content-Length)."
     },
     "optShowDetailDuration": {
-        "message": "Duration",
-        "description": "[options] Show Duration Detail"
+        "message": "ቆይታ",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays video or audio duration."
     },
     "optShowDetailScale": {
-        "message": "Scale",
-        "description": "[options] Show Scale Detail"
+        "message": "ልኬት",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays display scale percentage relative to natural size."
     },
     "optShowDetailRatio": {
-        "message": "Ratio",
-        "description": "[options] Show Ratio Detail"
+        "message": "ምጥጥን",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays width-to-height aspect ratio."
     },
     "optShowDetailDimensions": {
-        "message": "Dimensions",
-        "description": "[options] Show Dimensions Detail"
+        "message": "ስፋትና ቁመት",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays pixel dimensions (width x height)."
     },
     "optBelowPositionOffset": {
-        "message": "Below position offset:",
+        "message": "ከታች ያለው ርቀት:",
         "description": "[options] Below offset option"
     },
     "optBelowPositionOffsetTooltip": {
-        "message": "Amount to vertically offset the text in the below position (positive values move text down, negative values move text up)",
+        "message": "ጽሑፉን ከታች ባለው ቦታ ላይ በአቀባዊ የሚያንቀሳቅስበት መጠን (አዎንታዊ እሴቶች ጽሑፉን ወደ ታች ያንቀሳቅሳሉ፣ አሉታዊ እሴቶች ወደ ላይ ያንቀሳቅሳሉ)",
         "description": "[options] Tooltip for below position offset"
     },
     "optAbovePositionOffset": {
-        "message": "Above position offset:",
+        "message": "ከላይ ያለው ርቀት:",
         "description": "[options] Above offset option"
     },
     "optAbovePositionOffsetTooltip": {
-        "message": "Amount to vertically offset the text in the above position (positive values move text up, negative values move text down)",
+        "message": "ጽሑፉን ከላይ ባለው ቦታ ላይ በአቀባዊ የሚያንቀሳቅስበት መጠን (አዎንታዊ እሴቶች ጽሑፉን ወደ ላይ ያንቀሳቅሳሉ፣ አሉታዊ እሴቶች ወደ ታች ያንቀሳቅሳሉ)",
         "description": "[options] Tooltip for above position offset"
     },
     "optOffsetUnitName": {
         "message": "px/%",
-        "description": "[options] Unit name (pixel) for offset amount"
-    },
-    "optBelowPositionOffsetUnit": {
-        "message": "Unit Type:",
-        "description": "[options] Set unit type for below offset"
+        "description": "[options] Unit badge showing pixels or percent ('px/%') for text offset input."
     },
     "optBelowPositionOffsetUnitTooltip": {
-        "message": "Choose between pixel or percentage based offset",
+        "message": "በፒክስል ወይም በመቶኛ ላይ የተመሰረተ ርቀት ይምረጡ",
         "description": "[options] Tooltip for setting unit for below position offset"
     },
     "optBelowPositionOffsetUnitPixel": {
         "message": "px",
-        "description": "[options] unit type pixel"
+        "description": "[options] Unit dropdown option: pixel ('px'). Keep identical to optAbovePositionOffsetUnitPixel."
     },
     "optBelowPositionOffsetUnitPercent": {
         "message": "%",
-        "description": "[options] Unit type percent"
-    },
-    "optAbovePositionOffsetUnit": {
-        "message": "Unit Type:",
-        "description": "[options] Set unit type for above offset"
+        "description": "[options] Unit dropdown option: percent ('%'). Keep identical to optAbovePositionOffsetUnitPercent."
     },
     "optAbovePositionOffsetUnitTooltip": {
-        "message": "Choose between pixel or percentage based offset",
+        "message": "በፒክስል ወይም በመቶኛ ላይ የተመሰረተ ርቀት ይምረጡ",
         "description": "[options] Tooltip for setting unit for above position offset"
     },
     "optAbovePositionOffsetUnitPixel": {
         "message": "px",
-        "description": "[options] unit type pixel"
+        "description": "[options] Unit dropdown option: pixel ('px'). Keep identical to optBelowPositionOffsetUnitPixel."
     },
     "optAbovePositionOffsetUnitPercent": {
         "message": "%",
-        "description": "[options] Unit type percent"
+        "description": "[options] Unit dropdown option: percent ('%'). Keep identical to optBelowPositionOffsetUnitPercent."
     },
     "optUseClipboardNameWhenSavingTooltip": {
-        "message": "Use the text in the clipboard as the file name when saving an image",
+        "message": "ምስል ሲያስቀምጡ በቅንጥብ ሰሌዳው ውስጥ ያለውን ጽሑፍ እንደ ፋይል ስም ይጠቀሙ",
         "description": "[options] Tooltip for use clipboard text as file name option"
     },
     "optUseClipboardNameWhenSaving": {
-        "message": "Use clipboard text as file name",
+        "message": "የቅንጥብ ሰሌዳ ጽሑፍን እንደ ፋይል ስም ተጠቀም",
         "description": "[options] Use clipboard text as file name option"
     },
     "optDisplayImageLoaderTooltip": {
-        "message": "Display a little spinner as image is loading (green:loading, red:error). Red spinner is optional.",
+        "message": "ምስሉ እየተጫነ ሳለ ትንሽ የሚሽከረከር ምልክት ያሳዩ (አረንጓዴ: በመጫን ላይ፣ ቀይ: ስህተት)። ቀዩ ምልክት አማራጭ ነው።",
         "description": "[options] Tooltip for display image loader option"
     },
     "optDisplayImageLoader": {
-        "message": "Display a red spinner when image loading failed",
+        "message": "ምስል መጫን ሲሳነው ቀይ የሚሽከረከር ምልክት አሳይ",
         "description": "[options] Display image loader option"
     },
     "optUseSeparateTabOrWindowForUnloadableUrlsTooltip": {
-        "message": "Useful for HTTPS sites such as Google Images that prevent loading of HTTP images",
+        "message": "የHTTP ምስሎችን መጫን ለሚከለክሉ እንደ Google Images ላሉ HTTPS ድር ጣቢያዎች ጠቃሚ ነው",
         "description": "[options] Tooltip for using separate tab or window for unloadable urls option"
     },
     "optUseSeparateTabOrWindowForUnloadableUrls": {
-        "message": "Try to open unloadable urls in separate:",
+        "message": "ሊጫኑ የማይችሉ URLዎችን በተለየ ለመክፈት ሞክር:",
         "description": "[options] Use separate tab or window for unloadable urls option"
     },
     "optUseSeparateTabForUnloadableUrls": {
-        "message": "Tab",
+        "message": "ትር",
         "description": "[options] Use separate tab for unloadable urls option"
     },
     "optUseSeparateWindowForUnloadableUrls": {
-        "message": "Window",
+        "message": "መስኮት",
         "description": "[options] Use separate window for unloadable urls option"
     },
     "optDownloadFolderTooltip": {
-        "message": "Subfolder(s) will be created if needed",
+        "message": "አስፈላጊ ከሆነ ንዑስ አቃፊ(ዎች) ይፈጠራሉ",
         "description": "[options] Tooltip for download folder option"
     },
     "optDownloadFolderPlaceholder": {
-        "message": "Example: animals/cats",
+        "message": "ምሳሌ: animals/cats",
         "description": "[options] Placeholder for download folder option"
     },
     "optDownloadFolder": {
-        "message": "Save images, videos & audios to folder: Downloads/",
-        "description": "[options] Download folder option"
+        "message": "ምስሎችን፣ ቪዲዮዎችን እና ኦዲዮዎችን ወደ አቃፊ አስቀምጥ: Downloads/",
+        "description": "[options] Label directly before subfolder input. Keep the literal 'Downloads/' prefix."
     },
     "optRenameDownloadsTooltip": {
-        "message": "Prefix original names of downloads with origin, size, duration and so on for easier management",
+        "message": "ለቀላል አስተዳደር ምንጭ፣ መጠን፣ ቆይታ እና የመሳሰሉትን ከመጀመሪያው የፋይል ስም በፊት ያክሉ",
         "description": "[options] Tooltip for rename downloads option"
     },
     "optRenameDownloads": {
-        "message": "Rename saved files by adding:",
-        "description": "[options] Rename downloads option"
+        "message": "የተቀመጡ ፋይሎችን ይህን በማከል እንደገና ሰይም:",
+        "description": "[options] Label preceding five compact checkbox chips (origin, size, duration, index, caption) that prefix saved filenames."
     },
     "optAddDownloadOriginTooltip": {
-        "message": "Add origin (e.g. www.deviantart.com)",
+        "message": "ምንጭ ያክሉ (ለምሳሌ www.deviantart.com)",
         "description": "[options] Tooltip for add download origin option"
     },
     "optAddDownloadOrigin": {
-        "message": "origin",
-        "description": "[options] Add download origin option"
+        "message": "ምንጭ",
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends source hostname to saved filenames."
     },
     "optAddDownloadSizeTooltip": {
-        "message": "Add size (WxH) in pixels (e.g. 1024x750)",
+        "message": "መጠን (ስፋትxቁመት) በፒክስል ያክሉ (ለምሳሌ 1024x750)",
         "description": "[options] Tooltip for add download size option"
     },
     "optAddDownloadSize": {
-        "message": "size",
-        "description": "[options] Add download size option"
+        "message": "መጠን",
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends pixel dimensions (WxH) to saved filenames."
     },
     "optAddDownloadDurationTooltip": {
-        "message": "Add duration (hh mm ss) of video (e.g. 00 16 35)",
+        "message": "የቪዲዮ ቆይታ (ሰ ደ ሴ) ያክሉ (ለምሳሌ 00 16 35)",
         "description": "[options] Tooltip for add download duration option"
     },
     "optAddDownloadDuration": {
-        "message": "duration",
-        "description": "[options] Add download duration option"
+        "message": "ቆይታ",
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends video duration to saved filenames."
     },
     "optAddDownloadIndexTooltip": {
-        "message": "Add index of image in gallery (e.g: third image out of ten: 03-10)",
+        "message": "በአልበም ውስጥ ያለውን የምስል ተራ ቁጥር ያክሉ (ለምሳሌ: ከአስር ሶስተኛው ምስል: 03-10)",
         "description": "[options] Tooltip for add download index option"
     },
     "optAddDownloadIndex": {
-        "message": "index",
-        "description": "[options] Add download index option"
+        "message": "ተራ ቁጥር",
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends gallery index (e.g. 03-10) to saved filenames."
     },
     "optAddDownloadCaptionTooltip": {
-        "message": "Add caption (e.g: Mona Lisa by Leonardo da Vinci)",
+        "message": "መግለጫ ጽሑፍ ያክሉ (ለምሳሌ: ሞና ሊዛ በሊዮናርዶ ዳ ቪንቺ)",
         "description": "[options] Tooltip for add download caption option"
     },
     "optAddDownloadCaption": {
-        "message": "caption",
-        "description": "[options] Add download caption option"
+        "message": "መግለጫ ጽሑፍ",
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends caption to saved filenames."
     },
     "optDownloadReplaceOriginalFilenameTooltip": {
-        "message": "Replace original filename or remove it if no value supplied (extension is preserved)",
+        "message": "የመጀመሪያውን የፋይል ስም ይተኩ ወይም ምንም ዋጋ ካልተሰጠ ያስወግዱት (የፋይል ቅጥያው ይጠበቃል)",
         "description": "[options] Tooltip for replace original filename when downloading option"
     },
     "optDownloadReplaceOriginalFilenamePlaceholder": {
-        "message": "Example: fullsize_image",
-        "description": "[options] Placeholder for download folder option"
+        "message": "ምሳሌ: fullsize_image",
+        "description": "[options] Placeholder example for replacement filename (without extension)."
     },
     "optDownloadReplaceOriginalFilename": {
-        "message": "On save, replace original filename by:",
+        "message": "ሲያስቀምጡ፣ የመጀመሪያውን የፋይል ስም በዚህ ተካ:",
         "description": "[options] Replace original filename when downloading option"
     },
     "optResetAllBannedImagesTooltip": {
-        "message": "After reset, all banned images, videos & audio tracks can be zoomed again",
+        "message": "ዳግም ከተጀመረ በኋላ፣ ሁሉም የታገዱ ምስሎች፣ ቪዲዮዎች እና የኦዲዮ ትራኮች እንደገና ሊጎሉ ይችላሉ",
         "description": "[options] Tooltip for reset all banned images option"
     },
     "optResetAllBannedImages": {
-        "message": "Reset all banned images, videos & audio tracks",
+        "message": "ሁሉንም የታገዱ ምስሎች፣ ቪዲዮዎች እና የኦዲዮ ትራኮች ዳግም አስጀምር",
         "description": "[options] Reset all banned images option"
     },
     "optButtonResetAllBannedImages": {
-        "message": "Reset",
-        "description": "[options] Reset all banned images button"
+        "message": "ዳግም አስጀምር",
+        "description": "[options] Reset button label on Advanced tab next to banned media reset. Keep identical to optButtonReset."
     },
     "optSectionTroubleshooting": {
-        "message": "Troubleshooting",
+        "message": "ችግር መፍቻ",
         "description": "[options] Page section for troubleshooting"
     },
     "optEnableDebugTooltip": {
-        "message": "Display debug messages in browser's console (to open console: press F12)",
+        "message": "የማረም መልዕክቶችን በአሳሹ ኮንሶል ውስጥ ያሳዩ (ኮንሶሉን ለመክፈት: F12 ይጫኑ)",
         "description": "[options] Tooltip for enable debug option"
     },
     "optEnableDebug": {
-        "message": "Enable debug logging",
+        "message": "የማረም ምዝግብን አንቃ",
         "description": "[options] Enable debug option"
     },
     "optSectionSupportedFormats": {
-        "message": "Supported formats",
+        "message": "የሚደገፉ ቅርጸቶች",
         "description": "[options] Page section for supported formats"
     },
     "optSupportedImageFormats": {
-        "message": "Images :",
-        "description": "[options] Page section for supported image formats"
+        "message": "ምስሎች:",
+        "description": "[options] Inline group label before supported image format chips on Advanced tab."
     },
     "optSupportedVideoFormats": {
-        "message": "Video :",
-        "description": "[options] Page section for supported video formats"
+        "message": "ቪዲዮ:",
+        "description": "[options] Inline group label before supported video format chips on Advanced tab."
     },
     "optSupportedAudioFormats": {
-        "message": "Audio :",
-        "description": "[options] Page section for supported audio formats"
+        "message": "ኦዲዮ:",
+        "description": "[options] Inline group label before supported audio format chips on Advanced tab."
     },
     "optSectionImportExportSettings": {
-        "message": "Import/Export",
+        "message": "አስመጣ/ላክ",
         "description": "[options] Page section for import/export"
     },
     "optSectionImportExportSettingsTooltip": {
-        "message": "Press export to get a string of your current settings. Press import to load your pasted settings",
-        "description": "[options] Tooltip for input and export options"
+        "message": "የአሁኑን ቅንብሮችዎን ጽሑፍ ለማግኘት ላክን ይጫኑ። የለጠፏቸውን ቅንብሮች ለመጫን አስመጣን ይጫኑ",
+        "description": "[options] Tooltip for import and export settings controls."
     },
     "optImportExportTextArea": {
-        "message": "Paste your saved settings here",
+        "message": "የተቀመጡ ቅንብሮችዎን እዚህ ይለጥፉ",
         "description": "[options] Placeholder for import and export text area"
     },
     "optButtonImportSettings": {
-        "message": "Import",
+        "message": "አስመጣ",
         "description": "[options] Import a save string from the textarea"
     },
     "optButtonExportSettings": {
-        "message": "Export",
+        "message": "ላክ",
         "description": "[options] Export a save string into the textarea"
     },
     "optImport": {
-        "message": "Import Success!",
+        "message": "ማስመጣት ተሳክቷል!",
         "description": "[options] Notification after successful import to options"
     },
     "optImportFailed": {
-        "message": "Import Failed",
+        "message": "ማስመጣት አልተሳካም",
         "description": "[options] Notification after failed import to options"
     },
     "optPageFAQ": {
-        "message": "FAQ",
+        "message": "ተደጋጋሚ ጥያቄዎች",
         "description": "[options] Page title for FAQ"
     },
     "optSectionFAQ": {
-        "message": "Frequently Asked Questions",
+        "message": "በተደጋጋሚ የሚጠየቁ ጥያቄዎች",
         "description": "[options] Page section for Frequently Asked Questions"
     },
     "optFAQ_Q1": {
-        "message": "I edited some options, but I see no changes.",
+        "message": "አንዳንድ አማራጮችን አስተካክያለሁ፣ ግን ምንም ለውጥ አላየሁም።",
         "description": "[options] FAQ Question 1"
     },
     "optFAQ_A1_AutoSave": {
-        "message": "Options are saved automatically as soon as you change them (no Save button needed).",
+        "message": "አማራጮች እንደለወጧቸው ወዲያውኑ በራስ-ሰር ይቀመጣሉ (የአስቀምጥ አዝራር አያስፈልግም)።",
         "description": "[options] FAQ Answer 1 part 1 (auto-save)"
     },
     "optFAQ_Reload": {
-        "message": "Reload the page (F5) if a setting doesn't apply immediately.",
+        "message": "ቅንብሩ ወዲያውኑ ካልተተገበረ ገጹን እንደገና ይጫኑ (F5)።",
         "description": "[options] FAQ generic reload hint"
     },
     "optFAQ_OpenSetting": {
-        "message": "Open setting",
+        "message": "ቅንብር ክፈት",
         "description": "[options] Link label in FAQ that jumps directly to a setting"
     },
     "optFAQ_Q2": {
-        "message": "I want to hide the mouse cursor on zoomed image or video.",
+        "message": "በጎላ ምስል ወይም ቪዲዮ ላይ የመዳፊት ጠቋሚውን መደበቅ እፈልጋለሁ።",
         "description": "[options] FAQ Question 2"
     },
     "optFAQ_A2_1": {
-        "message": "In Options -> General -> Delays, activate \"Hide mouse cursor\"",
-        "description": "[options] FAQ Answer 2 part 1"
+        "message": "በአማራጮች -> አጠቃላይ -> መዘግየቶች ውስጥ \"የመዳፊት ጠቋሚን ከዚህ በኋላ ደብቅ\" የሚለውን ያንቁ",
+        "description": "[options] FAQ instruction referencing UI path. Match translated labels for optPageGeneral, optSectionDelays, and optHideMouseCursor (without the trailing 'after:')."
     },
     "optFAQ_Q3": {
-        "message": "I need HoverZoom+ to be active for some sites only.",
+        "message": "HoverZoom+ ለአንዳንድ ድር ጣቢያዎች ብቻ ንቁ እንዲሆን እፈልጋለሁ።",
         "description": "[options] FAQ Question 3"
     },
     "optFAQ_A3_1": {
-        "message": "E.g. to activate HoverZoom+ on DeviantArt.com & 1X.com:",
-        "description": "[options] FAQ Answer 3 part 1"
+        "message": "ለምሳሌ HoverZoom+ን በDeviantArt.com እና 1X.com ላይ ለማንቃት:",
+        "description": "[options] FAQ Answer 3 intro. Keep literal domain examples 'DeviantArt.com' and '1X.com'."
     },
     "optFAQ_A3_2": {
-        "message": "In Options -> Sites, activate \"Whitelist mode\"",
-        "description": "[options] FAQ Answer 3 part 2"
+        "message": "በአማራጮች -> ድር ጣቢያዎች ውስጥ \"የተፈቀዱ ዝርዝር ሁነታ\" የሚለውን ያንቁ",
+        "description": "[options] FAQ instruction referencing UI path. Match translated labels for optPageSites and optWhitelistMode."
     },
     "optFAQ_A3_3": {
-        "message": "Add DeviantArt.com & 1X.com to list of URLs (not case-sensitive)",
-        "description": "[options] FAQ Answer 3 part 3"
+        "message": "DeviantArt.com እና 1X.comን ወደ URLዎች ዝርዝር ያክሉ (የትልቅና ትንሽ ፊደል ልዩነት የለውም)",
+        "description": "[options] FAQ Answer 3 step. Keep literal domain examples 'DeviantArt.com' and '1X.com'."
     },
     "optFAQ_Q4": {
-        "message": "I want to zoom an image or video to its original size even if larger than screen.",
+        "message": "ምስል ወይም ቪዲዮ ከማያ ገጹ ቢበልጥም እንኳ ወደ መጀመሪያው መጠኑ ማጉላት እፈልጋለሁ።",
         "description": "[options] FAQ Question 4"
     },
     "optFAQ_A4_1": {
-        "message": "Hover over an image or video then lock it on screen (default action key: \"L\")",
-        "description": "[options] FAQ Answer 4 part 1"
+        "message": "በምስል ወይም ቪዲዮ ላይ ጠቋሚውን ያሳርፉ ከዚያም በማያ ገጹ ላይ ይቆልፉት (ነባሪ የተግባር ቁልፍ: \"L\")",
+        "description": "[options] FAQ Answer 4 step 1. Keep literal default lock key \"L\" unchanged."
     },
     "optFAQ_A4_2": {
-        "message": "Image or video is now displayed fullsize. You can zoom in or out using mousewheel.",
+        "message": "ምስሉ ወይም ቪዲዮው አሁን በሙሉ መጠን ይታያል። በመዳፊት ጎማ ማጉላት ወይም ማሳነስ ይችላሉ።",
         "description": "[options] FAQ Answer 4 part 2"
     },
     "optFAQ_Q5": {
-        "message": "Action keys do not work!",
+        "message": "የተግባር ቁልፎች አይሰሩም!",
         "description": "[options] FAQ Question 5"
     },
     "optFAQ_A5_1": {
-        "message": "Sometimes action keys seem to be broken, this usually happens when page has lost focus.",
+        "message": "አንዳንድ ጊዜ የተግባር ቁልፎች የማይሰሩ ይመስላሉ፣ ይህ ብዙውን ጊዜ የሚከሰተው ገጹ ትኩረት ሲያጣ ነው።",
         "description": "[options] FAQ Answer 5 part 1"
     },
     "optFAQ_A5_2": {
-        "message": "Just click anywhere on page to regain focus.",
+        "message": "ትኩረትን መልሶ ለማግኘት በገጹ ላይ የትኛውም ቦታ ላይ ጠቅ ያድርጉ።",
         "description": "[options] FAQ Answer 5 part 2"
     },
     "optFAQ_A5_3": {
-        "message": "In Options -> Advanced, you can activate \"Enable Action Keys focus overlay message\", so you'll get a warning message when focus is lost.",
-        "description": "[options] FAQ Answer 5 part 3"
+        "message": "በአማራጮች -> የላቀ ውስጥ \"በትኩረት ላይ ያልሆነ መልዕክትን አንቃ\" የሚለውን ማንቃት ይችላሉ፣ ስለዚህ ትኩረት ሲጠፋ የማስጠንቀቂያ መልዕክት ይደርስዎታል።",
+        "description": "[options] FAQ instruction referencing UI path. Match translated labels for optPageAdvanced and optEnableNoFocusMsg."
     },
     "optFAQ_Q7": {
-        "message": "I hover an image or video but sometimes nothing happens!",
+        "message": "በምስል ወይም ቪዲዮ ላይ ጠቋሚውን አሳርፋለሁ ነገር ግን አንዳንድ ጊዜ ምንም ነገር አይከሰትም!",
         "description": "[options] FAQ Question 7"
     },
     "optFAQ_A7": {
-        "message": "Scroll down or click anywhere on page to wake up HoverZoom+!",
+        "message": "HoverZoom+ን ለማንቃት ወደ ታች ያሸብልሉ ወይም በገጹ ላይ የትኛውም ቦታ ላይ ጠቅ ያድርጉ!",
         "description": "[options] FAQ Answer 7"
     },
-    "optPixelsUnitName": {
-        "message": "pixels",
-        "description": "[options] Unit name (pixels)"
-    },
     "optActionKeyTitle": {
-        "message": "Activate HoverZoom+",
+        "message": "HoverZoom+ን አንቃ",
         "description": "[options] Action key title"
     },
     "optActionKeyDescription": {
-        "message": "If a key is set, HoverZoom+ will be active only when this key is held down.",
+        "message": "ቁልፍ ከተቀናበረ፣ HoverZoom+ ንቁ የሚሆነው ይህ ቁልፍ ተይዞ ሲቆይ ብቻ ነው።",
         "description": "[options] Action key description"
     },
     "optToggleKeyTitle": {
-        "message": "Toggle HoverZoom+",
+        "message": "HoverZoom+ን ቀያይር",
         "description": "[options] Action key title"
     },
     "optToggleKeyDescription": {
-        "message": "Enable/disable HoverZoom+",
+        "message": "HoverZoom+ን አንቃ/አሰናክል",
         "description": "[options] Action key description"
     },
     "optCloseKeyTitle": {
-        "message": "Close image",
+        "message": "ምስል ዝጋ",
         "description": "[options] Action key title"
     },
     "optCloseKeyDescription": {
-        "message": "Press this key to close zoomed image or video.",
+        "message": "የጎላውን ምስል ወይም ቪዲዮ ለመዝጋት ይህን ቁልፍ ይጫኑ።",
         "description": "[options] Action key description"
     },
     "optHideKeyTitle": {
-        "message": "Hide image",
+        "message": "ምስል ደብቅ",
         "description": "[options] Action key title"
     },
     "optHideKeyDescription": {
-        "message": "Holding this key down hides the zoomed image or video. Use it when the picture hides elements that are also displayed on mouseover.",
+        "message": "ይህን ቁልፍ ተጭኖ መያዝ የጎላውን ምስል ወይም ቪዲዮ ይደብቃል። ምስሉ ጠቋሚ ሲያርፍ የሚታዩ ሌሎች አካላትን በሚሸፍንበት ጊዜ ይጠቀሙበት።",
         "description": "[options] Action key description"
     },
     "optBanKeyTitle": {
-        "message": "Ban image",
+        "message": "ምስል አግድ",
         "description": "[options] Action key title"
     },
     "optBanKeyDescription": {
-        "message": "Holding this key down adds the zoomed image or video to ban list. Use it when you do not want an image or video to be zoomed again on this page.",
+        "message": "ይህን ቁልፍ ተጭኖ መያዝ የጎላውን ምስል ወይም ቪዲዮ ወደ እገዳ ዝርዝር ያክላል። ምስል ወይም ቪዲዮ በዚህ ገጽ ላይ እንደገና እንዲጎላ በማይፈልጉበት ጊዜ ይጠቀሙበት።",
         "description": "[options] Action key description"
     },
     "optOpenImageInWindowKeyTitle": {
-        "message": "Open image in a new window",
+        "message": "ምስልን በአዲስ መስኮት ክፈት",
         "description": "[options] Action key title"
     },
     "optOpenImageInWindowKeyDescription": {
-        "message": "Press this key to open the image or video you are currently viewing in a new window. Press this key again to close the window.",
+        "message": "አሁን እየተመለከቱት ያለውን ምስል ወይም ቪዲዮ በአዲስ መስኮት ለመክፈት ይህን ቁልፍ ይጫኑ። መስኮቱን ለመዝጋት ይህን ቁልፍ እንደገና ይጫኑ።",
         "description": "[options] Action key description"
     },
     "optOpenImageInTabKeyTitle": {
-        "message": "Open image in a new tab",
+        "message": "ምስልን በአዲስ ትር ክፈት",
         "description": "[options] Action key title"
     },
     "optOpenImageInTabKeyDescription": {
-        "message": "Press this key to open the image or video you are currently viewing in a new tab. Press this key again to close the tab. Shift+key opens the image in a background tab.",
+        "message": "አሁን እየተመለከቱት ያለውን ምስል ወይም ቪዲዮ በአዲስ ትር ለመክፈት ይህን ቁልፍ ይጫኑ። ትሩን ለመዝጋት ይህን ቁልፍ እንደገና ይጫኑ። Shift+ቁልፍ ምስሉን ከበስተጀርባ ትር ውስጥ ይከፍታል።",
         "description": "[options] Action key description"
     },
     "optLockImageKeyTitle": {
-        "message": "Lock image on screen",
+        "message": "ምስል ቆልፍ",
         "description": "[options] Action key title"
     },
     "optLockImageKeyDescription": {
-        "message": "Press this key to lock the image or video in the center of the page, allowing you to zoom and pan around. Press close key or click outside the image to unlock.",
+        "message": "ምስሉን ወይም ቪዲዮውን በገጹ መሃል ላይ ለመቆለፍ ይህን ቁልፍ ይጫኑ፣ ይህም ለማጉላት እና ለማንቀሳቀስ ያስችልዎታል። ለመክፈት የመዝጊያ ቁልፉን ይጫኑ ወይም ከምስሉ ውጭ ጠቅ ያድርጉ።",
         "description": "[options] Action key description"
     },
     "optSaveImageKeyTitle": {
-        "message": "Save image",
+        "message": "ምስል አስቀምጥ",
         "description": "[options] Action key title"
     },
     "optSaveImageKeyDescription": {
-        "message": "Press this key to save the image or video you are currently viewing. (Requires 'Enable saving media with action key' to be checked)",
-        "description": "[options] Action key description"
+        "message": "አሁን እየተመለከቱት ያለውን ምስል ወይም ቪዲዮ ለማስቀመጥ ይህን ቁልፍ ይጫኑ። ('ሚዲያ ማስቀመጥን ፍቀድ' መመረጡን ይጠይቃል)",
+        "description": "[options] Action key description. Match the translated label for optAllowMediaSaving."
     },
     "optFullZoomKeyTitle": {
-        "message": "Activate full zoom",
+        "message": "ሙሉ ማጉላትን አንቃ",
         "description": "[options] Action key title"
     },
     "optFullZoomKeyDescription": {
-        "message": "When this key is held down, the picture is displayed using all available space. Useful for high resolution pictures only.",
+        "message": "ይህ ቁልፍ ተይዞ ሲቆይ፣ ምስሉ ያለውን ሁሉንም ቦታ በመጠቀም ይታያል። ለከፍተኛ ጥራት ምስሎች ብቻ ጠቃሚ ነው።",
         "description": "[options] Action key description"
     },
     "optCopyImageKeyTitle": {
-        "message": "Copy image to clipboard",
+        "message": "ምስልን ወደ ቅንጥብ ሰሌዳ ቅዳ",
         "description": "[options] Action key title"
     },
     "optCopyImageKeyDescription": {
-        "message": "When this key is pressed, the image is copied into the clipboard.",
+        "message": "ይህ ቁልፍ ሲጫን፣ ምስሉ ወደ ቅንጥብ ሰሌዳ ይቀዳል።",
         "description": "[options] Action key description"
     },
     "optCopyImageUrlKeyTitle": {
-        "message": "Copy image URL to clipboard",
+        "message": "የምስል URL ወደ ቅንጥብ ሰሌዳ ቅዳ",
         "description": "[options] Action key title"
     },
     "optCopyImageUrlKeyDescription": {
-        "message": "When this key is pressed, the image's or video's URL is copied into the clipboard.",
+        "message": "ይህ ቁልፍ ሲጫን፣ የምስሉ ወይም የቪዲዮው URL ወደ ቅንጥብ ሰሌዳ ይቀዳል።",
         "description": "[options] Action key description"
     },
     "optPrevImgKeyTitle": {
-        "message": "View previous image in a gallery",
+        "message": "በአልበም ውስጥ የቀደመውን ምስል እይ",
         "description": "[options] Action key title"
     },
     "optPrevImgKeyDescription": {
-        "message": "Press this key to view the previous image in a gallery.",
+        "message": "በአልበም ውስጥ የቀደመውን ምስል ለማየት ይህን ቁልፍ ይጫኑ።",
         "description": "[options] Action key description"
     },
     "optNextImgKeyTitle": {
-        "message": "View next image in a gallery",
+        "message": "በአልበም ውስጥ ቀጣዩን ምስል እይ",
         "description": "[options] Action key title"
     },
     "optNextImgKeyDescription": {
-        "message": "Press this key to view the next image in a gallery.",
+        "message": "በአልበም ውስጥ ቀጣዩን ምስል ለማየት ይህን ቁልፍ ይጫኑ።",
         "description": "[options] Action key description"
     },
     "optFlipImageKeyTitle": {
-        "message": "Flip image",
+        "message": "ምስል ገልብጥ",
         "description": "[options] Action key title"
     },
     "optFlipImageKeyDescription": {
-        "message": "Press this key to alternately flip image vertically and horizontally. Handy for reading texts & logos in mirrored images or videos.",
+        "message": "ምስሉን በአቀባዊ እና በአግድም እየተቀያየረ ለመገልበጥ ይህን ቁልፍ ይጫኑ። በተንጸባረቁ ምስሎች ወይም ቪዲዮዎች ውስጥ ጽሑፎችን እና አርማዎችን ለማንበብ ምቹ ነው።",
         "description": "[options] Action key description"
     },
-    "optrotateImageKeyTitle": {
-        "message": "Rotate image",
-        "description": "[options] Action key title"
+    "optRotateImageKeyTitle": {
+        "message": "ምስል አሽከርክር",
+        "description": "[options] Action key title. Rotates the image or video."
     },
-    "optrotateImageKeyDescription": {
-        "message": "Press this key to rotate image.",
-        "description": "[options] Action key description"
+    "optRotateImageKeyDescription": {
+        "message": "ምስሉን ለማሽከርከር ይህን ቁልፍ ይጫኑ።",
+        "description": "[options] Action key description. Rotates the image or video."
     },
     "optFooterSourceCode": {
-        "message": "Source code",
+        "message": "ምንጭ ኮድ",
         "description": "[options] Source code link in page footer"
     },
     "optFooterChangelog": {
-        "message": "Changelog",
+        "message": "የለውጥ ታሪክ",
         "description": "[options] Changelog link in page footer"
     },
     "optFooterReportIssue": {
-        "message": "Report a bug",
+        "message": "ችግር ሪፖርት አድርግ",
         "description": "[options] Report a bug link in page footer"
     },
     "optFooterVersionCopyright": {
-        "message": "Version $1 - © 2014-$2 Oleg Anashkin",
-        "description": "[options] Copyright and version number in page footer"
+        "message": "ስሪት $1 - © 2014-$2 Oleg Anashkin",
+        "description": "[options] Copyright and version line in sidebar footer. '$1' is version, '$2' is current year. Keep '$1', '$2', '2014-$2', and 'Oleg Anashkin' unchanged."
     },
     "msgClickPageToPlayVideo": {
-        "message": "click anywhere on the page then hover again",
-        "description": "User must interact with the document first to play video: https://goo.gl/xX8pDD"
+        "message": "በገጹ ላይ የትኛውም ቦታ ላይ ጠቅ ያድርጉ ከዚያም እንደገና ጠቋሚውን ያሳርፉ",
+        "description": "[viewer] Overlay message shown when browser autoplay policy requires a click on the page before playing zoomed video."
     },
     "msgClickPageToActivateActionKeys": {
-        "message": "click anywhere on the page to activate Action Keys",
-        "description": "Action keys are active only if page is focused"
+        "message": "የተግባር ቁልፎችን ለማንቃት በገጹ ላይ የትኛውም ቦታ ላይ ጠቅ ያድርጉ",
+        "description": "[viewer] One-time overlay warning shown when the page lacks focus and action keys cannot fire."
     },
     "optTheme": {
-        "message": "Theme:",
+        "message": "ገጽታ:",
         "description": "[options] Theme selector label"
     },
     "optThemeSystem": {
-        "message": "System",
+        "message": "ስርዓት",
         "description": "[options] Follow operating system color scheme"
     },
     "optThemeLight": {
-        "message": "Light",
+        "message": "ብሩህ",
         "description": "[options] Light color scheme"
     },
     "optThemeDark": {
-        "message": "Dark",
+        "message": "ጨለማ",
         "description": "[options] Dark color scheme"
     },
     "optFilterPluginsPlaceholder": {
-        "message": "Filter plugins...",
+        "message": "ተሰኪዎችን አጣራ...",
         "description": "[options] Search placeholder for filtering plugins list"
     },
     "optPluginCount": {
-        "message": "$1 of $2 enabled",
-        "description": "[options] Count of enabled plugins out of total"
+        "message": "ከ $2 ውስጥ $1 ነቅተዋል",
+        "description": "[options] Counter in Plugins toolbar. '$1' is enabled count, '$2' is total count. Keep '$1' and '$2' unchanged."
     },
     "optButtonResetConfirm": {
-        "message": "Click again to confirm",
-        "description": "[options] Confirmation prompt shown on first click of Reset button"
+        "message": "ለማረጋገጥ እንደገና ጠቅ ያድርጉ",
+        "description": "[popup] Inline confirmation label shown on Reset button after first click (2-click confirm)."
     },
     "optResetConfirmMessage": {
-        "message": "Reset all Hover Zoom+ options to factory defaults?",
-        "description": "[options] Confirmation dialog text before resetting all options to factory defaults"
+        "message": "ሁሉም የHover Zoom+ አማራጮች ወደ ፋብሪካ ነባሪዎች ዳግም ይጀመሩ?",
+        "description": "[options] Confirmation dialog body text before resetting all options to factory defaults."
     },
     "optResetDone": {
-        "message": "Options reset to factory settings.",
+        "message": "አማራጮች ወደ ፋብሪካ ቅንብሮች ዳግም ተጀምረዋል።",
         "description": "[options] Notification after resetting options to factory settings"
     },
     "optButtonCopy": {
-        "message": "Copy",
+        "message": "ቅዳ",
         "description": "[options] Copy exported settings button label"
     },
     "optCopied": {
-        "message": "Copied to clipboard.",
+        "message": "ወደ ቅንጥብ ሰሌዳ ተቀድቷል።",
         "description": "[options] Notification after copying exported settings"
     },
     "popUnavailableSite": {
-        "message": "Not available on this page",
-        "description": "[popup] Shown when per-site toggle cannot be used on browser internal pages"
+        "message": "በዚህ ገጽ ላይ አይገኝም",
+        "description": "[popup] Status text shown on browser internal pages (chrome://, about:, store pages) where the per-site toggle cannot be used."
     }
 }

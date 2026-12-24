@@ -1,5 +1,11 @@
-Zoom gambar / video di semua situs web favorit Anda (Facebook, Amazon, dll). Arahkan mouse anda ke gambar apapun pada situs web yang didukung dan ekstensi akan secara otomatis memperbesar gambar ke ukuran penuh, memastikan bahwa itu masih cocok ke jendela browser.
+Arahkan kursor mouse ke thumbnail gambar atau video mana pun untuk melihatnya dalam ukuran penuh, disesuaikan secara otomatis agar pas dengan jendela browser Anda. Tidak perlu mengeklik tautan atau membuka tab tambahan hanya untuk melihat gambar.
 
-Ini adalah open source versi asli HoverZoom ekstensi yang sekarang dikuasai oleh malware dan dihapus dari toko. Dalam versi ini semua spyware telah dihapus, banyak bug yang diperbaiki dan fitur baru yang ditambahkan. Tidak mengumpulkan statistik apa pun. Satu-satunya izin yang dibutuhkan adalah untuk mengakses data di semua situs web (untuk mengekstrak gambar lengkap), dan izin *opsional* untuk mengakses riwayat browser, mengunduh/menyimpan gambar atau mendapatkan url tab untuk konfigurasi per situs.
+Fitur:
+- Berfungsi di lebih dari 350 situs web (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr, dan banyak lagi), serta tautan langsung gambar, video, dan audio di seluruh web.
+- Mendukung galeri multi-gambar (gulir atau gunakan tombol panah untuk berpindah gambar) serta pemutaran video/audio langsung.
+- Pintasan keyboard dan mouse untuk mengunci, memperbesar, dan menggeser pratinjau, menyimpan file, menyalin gambar atau tautan, atau mewajibkan tombol tahan sebelum memperbesar.
+- Nonaktifkan ekstensi di situs tertentu, atau beralih ke mode daftar putih, langsung dari popup bilah alat.
 
-Terkadang situs mengubah desain dan ketika itu terjadi, ekstensi perlu diperbarui. Silakan laporkan masalah apapun dengan zoom tidak bekerja dengan menggunakan Dukungan tab atau https://github.com/extesy/hoverzoom/issues halaman.
+Hover Zoom+ gratis, bersumber terbuka, dan tidak mengumpulkan data pengguna maupun analitik apa pun. Akses situs hanya digunakan untuk mencari dan memuat gambar serta video ukuran penuh. Mengunduh file dan menambahkan tautan yang dilihat ke riwayat browser menggunakan izin opsional yang hanya diminta jika Anda mengaktifkan fitur tersebut.
+
+Situs web terkadang mengubah tata letaknya, yang dapat mengganggu fitur perbesaran hingga ekstensi diperbarui. Jika ada sesuatu yang berhenti berfungsi, silakan laporkan di tab Dukungan atau di GitHub: https://github.com/extesy/hoverzoom/issues

@@ -1,39 +1,23 @@
 {
     "extName": {
         "message": "Hover Zoom+",
-        "description": "Extension name"
+        "description": "Extension brand name displayed in toolbar, store listings, and headers. Do not translate."
     },
     "extShortName": {
         "message": "HoverZoom",
-        "description": "Short extension name"
+        "description": "Short internal extension name. Do not translate."
     },
     "extDescription": {
-        "message": "Favori sitelerinizdeki (Facebook, Amazon, vb.) resim/videoları yakınlaştırın. Fareyi büyütmek istediğiniz resmin üzerine getirin.",
-        "description": "Extension description in Chrome webstore (max. 132 characters)"
-    },
-    "popDisableForAllSites": {
-        "message": "Tüm siteler için devre dışı bırakın",
-        "description": "[popup] Disable the extension"
-    },
-    "popAllowPerSiteToggle": {
-        "message": "Siteye özel seçenekleri aç",
-        "description": "[popup] Allow per-site extension configuration"
+        "message": "Favori sitelerinizdeki (Facebook, Amazon vb.) resim ve videoları yakınlaştırın. Büyütmek için fareyi resmin üzerine getirin.",
+        "description": "Short extension description for Chrome Web Store listing (strict max. 132 characters)."
     },
     "popDisableForSite": {
         "message": "$1 için devre dışı bırak",
-        "description": "[popup] Disables the extension for a specific site"
+        "description": "[popup] Toggle label in blacklist mode. '$1' is replaced with the current site hostname (e.g. reddit.com). Keep '$1' unchanged."
     },
     "popEnableForSite": {
         "message": "$1 için etkinleştir",
-        "description": "[popup] Enables the extension for a specific site"
-    },
-    "popPreloadImages": {
-        "message": "Yakınlaştırılmış resimleri önyükle",
-        "description": "[popup] Preload zoomed images"
-    },
-    "popPreloadingImages": {
-        "message": "Önyükleniyor...",
-        "description": "[popup] Preloading zoomed images"
+        "description": "[popup] Toggle label in whitelist mode. '$1' is replaced with the current site hostname (e.g. reddit.com). Keep '$1' unchanged."
     },
     "popMoreOptions": {
         "message": "Daha fazla seçenek",
@@ -44,36 +28,24 @@
         "description": "[options] Page title"
     },
     "optButtonDisableAllPlugins": {
-        "message": "Tümünü etkisizleştir",
-        "description": "[options] disable all plugins button label"
+        "message": "Tümünü devre dışı bırak",
+        "description": "[options] Button label on Plugins tab to disable all visible plugins. Use an antonym pair with optButtonEnableAllPlugins (Disable/Enable)."
     },
     "optButtonEnableAllPlugins": {
         "message": "Tümünü etkinleştir",
-        "description": "[options] enable all plugins button label"
-    },
-    "optButtonSave": {
-        "message": "Kaydet",
-        "description": "[options] Save button label"
+        "description": "[options] Button label on Plugins tab to enable all visible plugins. Use an antonym pair with optButtonDisableAllPlugins (Enable/Disable)."
     },
     "optButtonCancel": {
-        "message": "Kapat",
-        "description": "[options] Cancel button label"
+        "message": "İptal",
+        "description": "[options] Cancel button label inside the Options reset confirmation dialog."
     },
     "optButtonReset": {
         "message": "Sıfırla",
-        "description": "[options] Reset button label"
+        "description": "[options] Button label in Options sidebar footer, reset dialog, and Popup footer. Keep identical to optButtonResetAllBannedImages."
     },
     "optSaved": {
-        "message": "Seçenekler kaydedildi. Bazı ayarlar için sayfanın yenilenmesini gerektirebilir.",
-        "description": "[options] Notification after saving options"
-    },
-    "optCancel": {
-        "message": "Değişiklik(ler) iptal edildi.",
-        "description": "[options] Notification after cancelling modification(s) to options"
-    },
-    "optReset": {
-        "message": "Ayarlar fabrika ayarlarına sıfırlandı, uygulamak için kaydedin.",
-        "description": "[options] Notification after resetting options to factory settings"
+        "message": "Seçenekler kaydedildi. Bazı ayarlar sayfanın yenilenmesini gerektirebilir.",
+        "description": "[options] Toast notification shown after options are auto-saved."
     },
     "optPageGeneral": {
         "message": "Genel",
@@ -83,12 +55,8 @@
         "message": "Hover Zoom'u etkinleştir",
         "description": "[options] Enable Hover Zoom+ option"
     },
-    "optDarkMode": {
-        "message": "Karanlık mod",
-        "description": "[options] Enable dark mode for Options & Popup"
-    },
     "optSectionView": {
-        "message": "İzleyici",
+        "message": "Görüntüleyici",
         "description": "[options] Page section for viewer options"
     },
     "optSectionVideo": {
@@ -100,91 +68,91 @@
         "description": "[options] Page section for audio options"
     },
     "optZoomFactor": {
-        "message": "Bu faktör kadar yakınlaştırılmış resimleri büyüt:",
+        "message": "Yakınlaştırılmış resimleri şu katsayıyla büyüt:",
         "description": "[options] Adjust the size of zoomed images option"
     },
     "optZoomFactorUnitName": {
-        "message": "kez",
-        "description": "[options] Unit name (percentage) for zoomed images size option"
+        "message": "kat",
+        "description": "[options] Multiplier unit right after the zoom factor number (e.g. '2 times'), NOT clock time or percentage."
     },
     "optZoomFactorTooltip": {
-        "message": "Bu miktar kadar yakınlaştırılmış resimlerin boyutunu çarpın",
+        "message": "Yakınlaştırılmış resimlerin boyutunu bu katsayıyla çarpın",
         "description": "[options] Tooltip for adjust the size of zoomed images option"
     },
     "optMaxWidth": {
-        "message": "Yakınlaştırılmış resimlerin maksimum genişliğini ayarlayın:",
-        "description": "[options] Adjust the size of zoomed images option"
+        "message": "Yakınlaştırılmış resimlerin maksimum genişliğini ayarla:",
+        "description": "[options] Label before pixel input setting max width of zoomed images (0 = no limit)."
     },
     "optMaxWidthTooltip": {
-        "message": "Yakınlaştırılmış resimlerin maksimum genişliğini bu miktarda ayarlayın (0 ise maksimum genişlik yok)",
-        "description": "[options] Tooltip for adjust the size of zoomed images option"
+        "message": "Yakınlaştırılmış resimlerin maksimum genişliğini bu değer olarak ayarlayın (0 ise sınır yok)",
+        "description": "[options] Tooltip for max width of zoomed images option."
     },
     "optMaxHeight": {
-        "message": "Yakınlaştırılmış resimlerin maksimum yüksekliğini ayarlayın:",
-        "description": "[options] Adjust the size of zoomed images option"
+        "message": "Yakınlaştırılmış resimlerin maksimum yüksekliğini ayarla:",
+        "description": "[options] Label before pixel input setting max height of zoomed images (0 = no limit)."
     },
     "optMaxHeightTooltip": {
-        "message": "Yakınlaştırılmış resimlerin maksimum yüksekliğini bu miktarda ayarlayın (0 ise maksimum yükseklik yok)",
-        "description": "[options] Tooltip for adjust the size of zoomed images option"
+        "message": "Yakınlaştırılmış resimlerin maksimum yüksekliğini bu değer olarak ayarlayın (0 ise sınır yok)",
+        "description": "[options] Tooltip for max height of zoomed images option."
     },
     "optMaxSizeUnitName": {
         "message": "px",
-        "description": "[options] Unit name (px) for zoomed images size option"
+        "description": "[options] Unit badge ('px') for max width and max height inputs."
     },
     "optCaptionLocation": {
         "message": "Resim yazısı konumu:",
         "description": "[options] Adjust the position of the caption"
     },
     "optCaptionLocationTooltip": {
-        "message": "Resim yazısını görüntünün üstünde/altında görüntüle ya da hiç görüntüleme",
+        "message": "Resim yazısını resmin üstünde/altında görüntüleyin veya hiç göstermeyin",
         "description": "[options] Tooltip for adjusting the position of the caption"
     },
     "optCaptionLocationAbove": {
-        "message": "Yukarıda",
-        "description": "[options] Caption location option to put captions above the image"
+        "message": "Üstte",
+        "description": "[options] Caption dropdown option placing captions above the image. Keep identical to optDetailsLocationAbove."
     },
     "optCaptionLocationBelow": {
-        "message": "Altında",
-        "description": "[options] Caption location option to put captions below the image"
+        "message": "Altta",
+        "description": "[options] Caption dropdown option placing captions below the image. Keep identical to optDetailsLocationBelow."
     },
     "optCaptionLocationNone": {
         "message": "Hiçbiri",
-        "description": "[options] Caption location option to disable captions"
+        "description": "[options] Caption dropdown option hiding captions completely. Keep identical to optDetailsLocationNone."
     },
     "optDetailsLocation": {
-        "message": "Detayların pozisyonu:",
+        "message": "Ayrıntı konumu:",
         "description": "[options] Adjust the position of details"
     },
     "optDetailsLocationTooltip": {
-        "message": "Ayrıntıları görüntüle (boyut, biçim) resmin üstünde altında veya hiç bir yerinde",
+        "message": "Ayrıntıları (boyut, biçim...) resmin üstünde/altında görüntüleyin veya hiç göstermeyin",
         "description": "[options] Tooltip for adjusting the position of details"
     },
     "optDetailsLocationAbove": {
-        "message": "Yukarıda",
-        "description": "[options] Details location option to put details above the image"
+        "message": "Üstte",
+        "description": "[options] Details dropdown option placing metadata above the image. Keep identical to optCaptionLocationAbove."
     },
     "optDetailsLocationBelow": {
-        "message": "Altında",
-        "description": "[options] Details location option to put details below the image"
+        "message": "Altta",
+        "description": "[options] Details dropdown option placing metadata below the image. Keep identical to optCaptionLocationBelow."
     },
     "optDetailsLocationNone": {
         "message": "Hiçbiri",
-        "description": "[options] Details location option to disable details"
+        "description": "[options] Details dropdown option hiding metadata completely. Keep identical to optCaptionLocationNone."
     },
     "optFontOutline": {
         "message": "Yazı dış çizgisi",
-        "description": "[options] Outline option"
+        "description": "[options] Checkbox label enabling white text with a thin black outline for caption and details legibility."
     },
     "optFontOutlineTooltip": {
-        "message": "İşaretliyse: başlık ve ayrıntılar için beyaz yazı tipi + ince siyah kenarlık kullanın",
+        "message": "İşaretliyse: resim yazısı ve ayrıntılar için beyaz yazı tipi + ince siyah kenarlık kullanır",
         "description": "[options] Tooltip for outline option"
     },
     "optMouseUnderlap": {
         "message": "Büyütülmüş resimleri fare imlecinin altına genişlet",
-        "description": "[options] Extend zoomed images below the mouse cursor option"
+        "description": "[options] Toggle allowing zoomed previews to extend underneath the mouse cursor (when unchecked, previews shrink to avoid covering the cursor)."
     },
     "optMouseUnderlapTooltip": {
-        "message": "İşaretli değilse, yakınlaştırılmış resimler dinamik olarak yeniden boyutlanacak",
+        "message": "İşaretli değilse, yakınlaştırılmış resimler dinamik olarak yeniden boyutlandırılır",
         "description": "[options] Tooltip for extend zoomed images below the mouse cursor option"
     },
     "optHideMouseCursor": {
@@ -192,24 +160,24 @@
         "description": "[options] Hide mouse cursor option"
     },
     "optHideMouseCursorTooltip": {
-        "message": "İşareliyse, fare imleci gecikmeden sonra gizlenecektir",
+        "message": "İşaretliyse, fare imleci belirli bir gecikmeden sonra gizlenir",
         "description": "[options] Tooltip for hide mouse cursor option"
     },
     "optLockImageZoomFactorEnabled": {
-        "message": "Görüntüyü kilitlemek için yakınlaştırma faktörünü kullanın",
+        "message": "Kilitli resim için yakınlaştırma katsayısını kullan",
         "description": "[options] Use zoom factor for lock image option"
     },
     "optLockImageZoomFactorEnabledTooltip": {
-        "message": "'Görüntüyü Kilitle' eylem tuşuna iki kez basıldığında, görüntü varsayılan olarak %100 oranında yakınlaştırılır. Bunun yerine bu özelliği etkinleştirdiğinizde, görüntü faktör miktarı kadar yakınlaştırılır",
-        "description": "[options] Tooltip for use zoom factor for lock image option"
+        "message": "'Resmi ekranda kilitle' eylem tuşuna iki kez basıldığında resim varsayılan olarak %100 boyutunda yakınlaştırılır. Bunun yerine bu seçeneği etkinleştirirseniz resim yakınlaştırma katsayısı kadar büyütülür",
+        "description": "[options] Tooltip for lock zoom factor option. Match the translated label of optLockImageKeyTitle."
     },
     "optLockImageZoomDefaultEnabled": {
-        "message": "Kilitli görüntüler yakınlaştırılmış olarak başlar",
+        "message": "Kilitli resimler yakınlaştırılmış olarak başlar",
         "description": "[options] Locked images start zoomed in option"
     },
     "optLockImageZoomDefaultEnabledTooltip": {
-        "message": "'Görüntüyü Kilitle' eylem tuşuna iki kez basıldığında, görüntü varsayılan olarak yakınlaştırılır. Bunun yerine bu özelliği etkinleştirdiğinizde, ilk basışta yakınlaştırma gerçekleşir",
-        "description": "[options] Tooltip for locked images start zoomed in option"
+        "message": "'Resmi ekranda kilitle' eylem tuşuna iki kez basıldığında resim varsayılan olarak yakınlaştırılır. Bunun yerine bu seçeneği etkinleştirirseniz ilk basışta yakınlaştırılır",
+        "description": "[options] Tooltip for locked images start zoomed in option. Match the translated label of optLockImageKeyTitle."
     },
     "optPageActionEnabled": {
         "message": "Görüntüler yakınlaştırılabildiğinde araç çubuğu simgesini değiştir",
@@ -217,7 +185,7 @@
     },
     "optPageActionEnabledTooltip": {
         "message": "Görüntüler yakınlaştırılabildiğinde araç çubuğu simgesinin rengi değişir",
-        "description": "[options] Tooltip for change toolbar icons option"
+        "description": "[options] Tooltip for change toolbar icon option."
     },
     "optShowWhileLoading": {
         "message": "Yüklenirken yakınlaştırılmış resimleri göster",
@@ -232,15 +200,15 @@
         "description": "[options] Show high resolution pictures when available option"
     },
     "optShowHighResTooltip": {
-        "message": "Resimleri yüklemek daha fazla zaman alabilir",
+        "message": "Resimlerin yüklenmesi daha uzun sürebilir",
         "description": "[options] Tooltip for show high resolution pictures when available option"
     },
     "optGalleriesMouseWheel": {
-        "message": "Albümleri gezmek için fare tekerleğini kullanın",
+        "message": "Albümlerde gezinmek için fare tekerleğini kullan",
         "description": "[options] Use mousewheel to navigate albums option"
     },
     "optGalleriesMouseWheelTooltip": {
-        "message": "Fare tekerleğiyle albümleri gezin",
+        "message": "Fare tekerleğiyle albümlerde gezinin",
         "description": "[options] Tooltip for use mousewheel to navigate albums option"
     },
     "optGalleriesLoopEnabled": {
@@ -248,19 +216,19 @@
         "description": "[options] Loop albums option"
     },
     "optGalleriesLoopEnabledTooltip": {
-        "message": "Albümün sonuna geldiğinizde, başlangıca geri dönün",
+        "message": "Albümün sonunu geçtiğinizde başa dönün",
         "description": "[options] Tooltip for loop albums option"
     },
     "optDisableMouseWheelForVideo": {
-        "message": "Video içinde gezinmek için fare tekerleğini kullanmayın (eylem tuşları hala çalışır)",
-        "description": "[options] Allows you to scroll through albums with the mousewheel but does not change behavior of GFY/Videos"
+        "message": "Video içinde gezinmek için fare tekerleğini kullanma (eylem tuşları çalışmaya devam eder)",
+        "description": "[options] NEGATED checkbox: when checked, scrolling the mouse wheel does NOT seek inside videos (album wheel navigation still works)."
     },
     "optDisableMouseWheelForVideoTooltip": {
         "message": "Albümleri kaydırın, ancak videolarda ileri/geri atlamayın",
-        "description": "[options] Allows you to scroll through albums with the mousewheel but does not change behavior of GFY/Videos"
+        "description": "[options] Tooltip clarifying that checking this option disables wheel seeking in videos while keeping album wheel navigation enabled."
     },
     "optZoomVideos": {
-        "message": "Zoom videoları",
+        "message": "Videoları yakınlaştır",
         "description": "[options] Zoom videos option"
     },
     "optZoomVideosTooltip": {
@@ -268,12 +236,12 @@
         "description": "[options] Tooltip for zoom videos option"
     },
     "optVideoPositionStep": {
-        "message": "Önceki/sonraki eylem tuşlarını (veya fare tekerleğini) kullanarak video konumunu değiştirin",
+        "message": "Önceki/sonraki eylem tuşlarıyla (veya fare tekerleğiyle) video konumunu şu kadar değiştir",
         "description": "[options] Changing video position amount option"
     },
     "optVideoPositionStepUnitName": {
         "message": "sn",
-        "description": "[options] Unit name (seconds) for changing video position option"
+        "description": "[options] Short unit abbreviation for seconds next to video seek step input. Keep identical to optDurationUnitName."
     },
     "optVideoPositionStepTooltip": {
         "message": "Videoyu bu kadar saniye ileri veya geri al",
@@ -284,7 +252,7 @@
         "description": "[options] Mute zoomed videos option"
     },
     "optMuteVideosTooltip": {
-        "message": "Yakınlaştırılmış videoları sessize al",
+        "message": "Yakınlaştırılmış videolarda sesi kapatın",
         "description": "[options] Tooltip for mute zoomed videos option"
     },
     "optVideoTimestamp": {
@@ -292,7 +260,7 @@
         "description": "[options] Enable timestamp / video length on videos"
     },
     "optVideoTimestampTooltip": {
-        "message": "Videolarda zaman damgası / video uzunluğunu etkinleştir",
+        "message": "Videolarda zaman damgasını / video uzunluğunu gösterin",
         "description": "[options] Tooltip for video length countdown on videos"
     },
     "optVideoPlaybackProgress": {
@@ -332,23 +300,23 @@
         "description": "[options] Unit name (percentage) for audio volume option"
     },
     "optAudioVolumeTooltip": {
-        "message": "Sesi bu yüzde aralığında ayarlayın (0-100)",
+        "message": "Sesi bu yüzdeye ayarlayın (0-100)",
         "description": "[options] Tooltip for audio volume option"
     },
     "optEnableViewerShadow": {
-        "message": "Görüntü görüntüleyicinin arkasındaki gölgeyi etkinleştir",
+        "message": "Görüntüleyicinin arkasındaki gölgeyi etkinleştir",
         "description": "[options] Enable shadow behind image viewer option"
     },
     "optEnableViewerShadowTooltip": {
-        "message": "Yakınlaştırılmış görüntü izleyicinin arkasına küçük bir gölge ekleye, arka plandan daha görünür hale getir",
-        "description": "[options] Tooltip for enable shadow behind caption and details option"
+        "message": "Yakınlaştırılmış görüntüleyicinin arkasına hafif bir gölge ekleyerek arka plandan daha belirgin görünmesini sağlar",
+        "description": "[options] Tooltip for enable shadow behind image viewer option."
     },
     "optEnableCaptionDetailShadow": {
-        "message": "Başlık ve ayrıntıların arkasındaki gölgeyi etkinleştir",
+        "message": "Resim yazısı ve ayrıntıların arkasındaki gölgeyi etkinleştir",
         "description": "[options] Enable shadow behind caption and details option"
     },
     "optEnableCaptionDetailShadowTooltip": {
-        "message": "Başlıklara veya ayrıntılara küçük bir gölge ekle, arka plandan daha fazla öne çıkmasını sağla",
+        "message": "Resim yazısı veya ayrıntıların arkasına hafif bir gölge ekleyerek arka plandan daha fazla öne çıkmasını sağlar",
         "description": "[options] Tooltip for enable shadow behind caption and details option"
     },
     "optEnableAmbilight": {
@@ -356,11 +324,11 @@
         "description": "[options] Enable ambient light behind images option"
     },
     "optEnableAmbilightTooltip": {
-        "message": "Phillips Ambilight teknolojisine benzer bir ince parlama efekti oluşturun",
+        "message": "Philips Ambilight teknolojisine benzer hafif bir parlama efekti oluşturun",
         "description": "[options] Tooltip for enable ambient light behind images option"
     },
     "optAmbilightHaloSize": {
-        "message": "Işık halkasının boyutu:",
+        "message": "Işık halkası boyutu:",
         "description": "[options] Size of halo option"
     },
     "optAmbilightHaloSizeUnitName": {
@@ -368,11 +336,11 @@
         "description": "[options] Unit name (percentage) for halo size"
     },
     "optAmbilightHaloSizeTooltip": {
-        "message": "Büyütülmüş resmin etrafında ki ışık halkasının boyutu(%0: ışık halkası yok)",
+        "message": "Yakınlaştırılmış resmin etrafındaki ışık halkasının boyutu (%0: ışık halkası yok)",
         "description": "[options] Tooltip for size of halo"
     },
     "optAmbilightBackgroundOpacity": {
-        "message": "Arkaplan Şeffaflığı :",
+        "message": "Arka plan opaklığı:",
         "description": "[options] Background opacity option"
     },
     "optAmbilightBackgroundOpacityUnitName": {
@@ -380,27 +348,27 @@
         "description": "[options] Unit name (percentage) for background opacity"
     },
     "optAmbilightBackgroundOpacityTooltip": {
-        "message": "0% : saydam, 100% : siyah",
+        "message": "%0: saydam, %100: siyah",
         "description": "[options] Tooltip for background opacity"
     },
     "optImagePaddingSize": {
-        "message": "Görüntü dolgu boyutu:",
+        "message": "Resim dolgu boyutu:",
         "description": "[options] Adjust the zoomed image padding size option"
     },
     "optImagePaddingSizeUnitName": {
-        "message": "pikseller",
-        "description": "[options] Unit name (pixels) for zoomed images padding option"
+        "message": "piksel",
+        "description": "[options] Unit name (pixels) for image padding size. Keep identical to optFrameThicknessUnitName and optFontSizeUnitName."
     },
     "optImagePaddingSizeTooltip": {
-        "message": "Yakınlaştırılmış görüntüler için dolgu boyutunu değiştirir. Dolgu, resmin görüntüleme penceresinin kenarına ne kadar yaklaşabileceğini belirler",
+        "message": "Yakınlaştırılmış resimlerin dolgu boyutunu değiştirir. Dolgu, resmin görüntüleme penceresinin kenarına ne kadar yaklaşabileceğini belirler",
         "description": "[options] Tooltip for adjust the zoomed image padding size option"
     },
     "optFullZoomHidesDetailsCaptions": {
-        "message": "Tam yakınlaştırma tuşu ayrıntıları ve başlıkları gizler",
+        "message": "Tam yakınlaştırma tuşu ayrıntıları ve resim yazılarını gizler",
         "description": "[options] Full zoom key hides details and captions option"
     },
     "optFullZoomHidesDetailsCaptionsTooltip": {
-        "message": "Tam yakınlaştırmaya basıldığında, ayrıntılar ve başlıklar gizlenerek resmin dikey olarak daha fazla genişleyebilmesini sağlar",
+        "message": "Tam yakınlaştırmaya basıldığında ayrıntılar ve resim yazıları gizlenerek resmin dikey olarak daha fazla genişlemesi sağlanır",
         "description": "[options] Tooltip for full zoom key hides details and captions option"
     },
     "optStatusBarOverlap": {
@@ -408,7 +376,7 @@
         "description": "[options] Allow zoomed images to overlap the status bar option"
     },
     "optStatusBarOverlapTooltip": {
-        "message": "Yakınlaştırılmış resimlerin durum çubuğuyla örtüşmesine izin vererek pencerenin daha fazla kullanılmasını sağlayın",
+        "message": "Yakınlaştırılmış resimlerin durum çubuğuyla örtüşmesine izin vererek pencerenin daha fazla alanının kullanılmasını sağlayın",
         "description": "[options] Tooltip for allow zoomed images to overlap the status bar option"
     },
     "optHScrollBarOverlap": {
@@ -416,7 +384,7 @@
         "description": "[options] Allow zoomed images to overlap the horizontal scroll bar option"
     },
     "optHScrollBarOverlapTooltip": {
-        "message": "Yakınlaştırılmış resimlerin yatay çubukla örtüşmesine izin vererek pencerenin daha fazla kullanılmasını sağlayın",
+        "message": "Yakınlaştırılmış resimlerin yatay kaydırma çubuğuyla örtüşmesine izin vererek pencerenin daha fazla alanının kullanılmasını sağlayın",
         "description": "[options] Tooltip for allow zoomed images to overlap the horizontal scroll bar option"
     },
     "optCenterImages": {
@@ -436,55 +404,47 @@
         "description": "[options] Tooltip for automatically lock images option"
     },
     "optFrameBackgroundColor": {
-        "message": "Kart arka plan rengi:",
+        "message": "Çerçeve arka plan rengi:",
         "description": "[options] Frame background color option"
     },
     "optFrameBackgroundColorTooltip": {
-        "message": "Resmin olduğu kartın arka plan rengi",
+        "message": "Resmin göründüğü çerçevenin arka plan rengi",
         "description": "[options] Tooltip for frame background color option"
     },
-    "optFrameBackgroundColorChooseText": {
-        "message": "Seç",
-        "description": "[options] Frame background color button - Select"
-    },
-    "optFrameBackgroundColorCancelText": {
-        "message": "İptal",
-        "description": "[options] Frame background color button - Cancel"
-    },
     "optFrameThickness": {
-        "message": "Kart kalınlığı:",
+        "message": "Çerçeve kalınlığı:",
         "description": "[options] Frame thickness option"
     },
     "optFrameThicknessTooltip": {
-        "message": "Resmin olduğu kartın sınırlarının kalınlığı (0: kart olmaz)",
+        "message": "Resmin göründüğü çerçevenin kenarlık kalınlığı (0: çerçeve yok)",
         "description": "[options] Tooltip for frame thickness option"
     },
     "optFrameThicknessUnitName": {
-        "message": "pikseller",
-        "description": "[options] Unit name (pixel) for frame thickness"
+        "message": "piksel",
+        "description": "[options] Unit name (pixels) for frame thickness. Keep identical to optImagePaddingSizeUnitName and optFontSizeUnitName."
     },
     "optFontSize": {
         "message": "Yazı boyutu:",
         "description": "[options] Font size option"
     },
     "optFontSizeTooltip": {
-        "message": "Başlık & ayrıntılar için kullanılan yazı tipinin boyutu",
+        "message": "Resim yazısı ve ayrıntılar için kullanılan yazı tipi boyutu",
         "description": "[options] Tooltip for font size option"
     },
     "optFontSizeUnitName": {
-        "message": "pikseller",
-        "description": "[options] Unit name (pixel) for font size"
+        "message": "piksel",
+        "description": "[options] Unit name (pixels) for font size. Keep identical to optImagePaddingSizeUnitName and optFrameThicknessUnitName."
     },
     "optSectionDelays": {
         "message": "Gecikmeler",
         "description": "[options] Page section for delay options"
     },
     "optDisplayDelay": {
-        "message": "Bir resim görüntülemeden önceki gecikme:",
+        "message": "Bir resim gösterilmeden önceki gecikme:",
         "description": "[options] Delay before displaying a picture option"
     },
     "optDisplayDelayVideo": {
-        "message": "Video görüntülemeden önceki gecikme:",
+        "message": "Bir video gösterilmeden önceki gecikme:",
         "description": "[options] Delay before displaying a video option"
     },
     "optFadeDuration": {
@@ -493,7 +453,7 @@
     },
     "optDurationUnitName": {
         "message": "sn",
-        "description": "[options] Short form of \"second\" for delay duration"
+        "description": "[options] Short unit abbreviation for seconds next to delay inputs. Keep identical to optVideoPositionStepUnitName."
     },
     "optMouseClickHoldTime": {
         "message": "Fare tıklama basılı tutma süresi:",
@@ -505,7 +465,7 @@
     },
     "optClickHoldTimeUnit": {
         "message": "milisaniye",
-        "description": "[options] Unit name (pixel) for hold time amount"
+        "description": "[options] Unit name (milliseconds) for mouse click hold time. Keep identical to optScrollWheelCooldownUnit."
     },
     "optScrollWheelCooldown": {
         "message": "Kaydırma bekleme süresi:",
@@ -517,35 +477,35 @@
     },
     "optScrollWheelCooldownUnit": {
         "message": "milisaniye",
-        "description": "[options] Unit name (pixel) for hold time amount"
+        "description": "[options] Unit name (milliseconds) for scroll wheel cooldown. Keep identical to optClickHoldTimeUnit."
     },
     "optSectionZoomSpeed": {
         "message": "Yakınlaştırma hızı",
         "description": "[options] Page section for zoom speed"
     },
     "optZoomSpeed_P1": {
-        "message": "Bir görüntü veya video ekranda kilitlendiğinde, fare tekerleği kullanılarak yakınlaştırılabilir veya uzaklaştırılabilir.",
-        "description": "[options] Zoom speed Part 1"
+        "message": "Bir resim veya video ekranda kilitlendiğinde, fare tekerleği kullanılarak yakınlaştırılabilir veya uzaklaştırılabilir.",
+        "description": "[options] Intro sentence under General -> Zoom speed explaining mouse wheel zoom while locked."
     },
     "optZoomSpeed_P2": {
-        "message": "basın",
-        "description": "[options] Zoom speed Part 2"
+        "message": "kaydırırken",
+        "description": "[options] Inline text before keycap badges: 'press [+] or [Up] while scrolling to zoom faster'."
     },
     "optZoomSpeed_P3": {
-        "message": "ya da",
-        "description": "[options] Zoom speed Part 3"
+        "message": "veya",
+        "description": "[options] Inline conjunction between two keycap badges: '[+] or [Up]'."
     },
     "optZoomSpeed_P4": {
-        "message": " yakınlaştırmak için kaydırırken",
-        "description": "[options] Zoom speed Part 4"
+        "message": " tuşunu basılı tutarak",
+        "description": "[options] Inline fragment directly after a keycap badge and before bold 'faster'/'slower'. Keep leading space for space-delimited languages."
     },
     "optZoomSpeed_P41": {
-        "message": "daha hızlı",
-        "description": "[options] Zoom speed Part 41"
+        "message": "daha hızlı yakınlaştırın",
+        "description": "[options] Bold text at end of '+' / 'Up' zoom speed bullet ('faster')."
     },
     "optZoomSpeed_P42": {
-        "message": "daha yavaş",
-        "description": "[options] Zoom speed Part 42"
+        "message": "daha yavaş yakınlaştırın",
+        "description": "[options] Bold text at end of '-' / 'Down' zoom speed bullet ('slower')."
     },
     "optPagePlugins": {
         "message": "Eklentiler",
@@ -553,26 +513,26 @@
     },
     "optPlugins": {
         "message": "Belirli eklentileri etkinleştir/devre dışı bırak",
-        "description": "[options] Section which contains checkboxes for disabling plugins"
+        "description": "[options] Panel heading on Plugins tab for enabling or disabling site plugins."
     },
     "optPageSites": {
         "message": "Siteler",
         "description": "[options] Page title for site options"
     },
     "optSectionSitesEnabled": {
-        "message": "Hover Zoom+ etkin olan adresler",
-        "description": "[options] Page section for enabling extension for specific sites"
+        "message": "Hover Zoom+ eklentisinin etkin olacağı URL'ler",
+        "description": "[options] Page section heading for enabling Hover Zoom+ on specific sites (whitelist mode)."
     },
     "optSectionSitesDisabled": {
-        "message": "Hover Zoom+ etkin olmayan adresler",
-        "description": "[options] Page section for enabling extension for specific sites"
+        "message": "Hover Zoom+ eklentisinin devre dışı bırakılacağı URL'ler",
+        "description": "[options] Page section heading for disabling Hover Zoom+ on specific sites (blacklist mode)."
     },
     "optWhitelistMode": {
         "message": "Beyaz liste modu",
         "description": "[options] Whitelist mode checkbox"
     },
     "optWhitelistModeTooltip": {
-        "message": "Sadece aşağıda listelenen siteler için Hover Zoom+ etkinleştir",
+        "message": "Hover Zoom+ eklentisini yalnızca aşağıda listelenen sitelerde etkinleştirin",
         "description": "[options] Tooltip for whitelist mode checkbox"
     },
     "optSitePlaceholder": {
@@ -580,7 +540,7 @@
         "description": "[options] Placeholder for a site url input box"
     },
     "optSiteDisclaimer": {
-        "message": "Adres filtrelerinin çakışabileceğini unutmayın. Örnek: Eğer \"picasaweb.google.com\" ve \"google.com\" için filtre uyguladıysanız, \"picasaweb.google.com\" filtresini kaldırmanız Picasa Web Albümlerini yeniden etkinleştirmez, çünkü hala \"google.com\" filtresine takılıyor.",
+        "message": "Alan adı filtrelerinin çakışabileceğini unutmayın. Örnek: \"picasaweb.google.com\" ve \"google.com\" filtrelerini eklediyseniz, \"picasaweb.google.com\" filtresini kaldırmak Picasa Web Albümlerini yeniden etkinleştirmez; çünkü \"google.com\" filtresi tarafından hâlâ engellenmeye devam eder.",
         "description": "[options] Disclaimer on the sites option page"
     },
     "optButtonAddSite": {
@@ -604,11 +564,11 @@
         "description": "[options] Add viewed pictures to the browser's history option"
     },
     "optAllowMediaSaving": {
-        "message": "Eylem tuşuyla medya kaydetmeyi etkinleştirin",
+        "message": "Eylem tuşuyla medya kaydetmeyi etkinleştir",
         "description": "[options] Enable saving media with action key option"
     },
     "optFilterNSFW": {
-        "message": "İş ortamına uygun olmayan resimleri dışla (sadece Reddit için)",
+        "message": "İş ortamına uygun olmayan resimleri hariç tut (yalnızca Reddit)",
         "description": "[options] Exclude NSFW images (Reddit only) option"
     },
     "optAlwaysPreload": {
@@ -620,11 +580,11 @@
         "description": "[options] Enable albums support option"
     },
     "optEnableNoFocusMsg": {
-        "message": "Aksiyon Tuşları odak yerleşimi mesajını etkinleştir",
+        "message": "Eylem tuşları odak katmanı mesajını etkinleştir",
         "description": "[options] Enable Action Keys focus overlay message option"
     },
     "optEnableNoFocusMsgTooltip": {
-        "message": "Bazen Aksiyon Tuşları bozuk görünebilir, bu genellikle sayfa odağı kaybettiğinde olur. Seçenek işaretlenirse, bir uyarı mesajı görüntülenecektir (sadece bir kez).",
+        "message": "Bazen eylem tuşları bozuk gibi görünebilir; bu genellikle sayfa odağını kaybettiğinde olur. Seçenek işaretlenirse bir uyarı mesajı gösterilir (yalnızca bir kez).",
         "description": "[options] Tooltip for enable Action Keys focus overlay message option"
     },
     "optPicturesOpacity": {
@@ -632,11 +592,11 @@
         "description": "[options] Zoomed pictures opacity option"
     },
     "optCaptionOpacity": {
-        "message": "Başlık opaklığı:",
+        "message": "Resim yazısı opaklığı:",
         "description": "[options] Caption opacity option"
     },
     "optDetailsOpacity": {
-        "message": "Ayrıntılar opaklığı:",
+        "message": "Ayrıntı opaklığı:",
         "description": "[options] Details opacity option"
     },
     "optOpacityUnitName": {
@@ -648,96 +608,88 @@
         "description": "[options] Tooltip for details selector"
     },
     "optTitleBoxDetails": {
-        "message": "Gösterilen detay(lar):",
+        "message": "Gösterilen ayrıntı(lar):",
         "description": "[options] Title for details selector"
     },
     "optShowDetailHost": {
         "message": "Sunucu",
-        "description": "[options] Show Host Detail"
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays media domain/hostname."
     },
     "optShowDetailFilename": {
         "message": "Dosya Adı",
-        "description": "[options] Show File Name Detail"
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays media file name."
     },
     "optShowDetailLastModified": {
         "message": "Son Düzenleme",
-        "description": "[options] Show Last Modified Detail"
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays server Last-Modified timestamp."
     },
     "optShowDetailExtension": {
-        "message": "Eklenti",
-        "description": "[options] Show Extension Detail"
+        "message": "Uzantı",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays FILE extension (e.g. .jpg, .mp4), NOT browser extension."
     },
     "optShowDetailContentLength": {
         "message": "İçerik Uzunluğu",
-        "description": "[options] Show Content Length Detail"
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays file size (Content-Length)."
     },
     "optShowDetailDuration": {
         "message": "Süre",
-        "description": "[options] Show Duration Detail"
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays video or audio duration."
     },
     "optShowDetailScale": {
         "message": "Ölçek",
-        "description": "[options] Show Scale Detail"
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays display scale percentage relative to natural size."
     },
     "optShowDetailRatio": {
         "message": "Oran",
-        "description": "[options] Show Ratio Detail"
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays width-to-height aspect ratio."
     },
     "optShowDetailDimensions": {
-        "message": "Ölçüler",
-        "description": "[options] Show Dimensions Detail"
+        "message": "Boyutlar",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays pixel dimensions (width x height)."
     },
     "optBelowPositionOffset": {
-        "message": "Aşağı konuma kaydırma:",
+        "message": "Alt konum kaydırması:",
         "description": "[options] Below offset option"
     },
     "optBelowPositionOffsetTooltip": {
-        "message": "Aşağıdaki konumda metni dikey olarak kaydırmak için gereken miktar (pozitif değerler metni aşağı, negatif değerler metni yukarı kaydırır)",
+        "message": "Alt konumdaki metni dikey olarak kaydırma miktarı (pozitif değerler metni aşağı, negatif değerler yukarı kaydırır)",
         "description": "[options] Tooltip for below position offset"
     },
     "optAbovePositionOffset": {
-        "message": "Yukarı konuma kaydırma:",
+        "message": "Üst konum kaydırması:",
         "description": "[options] Above offset option"
     },
     "optAbovePositionOffsetTooltip": {
-        "message": "Yukarıdaki konumdaki metni dikey olarak kaydırmak için gereken miktar (pozitif değerler metni yukarı, negatif değerler metni aşağı kaydırır)",
+        "message": "Üst konumdaki metni dikey olarak kaydırma miktarı (pozitif değerler metni yukarı, negatif değerler aşağı kaydırır)",
         "description": "[options] Tooltip for above position offset"
     },
     "optOffsetUnitName": {
         "message": "px/%",
-        "description": "[options] Unit name (pixel) for offset amount"
-    },
-    "optBelowPositionOffsetUnit": {
-        "message": "Birim Tipi:",
-        "description": "[options] Set unit type for below offset"
+        "description": "[options] Unit badge showing pixels or percent ('px/%') for text offset input."
     },
     "optBelowPositionOffsetUnitTooltip": {
-        "message": "Piksel veya yüzde bazlı ofset arasında seçim yap",
+        "message": "Piksel veya yüzde tabanlı kaydırma arasında seçim yapın",
         "description": "[options] Tooltip for setting unit for below position offset"
     },
     "optBelowPositionOffsetUnitPixel": {
         "message": "px",
-        "description": "[options] unit type pixel"
+        "description": "[options] Unit dropdown option: pixel ('px'). Keep identical to optAbovePositionOffsetUnitPixel."
     },
     "optBelowPositionOffsetUnitPercent": {
         "message": "%",
-        "description": "[options] Unit type percent"
-    },
-    "optAbovePositionOffsetUnit": {
-        "message": "Birim Tipi:",
-        "description": "[options] Set unit type for above offset"
+        "description": "[options] Unit dropdown option: percent ('%'). Keep identical to optAbovePositionOffsetUnitPercent."
     },
     "optAbovePositionOffsetUnitTooltip": {
-        "message": "Piksel veya yüzde bazlı ofset arasında seçim yap",
+        "message": "Piksel veya yüzde tabanlı kaydırma arasında seçim yapın",
         "description": "[options] Tooltip for setting unit for above position offset"
     },
     "optAbovePositionOffsetUnitPixel": {
         "message": "px",
-        "description": "[options] unit type pixel"
+        "description": "[options] Unit dropdown option: pixel ('px'). Keep identical to optBelowPositionOffsetUnitPixel."
     },
     "optAbovePositionOffsetUnitPercent": {
         "message": "%",
-        "description": "[options] Unit type percent"
+        "description": "[options] Unit dropdown option: percent ('%'). Keep identical to optBelowPositionOffsetUnitPercent."
     },
     "optUseClipboardNameWhenSavingTooltip": {
         "message": "Bir görüntüyü kaydederken panodaki metni dosya adı olarak kullan",
@@ -748,11 +700,11 @@
         "description": "[options] Use clipboard text as file name option"
     },
     "optDisplayImageLoaderTooltip": {
-        "message": "Resim yüklenirken küçük bir dönen daire göster(yeşil: yükleniyor, kırmızı: hata).Kırmızı dönen daire isteğe bağlı.",
+        "message": "Resim yüklenirken küçük bir yükleme simgesi gösterin (yeşil: yükleniyor, kırmızı: hata). Kırmızı simge isteğe bağlıdır.",
         "description": "[options] Tooltip for display image loader option"
     },
     "optDisplayImageLoader": {
-        "message": "Resmin yüklenmesi başarısız olduğunda kırmızı dönen daire göster",
+        "message": "Resim yüklenemediğinde kırmızı yükleme simgesi göster",
         "description": "[options] Display image loader option"
     },
     "optUseSeparateTabOrWindowForUnloadableUrlsTooltip": {
@@ -760,7 +712,7 @@
         "description": "[options] Tooltip for using separate tab or window for unloadable urls option"
     },
     "optUseSeparateTabOrWindowForUnloadableUrls": {
-        "message": "Yüklenemeyen url'leri ayrı açmaya çalış:",
+        "message": "Yüklenemeyen URL'leri ayrı açmayı dene:",
         "description": "[options] Use separate tab or window for unloadable urls option"
     },
     "optUseSeparateTabForUnloadableUrls": {
@@ -772,24 +724,24 @@
         "description": "[options] Use separate window for unloadable urls option"
     },
     "optDownloadFolderTooltip": {
-        "message": "Gerekliyse alt klasör(ler) oluşturalacak",
+        "message": "Gerekirse alt klasör(ler) oluşturulacaktır",
         "description": "[options] Tooltip for download folder option"
     },
     "optDownloadFolderPlaceholder": {
-        "message": "Örnek: hayvanlar/kediler",
+        "message": "Örnek: animals/cats",
         "description": "[options] Placeholder for download folder option"
     },
     "optDownloadFolder": {
-        "message": "Resimleri, videoları & sesleri şu klasöre kaydet: İndirilenler/",
-        "description": "[options] Download folder option"
+        "message": "Resimleri, videoları ve sesleri şu klasöre kaydet: Downloads/",
+        "description": "[options] Label directly before subfolder input. Keep the literal 'Downloads/' prefix."
     },
     "optRenameDownloadsTooltip": {
-        "message": "Daha kolay yönetim için indirmelerin orijinal adlarını kaynak, boyut, süre vb. ile önekleyin",
+        "message": "Daha kolay yönetim için indirilenlerin orijinal adlarının başına kaynak, boyut, süre vb. ekleyin",
         "description": "[options] Tooltip for rename downloads option"
     },
     "optRenameDownloads": {
-        "message": "Kaydedilen dosyaları ekleyerek yeniden adlandırın:",
-        "description": "[options] Rename downloads option"
+        "message": "Kaydedilen dosyaları şunları ekleyerek yeniden adlandır:",
+        "description": "[options] Label preceding five compact checkbox chips (origin, size, duration, index, caption) that prefix saved filenames."
     },
     "optAddDownloadOriginTooltip": {
         "message": "Kaynak ekle (ör. www.deviantart.com)",
@@ -797,7 +749,7 @@
     },
     "optAddDownloadOrigin": {
         "message": "kaynak",
-        "description": "[options] Add download origin option"
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends source hostname to saved filenames."
     },
     "optAddDownloadSizeTooltip": {
         "message": "Boyutu (GxY) piksel cinsinden ekleyin (ör. 1024x750)",
@@ -805,31 +757,31 @@
     },
     "optAddDownloadSize": {
         "message": "boyut",
-        "description": "[options] Add download size option"
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends pixel dimensions (WxH) to saved filenames."
     },
     "optAddDownloadDurationTooltip": {
-        "message": "Videoya süresini ekle (ss dd ss) (ör. 00 16 35)",
+        "message": "Video süresini ekleyin (sa dd sn) (ör. 00 16 35)",
         "description": "[options] Tooltip for add download duration option"
     },
     "optAddDownloadDuration": {
-        "message": "Süre",
-        "description": "[options] Add download duration option"
+        "message": "süre",
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends video duration to saved filenames."
     },
     "optAddDownloadIndexTooltip": {
-        "message": "Galeriyedeki resme dizin ekleyin (ör: on resimden üçüncüsü: 03-10)",
+        "message": "Galerideki resmin sırasını ekleyin (ör. on resimden üçüncüsü: 03-10)",
         "description": "[options] Tooltip for add download index option"
     },
     "optAddDownloadIndex": {
-        "message": "dizin",
-        "description": "[options] Add download index option"
+        "message": "sıra",
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends gallery index (e.g. 03-10) to saved filenames."
     },
     "optAddDownloadCaptionTooltip": {
-        "message": "Resim yazısı ekleyin (ör: Leonardo da Vinci'nin Mona Lisa'sı)",
+        "message": "Resim yazısı ekleyin (ör. Leonardo da Vinci'den Mona Lisa)",
         "description": "[options] Tooltip for add download caption option"
     },
     "optAddDownloadCaption": {
-        "message": "başlık",
-        "description": "[options] Add download caption option"
+        "message": "resim yazısı",
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends caption to saved filenames."
     },
     "optDownloadReplaceOriginalFilenameTooltip": {
         "message": "Asıl dosya adını değiştirin veya değer sağlanmadıysa kaldırın (uzantı korunur)",
@@ -837,7 +789,7 @@
     },
     "optDownloadReplaceOriginalFilenamePlaceholder": {
         "message": "Örnek: fullsize_image",
-        "description": "[options] Placeholder for download folder option"
+        "description": "[options] Placeholder example for replacement filename (without extension)."
     },
     "optDownloadReplaceOriginalFilename": {
         "message": "Kaydederken, asıl dosya adını şu şekilde değiştirin:",
@@ -848,19 +800,19 @@
         "description": "[options] Tooltip for reset all banned images option"
     },
     "optResetAllBannedImages": {
-        "message": "Tüm yasaklı resimleri, videoları ve ses parçalarını sıfırlayın",
+        "message": "Tüm yasaklı resimleri, videoları ve ses parçalarını sıfırla",
         "description": "[options] Reset all banned images option"
     },
     "optButtonResetAllBannedImages": {
         "message": "Sıfırla",
-        "description": "[options] Reset all banned images button"
+        "description": "[options] Reset button label on Advanced tab next to banned media reset. Keep identical to optButtonReset."
     },
     "optSectionTroubleshooting": {
         "message": "Sorun Giderme",
         "description": "[options] Page section for troubleshooting"
     },
     "optEnableDebugTooltip": {
-        "message": "Hata ayıklama mesajlarını tarayıcının konsolunda göster (konsolu açmak için: F12 tuşuna bas)",
+        "message": "Hata ayıklama mesajlarını tarayıcı konsolunda gösterin (konsolu açmak için: F12 tuşuna basın)",
         "description": "[options] Tooltip for enable debug option"
     },
     "optEnableDebug": {
@@ -872,24 +824,24 @@
         "description": "[options] Page section for supported formats"
     },
     "optSupportedImageFormats": {
-        "message": "Resimler :",
-        "description": "[options] Page section for supported image formats"
+        "message": "Resimler:",
+        "description": "[options] Inline group label before supported image format chips on Advanced tab."
     },
     "optSupportedVideoFormats": {
-        "message": "Video :",
-        "description": "[options] Page section for supported video formats"
+        "message": "Video:",
+        "description": "[options] Inline group label before supported video format chips on Advanced tab."
     },
     "optSupportedAudioFormats": {
-        "message": "Ses :",
-        "description": "[options] Page section for supported audio formats"
+        "message": "Ses:",
+        "description": "[options] Inline group label before supported audio format chips on Advanced tab."
     },
     "optSectionImportExportSettings": {
         "message": "İçe Aktar/Dışa Aktar",
         "description": "[options] Page section for import/export"
     },
     "optSectionImportExportSettingsTooltip": {
-        "message": "Mevcut ayarlarınızın bir dizesini almak için dışa aktar düğmesine basın. Yapıştırdığınız ayarları yüklemek için içe aktara basın",
-        "description": "[options] Tooltip for input and export options"
+        "message": "Mevcut ayarlarınızın metnini almak için dışa aktar düğmesine basın. Yapıştırdığınız ayarları yüklemek için içe aktar düğmesine basın",
+        "description": "[options] Tooltip for import and export settings controls."
     },
     "optImportExportTextArea": {
         "message": "Kayıtlı ayarlarınızı buraya yapıştırın",
@@ -920,99 +872,95 @@
         "description": "[options] Page section for Frequently Asked Questions"
     },
     "optFAQ_Q1": {
-        "message": "I edited some options, but I see no changes.",
+        "message": "Bazı seçenekleri düzenledim ancak hiçbir değişiklik görmüyorum.",
         "description": "[options] FAQ Question 1"
     },
     "optFAQ_A1_AutoSave": {
-        "message": "Options are saved automatically as soon as you change them (no Save button needed).",
+        "message": "Seçenekler siz değiştirdiğiniz anda otomatik olarak kaydedilir (Kaydet düğmesine gerek yoktur).",
         "description": "[options] FAQ Answer 1 part 1 (auto-save)"
     },
     "optFAQ_Reload": {
-        "message": "Reload the page (F5) if a setting doesn't apply immediately.",
+        "message": "Bir ayar hemen uygulanmazsa sayfayı yenileyin (F5).",
         "description": "[options] FAQ generic reload hint"
     },
     "optFAQ_OpenSetting": {
-        "message": "Open setting",
+        "message": "Ayarı aç",
         "description": "[options] Link label in FAQ that jumps directly to a setting"
     },
     "optFAQ_Q2": {
-        "message": "Büyütülmüş fotoğraf veya videolarda fare imlecini gizlemek istiyorum.",
+        "message": "Yakınlaştırılmış resim veya videoda fare imlecini gizlemek istiyorum.",
         "description": "[options] FAQ Question 2"
     },
     "optFAQ_A2_1": {
-        "message": "Ayarlar -> Genel -> Gecikmeler bölümünde \"Fare imlecini gizle\" seçeneğini etkinleştirin",
-        "description": "[options] FAQ Answer 2 part 1"
+        "message": "Seçenekler -> Genel -> Gecikmeler bölümünde \"Fare imlecini şundan sonra gizle\" seçeneğini etkinleştirin",
+        "description": "[options] FAQ instruction referencing UI path. Match translated labels for optPageGeneral, optSectionDelays, and optHideMouseCursor (without the trailing 'after:')."
     },
     "optFAQ_Q3": {
         "message": "HoverZoom+'ın yalnızca bazı sitelerde etkin olmasını istiyorum.",
         "description": "[options] FAQ Question 3"
     },
     "optFAQ_A3_1": {
-        "message": "Ör. DeviantArt.com ve 1X.com'da HoverZoom+'ı etkinleştirmek için:",
-        "description": "[options] FAQ Answer 3 part 1"
+        "message": "Ör. HoverZoom+'ı DeviantArt.com ve 1X.com'da etkinleştirmek için:",
+        "description": "[options] FAQ Answer 3 intro. Keep literal domain examples 'DeviantArt.com' and '1X.com'."
     },
     "optFAQ_A3_2": {
-        "message": "Ayarlar -> Siteler bölümünde \"Beyaz liste modu\"nu etkinleştirin",
-        "description": "[options] FAQ Answer 3 part 2"
+        "message": "Seçenekler -> Siteler bölümünde \"Beyaz liste modu\" seçeneğini etkinleştirin",
+        "description": "[options] FAQ instruction referencing UI path. Match translated labels for optPageSites and optWhitelistMode."
     },
     "optFAQ_A3_3": {
-        "message": "DeviantArt.com ve 1X.com'u URL listesine ekleyin (büyük/küçük harf duyarlı değildir)",
-        "description": "[options] FAQ Answer 3 part 3"
+        "message": "URL listesine DeviantArt.com ve 1X.com ekleyin (büyük/küçük harf duyarlı değildir)",
+        "description": "[options] FAQ Answer 3 step. Keep literal domain examples 'DeviantArt.com' and '1X.com'."
     },
     "optFAQ_Q4": {
         "message": "Resmi veya videoyu ekran boyutundan daha büyük olsa bile orijinal boyutuna yakınlaştırmak istiyorum.",
         "description": "[options] FAQ Question 4"
     },
     "optFAQ_A4_1": {
-        "message": "Bir resim veya videonun üzerine fareyi getirin ve ekran üzerinde sabitleyin (varsayılan eylem tuşu: “L”)",
-        "description": "[options] FAQ Answer 4 part 1"
+        "message": "Bir resim veya videonun üzerine fareyle gelin ve ekrana sabitleyin (varsayılan eylem tuşu: \"L\")",
+        "description": "[options] FAQ Answer 4 step 1. Keep literal default lock key \"L\" unchanged."
     },
     "optFAQ_A4_2": {
         "message": "Resim veya video artık tam boyutta görüntüleniyor. Fare tekerleğini kullanarak yakınlaştırma veya uzaklaştırma yapabilirsiniz.",
         "description": "[options] FAQ Answer 4 part 2"
     },
     "optFAQ_Q5": {
-        "message": "Aksiyon tuşları çalışmıyor!",
+        "message": "Eylem tuşları çalışmıyor!",
         "description": "[options] FAQ Question 5"
     },
     "optFAQ_A5_1": {
-        "message": "Bazen aksiyon tuşları bozuk gibi görünür, bu genellikle sayfa odağı kaybettiğinde olur.",
+        "message": "Bazen eylem tuşları bozuk gibi görünebilir; bu genellikle sayfa odağını kaybettiğinde olur.",
         "description": "[options] FAQ Answer 5 part 1"
     },
     "optFAQ_A5_2": {
-        "message": "Odağı yeniden kazanmak için sayfada herhangi bir yeri tıklamanız yeterlidir.",
+        "message": "Odağı yeniden kazanmak için sayfada herhangi bir yere tıklamanız yeterlidir.",
         "description": "[options] FAQ Answer 5 part 2"
     },
     "optFAQ_A5_3": {
-        "message": "Seçenekler -> Gelişmiş seçeneklerde, \"Aksiyon Tuşları odak yerleşimi mesajını etkinleştir\"i etkinleştirebilirsiniz, böylece odak kaybolduğunda bir uyarı mesajı alırsınız.",
-        "description": "[options] FAQ Answer 5 part 3"
+        "message": "Seçenekler -> Gelişmiş bölümünde \"Eylem tuşları odak katmanı mesajını etkinleştir\" seçeneğini etkinleştirebilirsiniz; böylece odak kaybolduğunda bir uyarı mesajı alırsınız.",
+        "description": "[options] FAQ instruction referencing UI path. Match translated labels for optPageAdvanced and optEnableNoFocusMsg."
     },
     "optFAQ_Q7": {
         "message": "Bir resmin veya videonun üzerine geliyorum ama bazen hiçbir şey olmuyor!",
         "description": "[options] FAQ Question 7"
     },
     "optFAQ_A7": {
-        "message": "HoverZoom+'ı uyandırmak için sayfayı aşağı kaydırın veya sayfada herhangi bir yeri tıklayın!",
+        "message": "HoverZoom+'ı uyandırmak için sayfayı aşağı kaydırın veya sayfada herhangi bir yere tıklayın!",
         "description": "[options] FAQ Answer 7"
     },
-    "optPixelsUnitName": {
-        "message": "pikseller",
-        "description": "[options] Unit name (pixels)"
-    },
     "optActionKeyTitle": {
-        "message": "Hover Zoom+ etkinleştir",
+        "message": "HoverZoom+'ı etkinleştir",
         "description": "[options] Action key title"
     },
     "optActionKeyDescription": {
-        "message": "Eğer bir tuş ayarlanırsa, Hover Zoom+ sadece bu tuşa basılı tutulduğunda etkin olacaktır.",
+        "message": "Bir tuş atanırsa HoverZoom+ yalnızca bu tuşa basılı tutulduğunda etkin olur.",
         "description": "[options] Action key description"
     },
     "optToggleKeyTitle": {
-        "message": "Aç/kapat HoverZoom+",
+        "message": "HoverZoom+'ı aç/kapat",
         "description": "[options] Action key title"
     },
     "optToggleKeyDescription": {
-        "message": "Etkinleştir/Devre dışı bırak HoverZoom+",
+        "message": "HoverZoom+'ı etkinleştir/devre dışı bırak",
         "description": "[options] Action key description"
     },
     "optCloseKeyTitle": {
@@ -1020,7 +968,7 @@
         "description": "[options] Action key title"
     },
     "optCloseKeyDescription": {
-        "message": "Büyütülmüş resmi veya videoyu kapatmak için bu tuşa bas.",
+        "message": "Yakınlaştırılmış resmi veya videoyu kapatmak için bu tuşa basın.",
         "description": "[options] Action key description"
     },
     "optHideKeyTitle": {
@@ -1028,7 +976,7 @@
         "description": "[options] Action key title"
     },
     "optHideKeyDescription": {
-        "message": "Bu tuşa basılı tutmak yakınlaştırılmış resmi gizler. Yakınlaştırılan resim fareyi üzerine getirerek görüntülenen diğer şeylerin önüne geçtiğinde kullanın.",
+        "message": "Bu tuşa basılı tutmak yakınlaştırılmış resmi veya videoyu gizler. Yakınlaştırılan resim, fareyle üzerine gelindiğinde görüntülenen diğer öğelerin önüne geçtiğinde kullanın.",
         "description": "[options] Action key description"
     },
     "optBanKeyTitle": {
@@ -1052,7 +1000,7 @@
         "description": "[options] Action key title"
     },
     "optOpenImageInTabKeyDescription": {
-        "message": "Görüntülemekte olduğunuz resmi veya videoyu yeni sekmede açmak için bu tuşa basın. Sekmeyi kapatmak için tekrar aynı tuşa basın. Shift+tuş resmi arkaplandaki bir sekmede açar.",
+        "message": "Şu anda görüntülediğiniz resmi veya videoyu yeni bir sekmede açmak için bu tuşa basın. Sekmeyi kapatmak için bu tuşa tekrar basın. Shift+tuş resmi arka plandaki bir sekmede açar.",
         "description": "[options] Action key description"
     },
     "optLockImageKeyTitle": {
@@ -1060,7 +1008,7 @@
         "description": "[options] Action key title"
     },
     "optLockImageKeyDescription": {
-        "message": "Resmi veya videoyu ekranın merkezine kilitlemek için bu tuşa bas, sana etrafında gezme ve büyütme şansı tanır. Fotoğrafın kilidini kaldırmak için fotoğrafın dışında bir yere tıkla veya kapat tuşuna bas.",
+        "message": "Resmi veya videoyu sayfanın ortasına kilitleyerek yakınlaştırıp kaydırmak için bu tuşa basın. Kilidi kaldırmak için kapatma tuşuna basın veya resmin dışına tıklayın.",
         "description": "[options] Action key description"
     },
     "optSaveImageKeyTitle": {
@@ -1068,23 +1016,23 @@
         "description": "[options] Action key title"
     },
     "optSaveImageKeyDescription": {
-        "message": "Bu tuşa basarak şu anda görüntülediğiniz resmi veya videoyu kaydedebilirsiniz. (Bunun için ‘Eylem tuşuyla medya kaydetmeyi etkinleştir’ seçeneğinin işaretli olması gerekir)",
-        "description": "[options] Action key description"
+        "message": "Şu anda görüntülediğiniz resmi veya videoyu kaydetmek için bu tuşa basın. ('Eylem tuşuyla medya kaydetmeyi etkinleştir' seçeneğinin işaretli olması gerekir)",
+        "description": "[options] Action key description. Match the translated label for optAllowMediaSaving."
     },
     "optFullZoomKeyTitle": {
         "message": "Tam yakınlaştırmayı etkinleştir",
         "description": "[options] Action key title"
     },
     "optFullZoomKeyDescription": {
-        "message": "Bu tuşa basılı tutulduğunda, resmi tüm kullanılabilir alanı kullanarak gösterir. Sadece yüksek çözünürlüklü resimler için işe yarar.",
+        "message": "Bu tuşa basılı tutulduğunda, resim tüm kullanılabilir alanı kaplayacak şekilde gösterilir. Yalnızca yüksek çözünürlüklü resimler için kullanışlıdır.",
         "description": "[options] Action key description"
     },
     "optCopyImageKeyTitle": {
-        "message": "Resimi panoya kopyala",
+        "message": "Resmi panoya kopyala",
         "description": "[options] Action key title"
     },
     "optCopyImageKeyDescription": {
-        "message": "Bu tuş basıldığında, resmin açıklaması panoya kopyalanır.",
+        "message": "Bu tuşa basıldığında, resim panoya kopyalanır.",
         "description": "[options] Action key description"
     },
     "optCopyImageUrlKeyTitle": {
@@ -1092,7 +1040,7 @@
         "description": "[options] Action key title"
     },
     "optCopyImageUrlKeyDescription": {
-        "message": "Bu tuş basıldığında, resmin veya videonun Url'si panoya kopyalanır.",
+        "message": "Bu tuşa basıldığında, resmin veya videonun URL'si panoya kopyalanır.",
         "description": "[options] Action key description"
     },
     "optPrevImgKeyTitle": {
@@ -1119,84 +1067,84 @@
         "message": "Görüntüyü dönüşümlü olarak dikey ve yatay olarak çevirmek için bu tuşa basın. Yansıtılmış görüntülerdeki veya videolardaki metinleri ve logoları okumak için kullanışlıdır.",
         "description": "[options] Action key description"
     },
-    "optrotateImageKeyTitle": {
+    "optRotateImageKeyTitle": {
         "message": "Görüntüyü döndür",
-        "description": "[options] Action key title"
+        "description": "[options] Action key title. Rotates the image or video."
     },
-    "optrotateImageKeyDescription": {
+    "optRotateImageKeyDescription": {
         "message": "Görüntüyü döndürmek için bu tuşa basın.",
-        "description": "[options] Action key description"
+        "description": "[options] Action key description. Rotates the image or video."
     },
     "optFooterSourceCode": {
         "message": "Kaynak kodu",
         "description": "[options] Source code link in page footer"
     },
     "optFooterChangelog": {
-        "message": "Değişim kayıtları",
+        "message": "Değişiklik günlüğü",
         "description": "[options] Changelog link in page footer"
     },
     "optFooterReportIssue": {
-        "message": "Hata bildirimi",
+        "message": "Hata bildir",
         "description": "[options] Report a bug link in page footer"
     },
     "optFooterVersionCopyright": {
-        "message": "$1 Sürümü - © 2014-$2 Oleg Anashkin",
-        "description": "[options] Copyright and version number in page footer"
+        "message": "Sürüm $1 - © 2014-$2 Oleg Anashkin",
+        "description": "[options] Copyright and version line in sidebar footer. '$1' is version, '$2' is current year. Keep '$1', '$2', '2014-$2', and 'Oleg Anashkin' unchanged."
     },
     "msgClickPageToPlayVideo": {
-        "message": "sayfada herhangi bir yeri tıklayın ve ardından tekrar fareyle üzerine gelin",
-        "description": "User must interact with the document first to play video: https://goo.gl/xX8pDD"
+        "message": "sayfada herhangi bir yere tıklayın ve ardından tekrar fareyle üzerine gelin",
+        "description": "[viewer] Overlay message shown when browser autoplay policy requires a click on the page before playing zoomed video."
     },
     "msgClickPageToActivateActionKeys": {
-        "message": "aksiyon tuşlarını aktif hale getirmek için sayfada herhangi bir yere tıklayın",
-        "description": "Action keys are active only if page is focused"
+        "message": "eylem tuşlarını etkinleştirmek için sayfada herhangi bir yere tıklayın",
+        "description": "[viewer] One-time overlay warning shown when the page lacks focus and action keys cannot fire."
     },
     "optTheme": {
-        "message": "Theme:",
+        "message": "Tema:",
         "description": "[options] Theme selector label"
     },
     "optThemeSystem": {
-        "message": "System",
+        "message": "Sistem",
         "description": "[options] Follow operating system color scheme"
     },
     "optThemeLight": {
-        "message": "Light",
+        "message": "Açık",
         "description": "[options] Light color scheme"
     },
     "optThemeDark": {
-        "message": "Dark",
+        "message": "Koyu",
         "description": "[options] Dark color scheme"
     },
     "optFilterPluginsPlaceholder": {
-        "message": "Filter plugins...",
+        "message": "Eklentileri filtrele...",
         "description": "[options] Search placeholder for filtering plugins list"
     },
     "optPluginCount": {
-        "message": "$1 of $2 enabled",
-        "description": "[options] Count of enabled plugins out of total"
+        "message": "$1 / $2 etkin",
+        "description": "[options] Counter in Plugins toolbar. '$1' is enabled count, '$2' is total count. Keep '$1' and '$2' unchanged."
     },
     "optButtonResetConfirm": {
-        "message": "Click again to confirm",
-        "description": "[options] Confirmation prompt shown on first click of Reset button"
+        "message": "Onaylamak için tekrar tıklayın",
+        "description": "[popup] Inline confirmation label shown on Reset button after first click (2-click confirm)."
     },
     "optResetConfirmMessage": {
-        "message": "Reset all Hover Zoom+ options to factory defaults?",
-        "description": "[options] Confirmation dialog text before resetting all options to factory defaults"
+        "message": "Tüm Hover Zoom+ seçenekleri fabrika ayarlarına sıfırlansın mı?",
+        "description": "[options] Confirmation dialog body text before resetting all options to factory defaults."
     },
     "optResetDone": {
-        "message": "Options reset to factory settings.",
+        "message": "Seçenekler fabrika ayarlarına sıfırlandı.",
         "description": "[options] Notification after resetting options to factory settings"
     },
     "optButtonCopy": {
-        "message": "Copy",
+        "message": "Kopyala",
         "description": "[options] Copy exported settings button label"
     },
     "optCopied": {
-        "message": "Copied to clipboard.",
+        "message": "Panoya kopyalandı.",
         "description": "[options] Notification after copying exported settings"
     },
     "popUnavailableSite": {
-        "message": "Not available on this page",
-        "description": "[popup] Shown when per-site toggle cannot be used on browser internal pages"
+        "message": "Bu sayfada kullanılamıyor",
+        "description": "[popup] Status text shown on browser internal pages (chrome://, about:, store pages) where the per-site toggle cannot be used."
     }
 }

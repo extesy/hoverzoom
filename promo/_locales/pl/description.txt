@@ -1,5 +1,11 @@
-Powiększaj zdjęcia/filmy na wszystkich swoich ulubionych stronach internetowych (Facebook, Amazon, itp.). Najedź myszką na dowolny oberazek na obsługiwanych stronach i to rozszerzenie automatycznie powiększy obrazek do jego pełnego rozmiaru, upewniając się, że nadal zmieści się w oknie przeglądarki internetowej.
+Najedź kursorem na dowolną miniaturę obrazu lub filmu, aby zobaczyć ją w pełnym rozmiarze, automatycznie dopasowanym do okna przeglądarki. Nie musisz klikać linków ani otwierać dodatkowych kart tylko po to, aby obejrzeć obraz.
 
-Jest to wersja open source oryginalnego rozszerzenia HoverZoom, które jest teraz zainfekowane wirusami i usunięte ze sklepu. W tej wersji każde spyware zostało usunięte, wiele błędów zostało naprawionych i nowe funkcje zostały dodane. Nie zbiera żadnych statystyk. Jedyne uprawnienia, jakich potrzebuje, to dostęp do danych na wszystkich stronach internetowych (w celu wyodrębnienia pełnych obrazów) oraz *opcjonalne* uprawnienia do dostępu do historii przeglądarki, pobierania/zapisywania obrazów lub uzyskiwania adresów URL do zakładek w celu konfiguracji poszczególnych stron.
+Funkcje:
+- Działa na ponad 350 stronach internetowych (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr i wielu innych), a także na bezpośrednich linkach do obrazów, filmów i plików audio w całym internecie.
+- Obsługuje galerie wieloobrazkowe (przewijaj lub używaj klawiszy strzałek, aby przełączać obrazy) oraz wbudowane odtwarzanie wideo i audio.
+- Skróty klawiaturowe i myszy pozwalają blokować, powiększać i przesuwać podgląd, zapisywać pliki, kopiować obrazy lub linki, a także wymagać przytrzymania klawisza przed powiększeniem.
+- Wyłączaj rozszerzenie na wybranych stronach lub przełącz się w tryb białej listy bezpośrednio z okienka na pasku narzędzi.
 
-Czasami witryny zmieniają projekt, a kiedy to się dzieje, rozszerzenie musi zostać zaktualizowane. Zgłoś wszelkie błedy z niedziałającym przybliżeniem używając karty Wsparcie lub na stronie https://github.com/extesy/hoverzoom/issues
+Hover Zoom+ jest darmowy, ma otwarty kod źródłowy i nie zbiera żadnych danych użytkowników ani statystyk. Dostęp do stron jest używany wyłącznie do znajdowania i ładowania obrazów oraz filmów w pełnym rozmiarze. Pobieranie plików i dodawanie oglądanych linków do historii przeglądarki wymaga opcjonalnych uprawnień, o które rozszerzenie prosi dopiero po włączeniu tych funkcji.
+
+Strony internetowe czasami zmieniają swój układ, co może popsuć powiększanie do czasu aktualizacji rozszerzenia. Jeśli coś przestanie działać, zgłoś to w karcie Wsparcie lub w serwisie GitHub: https://github.com/extesy/hoverzoom/issues

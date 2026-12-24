@@ -1,5 +1,11 @@
-Zoom images/videos on all your favorite websites (Facebook, Amazon, etc). Hover your mouse over any image on the supported websites and the extension will automatically enlarge the image to its full size, making sure that it still fits into the browser window.
+ማንኛውንም ምስል ወይም የቪዲዮ ድንክዬ በሙሉ መጠን፣ ከአሳሽዎ መስኮት ጋር እንዲስማማ በራስ-ሰር ተስተካክሎ ለማየት መዳፊትዎን በላዩ ላይ ያሳርፉ። አንድ ምስል ለማየት ብቻ አገናኞችን መጫን ወይም ተጨማሪ ትሮችን መክፈት አያስፈልግም።
 
-This is an open source version of the original HoverZoom extension which is now overrun by malware and deleted from store. In this version all spyware has been removed, many bugs were fixed and new features were added. It doesn't collect any statistics whatsoever. The only permission it needs is to access data on all websites (to extract full images), and *optional* permissions to access browser history, download/save images or get tab urls for per-site configuration.
+ባህሪያት:
+- ከ350 በላይ በሆኑ ድር ጣቢያዎች (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr እና ሌሎች ብዙ) እንዲሁም በድሩ ላይ በማንኛውም ቦታ ባሉ ቀጥታ የምስል፣ የቪዲዮ እና የድምጽ አገናኞች ላይ ይሰራል።
+- ባለብዙ ምስል ማዕከለ-ስዕላትን (ምስሎችን ለመቀየር ይሸብልሉ ወይም የቀስት ቁልፎችን ይጠቀሙ) እና በገጽ ውስጥ የቪዲዮ/ድምጽ ማጫወትን ይደግፋል።
+- ቅድመ እይታዎችን ለመቆለፍ፣ ለማጉላት እና ለማንቀሳቀስ፣ ፋይሎችን ለማስቀመጥ፣ ምስሎችን ወይም አገናኞችን ለመቅዳት፣ ወይም ከማጉላት በፊት ቁልፍ ተጭኖ መያዝ እንዲያስፈልግ ለማድረግ የቁልፍ ሰሌዳ እና የመዳፊት አቋራጮች።
+- ቅጥያውን በተወሰኑ ድር ጣቢያዎች ላይ ያሰናክሉ ወይም ከመሳሪያ አሞሌ ብቅ-ባዩ በቀጥታ ወደ የተፈቀዱ ዝርዝር ሁነታ ይቀይሩ።
 
-Sometimes sites change design and when it happens, the extension needs to be updated. Please report any issues with zoom not working by using Support tab or https://github.com/extesy/hoverzoom/issues page.
+Hover Zoom+ ነጻ፣ ክፍት ምንጭ ነው፣ እና ምንም የተጠቃሚ ውሂብ ወይም ትንታኔ አይሰበስብም። የድር ጣቢያ መዳረሻ ጥቅም ላይ የሚውለው ሙሉ መጠን ያላቸውን ምስሎች እና ቪዲዮዎች ለማግኘት እና ለመጫን ብቻ ነው። ፋይሎችን ማውረድ እና የታዩ አገናኞችን ወደ አሳሽ ታሪክ ማከል እነዚያን ባህሪያት ካበሩ ብቻ የሚጠየቁ አማራጭ ፈቃዶችን ይጠቀማሉ።
+
+ድር ጣቢያዎች አንዳንድ ጊዜ አቀማመጣቸውን ይቀይራሉ፣ ይህም ቅጥያው እስኪዘምን ድረስ ማጉላትን ሊያቋርጥ ይችላል። አንድ ነገር መስራት ካቆመ፣ እባክዎ በድጋፍ ትሩ ውስጥ ወይም በGitHub ላይ ሪፖርት ያድርጉ: https://github.com/extesy/hoverzoom/issues

@@ -1,5 +1,11 @@
-Mag-zoom ng mga imahe/video sa lahat ng iyong mga paboritong website (Facebook, Amazon, etc). I-hover ang iyong mouse sa anumang imahe sa mga sinusuportahang website at awtomatikong palakihin ng extension ang imahe sa buong laki nito, na tinitiyak na umaangkop pa rin ito sa window ng browser.
+I-hover ang iyong mouse sa anumang thumbnail ng imahe o video para makita ito sa buong laki, na awtomatikong inaangkop sa window ng iyong browser. Hindi na kailangang mag-click ng mga link o magbukas ng karagdagang tab para lang tumingin ng larawan.
 
-Ito ay isang open source na bersyon ng orihinal na extension ng HoverZoom na ngayon ay na-overrun ng malware at na-delete sa store. Sa bersyong ito lahat ng spyware ay inalis, maraming mga bug ang naayos at mga bagong feature ang naidagdag. Hindi ito nangongolekta ng anumang istatistika kahit ano pa man. Ang tanging pahintulot na kailangan nito ay ang pag-access ng data sa lahat ng mga website (upang mag-extract ng mga buong imahe), at *opsyonal* na mga pahintulot upang ma-access ang kasaysayan ng browser, mag-download/mag-save ng mga imahe o makakuha ng mga url ng tab para sa configuration ng bawat site.
+Mga feature:
+- Gumagana sa mahigit 350 website (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr, at marami pang iba), pati na rin sa mga direktang link ng imahe, video, at audio saanman sa web.
+- Sumusuporta sa mga gallery na may maraming imahe (mag-scroll o gamitin ang mga arrow key para magpalit ng imahe) at inline na pag-play ng video/audio.
+- Mga shortcut sa keyboard at mouse para i-lock, i-zoom, at i-pan ang mga preview, mag-save ng mga file, magkopya ng mga imahe o link, o mangailangan ng hold key bago mag-zoom.
+- I-disable ang extension sa mga partikular na site, o lumipat sa whitelist mode, direkta mula sa popup sa toolbar.
 
-Minsan nagbabago ang disenyo ng mga site at kapag nangyari ito, kailangang i-update ang extension. Pakiulat ang anumang mga isyu sa pag-zoom na hindi gumagana sa pamamagitan ng paggamit ng Support tab o https://github.com/extesy/hoverzoom/issues na pahina.
+Libre at open source ang Hover Zoom+, at hindi ito nangongolekta ng anumang data ng user o analytics. Ginagamit lang ang access sa site upang hanapin at i-load ang mga buong-laking imahe at video. Ang pag-download ng mga file at pagdagdag ng mga tiningnang link sa kasaysayan ng browser ay gumagamit ng mga opsyonal na pahintulot na hinihiling lamang kung bubuksan mo ang mga feature na iyon.
+
+Kung minsan ay binabago ng mga website ang kanilang layout, na maaaring makasira sa pag-zoom hanggang sa ma-update ang extension. Kung may hindi na gumagana, mangyaring i-ulat ito sa tab na Support o sa GitHub: https://github.com/extesy/hoverzoom/issues

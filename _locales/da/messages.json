@@ -1,79 +1,51 @@
 {
     "extName": {
         "message": "Hover Zoom+",
-        "description": "Extension name"
+        "description": "Extension brand name displayed in toolbar, store listings, and headers. Do not translate."
     },
     "extShortName": {
         "message": "HoverZoom",
-        "description": "Short extension name"
+        "description": "Short internal extension name. Do not translate."
     },
     "extDescription": {
-        "message": "Før musen over billeder for at forstørre dem. Understøtter mange hjemmesider såsom Reddit, Amazon, Facebook, Twitter, Flickr, osv.",
-        "description": "Extension description in Chrome webstore (max. 132 characters)"
-    },
-    "popDisableForAllSites": {
-        "message": "Deaktiver for alle sider",
-        "description": "[popup] Disable the extension"
-    },
-    "popAllowPerSiteToggle": {
-        "message": "Tillad konfiguration for individuelle sider",
-        "description": "[popup] Allow per-site extension configuration"
+        "message": "Zoom billeder/videoer på dine favoritwebsteder (Facebook, Amazon m.fl.). Hold blot musen over et billede for at forstørre det.",
+        "description": "Short extension description for Chrome Web Store listing (strict max. 132 characters)."
     },
     "popDisableForSite": {
         "message": "Deaktiver for $1",
-        "description": "[popup] Disables the extension for a specific site"
+        "description": "[popup] Toggle label in blacklist mode. '$1' is replaced with the current site hostname (e.g. reddit.com). Keep '$1' unchanged."
     },
     "popEnableForSite": {
         "message": "Aktiver for $1",
-        "description": "[popup] Enables the extension for a specific site"
-    },
-    "popPreloadImages": {
-        "message": "Indlæs forstørrede billeder på forhånd",
-        "description": "[popup] Preload zoomed images"
-    },
-    "popPreloadingImages": {
-        "message": "Forudindlæser...",
-        "description": "[popup] Preloading zoomed images"
+        "description": "[popup] Toggle label in whitelist mode. '$1' is replaced with the current site hostname (e.g. reddit.com). Keep '$1' unchanged."
     },
     "popMoreOptions": {
         "message": "Flere valgmuligheder",
         "description": "[popup] More options"
     },
     "optTitle": {
-        "message": "Hover Zoom+ Indstillinger",
+        "message": "Indstillinger for Hover Zoom+",
         "description": "[options] Page title"
     },
     "optButtonDisableAllPlugins": {
-        "message": "Deaktivere alle",
-        "description": "[options] disable all plugins button label"
+        "message": "Deaktiver alle",
+        "description": "[options] Button label on Plugins tab to disable all visible plugins. Use an antonym pair with optButtonEnableAllPlugins (Disable/Enable)."
     },
     "optButtonEnableAllPlugins": {
         "message": "Aktiver alle",
-        "description": "[options] enable all plugins button label"
-    },
-    "optButtonSave": {
-        "message": "Gem",
-        "description": "[options] Save button label"
+        "description": "[options] Button label on Plugins tab to enable all visible plugins. Use an antonym pair with optButtonDisableAllPlugins (Enable/Disable)."
     },
     "optButtonCancel": {
         "message": "Annuller",
-        "description": "[options] Cancel button label"
+        "description": "[options] Cancel button label inside the Options reset confirmation dialog."
     },
     "optButtonReset": {
         "message": "Nulstil",
-        "description": "[options] Reset button label"
+        "description": "[options] Button label in Options sidebar footer, reset dialog, and Popup footer. Keep identical to optButtonResetAllBannedImages."
     },
     "optSaved": {
-        "message": "Indstillinger gemt. Nogle indstillinger kan have brug en genindlæsning af hjemmesiden for at træde i kraft.",
-        "description": "[options] Notification after saving options"
-    },
-    "optCancel": {
-        "message": "Ændring(er) annulleret(e).",
-        "description": "[options] Notification after cancelling modification(s) to options"
-    },
-    "optReset": {
-        "message": "Indstillinger nulstilles til fabriksindstillingerne, gem for at anvende.",
-        "description": "[options] Notification after resetting options to factory settings"
+        "message": "Indstillinger gemt. Nogle indstillinger kræver muligvis en genindlæsning af siden for at træde i kraft.",
+        "description": "[options] Toast notification shown after options are auto-saved."
     },
     "optPageGeneral": {
         "message": "Generelt",
@@ -83,12 +55,8 @@
         "message": "Aktiver Hover Zoom",
         "description": "[options] Enable Hover Zoom+ option"
     },
-    "optDarkMode": {
-        "message": "Mørk tilstand",
-        "description": "[options] Enable dark mode for Options & Popup"
-    },
     "optSectionView": {
-        "message": "Seer",
+        "message": "Fremviser",
         "description": "[options] Page section for viewer options"
     },
     "optSectionVideo": {
@@ -105,31 +73,31 @@
     },
     "optZoomFactorUnitName": {
         "message": "gange",
-        "description": "[options] Unit name (percentage) for zoomed images size option"
+        "description": "[options] Multiplier unit right after the zoom factor number (e.g. '2 times'), NOT clock time or percentage."
     },
     "optZoomFactorTooltip": {
-        "message": "Forøg størrelsen af forstørrede billeder med denne mændge",
+        "message": "Gang størrelsen på forstørrede billeder med dette tal",
         "description": "[options] Tooltip for adjust the size of zoomed images option"
     },
     "optMaxWidth": {
-        "message": "Set max width of zoomed images:",
-        "description": "[options] Adjust the size of zoomed images option"
+        "message": "Angiv maks. bredde på forstørrede billeder:",
+        "description": "[options] Label before pixel input setting max width of zoomed images (0 = no limit)."
     },
     "optMaxWidthTooltip": {
-        "message": "Set max width of zoomed images by this amount (if 0 then no max width)",
-        "description": "[options] Tooltip for adjust the size of zoomed images option"
+        "message": "Angiv maks. bredde på forstørrede billeder (0 betyder ingen maks. bredde)",
+        "description": "[options] Tooltip for max width of zoomed images option."
     },
     "optMaxHeight": {
-        "message": "Set max height of zoomed images:",
-        "description": "[options] Adjust the size of zoomed images option"
+        "message": "Angiv maks. højde på forstørrede billeder:",
+        "description": "[options] Label before pixel input setting max height of zoomed images (0 = no limit)."
     },
     "optMaxHeightTooltip": {
-        "message": "Set max height of zoomed images by this amount (if 0 then no max height)",
-        "description": "[options] Tooltip for adjust the size of zoomed images option"
+        "message": "Angiv maks. højde på forstørrede billeder (0 betyder ingen maks. højde)",
+        "description": "[options] Tooltip for max height of zoomed images option."
     },
     "optMaxSizeUnitName": {
         "message": "px",
-        "description": "[options] Unit name (px) for zoomed images size option"
+        "description": "[options] Unit badge ('px') for max width and max height inputs."
     },
     "optCaptionLocation": {
         "message": "Placering af billedtekst:",
@@ -141,18 +109,18 @@
     },
     "optCaptionLocationAbove": {
         "message": "Over",
-        "description": "[options] Caption location option to put captions above the image"
+        "description": "[options] Caption dropdown option placing captions above the image. Keep identical to optDetailsLocationAbove."
     },
     "optCaptionLocationBelow": {
         "message": "Under",
-        "description": "[options] Caption location option to put captions below the image"
+        "description": "[options] Caption dropdown option placing captions below the image. Keep identical to optDetailsLocationBelow."
     },
     "optCaptionLocationNone": {
         "message": "Ingen",
-        "description": "[options] Caption location option to disable captions"
+        "description": "[options] Caption dropdown option hiding captions completely. Keep identical to optDetailsLocationNone."
     },
     "optDetailsLocation": {
-        "message": "Detaljer stilling:",
+        "message": "Placering af detaljer:",
         "description": "[options] Adjust the position of details"
     },
     "optDetailsLocationTooltip": {
@@ -161,30 +129,30 @@
     },
     "optDetailsLocationAbove": {
         "message": "Over",
-        "description": "[options] Details location option to put details above the image"
+        "description": "[options] Details dropdown option placing metadata above the image. Keep identical to optCaptionLocationAbove."
     },
     "optDetailsLocationBelow": {
         "message": "Under",
-        "description": "[options] Details location option to put details below the image"
+        "description": "[options] Details dropdown option placing metadata below the image. Keep identical to optCaptionLocationBelow."
     },
     "optDetailsLocationNone": {
         "message": "Ingen",
-        "description": "[options] Details location option to disable details"
+        "description": "[options] Details dropdown option hiding metadata completely. Keep identical to optCaptionLocationNone."
     },
     "optFontOutline": {
         "message": "Omrids af skrifttype",
-        "description": "[options] Outline option"
+        "description": "[options] Checkbox label enabling white text with a thin black outline for caption and details legibility."
     },
     "optFontOutlineTooltip": {
         "message": "Hvis afkrydset: Brug hvid skrifttype + tynd sort kant til billedtekst og detaljer",
         "description": "[options] Tooltip for outline option"
     },
     "optMouseUnderlap": {
-        "message": "Stræk forstørrede billeder ned under musemarkøren",
-        "description": "[options] Extend zoomed images below the mouse cursor option"
+        "message": "Udvid forstørrede billeder under musemarkøren",
+        "description": "[options] Toggle allowing zoomed previews to extend underneath the mouse cursor (when unchecked, previews shrink to avoid covering the cursor)."
     },
     "optMouseUnderlapTooltip": {
-        "message": "Størrelsen på forstørrede billeder vil blive dynamisk tilpasset, hvis feltet er afkrydset",
+        "message": "Hvis feltet ikke er afkrydset, tilpasses størrelsen på forstørrede billeder dynamisk",
         "description": "[options] Tooltip for extend zoomed images below the mouse cursor option"
     },
     "optHideMouseCursor": {
@@ -196,35 +164,35 @@
         "description": "[options] Tooltip for hide mouse cursor option"
     },
     "optLockImageZoomFactorEnabled": {
-        "message": "Use zoom factor for lock image",
+        "message": "Brug zoomfaktor ved låst billede",
         "description": "[options] Use zoom factor for lock image option"
     },
     "optLockImageZoomFactorEnabledTooltip": {
-        "message": "Pressing the 'Lock Image' action key twice will make the image zoom to 100% by default. Enabling this instead will make it zoom by the image factor amount",
-        "description": "[options] Tooltip for use zoom factor for lock image option"
+        "message": "Hvis du trykker to gange på handlingstasten 'Lås billede på skærmen', zoomes billedet som standard til 100 %. Aktiveres denne indstilling, zoomes der i stedet med billedets zoomfaktor",
+        "description": "[options] Tooltip for lock zoom factor option. Match the translated label of optLockImageKeyTitle."
     },
     "optLockImageZoomDefaultEnabled": {
-        "message": "Locked images start zoomed in",
+        "message": "Låste billeder starter zoomet ind",
         "description": "[options] Locked images start zoomed in option"
     },
     "optLockImageZoomDefaultEnabledTooltip": {
-        "message": "Pressing the 'Lock Image' action key twice will make the image zoom by default. Enabling this instead will make it zoom by on first press",
-        "description": "[options] Tooltip for locked images start zoomed in option"
+        "message": "Hvis du trykker to gange på handlingstasten 'Lås billede på skærmen', zoomes billedet som standard ind. Aktiveres denne indstilling, zoomes der i stedet ind ved første tryk",
+        "description": "[options] Tooltip for locked images start zoomed in option. Match the translated label of optLockImageKeyTitle."
     },
     "optPageActionEnabled": {
-        "message": "Change toolbar icon when images can be zoomed",
+        "message": "Skift værktøjslinjeikon, når billeder kan zoomes",
         "description": "[options] Change toolbar icon option"
     },
     "optPageActionEnabledTooltip": {
-        "message": "Toolbar icon changes color when images can be zoomed",
-        "description": "[options] Tooltip for change toolbar icons option"
+        "message": "Værktøjslinjeikonet skifter farve, når billeder kan zoomes",
+        "description": "[options] Tooltip for change toolbar icon option."
     },
     "optShowWhileLoading": {
         "message": "Vis forstørrede billeder under indlæsning",
         "description": "[options] Show zoomed pictures while loading option"
     },
     "optShowWhileLoadingTooltip": {
-        "message": "Det forstørrede billede vil blive vist før det er fuldkommen indlæst",
+        "message": "Det forstørrede billede vises, før det er fuldstændigt indlæst",
         "description": "[options] Tooltip for show zoomed pictures while loading option"
     },
     "optShowHighRes": {
@@ -236,7 +204,7 @@
         "description": "[options] Tooltip for show high resolution pictures when available option"
     },
     "optGalleriesMouseWheel": {
-        "message": "Brug musehjulet for at bladre igennem albummer",
+        "message": "Brug musehjulet til at bladre gennem albummer",
         "description": "[options] Use mousewheel to navigate albums option"
     },
     "optGalleriesMouseWheelTooltip": {
@@ -244,36 +212,36 @@
         "description": "[options] Tooltip for use mousewheel to navigate albums option"
     },
     "optGalleriesLoopEnabled": {
-        "message": "Loop albums",
+        "message": "Gentag albummer i løkke",
         "description": "[options] Loop albums option"
     },
     "optGalleriesLoopEnabledTooltip": {
-        "message": "When navigating past the end of an album, loop back to the start",
+        "message": "Når du bladrer forbi slutningen af et album, startes der forfra",
         "description": "[options] Tooltip for loop albums option"
     },
     "optDisableMouseWheelForVideo": {
-        "message": "Brug ikke musehjulet til at navigere i video (actions keys vil stadig fungere)",
-        "description": "[options] Allows you to scroll through albums with the mousewheel but does not change behavior of GFY/Videos"
+        "message": "Brug ikke musehjulet til at navigere i videoer (handlingstaster virker stadig)",
+        "description": "[options] NEGATED checkbox: when checked, scrolling the mouse wheel does NOT seek inside videos (album wheel navigation still works)."
     },
     "optDisableMouseWheelForVideoTooltip": {
         "message": "Rul gennem albummer, men hop ikke frem/tilbage i videoer",
-        "description": "[options] Allows you to scroll through albums with the mousewheel but does not change behavior of GFY/Videos"
+        "description": "[options] Tooltip clarifying that checking this option disables wheel seeking in videos while keeping album wheel navigation enabled."
     },
     "optZoomVideos": {
-        "message": "Zoom-videoer",
+        "message": "Zoom videoer",
         "description": "[options] Zoom videos option"
     },
     "optZoomVideosTooltip": {
-        "message": "Supported formats: 3gpp m4v mkv mp4 mpeg-dash ogv webm",
+        "message": "Understøttede formater: 3gpp m4v mkv mp4 mpeg-dash ogv webm",
         "description": "[options] Tooltip for zoom videos option"
     },
     "optVideoPositionStep": {
-        "message": "Brug forrige/næste action key (eller musehjul) til at ændre video position med",
+        "message": "Brug forrige/næste handlingstast (eller musehjul) til at ændre videoposition med",
         "description": "[options] Changing video position amount option"
     },
     "optVideoPositionStepUnitName": {
         "message": "sek",
-        "description": "[options] Unit name (seconds) for changing video position option"
+        "description": "[options] Short unit abbreviation for seconds next to video seek step input. Keep identical to optDurationUnitName."
     },
     "optVideoPositionStepTooltip": {
         "message": "Spring frem eller tilbage i video med dette antal sekunder",
@@ -284,27 +252,27 @@
         "description": "[options] Mute zoomed videos option"
     },
     "optMuteVideosTooltip": {
-        "message": "Gør forstørrede videoer lydløse",
+        "message": "Deaktiver lyd i forstørrede videoer",
         "description": "[options] Tooltip for mute zoomed videos option"
     },
     "optVideoTimestamp": {
-        "message": "Vis varighed på videoer",
+        "message": "Vis tidsstempel på videoer",
         "description": "[options] Enable timestamp / video length on videos"
     },
     "optVideoTimestampTooltip": {
-        "message": "Aktiver varighed / videolængde på videoer",
+        "message": "Aktiver tidsstempel / videolængde på videoer",
         "description": "[options] Tooltip for video length countdown on videos"
     },
     "optVideoPlaybackProgress": {
-        "message": "Show playback progress on videos",
+        "message": "Vis afspilningsforløb på videoer",
         "description": "[options] Enable playback progress overlay on videos"
     },
     "optVideoPlaybackProgressTooltip": {
-        "message": "Show elapsed time, total duration, and a progress bar on videos",
+        "message": "Vis forløbet tid, samlet varighed og en statuslinje på videoer",
         "description": "[options] Tooltip for video playback progress overlay"
     },
     "optVideoVolume": {
-        "message": "Lyd niveau på videoer med lyd:",
+        "message": "Lydstyrke for videoer med lyd:",
         "description": "[options] Audio volume for unmuted videos option"
     },
     "optVideoVolumeUnitName": {
@@ -312,11 +280,11 @@
         "description": "[options] Unit name (percentage) for video volume option"
     },
     "optVideoVolumeTooltip": {
-        "message": "Hvis videoen ikke er helt muted, sæt volumen til denne procent (0-100)",
+        "message": "Hvis videoen ikke er gjort lydløs, indstilles lydstyrken til denne procentdel (0-100)",
         "description": "[options] Tooltip for audio volume for unmuted videos option"
     },
     "optPlayAudio": {
-        "message": "Afspilning af lydkilder som MP3",
+        "message": "Afspil lydkilder som MP3",
         "description": "[options] Play audio option"
     },
     "optPlayAudioTooltip": {
@@ -336,23 +304,23 @@
         "description": "[options] Tooltip for audio volume option"
     },
     "optEnableViewerShadow": {
-        "message": "Enable shadow behind image viewer",
+        "message": "Aktiver skygge bag billedfremviser",
         "description": "[options] Enable shadow behind image viewer option"
     },
     "optEnableViewerShadowTooltip": {
-        "message": "Adds a small shadow behind the zoomed image viewer, making it more visible from the background",
-        "description": "[options] Tooltip for enable shadow behind caption and details option"
+        "message": "Tilføjer en diskret skygge bag billedfremviseren, så den træder tydeligere frem fra baggrunden",
+        "description": "[options] Tooltip for enable shadow behind image viewer option."
     },
     "optEnableCaptionDetailShadow": {
-        "message": "Enable shadow behind caption and details",
+        "message": "Aktiver skygge bag billedtekst og detaljer",
         "description": "[options] Enable shadow behind caption and details option"
     },
     "optEnableCaptionDetailShadowTooltip": {
-        "message": "Adds a small shadow any captions or details, making it pop out more from the background",
+        "message": "Tilføjer en diskret skygge bag billedtekster og detaljer, så de træder tydeligere frem fra baggrunden",
         "description": "[options] Tooltip for enable shadow behind caption and details option"
     },
     "optEnableAmbilight": {
-        "message": "Aktiver baggrundslys bag billeder",
+        "message": "Aktiver omgivende lys bag billeder",
         "description": "[options] Enable ambient light behind images option"
     },
     "optEnableAmbilightTooltip": {
@@ -360,7 +328,7 @@
         "description": "[options] Tooltip for enable ambient light behind images option"
     },
     "optAmbilightHaloSize": {
-        "message": "Størrelse af halo :",
+        "message": "Størrelse af halo:",
         "description": "[options] Size of halo option"
     },
     "optAmbilightHaloSizeUnitName": {
@@ -368,11 +336,11 @@
         "description": "[options] Unit name (percentage) for halo size"
     },
     "optAmbilightHaloSizeTooltip": {
-        "message": "Størrelse af halo omkring det zoomede billede (0% : ingen halo)",
+        "message": "Størrelse af halo omkring det zoomede billede (0%: ingen halo)",
         "description": "[options] Tooltip for size of halo"
     },
     "optAmbilightBackgroundOpacity": {
-        "message": "Baggrundsopacitet :",
+        "message": "Baggrundsopacitet:",
         "description": "[options] Background opacity option"
     },
     "optAmbilightBackgroundOpacityUnitName": {
@@ -380,47 +348,47 @@
         "description": "[options] Unit name (percentage) for background opacity"
     },
     "optAmbilightBackgroundOpacityTooltip": {
-        "message": "0% : gennemsigtig, 100% : sort",
+        "message": "0%: gennemsigtig, 100%: sort",
         "description": "[options] Tooltip for background opacity"
     },
     "optImagePaddingSize": {
-        "message": "Image padding size:",
+        "message": "Indvendig margen for billeder:",
         "description": "[options] Adjust the zoomed image padding size option"
     },
     "optImagePaddingSizeUnitName": {
         "message": "pixels",
-        "description": "[options] Unit name (pixels) for zoomed images padding option"
+        "description": "[options] Unit name (pixels) for image padding size. Keep identical to optFrameThicknessUnitName and optFontSizeUnitName."
     },
     "optImagePaddingSizeTooltip": {
-        "message": "Changes the padding size for zoomed images. Padding determines how close the image can get to the edge of the viewing window",
+        "message": "Ændrer den indvendige margen for zoomede billeder. Margenen bestemmer, hvor tæt billedet kan komme på kanten af vinduet",
         "description": "[options] Tooltip for adjust the zoomed image padding size option"
     },
     "optFullZoomHidesDetailsCaptions": {
-        "message": "Full zoom key hides details and captions",
+        "message": "Fuld zoom skjuler detaljer og billedtekster",
         "description": "[options] Full zoom key hides details and captions option"
     },
     "optFullZoomHidesDetailsCaptionsTooltip": {
-        "message": "When pressing full zoom, details and captions will be hidden, allowing the image able to expand more vertically",
+        "message": "Når tasten til fuld zoom holdes nede, skjules detaljer og billedtekster, så billedet kan fylde mere lodret",
         "description": "[options] Tooltip for full zoom key hides details and captions option"
     },
     "optStatusBarOverlap": {
-        "message": "Allow zoomed images to overlap the status bar",
+        "message": "Tillad zoomede billeder at overlappe statuslinjen",
         "description": "[options] Allow zoomed images to overlap the status bar option"
     },
     "optStatusBarOverlapTooltip": {
-        "message": "Allow zoomed images to overlap the status bar, letting more of the window be used",
+        "message": "Tillad zoomede billeder at overlappe statuslinjen, så mere af vinduet kan udnyttes",
         "description": "[options] Tooltip for allow zoomed images to overlap the status bar option"
     },
     "optHScrollBarOverlap": {
-        "message": "Allow zoomed images to overlap the horizontal scroll bar",
+        "message": "Tillad zoomede billeder at overlappe den vandrette rulleliste",
         "description": "[options] Allow zoomed images to overlap the horizontal scroll bar option"
     },
     "optHScrollBarOverlapTooltip": {
-        "message": "Allow zoomed images to overlap the horizontal bar, letting more of the window be used",
+        "message": "Tillad zoomede billeder at overlappe den vandrette rulleliste, så mere af vinduet kan udnyttes",
         "description": "[options] Tooltip for allow zoomed images to overlap the horizontal scroll bar option"
     },
     "optCenterImages": {
-        "message": "Billeder i midten",
+        "message": "Centrer billeder",
         "description": "[options] Center images in the middle of the page option"
     },
     "optCenterImagesTooltip": {
@@ -428,11 +396,11 @@
         "description": "[options] Tooltip for center images in the middle of the page option"
     },
     "optAutoLockImages": {
-        "message": "Automatically lock images",
+        "message": "Lås billeder automatisk",
         "description": "[options] Automatically lock images option"
     },
     "optAutoLockImagesTooltip": {
-        "message": "Automatically lock images when activating Hover Zoom+",
+        "message": "Lås automatisk billeder, når Hover Zoom+ aktiveres",
         "description": "[options] Tooltip for automatically lock images option"
     },
     "optFrameBackgroundColor": {
@@ -443,25 +411,17 @@
         "message": "Baggrundsfarve for den ramme, som billedet vises i",
         "description": "[options] Tooltip for frame background color option"
     },
-    "optFrameBackgroundColorChooseText": {
-        "message": "Vælg",
-        "description": "[options] Frame background color button - Select"
-    },
-    "optFrameBackgroundColorCancelText": {
-        "message": "Annuller",
-        "description": "[options] Frame background color button - Cancel"
-    },
     "optFrameThickness": {
         "message": "Tykkelse af ramme:",
         "description": "[options] Frame thickness option"
     },
     "optFrameThicknessTooltip": {
-        "message": "Tykkelse af rammen for den ramme, som billedet vises i (0 : ingen ramme)",
+        "message": "Tykkelse på kanten af den ramme, som billedet vises i (0: ingen ramme)",
         "description": "[options] Tooltip for frame thickness option"
     },
     "optFrameThicknessUnitName": {
         "message": "pixels",
-        "description": "[options] Unit name (pixel) for frame thickness"
+        "description": "[options] Unit name (pixels) for frame thickness. Keep identical to optImagePaddingSizeUnitName and optFontSizeUnitName."
     },
     "optFontSize": {
         "message": "Skriftstørrelse:",
@@ -473,7 +433,7 @@
     },
     "optFontSizeUnitName": {
         "message": "pixels",
-        "description": "[options] Unit name (pixel) for font size"
+        "description": "[options] Unit name (pixels) for font size. Keep identical to optImagePaddingSizeUnitName and optFrameThicknessUnitName."
     },
     "optSectionDelays": {
         "message": "Forsinkelser",
@@ -488,72 +448,72 @@
         "description": "[options] Delay before displaying a video option"
     },
     "optFadeDuration": {
-        "message": "Varighed af falmende animation:",
+        "message": "Varighed af udtoningsanimation:",
         "description": "[options] Fading animation duration option"
     },
     "optDurationUnitName": {
         "message": "sek",
-        "description": "[options] Short form of \"second\" for delay duration"
+        "description": "[options] Short unit abbreviation for seconds next to delay inputs. Keep identical to optVideoPositionStepUnitName."
     },
     "optMouseClickHoldTime": {
-        "message": "Mouse click hold time:",
+        "message": "Holdetid for museklik:",
         "description": "[options] Mouse click hold time option"
     },
     "optMouseClickHoldTimeTooltip": {
-        "message": "Amount of time required to hold a mouse click action key before the hold action is triggered",
+        "message": "Hvor længe du skal holde en museknap-handlingstast nede, før holdehandlingen udløses",
         "description": "[options] Tooltip for mouse click hold time option"
     },
     "optClickHoldTimeUnit": {
-        "message": "milliseconds",
-        "description": "[options] Unit name (pixel) for hold time amount"
+        "message": "millisekunder",
+        "description": "[options] Unit name (milliseconds) for mouse click hold time. Keep identical to optScrollWheelCooldownUnit."
     },
     "optScrollWheelCooldown": {
-        "message": "Scrollwheel cooldown:",
+        "message": "Pause efter rulning med musehjul:",
         "description": "[options] Mouse scroll wheel cooldown"
     },
     "optScrollWheelCooldownTooltip": {
-        "message": "Amount of time required between mouse scroll events before another action is triggered",
+        "message": "Minimumstid mellem rullehændelser på musehjulet, før næste handling udløses",
         "description": "[options] Tooltip for mouse scrollwheel delay"
     },
     "optScrollWheelCooldownUnit": {
-        "message": "milliseconds",
-        "description": "[options] Unit name (pixel) for hold time amount"
+        "message": "millisekunder",
+        "description": "[options] Unit name (milliseconds) for scroll wheel cooldown. Keep identical to optClickHoldTimeUnit."
     },
     "optSectionZoomSpeed": {
-        "message": "Zoom speed",
+        "message": "Zoomhastighed",
         "description": "[options] Page section for zoom speed"
     },
     "optZoomSpeed_P1": {
-        "message": "When an image or video is locked on screen, it can be zoomed in or out using mouse wheel.",
-        "description": "[options] Zoom speed Part 1"
+        "message": "Når et billede eller en video er låst på skærmen, kan der zoomes ind eller ud med musehjulet.",
+        "description": "[options] Intro sentence under General -> Zoom speed explaining mouse wheel zoom while locked."
     },
     "optZoomSpeed_P2": {
-        "message": "press",
-        "description": "[options] Zoom speed Part 2"
+        "message": "tryk",
+        "description": "[options] Inline text before keycap badges: 'press [+] or [Up] while scrolling to zoom faster'."
     },
     "optZoomSpeed_P3": {
-        "message": "or",
-        "description": "[options] Zoom speed Part 3"
+        "message": "eller",
+        "description": "[options] Inline conjunction between two keycap badges: '[+] or [Up]'."
     },
     "optZoomSpeed_P4": {
-        "message": " while scrolling to zoom",
-        "description": "[options] Zoom speed Part 4"
+        "message": " mens du ruller, for at zoome",
+        "description": "[options] Inline fragment directly after a keycap badge and before bold 'faster'/'slower'. Keep leading space for space-delimited languages."
     },
     "optZoomSpeed_P41": {
-        "message": "faster",
-        "description": "[options] Zoom speed Part 41"
+        "message": "hurtigere",
+        "description": "[options] Bold text at end of '+' / 'Up' zoom speed bullet ('faster')."
     },
     "optZoomSpeed_P42": {
-        "message": "slower",
-        "description": "[options] Zoom speed Part 42"
+        "message": "langsommere",
+        "description": "[options] Bold text at end of '-' / 'Down' zoom speed bullet ('slower')."
     },
     "optPagePlugins": {
-        "message": "Udvidelser",
+        "message": "Plugins",
         "description": "[options] Page title for plugin options"
     },
     "optPlugins": {
-        "message": "Aktiver/Deaktiver specifikke udvidelser",
-        "description": "[options] Section which contains checkboxes for disabling plugins"
+        "message": "Aktiver/deaktiver specifikke plugins",
+        "description": "[options] Panel heading on Plugins tab for enabling or disabling site plugins."
     },
     "optPageSites": {
         "message": "Sider",
@@ -561,14 +521,14 @@
     },
     "optSectionSitesEnabled": {
         "message": "Webadresser, hvorpå Hover Zoom+ skal være aktiveret",
-        "description": "[options] Page section for enabling extension for specific sites"
+        "description": "[options] Page section heading for enabling Hover Zoom+ on specific sites (whitelist mode)."
     },
     "optSectionSitesDisabled": {
         "message": "Webadresser, hvorpå Hover Zoom+ skal være deaktiveret",
-        "description": "[options] Page section for enabling extension for specific sites"
+        "description": "[options] Page section heading for disabling Hover Zoom+ on specific sites (blacklist mode)."
     },
     "optWhitelistMode": {
-        "message": "Hvidlistningstilstand",
+        "message": "Whitelist-tilstand",
         "description": "[options] Whitelist mode checkbox"
     },
     "optWhitelistModeTooltip": {
@@ -580,7 +540,7 @@
         "description": "[options] Placeholder for a site url input box"
     },
     "optSiteDisclaimer": {
-        "message": "Vær opmærksom på at domænefiltre kan overlappe hinanden. Eksempel: Hvis du har filtreret \"picasaweb.google.com\" og \"google.com\", vil fjernele af \"picasaweb.google.com\" ikke reaktivere Picasa Webalbum, da det stadig er udelukket af \"google.com\"-filteret.",
+        "message": "Vær opmærksom på, at domænefiltre kan overlappe hinanden. Eksempel: Hvis du har filtreret \"picasaweb.google.com\" og \"google.com\", vil fjernelse af \"picasaweb.google.com\" ikke genaktivere Picasa Webalbum, da det stadig er udelukket af \"google.com\"-filteret.",
         "description": "[options] Disclaimer on the sites option page"
     },
     "optButtonAddSite": {
@@ -588,7 +548,7 @@
         "description": "[options] Button for adding a site on sites option page"
     },
     "optPageActionKeys": {
-        "message": "Genvejstaster",
+        "message": "Handlingstaster",
         "description": "[options] Page title for action key options"
     },
     "optPageAdvanced": {
@@ -604,11 +564,11 @@
         "description": "[options] Add viewed pictures to the browser's history option"
     },
     "optAllowMediaSaving": {
-        "message": "Enable saving media with action key",
+        "message": "Aktiver lagring af medier med handlingstast",
         "description": "[options] Enable saving media with action key option"
     },
     "optFilterNSFW": {
-        "message": "Udeluk NSFW-billeder (Reddit)",
+        "message": "Udeluk NSFW-billeder (kun Reddit)",
         "description": "[options] Exclude NSFW images (Reddit only) option"
     },
     "optAlwaysPreload": {
@@ -620,23 +580,23 @@
         "description": "[options] Enable albums support option"
     },
     "optEnableNoFocusMsg": {
-        "message": "Aktiver fokusoverlejringsmeddelelse for handlingstasterne",
+        "message": "Aktiver fokusoverlejringsmeddelelse for handlingstaster",
         "description": "[options] Enable Action Keys focus overlay message option"
     },
     "optEnableNoFocusMsgTooltip": {
-        "message": "Nogle gange ser det ud til, at Action Keys ikke virker, hvilket normalt sker, når siden har mistet fokus. Hvis indstillingen er markeret, vises en advarselsmeddelelse (kun én gang).",
+        "message": "Nogle gange ser det ud til, at handlingstaster ikke virker, hvilket normalt sker, når siden har mistet fokus. Hvis indstillingen er markeret, vises en advarselsmeddelelse (kun én gang).",
         "description": "[options] Tooltip for enable Action Keys focus overlay message option"
     },
     "optPicturesOpacity": {
-        "message": "Gennemsigtighed af forstørrede billeder:",
+        "message": "Opacitet for forstørrede billeder:",
         "description": "[options] Zoomed pictures opacity option"
     },
     "optCaptionOpacity": {
-        "message": "Caption opacity:",
+        "message": "Opacitet for billedtekst:",
         "description": "[options] Caption opacity option"
     },
     "optDetailsOpacity": {
-        "message": "Details opacity:",
+        "message": "Opacitet for detaljer:",
         "description": "[options] Details opacity option"
     },
     "optOpacityUnitName": {
@@ -644,107 +604,99 @@
         "description": "[options] Unit name (percentage) for opacity option"
     },
     "optDetailsSelectorTooltip": {
-        "message": "Select which detail(s) should show, if details are displayed",
+        "message": "Vælg hvilke detaljer der skal vises, hvis detaljer er slået til",
         "description": "[options] Tooltip for details selector"
     },
     "optTitleBoxDetails": {
-        "message": "Detail(s) shown:",
+        "message": "Viste detaljer:",
         "description": "[options] Title for details selector"
     },
     "optShowDetailHost": {
-        "message": "Host",
-        "description": "[options] Show Host Detail"
+        "message": "Vært",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays media domain/hostname."
     },
     "optShowDetailFilename": {
-        "message": "File Name",
-        "description": "[options] Show File Name Detail"
+        "message": "Filnavn",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays media file name."
     },
     "optShowDetailLastModified": {
-        "message": "Last Modified",
-        "description": "[options] Show Last Modified Detail"
+        "message": "Sidst ændret",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays server Last-Modified timestamp."
     },
     "optShowDetailExtension": {
-        "message": "Extension",
-        "description": "[options] Show Extension Detail"
+        "message": "Filendelse",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays FILE extension (e.g. .jpg, .mp4), NOT browser extension."
     },
     "optShowDetailContentLength": {
-        "message": "Content Length",
-        "description": "[options] Show Content Length Detail"
+        "message": "Filstørrelse",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays file size (Content-Length)."
     },
     "optShowDetailDuration": {
-        "message": "Duration",
-        "description": "[options] Show Duration Detail"
+        "message": "Varighed",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays video or audio duration."
     },
     "optShowDetailScale": {
-        "message": "Scale",
-        "description": "[options] Show Scale Detail"
+        "message": "Skala",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays display scale percentage relative to natural size."
     },
     "optShowDetailRatio": {
-        "message": "Ratio",
-        "description": "[options] Show Ratio Detail"
+        "message": "Forhold",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays width-to-height aspect ratio."
     },
     "optShowDetailDimensions": {
-        "message": "Dimensions",
-        "description": "[options] Show Dimensions Detail"
+        "message": "Dimensioner",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays pixel dimensions (width x height)."
     },
     "optBelowPositionOffset": {
-        "message": "Below position offset:",
+        "message": "Forskydning ved placering under:",
         "description": "[options] Below offset option"
     },
     "optBelowPositionOffsetTooltip": {
-        "message": "Amount to vertically offset the text in the below position (positive values move text down, negative values move text up)",
+        "message": "Hvor meget teksten skal forskydes lodret under billedet (positive værdier flytter ned, negative værdier flytter op)",
         "description": "[options] Tooltip for below position offset"
     },
     "optAbovePositionOffset": {
-        "message": "Above position offset:",
+        "message": "Forskydning ved placering over:",
         "description": "[options] Above offset option"
     },
     "optAbovePositionOffsetTooltip": {
-        "message": "Amount to vertically offset the text in the above position (positive values move text up, negative values move text down)",
+        "message": "Hvor meget teksten skal forskydes lodret over billedet (positive værdier flytter op, negative værdier flytter ned)",
         "description": "[options] Tooltip for above position offset"
     },
     "optOffsetUnitName": {
         "message": "px/%",
-        "description": "[options] Unit name (pixel) for offset amount"
-    },
-    "optBelowPositionOffsetUnit": {
-        "message": "Unit Type:",
-        "description": "[options] Set unit type for below offset"
+        "description": "[options] Unit badge showing pixels or percent ('px/%') for text offset input."
     },
     "optBelowPositionOffsetUnitTooltip": {
-        "message": "Choose between pixel or percentage based offset",
+        "message": "Vælg mellem forskydning i pixels eller procent",
         "description": "[options] Tooltip for setting unit for below position offset"
     },
     "optBelowPositionOffsetUnitPixel": {
         "message": "px",
-        "description": "[options] unit type pixel"
+        "description": "[options] Unit dropdown option: pixel ('px'). Keep identical to optAbovePositionOffsetUnitPixel."
     },
     "optBelowPositionOffsetUnitPercent": {
         "message": "%",
-        "description": "[options] Unit type percent"
-    },
-    "optAbovePositionOffsetUnit": {
-        "message": "Unit Type:",
-        "description": "[options] Set unit type for above offset"
+        "description": "[options] Unit dropdown option: percent ('%'). Keep identical to optAbovePositionOffsetUnitPercent."
     },
     "optAbovePositionOffsetUnitTooltip": {
-        "message": "Choose between pixel or percentage based offset",
+        "message": "Vælg mellem forskydning i pixels eller procent",
         "description": "[options] Tooltip for setting unit for above position offset"
     },
     "optAbovePositionOffsetUnitPixel": {
         "message": "px",
-        "description": "[options] unit type pixel"
+        "description": "[options] Unit dropdown option: pixel ('px'). Keep identical to optBelowPositionOffsetUnitPixel."
     },
     "optAbovePositionOffsetUnitPercent": {
         "message": "%",
-        "description": "[options] Unit type percent"
+        "description": "[options] Unit dropdown option: percent ('%'). Keep identical to optBelowPositionOffsetUnitPercent."
     },
     "optUseClipboardNameWhenSavingTooltip": {
-        "message": "Use the text in the clipboard as the file name when saving an image",
+        "message": "Brug teksten i udklipsholderen som filnavn, når et billede gemmes",
         "description": "[options] Tooltip for use clipboard text as file name option"
     },
     "optUseClipboardNameWhenSaving": {
-        "message": "Use clipboard text as file name",
+        "message": "Brug tekst fra udklipsholder som filnavn",
         "description": "[options] Use clipboard text as file name option"
     },
     "optDisplayImageLoaderTooltip": {
@@ -760,11 +712,11 @@
         "description": "[options] Tooltip for using separate tab or window for unloadable urls option"
     },
     "optUseSeparateTabOrWindowForUnloadableUrls": {
-        "message": "Prøv at åbne urls, der ikke kan indlæses, i separate:",
+        "message": "Prøv at åbne URL'er, der ikke kan indlæses, i separat:",
         "description": "[options] Use separate tab or window for unloadable urls option"
     },
     "optUseSeparateTabForUnloadableUrls": {
-        "message": "Fanen",
+        "message": "Fane",
         "description": "[options] Use separate tab for unloadable urls option"
     },
     "optUseSeparateWindowForUnloadableUrls": {
@@ -776,20 +728,20 @@
         "description": "[options] Tooltip for download folder option"
     },
     "optDownloadFolderPlaceholder": {
-        "message": "Eksempel: dyr/katte",
+        "message": "Eksempel: animals/cats",
         "description": "[options] Placeholder for download folder option"
     },
     "optDownloadFolder": {
-        "message": "Save images, videos & audios to folder: Downloads/",
-        "description": "[options] Download folder option"
+        "message": "Gem billeder, videoer og lyd i mappen: Downloads/",
+        "description": "[options] Label directly before subfolder input. Keep the literal 'Downloads/' prefix."
     },
     "optRenameDownloadsTooltip": {
-        "message": "Prefix original names of downloads with origin, size, duration and so on for easier management",
+        "message": "Tilføj oprindelse, størrelse, varighed osv. foran det oprindelige filnavn for nemmere organisering",
         "description": "[options] Tooltip for rename downloads option"
     },
     "optRenameDownloads": {
-        "message": "Rename saved files by adding:",
-        "description": "[options] Rename downloads option"
+        "message": "Omdøb gemte filer ved at tilføje:",
+        "description": "[options] Label preceding five compact checkbox chips (origin, size, duration, index, caption) that prefix saved filenames."
     },
     "optAddDownloadOriginTooltip": {
         "message": "Tilføj oprindelse (f.eks. www.deviantart.com)",
@@ -797,7 +749,7 @@
     },
     "optAddDownloadOrigin": {
         "message": "oprindelse",
-        "description": "[options] Add download origin option"
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends source hostname to saved filenames."
     },
     "optAddDownloadSizeTooltip": {
         "message": "Tilføj størrelse (BxH) i pixels (f.eks. 1024x750)",
@@ -805,7 +757,7 @@
     },
     "optAddDownloadSize": {
         "message": "størrelse",
-        "description": "[options] Add download size option"
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends pixel dimensions (WxH) to saved filenames."
     },
     "optAddDownloadDurationTooltip": {
         "message": "Tilføj varighed (hh mm ss) af videoen (f.eks. 00 16 35)",
@@ -813,47 +765,47 @@
     },
     "optAddDownloadDuration": {
         "message": "varighed",
-        "description": "[options] Add download duration option"
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends video duration to saved filenames."
     },
     "optAddDownloadIndexTooltip": {
-        "message": "Add index of image in gallery (e.g: third image out of ten: 03-10)",
+        "message": "Tilføj billedets indeks i galleriet (f.eks. tredje billede ud af ti: 03-10)",
         "description": "[options] Tooltip for add download index option"
     },
     "optAddDownloadIndex": {
-        "message": "index",
-        "description": "[options] Add download index option"
+        "message": "indeks",
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends gallery index (e.g. 03-10) to saved filenames."
     },
     "optAddDownloadCaptionTooltip": {
-        "message": "Add caption (e.g: Mona Lisa by Leonardo da Vinci)",
+        "message": "Tilføj billedtekst (f.eks. Mona Lisa af Leonardo da Vinci)",
         "description": "[options] Tooltip for add download caption option"
     },
     "optAddDownloadCaption": {
-        "message": "caption",
-        "description": "[options] Add download caption option"
+        "message": "billedtekst",
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends caption to saved filenames."
     },
     "optDownloadReplaceOriginalFilenameTooltip": {
-        "message": "Replace original filename or remove it if no value supplied (extension is preserved)",
+        "message": "Erstat det oprindelige filnavn, eller fjern det, hvis feltet er tomt (filendelsen bevares)",
         "description": "[options] Tooltip for replace original filename when downloading option"
     },
     "optDownloadReplaceOriginalFilenamePlaceholder": {
-        "message": "Example: fullsize_image",
-        "description": "[options] Placeholder for download folder option"
+        "message": "Eksempel: fullsize_image",
+        "description": "[options] Placeholder example for replacement filename (without extension)."
     },
     "optDownloadReplaceOriginalFilename": {
-        "message": "On save, replace original filename by:",
+        "message": "Erstat oprindeligt filnavn ved lagring med:",
         "description": "[options] Replace original filename when downloading option"
     },
     "optResetAllBannedImagesTooltip": {
-        "message": "After reset, all banned images, videos & audio tracks can be zoomed again",
+        "message": "Efter nulstilling kan alle udelukkede billeder, videoer og lydspor zoomes igen",
         "description": "[options] Tooltip for reset all banned images option"
     },
     "optResetAllBannedImages": {
-        "message": "Reset all banned images, videos & audio tracks",
+        "message": "Nulstil alle udelukkede billeder, videoer og lydspor",
         "description": "[options] Reset all banned images option"
     },
     "optButtonResetAllBannedImages": {
         "message": "Nulstil",
-        "description": "[options] Reset all banned images button"
+        "description": "[options] Reset button label on Advanced tab next to banned media reset. Keep identical to optButtonReset."
     },
     "optSectionTroubleshooting": {
         "message": "Fejlfinding",
@@ -872,47 +824,47 @@
         "description": "[options] Page section for supported formats"
     },
     "optSupportedImageFormats": {
-        "message": "Billeder :",
-        "description": "[options] Page section for supported image formats"
+        "message": "Billeder:",
+        "description": "[options] Inline group label before supported image format chips on Advanced tab."
     },
     "optSupportedVideoFormats": {
-        "message": "Video :",
-        "description": "[options] Page section for supported video formats"
+        "message": "Video:",
+        "description": "[options] Inline group label before supported video format chips on Advanced tab."
     },
     "optSupportedAudioFormats": {
-        "message": "Lyd :",
-        "description": "[options] Page section for supported audio formats"
+        "message": "Lyd:",
+        "description": "[options] Inline group label before supported audio format chips on Advanced tab."
     },
     "optSectionImportExportSettings": {
-        "message": "Import/Export",
+        "message": "Import/Eksport",
         "description": "[options] Page section for import/export"
     },
     "optSectionImportExportSettingsTooltip": {
-        "message": "Press export to get a string of your current settings. Press import to load your pasted settings",
-        "description": "[options] Tooltip for input and export options"
+        "message": "Tryk på eksporter for at få en streng med dine nuværende indstillinger. Tryk på importer for at indlæse dine indsatte indstillinger",
+        "description": "[options] Tooltip for import and export settings controls."
     },
     "optImportExportTextArea": {
-        "message": "Paste your saved settings here",
+        "message": "Indsæt dine gemte indstillinger her",
         "description": "[options] Placeholder for import and export text area"
     },
     "optButtonImportSettings": {
-        "message": "Import",
+        "message": "Importer",
         "description": "[options] Import a save string from the textarea"
     },
     "optButtonExportSettings": {
-        "message": "Export",
+        "message": "Eksporter",
         "description": "[options] Export a save string into the textarea"
     },
     "optImport": {
-        "message": "Import Success!",
+        "message": "Import lykkedes!",
         "description": "[options] Notification after successful import to options"
     },
     "optImportFailed": {
-        "message": "Import Failed",
+        "message": "Import mislykkedes",
         "description": "[options] Notification after failed import to options"
     },
     "optPageFAQ": {
-        "message": "OFTE STILLEDE SPØRGSMÅL",
+        "message": "FAQ",
         "description": "[options] Page title for FAQ"
     },
     "optSectionFAQ": {
@@ -920,19 +872,19 @@
         "description": "[options] Page section for Frequently Asked Questions"
     },
     "optFAQ_Q1": {
-        "message": "I edited some options, but I see no changes.",
+        "message": "Jeg har ændret nogle indstillinger, men jeg kan ikke se nogen ændringer.",
         "description": "[options] FAQ Question 1"
     },
     "optFAQ_A1_AutoSave": {
-        "message": "Options are saved automatically as soon as you change them (no Save button needed).",
+        "message": "Indstillinger gemmes automatisk, så snart du ændrer dem (ingen Gem-knap er nødvendig).",
         "description": "[options] FAQ Answer 1 part 1 (auto-save)"
     },
     "optFAQ_Reload": {
-        "message": "Reload the page (F5) if a setting doesn't apply immediately.",
+        "message": "Genindlæs siden (F5), hvis en indstilling ikke træder i kraft med det samme.",
         "description": "[options] FAQ generic reload hint"
     },
     "optFAQ_OpenSetting": {
-        "message": "Open setting",
+        "message": "Åbn indstilling",
         "description": "[options] Link label in FAQ that jumps directly to a setting"
     },
     "optFAQ_Q2": {
@@ -940,8 +892,8 @@
         "description": "[options] FAQ Question 2"
     },
     "optFAQ_A2_1": {
-        "message": "I Indstillinger -> Generelt -> Forsinkelser skal du aktivere \"Skjul musemarkøren\".",
-        "description": "[options] FAQ Answer 2 part 1"
+        "message": "I Indstillinger -> Generelt -> Forsinkelser skal du aktivere \"Skjul musemarkøren efter:\"",
+        "description": "[options] FAQ instruction referencing UI path. Match translated labels for optPageGeneral, optSectionDelays, and optHideMouseCursor (without the trailing 'after:')."
     },
     "optFAQ_Q3": {
         "message": "Jeg har brug for, at HoverZoom+ kun skal være aktiv på visse websteder.",
@@ -949,15 +901,15 @@
     },
     "optFAQ_A3_1": {
         "message": "F.eks. for at aktivere HoverZoom+ på DeviantArt.com og 1X.com:",
-        "description": "[options] FAQ Answer 3 part 1"
+        "description": "[options] FAQ Answer 3 intro. Keep literal domain examples 'DeviantArt.com' and '1X.com'."
     },
     "optFAQ_A3_2": {
-        "message": "Aktivér \"Whitelist-tilstand\" i Indstillinger -> Steder",
-        "description": "[options] FAQ Answer 3 part 2"
+        "message": "I Indstillinger -> Sider skal du aktivere \"Whitelist-tilstand\"",
+        "description": "[options] FAQ instruction referencing UI path. Match translated labels for optPageSites and optWhitelistMode."
     },
     "optFAQ_A3_3": {
-        "message": "Tilføj DeviantArt.com & 1X.com til listen over URL'er (ikke gengivet med hensyn til store og små bogstaver)",
-        "description": "[options] FAQ Answer 3 part 3"
+        "message": "Tilføj DeviantArt.com og 1X.com til listen over URL'er (der skelnes ikke mellem store og små bogstaver)",
+        "description": "[options] FAQ Answer 3 step. Keep literal domain examples 'DeviantArt.com' and '1X.com'."
     },
     "optFAQ_Q4": {
         "message": "Jeg vil gerne zoome et billede eller en video ind til den oprindelige størrelse, selv om det er større end skærmen.",
@@ -965,7 +917,7 @@
     },
     "optFAQ_A4_1": {
         "message": "Hold musen hen over et billede eller en video og lås det på skærmen (standardhandlingstast: \"L\")",
-        "description": "[options] FAQ Answer 4 part 1"
+        "description": "[options] FAQ Answer 4 step 1. Keep literal default lock key \"L\" unchanged."
     },
     "optFAQ_A4_2": {
         "message": "Billedet eller videoen vises nu i fuld størrelse. Du kan zoome ind eller ud ved hjælp af musehjulet.",
@@ -976,7 +928,7 @@
         "description": "[options] FAQ Question 5"
     },
     "optFAQ_A5_1": {
-        "message": "Nogle gange synes handlingstasterne at være ødelagte, hvilket normalt sker, når siden har mistet fokus.",
+        "message": "Nogle gange ser handlingstasterne ud til ikke at virke, hvilket normalt sker, når siden har mistet fokus.",
         "description": "[options] FAQ Answer 5 part 1"
     },
     "optFAQ_A5_2": {
@@ -984,20 +936,16 @@
         "description": "[options] FAQ Answer 5 part 2"
     },
     "optFAQ_A5_3": {
-        "message": "I Indstillinger -> Avanceret kan du aktivere \"Enable Action Keys focus overlay message\", så du får en advarselsmeddelelse, når du mister fokus.",
-        "description": "[options] FAQ Answer 5 part 3"
+        "message": "I Indstillinger -> Avanceret kan du aktivere \"Aktiver fokusoverlejringsmeddelelse for handlingstaster\", så du får en advarselsmeddelelse, når siden mister fokus.",
+        "description": "[options] FAQ instruction referencing UI path. Match translated labels for optPageAdvanced and optEnableNoFocusMsg."
     },
     "optFAQ_Q7": {
-        "message": "I hover an image or video but sometimes nothing happens!",
+        "message": "Når jeg holder musen over et billede eller en video, sker der nogle gange ingenting!",
         "description": "[options] FAQ Question 7"
     },
     "optFAQ_A7": {
-        "message": "Scroll down or click anywhere on page to wake up HoverZoom+!",
+        "message": "Rul ned eller klik et vilkårligt sted på siden for at vække HoverZoom+!",
         "description": "[options] FAQ Answer 7"
-    },
-    "optPixelsUnitName": {
-        "message": "pixels",
-        "description": "[options] Unit name (pixels)"
     },
     "optActionKeyTitle": {
         "message": "Aktiver HoverZoom+",
@@ -1008,11 +956,11 @@
         "description": "[options] Action key description"
     },
     "optToggleKeyTitle": {
-        "message": "Skift HoverZoom+",
+        "message": "Slå HoverZoom+ til/fra",
         "description": "[options] Action key title"
     },
     "optToggleKeyDescription": {
-        "message": "Aktiver/deaktivere HoverZoom+",
+        "message": "Aktiver/deaktiver HoverZoom+",
         "description": "[options] Action key description"
     },
     "optCloseKeyTitle": {
@@ -1020,11 +968,11 @@
         "description": "[options] Action key title"
     },
     "optCloseKeyDescription": {
-        "message": "Tryk på denne tast for at lukke det zoomede billede eller video.",
+        "message": "Tryk på denne tast for at lukke det zoomede billede eller den zoomede video.",
         "description": "[options] Action key description"
     },
     "optHideKeyTitle": {
-        "message": "Skjul billedet",
+        "message": "Skjul billede",
         "description": "[options] Action key title"
     },
     "optHideKeyDescription": {
@@ -1032,15 +980,15 @@
         "description": "[options] Action key description"
     },
     "optBanKeyTitle": {
-        "message": "Ban image",
+        "message": "Udeluk billede",
         "description": "[options] Action key title"
     },
     "optBanKeyDescription": {
-        "message": "Holding this key down adds the zoomed image or video to ban list. Use it when you do not want an image or video to be zoomed again on this page.",
+        "message": "Hvis du holder denne tast nede, tilføjes det zoomede billede eller den zoomede video til listen over udelukkelser. Brug den, når du ikke vil have et billede eller en video zoomet igen på denne side.",
         "description": "[options] Action key description"
     },
     "optOpenImageInWindowKeyTitle": {
-        "message": "Åben billede i et nyt vindue",
+        "message": "Åbn billede i et nyt vindue",
         "description": "[options] Action key title"
     },
     "optOpenImageInWindowKeyDescription": {
@@ -1048,7 +996,7 @@
         "description": "[options] Action key description"
     },
     "optOpenImageInTabKeyTitle": {
-        "message": "Åben billede i et nyt faneblad",
+        "message": "Åbn billede i en ny fane",
         "description": "[options] Action key title"
     },
     "optOpenImageInTabKeyDescription": {
@@ -1068,15 +1016,15 @@
         "description": "[options] Action key title"
     },
     "optSaveImageKeyDescription": {
-        "message": "Press this key to save the image or video you are currently viewing. (Requires 'Enable saving media with action key' to be checked)",
-        "description": "[options] Action key description"
+        "message": "Tryk på denne tast for at gemme det billede eller den video, du ser i øjeblikket. (Kræver, at 'Aktiver lagring af medier med handlingstast' er markeret)",
+        "description": "[options] Action key description. Match the translated label for optAllowMediaSaving."
     },
     "optFullZoomKeyTitle": {
         "message": "Aktiver fuld forstørrelse",
         "description": "[options] Action key title"
     },
     "optFullZoomKeyDescription": {
-        "message": "Når denne knap holdes nede, vises billedet med al tilgængelig plads. Kun brugbar til billeder i høj opløsning.",
+        "message": "Når denne tast holdes nede, vises billedet med al tilgængelig plads. Kun nyttigt til billeder i høj opløsning.",
         "description": "[options] Action key description"
     },
     "optCopyImageKeyTitle": {
@@ -1100,7 +1048,7 @@
         "description": "[options] Action key title"
     },
     "optPrevImgKeyDescription": {
-        "message": "Tryk på denne tast for at få vist det forrige billede i galleri.",
+        "message": "Tryk på denne tast for at få vist det forrige billede i et galleri.",
         "description": "[options] Action key description"
     },
     "optNextImgKeyTitle": {
@@ -1119,20 +1067,20 @@
         "message": "Tryk på denne tast for at vende billedet skiftevis lodret og vandret. Praktisk til at læse tekster og logoer i spejlede billeder eller videoer.",
         "description": "[options] Action key description"
     },
-    "optrotateImageKeyTitle": {
-        "message": "Rotate image",
-        "description": "[options] Action key title"
+    "optRotateImageKeyTitle": {
+        "message": "Roter billede",
+        "description": "[options] Action key title. Rotates the image or video."
     },
-    "optrotateImageKeyDescription": {
-        "message": "Press this key to rotate image.",
-        "description": "[options] Action key description"
+    "optRotateImageKeyDescription": {
+        "message": "Tryk på denne tast for at rotere billedet.",
+        "description": "[options] Action key description. Rotates the image or video."
     },
     "optFooterSourceCode": {
         "message": "Kildekode",
         "description": "[options] Source code link in page footer"
     },
     "optFooterChangelog": {
-        "message": "Ændringsliste",
+        "message": "Ændringslog",
         "description": "[options] Changelog link in page footer"
     },
     "optFooterReportIssue": {
@@ -1141,18 +1089,18 @@
     },
     "optFooterVersionCopyright": {
         "message": "Version $1 - © 2014-$2 Oleg Anashkin",
-        "description": "[options] Copyright and version number in page footer"
+        "description": "[options] Copyright and version line in sidebar footer. '$1' is version, '$2' is current year. Keep '$1', '$2', '2014-$2', and 'Oleg Anashkin' unchanged."
     },
     "msgClickPageToPlayVideo": {
-        "message": "klik et sted på siden og svæve igen",
-        "description": "User must interact with the document first to play video: https://goo.gl/xX8pDD"
+        "message": "klik et vilkårligt sted på siden, og hold musen over igen",
+        "description": "[viewer] Overlay message shown when browser autoplay policy requires a click on the page before playing zoomed video."
     },
     "msgClickPageToActivateActionKeys": {
-        "message": "Klik et vilkårligt sted på siden for at aktivere Action Keys",
-        "description": "Action keys are active only if page is focused"
+        "message": "klik et vilkårligt sted på siden for at aktivere handlingstaster",
+        "description": "[viewer] One-time overlay warning shown when the page lacks focus and action keys cannot fire."
     },
     "optTheme": {
-        "message": "Theme:",
+        "message": "Tema:",
         "description": "[options] Theme selector label"
     },
     "optThemeSystem": {
@@ -1160,43 +1108,43 @@
         "description": "[options] Follow operating system color scheme"
     },
     "optThemeLight": {
-        "message": "Light",
+        "message": "Lyst",
         "description": "[options] Light color scheme"
     },
     "optThemeDark": {
-        "message": "Dark",
+        "message": "Mørkt",
         "description": "[options] Dark color scheme"
     },
     "optFilterPluginsPlaceholder": {
-        "message": "Filter plugins...",
+        "message": "Filtrer plugins...",
         "description": "[options] Search placeholder for filtering plugins list"
     },
     "optPluginCount": {
-        "message": "$1 of $2 enabled",
-        "description": "[options] Count of enabled plugins out of total"
+        "message": "$1 af $2 aktiveret",
+        "description": "[options] Counter in Plugins toolbar. '$1' is enabled count, '$2' is total count. Keep '$1' and '$2' unchanged."
     },
     "optButtonResetConfirm": {
-        "message": "Click again to confirm",
-        "description": "[options] Confirmation prompt shown on first click of Reset button"
+        "message": "Klik igen for at bekræfte",
+        "description": "[popup] Inline confirmation label shown on Reset button after first click (2-click confirm)."
     },
     "optResetConfirmMessage": {
-        "message": "Reset all Hover Zoom+ options to factory defaults?",
-        "description": "[options] Confirmation dialog text before resetting all options to factory defaults"
+        "message": "Vil du nulstille alle indstillinger for Hover Zoom+ til fabriksindstillinger?",
+        "description": "[options] Confirmation dialog body text before resetting all options to factory defaults."
     },
     "optResetDone": {
-        "message": "Options reset to factory settings.",
+        "message": "Indstillinger nulstillet til fabriksindstillinger.",
         "description": "[options] Notification after resetting options to factory settings"
     },
     "optButtonCopy": {
-        "message": "Copy",
+        "message": "Kopier",
         "description": "[options] Copy exported settings button label"
     },
     "optCopied": {
-        "message": "Copied to clipboard.",
+        "message": "Kopieret til udklipsholder.",
         "description": "[options] Notification after copying exported settings"
     },
     "popUnavailableSite": {
-        "message": "Not available on this page",
-        "description": "[popup] Shown when per-site toggle cannot be used on browser internal pages"
+        "message": "Ikke tilgængelig på denne side",
+        "description": "[popup] Status text shown on browser internal pages (chrome://, about:, store pages) where the per-site toggle cannot be used."
     }
 }

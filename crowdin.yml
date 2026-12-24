@@ -1,4 +1,5 @@
 project_id: 143326
+preserve_hierarchy: true
 files:
   - source: /_locales/en/*.json
     translation: /_locales/%two_letters_code%/%original_file_name%

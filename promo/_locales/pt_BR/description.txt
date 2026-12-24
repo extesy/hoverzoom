@@ -1,5 +1,11 @@
-Amplie imagens/vídeos em todos os seus sites favoritos (Facebook, Amazon, etc). Passe o mouse sobre qualquer imagem dos sites suportados e a extensão irá automaticamente ampliar a imagem para seu o tamanho real, certificando-se que caiba na janela do seu navegador.
+Passe o mouse sobre qualquer miniatura de imagem ou vídeo para vê-la em tamanho real, ajustada automaticamente à janela do navegador. Não é preciso clicar em links ou abrir abas extras só para ver uma imagem.
 
-Esta é uma versão de código aberto para a extensão HoverZoom na qual agora está cheia de malwares e foi removida da loja. Todos os spywares foram removidos desta versão, muitos bugs foram corrigidos e novas funcionalidades foram adicionadas. Não há coleta de qualquer tipo de estatísticas. A única permissão necessária é para acessar dados em todos os sites (para extrair imagens completas), e permissões *opcionais* para acessar o histórico do navegador, baixar/salvar imagens ou obter urls das abas para configuração por site.
+Recursos:
+- Funciona em mais de 350 sites (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr e muitos outros), além de links diretos de imagem, vídeo e áudio em qualquer lugar da web.
+- Suporta galerias de várias imagens (role a roda do mouse ou use as teclas de seta para alternar) e reprodução de vídeo e áudio na própria página.
+- Atalhos de teclado e mouse para fixar, ampliar e navegar pela pré-visualização, salvar arquivos, copiar imagens ou links, ou exigir uma tecla pressionada antes de ampliar.
+- Desative a extensão em sites específicos, ou alterne para o modo lista branca, diretamente pelo pop-up da barra de ferramentas.
 
-Às vezes os sites mudam seu design e, quando isso acontece, a extensão precisa ser atualizada. Por favor, informe qualquer problema com o zoom não estar funcionando, usando a aba de Suporte ou na página https://github.com/extesy/hoverzoom/issues.
+O Hover Zoom+ é gratuito, de código aberto e não coleta dados de usuários nem estatísticas. O acesso aos sites é usado apenas para encontrar e carregar imagens e vídeos em tamanho real. Baixar arquivos e adicionar links visualizados ao histórico do navegador usam permissões opcionais, solicitadas somente se você ativar esses recursos.
+
+Os sites às vezes mudam seu layout, o que pode interromper a ampliação até que a extensão seja atualizada. Se algo parar de funcionar, relate o problema na aba Suporte ou no GitHub: https://github.com/extesy/hoverzoom/issues

@@ -1,94 +1,62 @@
 {
     "extName": {
         "message": "Hover Zoom+",
-        "description": "Extension name"
+        "description": "Extension brand name displayed in toolbar, store listings, and headers. Do not translate."
     },
     "extShortName": {
         "message": "HoverZoom",
-        "description": "Short extension name"
+        "description": "Short internal extension name. Do not translate."
     },
     "extDescription": {
-        "message": "Zoom images/videos on all your favorite websites (Facebook, Amazon, etc). Simply hover your mouse over the image to enlarge it.",
-        "description": "Extension description in Chrome webstore (max. 132 characters)"
-    },
-    "popDisableForAllSites": {
-        "message": "Disable for all sites",
-        "description": "[popup] Disable the extension"
-    },
-    "popAllowPerSiteToggle": {
-        "message": "Allow per-site extension configuration",
-        "description": "[popup] Allow per-site extension configuration"
+        "message": "പ്രിയപ്പെട്ട സൈറ്റുകളിലെ (Facebook, Amazon മുതലായവ) ചിത്രങ്ങളും വീഡിയോകളും മൗസ് കൊണ്ടുപോയി വലുതാക്കി കാണാം.",
+        "description": "Short extension description for Chrome Web Store listing (strict max. 132 characters)."
     },
     "popDisableForSite": {
-        "message": "Disable for $1",
-        "description": "[popup] Disables the extension for a specific site"
+        "message": "$1 സൈറ്റിൽ പ്രവർത്തനരഹിതമാക്കുക",
+        "description": "[popup] Toggle label in blacklist mode. '$1' is replaced with the current site hostname (e.g. reddit.com). Keep '$1' unchanged."
     },
     "popEnableForSite": {
-        "message": "Enable for $1",
-        "description": "[popup] Enables the extension for a specific site"
-    },
-    "popPreloadImages": {
-        "message": "Preload zoomed images",
-        "description": "[popup] Preload zoomed images"
-    },
-    "popPreloadingImages": {
-        "message": "Preloading...",
-        "description": "[popup] Preloading zoomed images"
+        "message": "$1 സൈറ്റിൽ പ്രവർത്തനക്ഷമമാക്കുക",
+        "description": "[popup] Toggle label in whitelist mode. '$1' is replaced with the current site hostname (e.g. reddit.com). Keep '$1' unchanged."
     },
     "popMoreOptions": {
         "message": "കൂടുതൽ ഓപ്ഷനുകൾ",
         "description": "[popup] More options"
     },
     "optTitle": {
-        "message": "Hover Zoom+ Options",
+        "message": "Hover Zoom+ ഓപ്ഷനുകൾ",
         "description": "[options] Page title"
     },
     "optButtonDisableAllPlugins": {
-        "message": "Disable all",
-        "description": "[options] disable all plugins button label"
+        "message": "എല്ലാം പ്രവർത്തനരഹിതമാക്കുക",
+        "description": "[options] Button label on Plugins tab to disable all visible plugins. Use an antonym pair with optButtonEnableAllPlugins (Disable/Enable)."
     },
     "optButtonEnableAllPlugins": {
-        "message": "Enable all",
-        "description": "[options] enable all plugins button label"
-    },
-    "optButtonSave": {
-        "message": "സൂക്ഷിക്കുക",
-        "description": "[options] Save button label"
+        "message": "എല്ലാം പ്രവർത്തനക്ഷമമാക്കുക",
+        "description": "[options] Button label on Plugins tab to enable all visible plugins. Use an antonym pair with optButtonDisableAllPlugins (Enable/Disable)."
     },
     "optButtonCancel": {
-        "message": "Cancel",
-        "description": "[options] Cancel button label"
+        "message": "റദ്ദാക്കുക",
+        "description": "[options] Cancel button label inside the Options reset confirmation dialog."
     },
     "optButtonReset": {
         "message": "പുനഃക്രമീകരിക്കുക",
-        "description": "[options] Reset button label"
+        "description": "[options] Button label in Options sidebar footer, reset dialog, and Popup footer. Keep identical to optButtonResetAllBannedImages."
     },
     "optSaved": {
-        "message": "Options saved. Some settings might need a page refresh.",
-        "description": "[options] Notification after saving options"
-    },
-    "optCancel": {
-        "message": "Modification(s) cancelled.",
-        "description": "[options] Notification after cancelling modification(s) to options"
-    },
-    "optReset": {
-        "message": "Options reset to factory settings, save to apply.",
-        "description": "[options] Notification after resetting options to factory settings"
+        "message": "ഓപ്ഷനുകൾ സൂക്ഷിച്ചു. ചില ക്രമീകരണങ്ങൾക്ക് പേജ് പുതുക്കേണ്ടിവന്നേക്കാം.",
+        "description": "[options] Toast notification shown after options are auto-saved."
     },
     "optPageGeneral": {
-        "message": "പൊതുവായ",
+        "message": "പൊതുവായ",
         "description": "[options] Page title for general options"
     },
     "optExtensionEnabled": {
-        "message": "Enable Hover Zoom",
+        "message": "Hover Zoom പ്രവർത്തനക്ഷമമാക്കുക",
         "description": "[options] Enable Hover Zoom+ option"
     },
-    "optDarkMode": {
-        "message": "Dark mode",
-        "description": "[options] Enable dark mode for Options & Popup"
-    },
     "optSectionView": {
-        "message": "Viewer",
+        "message": "വ്യൂവർ",
         "description": "[options] Page section for viewer options"
     },
     "optSectionVideo": {
@@ -96,215 +64,215 @@
         "description": "[options] Page section for video options"
     },
     "optSectionAudio": {
-        "message": "Audio",
+        "message": "ഓഡിയോ",
         "description": "[options] Page section for audio options"
     },
     "optZoomFactor": {
-        "message": "Enlarge zoomed images by this factor:",
+        "message": "വലുതാക്കിയ ചിത്രങ്ങൾ ഈ ഘടകം കൊണ്ട് വലുതാക്കുക:",
         "description": "[options] Adjust the size of zoomed images option"
     },
     "optZoomFactorUnitName": {
-        "message": "times",
-        "description": "[options] Unit name (percentage) for zoomed images size option"
+        "message": "മടങ്ങ്",
+        "description": "[options] Multiplier unit right after the zoom factor number (e.g. '2 times'), NOT clock time or percentage."
     },
     "optZoomFactorTooltip": {
-        "message": "Multiply the size of zoomed images by this amount",
+        "message": "വലുതാക്കിയ ചിത്രങ്ങളുടെ വലുപ്പം ഈ അളവ് കൊണ്ട് ഗുണിക്കുക",
         "description": "[options] Tooltip for adjust the size of zoomed images option"
     },
     "optMaxWidth": {
-        "message": "Set max width of zoomed images:",
-        "description": "[options] Adjust the size of zoomed images option"
+        "message": "വലുതാക്കിയ ചിത്രങ്ങളുടെ പരമാവധി വീതി സജ്ജീകരിക്കുക:",
+        "description": "[options] Label before pixel input setting max width of zoomed images (0 = no limit)."
     },
     "optMaxWidthTooltip": {
-        "message": "Set max width of zoomed images by this amount (if 0 then no max width)",
-        "description": "[options] Tooltip for adjust the size of zoomed images option"
+        "message": "വലുതാക്കിയ ചിത്രങ്ങളുടെ പരമാവധി വീതി ഈ അളവിലേക്ക് സജ്ജീകരിക്കുക (0 ആണെങ്കിൽ പരമാവധി വീതിപരിധിയില്ല)",
+        "description": "[options] Tooltip for max width of zoomed images option."
     },
     "optMaxHeight": {
-        "message": "Set max height of zoomed images:",
-        "description": "[options] Adjust the size of zoomed images option"
+        "message": "വലുതാക്കിയ ചിത്രങ്ങളുടെ പരമാവധി ഉയരം സജ്ജീകരിക്കുക:",
+        "description": "[options] Label before pixel input setting max height of zoomed images (0 = no limit)."
     },
     "optMaxHeightTooltip": {
-        "message": "Set max height of zoomed images by this amount (if 0 then no max height)",
-        "description": "[options] Tooltip for adjust the size of zoomed images option"
+        "message": "വലുതാക്കിയ ചിത്രങ്ങളുടെ പരമാവധി ഉയരം ഈ അളവിലേക്ക് സജ്ജീകരിക്കുക (0 ആണെങ്കിൽ പരമാവധി ഉയരപരിധിയില്ല)",
+        "description": "[options] Tooltip for max height of zoomed images option."
     },
     "optMaxSizeUnitName": {
         "message": "px",
-        "description": "[options] Unit name (px) for zoomed images size option"
+        "description": "[options] Unit badge ('px') for max width and max height inputs."
     },
     "optCaptionLocation": {
-        "message": "Caption position:",
+        "message": "അടിക്കുറിപ്പ് സ്ഥാനം:",
         "description": "[options] Adjust the position of the caption"
     },
     "optCaptionLocationTooltip": {
-        "message": "View the caption above/below the image, or not at all",
+        "message": "അടിക്കുറിപ്പ് ചിത്രത്തിന് മുകളിലോ താഴെയോ കാണിക്കുക, അല്ലെങ്കിൽ കാണിക്കാതിരിക്കുക",
         "description": "[options] Tooltip for adjusting the position of the caption"
     },
     "optCaptionLocationAbove": {
-        "message": "Above",
-        "description": "[options] Caption location option to put captions above the image"
+        "message": "മുകളിൽ",
+        "description": "[options] Caption dropdown option placing captions above the image. Keep identical to optDetailsLocationAbove."
     },
     "optCaptionLocationBelow": {
-        "message": "Below",
-        "description": "[options] Caption location option to put captions below the image"
+        "message": "താഴെ",
+        "description": "[options] Caption dropdown option placing captions below the image. Keep identical to optDetailsLocationBelow."
     },
     "optCaptionLocationNone": {
-        "message": "None",
-        "description": "[options] Caption location option to disable captions"
+        "message": "ഒന്നുമില്ല",
+        "description": "[options] Caption dropdown option hiding captions completely. Keep identical to optDetailsLocationNone."
     },
     "optDetailsLocation": {
-        "message": "Details position:",
+        "message": "വിശദാംശങ്ങളുടെ സ്ഥാനം:",
         "description": "[options] Adjust the position of details"
     },
     "optDetailsLocationTooltip": {
-        "message": "View details (size, format...) above/below the image, or not at all",
+        "message": "വിശദാംശങ്ങൾ (വലുപ്പം, ഫോർമാറ്റ്...) ചിത്രത്തിന് മുകളിലോ താഴെയോ കാണിക്കുക, അല്ലെങ്കിൽ കാണിക്കാതിരിക്കുക",
         "description": "[options] Tooltip for adjusting the position of details"
     },
     "optDetailsLocationAbove": {
-        "message": "Above",
-        "description": "[options] Details location option to put details above the image"
+        "message": "മുകളിൽ",
+        "description": "[options] Details dropdown option placing metadata above the image. Keep identical to optCaptionLocationAbove."
     },
     "optDetailsLocationBelow": {
-        "message": "Below",
-        "description": "[options] Details location option to put details below the image"
+        "message": "താഴെ",
+        "description": "[options] Details dropdown option placing metadata below the image. Keep identical to optCaptionLocationBelow."
     },
     "optDetailsLocationNone": {
-        "message": "None",
-        "description": "[options] Details location option to disable details"
+        "message": "ഒന്നുമില്ല",
+        "description": "[options] Details dropdown option hiding metadata completely. Keep identical to optCaptionLocationNone."
     },
     "optFontOutline": {
-        "message": "Font outline",
-        "description": "[options] Outline option"
+        "message": "ഫോണ്ട് ഔട്ട്ലൈൻ",
+        "description": "[options] Checkbox label enabling white text with a thin black outline for caption and details legibility."
     },
     "optFontOutlineTooltip": {
-        "message": "If checked: use white font + thin black border for caption & details",
+        "message": "തിരഞ്ഞെടുത്താൽ: അടിക്കുറിപ്പിനും വിശദാംശങ്ങൾക്കും വെള്ള ഫോണ്ടും നേർത്ത കറുത്ത ബോർഡറും ഉപയോഗിക്കും",
         "description": "[options] Tooltip for outline option"
     },
     "optMouseUnderlap": {
-        "message": "Extend zoomed images below the mouse cursor",
-        "description": "[options] Extend zoomed images below the mouse cursor option"
+        "message": "വലുതാക്കിയ ചിത്രങ്ങൾ മൗസ് കർസറിന് താഴെ വരെ നീട്ടുക",
+        "description": "[options] Toggle allowing zoomed previews to extend underneath the mouse cursor (when unchecked, previews shrink to avoid covering the cursor)."
     },
     "optMouseUnderlapTooltip": {
-        "message": "If unchecked, zoomed images will be resized dynamically",
+        "message": "തിരഞ്ഞെടുത്തില്ലെങ്കിൽ, വലുതാക്കിയ ചിത്രങ്ങളുടെ വലുപ്പം ചലനാത്മകമായി ക്രമീകരിക്കും",
         "description": "[options] Tooltip for extend zoomed images below the mouse cursor option"
     },
     "optHideMouseCursor": {
-        "message": "Hide mouse cursor after:",
+        "message": "ഇതിനുശേഷം മൗസ് കർസർ മറയ്ക്കുക:",
         "description": "[options] Hide mouse cursor option"
     },
     "optHideMouseCursorTooltip": {
-        "message": "If checked, mouse cursor will be hidden after delay",
+        "message": "തിരഞ്ഞെടുത്താൽ, നിശ്ചിത സമയത്തിന് ശേഷം മൗസ് കർസർ മറയ്ക്കും",
         "description": "[options] Tooltip for hide mouse cursor option"
     },
     "optLockImageZoomFactorEnabled": {
-        "message": "Use zoom factor for lock image",
+        "message": "ലോക്ക് ചെയ്ത ചിത്രത്തിന് സൂം ഫാക്ടർ ഉപയോഗിക്കുക",
         "description": "[options] Use zoom factor for lock image option"
     },
     "optLockImageZoomFactorEnabledTooltip": {
-        "message": "Pressing the 'Lock Image' action key twice will make the image zoom to 100% by default. Enabling this instead will make it zoom by the image factor amount",
-        "description": "[options] Tooltip for use zoom factor for lock image option"
+        "message": "'ചിത്രം ലോക്ക് ചെയ്യുക' ആക്ഷൻ കീ രണ്ടുതവണ അമർത്തുന്നത് സ്ഥിരസ്ഥിതിയായി ചിത്രം 100% ആയി സൂം ചെയ്യും. ഇത് പ്രവർത്തനക്ഷമമാക്കിയാൽ സൂം ഫാക്ടർ അനുസരിച്ച് വലുതാക്കും",
+        "description": "[options] Tooltip for lock zoom factor option. Match the translated label of optLockImageKeyTitle."
     },
     "optLockImageZoomDefaultEnabled": {
-        "message": "Locked images start zoomed in",
+        "message": "ലോക്ക് ചെയ്ത ചിത്രങ്ങൾ സൂം ചെയ്ത് തുടങ്ങുക",
         "description": "[options] Locked images start zoomed in option"
     },
     "optLockImageZoomDefaultEnabledTooltip": {
-        "message": "Pressing the 'Lock Image' action key twice will make the image zoom by default. Enabling this instead will make it zoom by on first press",
-        "description": "[options] Tooltip for locked images start zoomed in option"
+        "message": "'ചിത്രം ലോക്ക് ചെയ്യുക' ആക്ഷൻ കീ രണ്ടുതവണ അമർത്തുന്നത് സ്ഥിരസ്ഥിതിയായി ചിത്രം സൂം ചെയ്യും. ഇത് പ്രവർത്തനക്ഷമമാക്കിയാൽ ആദ്യ അമർത്തലിൽ തന്നെ സൂം ആകും",
+        "description": "[options] Tooltip for locked images start zoomed in option. Match the translated label of optLockImageKeyTitle."
     },
     "optPageActionEnabled": {
-        "message": "Change toolbar icon when images can be zoomed",
+        "message": "ചിത്രങ്ങൾ വലുതാക്കാൻ കഴിയുമ്പോൾ ടൂൾബാർ ഐക്കൺ മാറ്റുക",
         "description": "[options] Change toolbar icon option"
     },
     "optPageActionEnabledTooltip": {
-        "message": "Toolbar icon changes color when images can be zoomed",
-        "description": "[options] Tooltip for change toolbar icons option"
+        "message": "ചിത്രങ്ങൾ വലുതാക്കാൻ കഴിയുമ്പോൾ ടൂൾബാർ ഐക്കണിന്റെ നിറം മാറും",
+        "description": "[options] Tooltip for change toolbar icon option."
     },
     "optShowWhileLoading": {
-        "message": "ലോഡു ചെയ്യുന്നു സമയത്ത് വ്യക്തമായ ചിത്രങ്ങൾ കാണിക്കുക",
+        "message": "ലോഡ് ചെയ്യുമ്പോൾ വലുതാക്കിയ ചിത്രങ്ങൾ കാണിക്കുക",
         "description": "[options] Show zoomed pictures while loading option"
     },
     "optShowWhileLoadingTooltip": {
-        "message": "Zoomed image will be displayed before it is fully loaded",
+        "message": "പൂർണ്ണമായും ലോഡ് ചെയ്യുന്നതിന് മുമ്പ് തന്നെ വലുതാക്കിയ ചിത്രം കാണിക്കും",
         "description": "[options] Tooltip for show zoomed pictures while loading option"
     },
     "optShowHighRes": {
-        "message": "Show high resolution pictures when available",
+        "message": "ലഭ്യമാണെങ്കിൽ ഉയർന്ന റെസല്യൂഷൻ ചിത്രങ്ങൾ കാണിക്കുക",
         "description": "[options] Show high resolution pictures when available option"
     },
     "optShowHighResTooltip": {
-        "message": "ചിത്രങ്ങൾ നിലവിൽ വരാൻ കൂടുതൽ സമയം എടുത്തേക്കാം",
+        "message": "ചിത്രങ്ങൾ ലോഡ് ചെയ്യാൻ കൂടുതൽ സമയം എടുത്തേക്കാം",
         "description": "[options] Tooltip for show high resolution pictures when available option"
     },
     "optGalleriesMouseWheel": {
-        "message": "ആൽബങ്ങൾ നാവിഗേറ്റ് ചെയ്യാന്‍ മൗസ് വീൽ ഉപയോഗിക്കുക",
+        "message": "ആൽബങ്ങൾ നാവിഗേറ്റ് ചെയ്യാൻ മൗസ് വീൽ ഉപയോഗിക്കുക",
         "description": "[options] Use mousewheel to navigate albums option"
     },
     "optGalleriesMouseWheelTooltip": {
-        "message": "Navigate album with the mouse wheel",
+        "message": "മൗസ് വീൽ ഉപയോഗിച്ച് ആൽബം നാവിഗേറ്റ് ചെയ്യുക",
         "description": "[options] Tooltip for use mousewheel to navigate albums option"
     },
     "optGalleriesLoopEnabled": {
-        "message": "Loop albums",
+        "message": "ആൽബങ്ങൾ ലൂപ്പ് ചെയ്യുക",
         "description": "[options] Loop albums option"
     },
     "optGalleriesLoopEnabledTooltip": {
-        "message": "When navigating past the end of an album, loop back to the start",
+        "message": "ആൽബത്തിന്റെ അവസാനമെത്തിയാൽ വീണ്ടും തുടക്കത്തിലേക്ക് മടങ്ങുക",
         "description": "[options] Tooltip for loop albums option"
     },
     "optDisableMouseWheelForVideo": {
-        "message": "Don't use mousewheel to navigate within video (action keys will still work)",
-        "description": "[options] Allows you to scroll through albums with the mousewheel but does not change behavior of GFY/Videos"
+        "message": "വീഡിയോയ്ക്കുള്ളിൽ മുന്നോട്ടും പിന്നോട്ടും നീങ്ങാൻ മൗസ് വീൽ ഉപയോഗിക്കരുത് (ആക്ഷൻ കീകൾ തുടർന്നും പ്രവർത്തിക്കും)",
+        "description": "[options] NEGATED checkbox: when checked, scrolling the mouse wheel does NOT seek inside videos (album wheel navigation still works)."
     },
     "optDisableMouseWheelForVideoTooltip": {
-        "message": "Scroll through albums but don't jump forward/backward in videos",
-        "description": "[options] Allows you to scroll through albums with the mousewheel but does not change behavior of GFY/Videos"
+        "message": "ആൽബങ്ങളിലൂടെ സ്ക്രോൾ ചെയ്യാം, എന്നാൽ വീഡിയോകളിൽ മുന്നോട്ടും പിന്നോട്ടും ചാടില്ല",
+        "description": "[options] Tooltip clarifying that checking this option disables wheel seeking in videos while keeping album wheel navigation enabled."
     },
     "optZoomVideos": {
-        "message": "Zoom videos",
+        "message": "വീഡിയോകൾ വലുതാക്കുക",
         "description": "[options] Zoom videos option"
     },
     "optZoomVideosTooltip": {
-        "message": "Supported formats: 3gpp m4v mkv mp4 mpeg-dash ogv webm",
+        "message": "പിന്തുണയ്ക്കുന്ന ഫോർമാറ്റുകൾ: 3gpp m4v mkv mp4 mpeg-dash ogv webm",
         "description": "[options] Tooltip for zoom videos option"
     },
     "optVideoPositionStep": {
-        "message": "Use prev/next action keys (or mousewheel) to change video position by",
+        "message": "വീഡിയോയുടെ സ്ഥാനം മാറ്റാൻ മുമ്പത്തെ/അടുത്ത ആക്ഷൻ കീകൾ (അല്ലെങ്കിൽ മൗസ് വീൽ) ഉപയോഗിക്കുന്ന അളവ്",
         "description": "[options] Changing video position amount option"
     },
     "optVideoPositionStepUnitName": {
-        "message": "സെക്കന്‍റ്",
-        "description": "[options] Unit name (seconds) for changing video position option"
+        "message": "സെക്കൻഡ്",
+        "description": "[options] Short unit abbreviation for seconds next to video seek step input. Keep identical to optDurationUnitName."
     },
     "optVideoPositionStepTooltip": {
-        "message": "Skip video back or forth for this amount of seconds",
+        "message": "വീഡിയോ ഇത്രയും സെക്കൻഡ് മുന്നോട്ടോ പിന്നോട്ടോ നീക്കുക",
         "description": "[options] Tooltip for changing video position option"
     },
     "optMuteVideos": {
-        "message": "Mute zoomed videos",
+        "message": "വലുതാക്കിയ വീഡിയോകൾ നിശബ്ദമാക്കുക",
         "description": "[options] Mute zoomed videos option"
     },
     "optMuteVideosTooltip": {
-        "message": "Disable sound in zoomed videos",
+        "message": "വലുതാക്കിയ വീഡിയോകളിലെ ശബ്ദം പ്രവർത്തനരഹിതമാക്കുക",
         "description": "[options] Tooltip for mute zoomed videos option"
     },
     "optVideoTimestamp": {
-        "message": "Show timestamp on videos",
+        "message": "വീഡിയോകളിൽ ടൈംസ്റ്റാമ്പ് കാണിക്കുക",
         "description": "[options] Enable timestamp / video length on videos"
     },
     "optVideoTimestampTooltip": {
-        "message": "Enable timestamp / video length on videos",
+        "message": "വീഡിയോകളിൽ ടൈംസ്റ്റാമ്പ് / വീഡിയോ ദൈർഘ്യം പ്രവർത്തനക്ഷമമാക്കുക",
         "description": "[options] Tooltip for video length countdown on videos"
     },
     "optVideoPlaybackProgress": {
-        "message": "Show playback progress on videos",
+        "message": "വീഡിയോകളിൽ പ്ലേബാക്ക് പുരോഗതി കാണിക്കുക",
         "description": "[options] Enable playback progress overlay on videos"
     },
     "optVideoPlaybackProgressTooltip": {
-        "message": "Show elapsed time, total duration, and a progress bar on videos",
+        "message": "വീഡിയോകളിൽ കഴിഞ്ഞ സമയം, ആകെ ദൈർഘ്യം, പ്രോഗ്രസ് ബാർ എന്നിവ കാണിക്കുക",
         "description": "[options] Tooltip for video playback progress overlay"
     },
     "optVideoVolume": {
-        "message": "Audio volume for unmuted videos:",
+        "message": "നിശബ്ദമാക്കാത്ത വീഡിയോകൾക്കുള്ള ശബ്ദതലം:",
         "description": "[options] Audio volume for unmuted videos option"
     },
     "optVideoVolumeUnitName": {
@@ -312,19 +280,19 @@
         "description": "[options] Unit name (percentage) for video volume option"
     },
     "optVideoVolumeTooltip": {
-        "message": "If the video is not completely muted, set the volume to this percentage (0-100)",
+        "message": "വീഡിയോ പൂർണ്ണമായും നിശബ്ദമാക്കിയിട്ടില്ലെങ്കിൽ, ശബ്ദതലം ഈ ശതമാനത്തിലേക്ക് സജ്ജീകരിക്കുക (0-100)",
         "description": "[options] Tooltip for audio volume for unmuted videos option"
     },
     "optPlayAudio": {
-        "message": "Play audio sources such as MP3",
+        "message": "MP3 പോലുള്ള ഓഡിയോ ഉറവിടങ്ങൾ പ്ലേ ചെയ്യുക",
         "description": "[options] Play audio option"
     },
     "optPlayAudioTooltip": {
-        "message": "Supported formats: flac m4a mp3 oga ogg opus wav",
+        "message": "പിന്തുണയ്ക്കുന്ന ഫോർമാറ്റുകൾ: flac m4a mp3 oga ogg opus wav",
         "description": "[options] Tooltip for play audio option"
     },
     "optAudioVolume": {
-        "message": "Audio volume:",
+        "message": "ഓഡിയോ ശബ്ദതലം:",
         "description": "[options] Audio volume option"
     },
     "optAudioVolumeUnitName": {
@@ -332,35 +300,35 @@
         "description": "[options] Unit name (percentage) for audio volume option"
     },
     "optAudioVolumeTooltip": {
-        "message": "Set the volume to this percentage (0-100)",
+        "message": "ശബ്ദതലം ഈ ശതമാനത്തിലേക്ക് സജ്ജീകരിക്കുക (0-100)",
         "description": "[options] Tooltip for audio volume option"
     },
     "optEnableViewerShadow": {
-        "message": "Enable shadow behind image viewer",
+        "message": "ഇമേജ് വ്യൂവറിന് പിന്നിൽ നിഴൽ പ്രവർത്തനക്ഷമമാക്കുക",
         "description": "[options] Enable shadow behind image viewer option"
     },
     "optEnableViewerShadowTooltip": {
-        "message": "Adds a small shadow behind the zoomed image viewer, making it more visible from the background",
-        "description": "[options] Tooltip for enable shadow behind caption and details option"
+        "message": "വലുതാക്കിയ ചിത്രത്തിന്റെ വ്യൂവറിന് പിന്നിൽ ചെറിയ നിഴൽ ചേർത്ത് പശ്ചാത്തലത്തിൽ നിന്ന് വേറിട്ട് കാണിക്കുക",
+        "description": "[options] Tooltip for enable shadow behind image viewer option."
     },
     "optEnableCaptionDetailShadow": {
-        "message": "Enable shadow behind caption and details",
+        "message": "അടിക്കുറിപ്പിനും വിശദാംശങ്ങൾക്കും പിന്നിൽ നിഴൽ പ്രവർത്തനക്ഷമമാക്കുക",
         "description": "[options] Enable shadow behind caption and details option"
     },
     "optEnableCaptionDetailShadowTooltip": {
-        "message": "Adds a small shadow any captions or details, making it pop out more from the background",
+        "message": "അടിക്കുറിപ്പുകൾക്കോ വിശദാംശങ്ങൾക്കോ പിന്നിൽ ചെറിയ നിഴൽ ചേർത്ത് പശ്ചാത്തലത്തിൽ നിന്ന് വേറിട്ട് കാണിക്കുക",
         "description": "[options] Tooltip for enable shadow behind caption and details option"
     },
     "optEnableAmbilight": {
-        "message": "Enable ambient light behind images",
+        "message": "ചിത്രങ്ങൾക്ക് പിന്നിൽ ആംബിയന്റ് ലൈറ്റ് പ്രവർത്തനക്ഷമമാക്കുക",
         "description": "[options] Enable ambient light behind images option"
     },
     "optEnableAmbilightTooltip": {
-        "message": "Create a subtle glow effect similar to Philips Ambilight technology",
+        "message": "Philips Ambilight സാങ്കേതികവിദ്യയ്ക്ക് സമാനമായ നേരിയ പ്രകാശ പ്രഭാവം സൃഷ്ടിക്കുക",
         "description": "[options] Tooltip for enable ambient light behind images option"
     },
     "optAmbilightHaloSize": {
-        "message": "Size of halo :",
+        "message": "ഹാലോയുടെ വലുപ്പം:",
         "description": "[options] Size of halo option"
     },
     "optAmbilightHaloSizeUnitName": {
@@ -368,11 +336,11 @@
         "description": "[options] Unit name (percentage) for halo size"
     },
     "optAmbilightHaloSizeTooltip": {
-        "message": "Size of halo around zoomed image (0% : no halo)",
+        "message": "വലുതാക്കിയ ചിത്രത്തിന് ചുറ്റുമുള്ള ഹാലോയുടെ വലുപ്പം (0% : ഹാലോ ഇല്ല)",
         "description": "[options] Tooltip for size of halo"
     },
     "optAmbilightBackgroundOpacity": {
-        "message": "Background opacity :",
+        "message": "പശ്ചാത്തല അതാര്യത:",
         "description": "[options] Background opacity option"
     },
     "optAmbilightBackgroundOpacityUnitName": {
@@ -380,263 +348,255 @@
         "description": "[options] Unit name (percentage) for background opacity"
     },
     "optAmbilightBackgroundOpacityTooltip": {
-        "message": "0% : transparent, 100% : black",
+        "message": "0% : സുതാര്യം, 100% : കറുപ്പ്",
         "description": "[options] Tooltip for background opacity"
     },
     "optImagePaddingSize": {
-        "message": "Image padding size:",
+        "message": "ചിത്രത്തിന്റെ പാഡിംഗ് വലുപ്പം:",
         "description": "[options] Adjust the zoomed image padding size option"
     },
     "optImagePaddingSizeUnitName": {
-        "message": "pixels",
-        "description": "[options] Unit name (pixels) for zoomed images padding option"
+        "message": "പിക്സലുകൾ",
+        "description": "[options] Unit name (pixels) for image padding size. Keep identical to optFrameThicknessUnitName and optFontSizeUnitName."
     },
     "optImagePaddingSizeTooltip": {
-        "message": "Changes the padding size for zoomed images. Padding determines how close the image can get to the edge of the viewing window",
+        "message": "വലുതാക്കിയ ചിത്രങ്ങളുടെ പാഡിംഗ് വലുപ്പം മാറ്റുന്നു. വിൻഡോയുടെ അരികിലേക്ക് ചിത്രം എത്രത്തോളം അടുക്കാമെന്ന് പാഡിംഗ് നിശ്ചയിക്കുന്നു",
         "description": "[options] Tooltip for adjust the zoomed image padding size option"
     },
     "optFullZoomHidesDetailsCaptions": {
-        "message": "Full zoom key hides details and captions",
+        "message": "ഫുൾ സൂം കീ വിശദാംശങ്ങളും അടിക്കുറിപ്പുകളും മറയ്ക്കുന്നു",
         "description": "[options] Full zoom key hides details and captions option"
     },
     "optFullZoomHidesDetailsCaptionsTooltip": {
-        "message": "When pressing full zoom, details and captions will be hidden, allowing the image able to expand more vertically",
+        "message": "ഫുൾ സൂം അമർത്തുമ്പോൾ വിശദാംശങ്ങളും അടിക്കുറിപ്പുകളും മറയ്ക്കും, അതിനാൽ ചിത്രം ലംബമായി കൂടുതൽ വലുതാക്കാം",
         "description": "[options] Tooltip for full zoom key hides details and captions option"
     },
     "optStatusBarOverlap": {
-        "message": "Allow zoomed images to overlap the status bar",
+        "message": "വലുതാക്കിയ ചിത്രങ്ങൾ സ്റ്റാറ്റസ് ബാറിന് മുകളിൽ കാണിക്കാൻ അനുവദിക്കുക",
         "description": "[options] Allow zoomed images to overlap the status bar option"
     },
     "optStatusBarOverlapTooltip": {
-        "message": "Allow zoomed images to overlap the status bar, letting more of the window be used",
+        "message": "സ്റ്റാറ്റസ് ബാറിന് മുകളിൽ വലുതാക്കിയ ചിത്രങ്ങൾ വരാൻ അനുവദിക്കുക, അങ്ങനെ വിൻഡോയുടെ കൂടുതൽ ഭാഗം ഉപയോഗിക്കാം",
         "description": "[options] Tooltip for allow zoomed images to overlap the status bar option"
     },
     "optHScrollBarOverlap": {
-        "message": "Allow zoomed images to overlap the horizontal scroll bar",
+        "message": "വലുതാക്കിയ ചിത്രങ്ങൾ തിരശ്ചീന സ്ക്രോൾ ബാറിന് മുകളിൽ കാണിക്കാൻ അനുവദിക്കുക",
         "description": "[options] Allow zoomed images to overlap the horizontal scroll bar option"
     },
     "optHScrollBarOverlapTooltip": {
-        "message": "Allow zoomed images to overlap the horizontal bar, letting more of the window be used",
+        "message": "തിരശ്ചീന സ്ക്രോൾ ബാറിന് മുകളിൽ വലുതാക്കിയ ചിത്രങ്ങൾ വരാൻ അനുവദിക്കുക, അങ്ങനെ വിൻഡോയുടെ കൂടുതൽ ഭാഗം ഉപയോഗിക്കാം",
         "description": "[options] Tooltip for allow zoomed images to overlap the horizontal scroll bar option"
     },
     "optCenterImages": {
-        "message": "Center images",
+        "message": "ചിത്രങ്ങൾ മധ്യത്തിലാക്കുക",
         "description": "[options] Center images in the middle of the page option"
     },
     "optCenterImagesTooltip": {
-        "message": "Center images as opposed to having them follow the cursor",
+        "message": "കർസറിനെ പിന്തുടരുന്നതിന് പകരം ചിത്രങ്ങൾ മധ്യത്തിൽ കാണിക്കുക",
         "description": "[options] Tooltip for center images in the middle of the page option"
     },
     "optAutoLockImages": {
-        "message": "Automatically lock images",
+        "message": "ചിത്രങ്ങൾ സ്വയമേവ ലോക്ക് ചെയ്യുക",
         "description": "[options] Automatically lock images option"
     },
     "optAutoLockImagesTooltip": {
-        "message": "Automatically lock images when activating Hover Zoom+",
+        "message": "Hover Zoom+ സജീവമാക്കുമ്പോൾ ചിത്രങ്ങൾ സ്വയമേവ ലോക്ക് ചെയ്യുക",
         "description": "[options] Tooltip for automatically lock images option"
     },
     "optFrameBackgroundColor": {
-        "message": "Frame background color:",
+        "message": "ഫ്രെയിം പശ്ചാത്തല നിറം:",
         "description": "[options] Frame background color option"
     },
     "optFrameBackgroundColorTooltip": {
-        "message": "Background color for the frame the image appears in",
+        "message": "ചിത്രം പ്രത്യക്ഷപ്പെടുന്ന ഫ്രെയിമിന്റെ പശ്ചാത്തല നിറം",
         "description": "[options] Tooltip for frame background color option"
     },
-    "optFrameBackgroundColorChooseText": {
-        "message": "Select",
-        "description": "[options] Frame background color button - Select"
-    },
-    "optFrameBackgroundColorCancelText": {
-        "message": "Cancel",
-        "description": "[options] Frame background color button - Cancel"
-    },
     "optFrameThickness": {
-        "message": "Frame thickness:",
+        "message": "ഫ്രെയിം കനം:",
         "description": "[options] Frame thickness option"
     },
     "optFrameThicknessTooltip": {
-        "message": "Thickness of border for the frame the image appears in (0 : no frame)",
+        "message": "ചിത്രം പ്രത്യക്ഷപ്പെടുന്ന ഫ്രെയിം ബോർഡറിന്റെ കനം (0 : ഫ്രെയിം ഇല്ല)",
         "description": "[options] Tooltip for frame thickness option"
     },
     "optFrameThicknessUnitName": {
-        "message": "pixels",
-        "description": "[options] Unit name (pixel) for frame thickness"
+        "message": "പിക്സലുകൾ",
+        "description": "[options] Unit name (pixels) for frame thickness. Keep identical to optImagePaddingSizeUnitName and optFontSizeUnitName."
     },
     "optFontSize": {
-        "message": "Font size:",
+        "message": "ഫോണ്ട് വലുപ്പം:",
         "description": "[options] Font size option"
     },
     "optFontSizeTooltip": {
-        "message": "Size of font used for captions & details",
+        "message": "അടിക്കുറിപ്പുകൾക്കും വിശദാംശങ്ങൾക്കും ഉപയോഗിക്കുന്ന ഫോണ്ടിന്റെ വലുപ്പം",
         "description": "[options] Tooltip for font size option"
     },
     "optFontSizeUnitName": {
-        "message": "pixels",
-        "description": "[options] Unit name (pixel) for font size"
+        "message": "പിക്സലുകൾ",
+        "description": "[options] Unit name (pixels) for font size. Keep identical to optImagePaddingSizeUnitName and optFrameThicknessUnitName."
     },
     "optSectionDelays": {
-        "message": "വൈകുക",
+        "message": "താമസങ്ങൾ",
         "description": "[options] Page section for delay options"
     },
     "optDisplayDelay": {
-        "message": "Delay before displaying a picture:",
+        "message": "ചിത്രം പ്രദർശിപ്പിക്കുന്നതിന് മുമ്പുള്ള താമസം:",
         "description": "[options] Delay before displaying a picture option"
     },
     "optDisplayDelayVideo": {
-        "message": "Delay before displaying a video:",
+        "message": "വീഡിയോ പ്രദർശിപ്പിക്കുന്നതിന് മുമ്പുള്ള താമസം:",
         "description": "[options] Delay before displaying a video option"
     },
     "optFadeDuration": {
-        "message": "Fading animation duration:",
+        "message": "മങ്ങുന്ന ആനിമേഷൻ ദൈർഘ്യം:",
         "description": "[options] Fading animation duration option"
     },
     "optDurationUnitName": {
-        "message": "സെക്കന്‍റ്",
-        "description": "[options] Short form of \"second\" for delay duration"
+        "message": "സെക്കൻഡ്",
+        "description": "[options] Short unit abbreviation for seconds next to delay inputs. Keep identical to optVideoPositionStepUnitName."
     },
     "optMouseClickHoldTime": {
-        "message": "Mouse click hold time:",
+        "message": "മൗസ് ക്ലിക്ക് ഹോൾഡ് സമയം:",
         "description": "[options] Mouse click hold time option"
     },
     "optMouseClickHoldTimeTooltip": {
-        "message": "Amount of time required to hold a mouse click action key before the hold action is triggered",
+        "message": "ഹോൾഡ് ആക്ഷൻ ആരംഭിക്കുന്നതിന് മുമ്പ് മൗസ് ക്ലിക്ക് ആക്ഷൻ കീ അമർത്തിപ്പിടിക്കേണ്ട സമയം",
         "description": "[options] Tooltip for mouse click hold time option"
     },
     "optClickHoldTimeUnit": {
-        "message": "milliseconds",
-        "description": "[options] Unit name (pixel) for hold time amount"
+        "message": "മില്ലിസെക്കൻഡ്",
+        "description": "[options] Unit name (milliseconds) for mouse click hold time. Keep identical to optScrollWheelCooldownUnit."
     },
     "optScrollWheelCooldown": {
-        "message": "Scrollwheel cooldown:",
+        "message": "സ്ക്രോൾ വീൽ കൂൾഡൗൺ:",
         "description": "[options] Mouse scroll wheel cooldown"
     },
     "optScrollWheelCooldownTooltip": {
-        "message": "Amount of time required between mouse scroll events before another action is triggered",
+        "message": "മറ്റൊരു ആക്ഷൻ ആരംഭിക്കുന്നതിന് മുമ്പ് മൗസ് സ്ക്രോൾ ഇവന്റുകൾക്കിടയിൽ ആവശ്യമായ സമയം",
         "description": "[options] Tooltip for mouse scrollwheel delay"
     },
     "optScrollWheelCooldownUnit": {
-        "message": "milliseconds",
-        "description": "[options] Unit name (pixel) for hold time amount"
+        "message": "മില്ലിസെക്കൻഡ്",
+        "description": "[options] Unit name (milliseconds) for scroll wheel cooldown. Keep identical to optClickHoldTimeUnit."
     },
     "optSectionZoomSpeed": {
-        "message": "Zoom speed",
+        "message": "സൂം വേഗത",
         "description": "[options] Page section for zoom speed"
     },
     "optZoomSpeed_P1": {
-        "message": "When an image or video is locked on screen, it can be zoomed in or out using mouse wheel.",
-        "description": "[options] Zoom speed Part 1"
+        "message": "ഒരു ചിത്രമോ വീഡിയോയോ സ്ക്രീനിൽ ലോക്ക് ചെയ്തിരിക്കുമ്പോൾ, മൗസ് വീൽ ഉപയോഗിച്ച് അത് സൂം ഇൻ ചെയ്യാനോ സൂം ഔട്ട് ചെയ്യാനോ കഴിയും.",
+        "description": "[options] Intro sentence under General -> Zoom speed explaining mouse wheel zoom while locked."
     },
     "optZoomSpeed_P2": {
-        "message": "press",
-        "description": "[options] Zoom speed Part 2"
+        "message": "അമർത്തിപ്പിടിച്ച്",
+        "description": "[options] Inline text before keycap badges: 'press [+] or [Up] while scrolling to zoom faster'."
     },
     "optZoomSpeed_P3": {
-        "message": "or",
-        "description": "[options] Zoom speed Part 3"
+        "message": "അല്ലെങ്കിൽ",
+        "description": "[options] Inline conjunction between two keycap badges: '[+] or [Up]'."
     },
     "optZoomSpeed_P4": {
-        "message": " while scrolling to zoom",
-        "description": "[options] Zoom speed Part 4"
+        "message": " സ്ക്രോൾ ചെയ്യുമ്പോൾ സൂം",
+        "description": "[options] Inline fragment directly after a keycap badge and before bold 'faster'/'slower'. Keep leading space for space-delimited languages."
     },
     "optZoomSpeed_P41": {
-        "message": "faster",
-        "description": "[options] Zoom speed Part 41"
+        "message": "വേഗത്തിലാക്കുക",
+        "description": "[options] Bold text at end of '+' / 'Up' zoom speed bullet ('faster')."
     },
     "optZoomSpeed_P42": {
-        "message": "slower",
-        "description": "[options] Zoom speed Part 42"
+        "message": "പതുക്കെയാക്കുക",
+        "description": "[options] Bold text at end of '-' / 'Down' zoom speed bullet ('slower')."
     },
     "optPagePlugins": {
-        "message": "Plugins",
+        "message": "പ്ലഗിനുകൾ",
         "description": "[options] Page title for plugin options"
     },
     "optPlugins": {
-        "message": "Enable/disable specific plugins",
-        "description": "[options] Section which contains checkboxes for disabling plugins"
+        "message": "പ്രത്യേക പ്ലഗിനുകൾ പ്രവർത്തനക്ഷമമാക്കുക/പ്രവർത്തനരഹിതമാക്കുക",
+        "description": "[options] Panel heading on Plugins tab for enabling or disabling site plugins."
     },
     "optPageSites": {
-        "message": "Sites",
+        "message": "സൈറ്റുകൾ",
         "description": "[options] Page title for site options"
     },
     "optSectionSitesEnabled": {
-        "message": "URLs for which Hover Zoom+ must be enabled",
-        "description": "[options] Page section for enabling extension for specific sites"
+        "message": "Hover Zoom+ പ്രവർത്തനക്ഷമമാക്കേണ്ട URL-കൾ",
+        "description": "[options] Page section heading for enabling Hover Zoom+ on specific sites (whitelist mode)."
     },
     "optSectionSitesDisabled": {
-        "message": "URLs for which Hover Zoom+ must be disabled",
-        "description": "[options] Page section for enabling extension for specific sites"
+        "message": "Hover Zoom+ പ്രവർത്തനരഹിതമാക്കേണ്ട URL-കൾ",
+        "description": "[options] Page section heading for disabling Hover Zoom+ on specific sites (blacklist mode)."
     },
     "optWhitelistMode": {
-        "message": "Whitelist mode",
+        "message": "വൈറ്റ്‌ലിസ്റ്റ് മോഡ്",
         "description": "[options] Whitelist mode checkbox"
     },
     "optWhitelistModeTooltip": {
-        "message": "Only enable Hover Zoom+ for the sites listed below",
+        "message": "താഴെ ലിസ്റ്റുചെയ്തിരിക്കുന്ന സൈറ്റുകളിൽ മാത്രം Hover Zoom+ പ്രവർത്തനക്ഷമമാക്കുക",
         "description": "[options] Tooltip for whitelist mode checkbox"
     },
     "optSitePlaceholder": {
-        "message": "Examples: facebook.com, google.com/reader",
+        "message": "ഉദാഹരണങ്ങൾ: facebook.com, google.com/reader",
         "description": "[options] Placeholder for a site url input box"
     },
     "optSiteDisclaimer": {
-        "message": "Be aware that domain filters can overlap. Example: if you have filtered \"picasaweb.google.com\" and \"google.com\", removing \"picasaweb.google.com\" will not reactivate Picasa Web Albums, as it will still be excluded by the \"google.com\" filter.",
+        "message": "ഡൊമെയ്ൻ ഫിൽട്ടറുകൾ പരസ്പരം കവിഞ്ഞേക്കാം എന്ന് ശ്രദ്ധിക്കുക. ഉദാഹരണം: നിങ്ങൾ \"picasaweb.google.com\", \"google.com\" എന്നിവ ഫിൽട്ടർ ചെയ്തിട്ടുണ്ടെങ്കിൽ, \"picasaweb.google.com\" നീക്കം ചെയ്താലും Picasa Web Albums വീണ്ടും സജീവമാകില്ല, കാരണം അത് ഇപ്പോഴും \"google.com\" ഫിൽട്ടർ മുഖേന ഒഴിവാക്കപ്പെട്ടിരിക്കും.",
         "description": "[options] Disclaimer on the sites option page"
     },
     "optButtonAddSite": {
-        "message": "Add",
+        "message": "ചേർക്കുക",
         "description": "[options] Button for adding a site on sites option page"
     },
     "optPageActionKeys": {
-        "message": "Action keys",
+        "message": "ആക്ഷൻ കീകൾ",
         "description": "[options] Page title for action key options"
     },
     "optPageAdvanced": {
-        "message": "Advanced",
+        "message": "വിപുലമായത്",
         "description": "[options] Page title for advanced options"
     },
     "optSectionAdvanced": {
-        "message": "Advanced options",
+        "message": "വിപുലമായ ഓപ്ഷനുകൾ",
         "description": "[options] Page section for advanced options"
     },
     "optAddToHistory": {
-        "message": "Add viewed pictures to the browser's history",
+        "message": "കണ്ട ചിത്രങ്ങൾ ബ്രൗസർ ഹിസ്റ്ററിയിലേക്ക് ചേർക്കുക",
         "description": "[options] Add viewed pictures to the browser's history option"
     },
     "optAllowMediaSaving": {
-        "message": "Enable saving media with action key",
+        "message": "മീഡിയ സംരക്ഷിക്കാൻ അനുവദിക്കുക",
         "description": "[options] Enable saving media with action key option"
     },
     "optFilterNSFW": {
-        "message": "Exclude NSFW images (Reddit only)",
+        "message": "NSFW ചിത്രങ്ങൾ ഒഴിവാക്കുക (Reddit മാത്രം)",
         "description": "[options] Exclude NSFW images (Reddit only) option"
     },
     "optAlwaysPreload": {
-        "message": "Automatically preload zoomed images",
+        "message": "സൂം ചെയ്ത ചിത്രങ്ങൾ സ്വയമേവ പ്രീലോഡ് ചെയ്യുക",
         "description": "[options] Automatically preload zoomed images option"
     },
     "optEnableGalleries": {
-        "message": "Enable albums support",
+        "message": "ആൽബം പിന്തുണ പ്രവർത്തനക്ഷമമാക്കുക",
         "description": "[options] Enable albums support option"
     },
     "optEnableNoFocusMsg": {
-        "message": "Enable Action Keys focus overlay message",
+        "message": "ഫോക്കസ് ഇല്ലെന്ന സന്ദേശം പ്രവർത്തനക്ഷമമാക്കുക",
         "description": "[options] Enable Action Keys focus overlay message option"
     },
     "optEnableNoFocusMsgTooltip": {
-        "message": "Sometimes Action Keys seem to be broken, this usually happens when page has lost focus. If option is checked, a warning message will be displayed (only once).",
+        "message": "ചിലപ്പോൾ ആക്ഷൻ കീകൾ പ്രവർത്തിക്കാത്തതായി തോന്നാം; പേജിന് ഫോക്കസ് നഷ്ടപ്പെടുമ്പോഴാണ് ഇത് സാധാരണയായി സംഭവിക്കുന്നത്. ഈ ഓപ്ഷൻ തിരഞ്ഞെടുത്താൽ, ഒരു മുന്നറിയിപ്പ് സന്ദേശം (ഒരിക്കൽ മാത്രം) പ്രദർശിപ്പിക്കും.",
         "description": "[options] Tooltip for enable Action Keys focus overlay message option"
     },
     "optPicturesOpacity": {
-        "message": "Zoomed pictures opacity:",
+        "message": "സൂം ചെയ്ത ചിത്രങ്ങളുടെ അതാര്യത:",
         "description": "[options] Zoomed pictures opacity option"
     },
     "optCaptionOpacity": {
-        "message": "Caption opacity:",
+        "message": "അടിക്കുറിപ്പിന്റെ അതാര്യത:",
         "description": "[options] Caption opacity option"
     },
     "optDetailsOpacity": {
-        "message": "Details opacity:",
+        "message": "വിശദാംശങ്ങളുടെ അതാര്യത:",
         "description": "[options] Details opacity option"
     },
     "optOpacityUnitName": {
@@ -644,271 +604,263 @@
         "description": "[options] Unit name (percentage) for opacity option"
     },
     "optDetailsSelectorTooltip": {
-        "message": "Select which detail(s) should show, if details are displayed",
+        "message": "വിശദാംശങ്ങൾ കാണിക്കുമ്പോൾ അവയിൽ ഏതൊക്കെ പ്രദർശിപ്പിക്കണമെന്ന് തിരഞ്ഞെടുക്കുക",
         "description": "[options] Tooltip for details selector"
     },
     "optTitleBoxDetails": {
-        "message": "Detail(s) shown:",
+        "message": "കാണിക്കുന്ന വിശദാംശങ്ങൾ:",
         "description": "[options] Title for details selector"
     },
     "optShowDetailHost": {
-        "message": "Host",
-        "description": "[options] Show Host Detail"
+        "message": "ഹോസ്റ്റ്",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays media domain/hostname."
     },
     "optShowDetailFilename": {
-        "message": "File Name",
-        "description": "[options] Show File Name Detail"
+        "message": "ഫയൽ നാമം",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays media file name."
     },
     "optShowDetailLastModified": {
-        "message": "Last Modified",
-        "description": "[options] Show Last Modified Detail"
+        "message": "അവസാനം മാറ്റിയത്",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays server Last-Modified timestamp."
     },
     "optShowDetailExtension": {
-        "message": "Extension",
-        "description": "[options] Show Extension Detail"
+        "message": "ഫയൽ എക്സ്റ്റൻഷൻ",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays FILE extension (e.g. .jpg, .mp4), NOT browser extension."
     },
     "optShowDetailContentLength": {
-        "message": "Content Length",
-        "description": "[options] Show Content Length Detail"
+        "message": "ഉള്ളടക്ക വലിപ്പം",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays file size (Content-Length)."
     },
     "optShowDetailDuration": {
-        "message": "Duration",
-        "description": "[options] Show Duration Detail"
+        "message": "ദൈർഘ്യം",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays video or audio duration."
     },
     "optShowDetailScale": {
-        "message": "Scale",
-        "description": "[options] Show Scale Detail"
+        "message": "സ്കെയിൽ",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays display scale percentage relative to natural size."
     },
     "optShowDetailRatio": {
-        "message": "Ratio",
-        "description": "[options] Show Ratio Detail"
+        "message": "അനുപാതം",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays width-to-height aspect ratio."
     },
     "optShowDetailDimensions": {
-        "message": "Dimensions",
-        "description": "[options] Show Dimensions Detail"
+        "message": "അളവുകൾ",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays pixel dimensions (width x height)."
     },
     "optBelowPositionOffset": {
-        "message": "Below position offset:",
+        "message": "താഴെയുള്ള സ്ഥാനത്തിന്റെ ഓഫ്‌സെറ്റ്:",
         "description": "[options] Below offset option"
     },
     "optBelowPositionOffsetTooltip": {
-        "message": "Amount to vertically offset the text in the below position (positive values move text down, negative values move text up)",
+        "message": "താഴെയുള്ള സ്ഥാനത്ത് ടെക്സ്റ്റ് ലംബമായി നീക്കാനുള്ള അളവ് (പോസിറ്റീവ് മൂല്യങ്ങൾ ടെക്സ്റ്റ് താഴേക്കും നെഗറ്റീവ് മൂല്യങ്ങൾ മുകളിലേക്കും നീക്കും)",
         "description": "[options] Tooltip for below position offset"
     },
     "optAbovePositionOffset": {
-        "message": "Above position offset:",
+        "message": "മുകളിലുള്ള സ്ഥാനത്തിന്റെ ഓഫ്‌സെറ്റ്:",
         "description": "[options] Above offset option"
     },
     "optAbovePositionOffsetTooltip": {
-        "message": "Amount to vertically offset the text in the above position (positive values move text up, negative values move text down)",
+        "message": "മുകളിലുള്ള സ്ഥാനത്ത് ടെക്സ്റ്റ് ലംബമായി നീക്കാനുള്ള അളവ് (പോസിറ്റീവ് മൂല്യങ്ങൾ ടെക്സ്റ്റ് മുകളിലേക്കും നെഗറ്റീവ് മൂല്യങ്ങൾ താഴേക്കും നീക്കും)",
         "description": "[options] Tooltip for above position offset"
     },
     "optOffsetUnitName": {
         "message": "px/%",
-        "description": "[options] Unit name (pixel) for offset amount"
-    },
-    "optBelowPositionOffsetUnit": {
-        "message": "Unit Type:",
-        "description": "[options] Set unit type for below offset"
+        "description": "[options] Unit badge showing pixels or percent ('px/%') for text offset input."
     },
     "optBelowPositionOffsetUnitTooltip": {
-        "message": "Choose between pixel or percentage based offset",
+        "message": "പിക്സലോ ശതമാനമോ അടിസ്ഥാനമാക്കിയുള്ള ഓഫ്‌സെറ്റ് തിരഞ്ഞെടുക്കുക",
         "description": "[options] Tooltip for setting unit for below position offset"
     },
     "optBelowPositionOffsetUnitPixel": {
         "message": "px",
-        "description": "[options] unit type pixel"
+        "description": "[options] Unit dropdown option: pixel ('px'). Keep identical to optAbovePositionOffsetUnitPixel."
     },
     "optBelowPositionOffsetUnitPercent": {
         "message": "%",
-        "description": "[options] Unit type percent"
-    },
-    "optAbovePositionOffsetUnit": {
-        "message": "Unit Type:",
-        "description": "[options] Set unit type for above offset"
+        "description": "[options] Unit dropdown option: percent ('%'). Keep identical to optAbovePositionOffsetUnitPercent."
     },
     "optAbovePositionOffsetUnitTooltip": {
-        "message": "Choose between pixel or percentage based offset",
+        "message": "പിക്സലോ ശതമാനമോ അടിസ്ഥാനമാക്കിയുള്ള ഓഫ്‌സെറ്റ് തിരഞ്ഞെടുക്കുക",
         "description": "[options] Tooltip for setting unit for above position offset"
     },
     "optAbovePositionOffsetUnitPixel": {
         "message": "px",
-        "description": "[options] unit type pixel"
+        "description": "[options] Unit dropdown option: pixel ('px'). Keep identical to optBelowPositionOffsetUnitPixel."
     },
     "optAbovePositionOffsetUnitPercent": {
         "message": "%",
-        "description": "[options] Unit type percent"
+        "description": "[options] Unit dropdown option: percent ('%'). Keep identical to optBelowPositionOffsetUnitPercent."
     },
     "optUseClipboardNameWhenSavingTooltip": {
-        "message": "Use the text in the clipboard as the file name when saving an image",
+        "message": "ചിത്രം സംരക്ഷിക്കുമ്പോൾ ക്ലിപ്പ്ബോർഡിലെ ടെക്സ്റ്റ് ഫയൽ നാമമായി ഉപയോഗിക്കുക",
         "description": "[options] Tooltip for use clipboard text as file name option"
     },
     "optUseClipboardNameWhenSaving": {
-        "message": "Use clipboard text as file name",
+        "message": "ക്ലിപ്പ്ബോർഡ് ടെക്സ്റ്റ് ഫയൽ നാമമായി ഉപയോഗിക്കുക",
         "description": "[options] Use clipboard text as file name option"
     },
     "optDisplayImageLoaderTooltip": {
-        "message": "Display a little spinner as image is loading (green:loading, red:error). Red spinner is optional.",
+        "message": "ചിത്രം ലോഡ് ചെയ്യുമ്പോൾ ഒരു ചെറിയ സ്പിന്നർ കാണിക്കുക (പച്ച: ലോഡിംഗ്, ചുവപ്പ്: പിശക്). ചുവപ്പ് സ്പിന്നർ ഐച്ഛികമാണ്.",
         "description": "[options] Tooltip for display image loader option"
     },
     "optDisplayImageLoader": {
-        "message": "Display a red spinner when image loading failed",
+        "message": "ചിത്രം ലോഡ് ചെയ്യുന്നത് പരാജയപ്പെടുമ്പോൾ ചുവപ്പ് സ്പിന്നർ കാണിക്കുക",
         "description": "[options] Display image loader option"
     },
     "optUseSeparateTabOrWindowForUnloadableUrlsTooltip": {
-        "message": "Useful for HTTPS sites such as Google Images that prevent loading of HTTP images",
+        "message": "HTTP ചിത്രങ്ങൾ ലോഡ് ചെയ്യുന്നത് തടയുന്ന Google Images പോലുള്ള HTTPS സൈറ്റുകൾക്ക് ഉപയോഗപ്രദമാണ്",
         "description": "[options] Tooltip for using separate tab or window for unloadable urls option"
     },
     "optUseSeparateTabOrWindowForUnloadableUrls": {
-        "message": "Try to open unloadable urls in separate:",
+        "message": "ലോഡ് ചെയ്യാനാകാത്ത URL-കൾ ഇതിൽ തുറക്കാൻ ശ്രമിക്കുക:",
         "description": "[options] Use separate tab or window for unloadable urls option"
     },
     "optUseSeparateTabForUnloadableUrls": {
-        "message": "Tab",
+        "message": "ടാബ്",
         "description": "[options] Use separate tab for unloadable urls option"
     },
     "optUseSeparateWindowForUnloadableUrls": {
-        "message": "Window",
+        "message": "വിൻഡോ",
         "description": "[options] Use separate window for unloadable urls option"
     },
     "optDownloadFolderTooltip": {
-        "message": "Subfolder(s) will be created if needed",
+        "message": "ആവശ്യമെങ്കിൽ ഉപഫോൾഡർ(കൾ) സൃഷ്ടിക്കും",
         "description": "[options] Tooltip for download folder option"
     },
     "optDownloadFolderPlaceholder": {
-        "message": "Example: animals/cats",
+        "message": "ഉദാഹരണം: animals/cats",
         "description": "[options] Placeholder for download folder option"
     },
     "optDownloadFolder": {
-        "message": "Save images, videos & audios to folder: Downloads/",
-        "description": "[options] Download folder option"
+        "message": "ചിത്രങ്ങളും വീഡിയോകളും ഓഡിയോകളും ഈ ഫോൾഡറിൽ സംരക്ഷിക്കുക: Downloads/",
+        "description": "[options] Label directly before subfolder input. Keep the literal 'Downloads/' prefix."
     },
     "optRenameDownloadsTooltip": {
-        "message": "Prefix original names of downloads with origin, size, duration and so on for easier management",
+        "message": "എളുപ്പത്തിലുള്ള ക്രമീകരണത്തിനായി ഡൗൺലോഡുകളുടെ യഥാർത്ഥ പേരുകൾക്ക് മുന്നിൽ ഉറവിടം, വലിപ്പം, ദൈർഘ്യം തുടങ്ങിയവ ചേർക്കുക",
         "description": "[options] Tooltip for rename downloads option"
     },
     "optRenameDownloads": {
-        "message": "Rename saved files by adding:",
-        "description": "[options] Rename downloads option"
+        "message": "സംരക്ഷിച്ച ഫയലുകളുടെ പേര് മാറ്റാൻ ഇവ ചേർക്കുക:",
+        "description": "[options] Label preceding five compact checkbox chips (origin, size, duration, index, caption) that prefix saved filenames."
     },
     "optAddDownloadOriginTooltip": {
-        "message": "Add origin (e.g. www.deviantart.com)",
+        "message": "ഉറവിടം ചേർക്കുക (ഉദാ. www.deviantart.com)",
         "description": "[options] Tooltip for add download origin option"
     },
     "optAddDownloadOrigin": {
-        "message": "origin",
-        "description": "[options] Add download origin option"
+        "message": "ഉറവിടം",
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends source hostname to saved filenames."
     },
     "optAddDownloadSizeTooltip": {
-        "message": "Add size (WxH) in pixels (e.g. 1024x750)",
+        "message": "വലിപ്പം (WxH) പിക്സലിൽ ചേർക്കുക (ഉദാ. 1024x750)",
         "description": "[options] Tooltip for add download size option"
     },
     "optAddDownloadSize": {
-        "message": "size",
-        "description": "[options] Add download size option"
+        "message": "വലിപ്പം",
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends pixel dimensions (WxH) to saved filenames."
     },
     "optAddDownloadDurationTooltip": {
-        "message": "Add duration (hh mm ss) of video (e.g. 00 16 35)",
+        "message": "വീഡിയോയുടെ ദൈർഘ്യം (hh mm ss) ചേർക്കുക (ഉദാ. 00 16 35)",
         "description": "[options] Tooltip for add download duration option"
     },
     "optAddDownloadDuration": {
-        "message": "duration",
-        "description": "[options] Add download duration option"
+        "message": "ദൈർഘ്യം",
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends video duration to saved filenames."
     },
     "optAddDownloadIndexTooltip": {
-        "message": "Add index of image in gallery (e.g: third image out of ten: 03-10)",
+        "message": "ആൽബത്തിലെ ചിത്രത്തിന്റെ ക്രമനമ്പർ ചേർക്കുക (ഉദാ: പത്തിൽ മൂന്നാമത്തെ ചിത്രം: 03-10)",
         "description": "[options] Tooltip for add download index option"
     },
     "optAddDownloadIndex": {
-        "message": "index",
-        "description": "[options] Add download index option"
+        "message": "ക്രമനമ്പർ",
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends gallery index (e.g. 03-10) to saved filenames."
     },
     "optAddDownloadCaptionTooltip": {
-        "message": "Add caption (e.g: Mona Lisa by Leonardo da Vinci)",
+        "message": "അടിക്കുറിപ്പ് ചേർക്കുക (ഉദാ: Mona Lisa by Leonardo da Vinci)",
         "description": "[options] Tooltip for add download caption option"
     },
     "optAddDownloadCaption": {
-        "message": "caption",
-        "description": "[options] Add download caption option"
+        "message": "അടിക്കുറിപ്പ്",
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends caption to saved filenames."
     },
     "optDownloadReplaceOriginalFilenameTooltip": {
-        "message": "Replace original filename or remove it if no value supplied (extension is preserved)",
+        "message": "യഥാർത്ഥ ഫയൽ നാമം മാറ്റുക അല്ലെങ്കിൽ മൂല്യം നൽകിയില്ലെങ്കിൽ അത് നീക്കം ചെയ്യുക (എക്സ്റ്റൻഷൻ നിലനിർത്തും)",
         "description": "[options] Tooltip for replace original filename when downloading option"
     },
     "optDownloadReplaceOriginalFilenamePlaceholder": {
-        "message": "Example: fullsize_image",
-        "description": "[options] Placeholder for download folder option"
+        "message": "ഉദാഹരണം: fullsize_image",
+        "description": "[options] Placeholder example for replacement filename (without extension)."
     },
     "optDownloadReplaceOriginalFilename": {
-        "message": "On save, replace original filename by:",
+        "message": "സംരക്ഷിക്കുമ്പോൾ യഥാർത്ഥ ഫയൽ നാമത്തിന് പകരം നൽകുക:",
         "description": "[options] Replace original filename when downloading option"
     },
     "optResetAllBannedImagesTooltip": {
-        "message": "After reset, all banned images, videos & audio tracks can be zoomed again",
+        "message": "പുനഃക്രമീകരണത്തിന് ശേഷം നിരോധിച്ച എല്ലാ ചിത്രങ്ങളും വീഡിയോകളും ഓഡിയോ ട്രാക്കുകളും വീണ്ടും സൂം ചെയ്യാനാകും",
         "description": "[options] Tooltip for reset all banned images option"
     },
     "optResetAllBannedImages": {
-        "message": "Reset all banned images, videos & audio tracks",
+        "message": "നിരോധിച്ച എല്ലാ ചിത്രങ്ങളും വീഡിയോകളും ഓഡിയോ ട്രാക്കുകളും പുനഃക്രമീകരിക്കുക",
         "description": "[options] Reset all banned images option"
     },
     "optButtonResetAllBannedImages": {
         "message": "പുനഃക്രമീകരിക്കുക",
-        "description": "[options] Reset all banned images button"
+        "description": "[options] Reset button label on Advanced tab next to banned media reset. Keep identical to optButtonReset."
     },
     "optSectionTroubleshooting": {
-        "message": "Troubleshooting",
+        "message": "പ്രശ്നപരിഹാരം",
         "description": "[options] Page section for troubleshooting"
     },
     "optEnableDebugTooltip": {
-        "message": "Display debug messages in browser's console (to open console: press F12)",
+        "message": "ബ്രൗസർ കൺസോളിൽ ഡീബഗ് സന്ദേശങ്ങൾ പ്രദർശിപ്പിക്കുക (കൺസോൾ തുറക്കാൻ: F12 അമർത്തുക)",
         "description": "[options] Tooltip for enable debug option"
     },
     "optEnableDebug": {
-        "message": "Enable debug logging",
+        "message": "ഡീബഗ് ലോഗിംഗ് പ്രവർത്തനക്ഷമമാക്കുക",
         "description": "[options] Enable debug option"
     },
     "optSectionSupportedFormats": {
-        "message": "Supported formats",
+        "message": "പിന്തുണയ്ക്കുന്ന ഫോർമാറ്റുകൾ",
         "description": "[options] Page section for supported formats"
     },
     "optSupportedImageFormats": {
-        "message": "Images :",
-        "description": "[options] Page section for supported image formats"
+        "message": "ചിത്രങ്ങൾ:",
+        "description": "[options] Inline group label before supported image format chips on Advanced tab."
     },
     "optSupportedVideoFormats": {
-        "message": "Video :",
-        "description": "[options] Page section for supported video formats"
+        "message": "വീഡിയോ:",
+        "description": "[options] Inline group label before supported video format chips on Advanced tab."
     },
     "optSupportedAudioFormats": {
-        "message": "Audio :",
-        "description": "[options] Page section for supported audio formats"
+        "message": "ഓഡിയോ:",
+        "description": "[options] Inline group label before supported audio format chips on Advanced tab."
     },
     "optSectionImportExportSettings": {
-        "message": "Import/Export",
+        "message": "ഇമ്പോർട്ട്/എക്സ്പോർട്ട്",
         "description": "[options] Page section for import/export"
     },
     "optSectionImportExportSettingsTooltip": {
-        "message": "Press export to get a string of your current settings. Press import to load your pasted settings",
-        "description": "[options] Tooltip for input and export options"
+        "message": "നിലവിലെ ക്രമീകരണങ്ങളുടെ സ്ട്രിംഗ് ലഭിക്കാൻ എക്സ്പോർട്ട് അമർത്തുക. ഒട്ടിച്ച ക്രമീകരണങ്ങൾ ലോഡ് ചെയ്യാൻ ഇമ്പോർട്ട് അമർത്തുക",
+        "description": "[options] Tooltip for import and export settings controls."
     },
     "optImportExportTextArea": {
-        "message": "Paste your saved settings here",
+        "message": "സംരക്ഷിച്ച ക്രമീകരണങ്ങൾ ഇവിടെ ഒട്ടിക്കുക",
         "description": "[options] Placeholder for import and export text area"
     },
     "optButtonImportSettings": {
-        "message": "Import",
+        "message": "ഇമ്പോർട്ട്",
         "description": "[options] Import a save string from the textarea"
     },
     "optButtonExportSettings": {
-        "message": "Export",
+        "message": "എക്സ്പോർട്ട്",
         "description": "[options] Export a save string into the textarea"
     },
     "optImport": {
-        "message": "Import Success!",
+        "message": "ഇമ്പോർട്ട് വിജയിച്ചു!",
         "description": "[options] Notification after successful import to options"
     },
     "optImportFailed": {
-        "message": "Import Failed",
+        "message": "ഇമ്പോർട്ട് പരാജയപ്പെട്ടു",
         "description": "[options] Notification after failed import to options"
     },
     "optPageFAQ": {
@@ -916,287 +868,283 @@
         "description": "[options] Page title for FAQ"
     },
     "optSectionFAQ": {
-        "message": "Frequently Asked Questions",
+        "message": "പതിവ് ചോദ്യങ്ങൾ",
         "description": "[options] Page section for Frequently Asked Questions"
     },
     "optFAQ_Q1": {
-        "message": "I edited some options, but I see no changes.",
+        "message": "ഞാൻ ചില ഓപ്ഷനുകൾ മാറ്റി, പക്ഷേ മാറ്റങ്ങളൊന്നും കാണുന്നില്ല.",
         "description": "[options] FAQ Question 1"
     },
     "optFAQ_A1_AutoSave": {
-        "message": "Options are saved automatically as soon as you change them (no Save button needed).",
+        "message": "നിങ്ങൾ മാറ്റങ്ങൾ വരുത്തുന്ന ഉടൻ തന്നെ ഓപ്ഷനുകൾ സ്വയമേവ സംരക്ഷിക്കപ്പെടും (സേവ് ബട്ടൺ ആവശ്യമില്ല).",
         "description": "[options] FAQ Answer 1 part 1 (auto-save)"
     },
     "optFAQ_Reload": {
-        "message": "Reload the page (F5) if a setting doesn't apply immediately.",
+        "message": "ഒരു ക്രമീകരണം ഉടൻ പ്രാബല്യത്തിൽ വരുന്നില്ലെങ്കിൽ പേജ് റീലോഡ് ചെയ്യുക (F5).",
         "description": "[options] FAQ generic reload hint"
     },
     "optFAQ_OpenSetting": {
-        "message": "Open setting",
+        "message": "ക്രമീകരണം തുറക്കുക",
         "description": "[options] Link label in FAQ that jumps directly to a setting"
     },
     "optFAQ_Q2": {
-        "message": "I want to hide the mouse cursor on zoomed image or video.",
+        "message": "സൂം ചെയ്ത ചിത്രത്തിലോ വീഡിയോയിലോ മൗസ് കർസർ മറയ്ക്കണം.",
         "description": "[options] FAQ Question 2"
     },
     "optFAQ_A2_1": {
-        "message": "In Options -> General -> Delays, activate \"Hide mouse cursor\"",
-        "description": "[options] FAQ Answer 2 part 1"
+        "message": "ഓപ്ഷനുകൾ -> പൊതുവായ -> താമസങ്ങൾ എന്നതിൽ \"ഇതിനുശേഷം മൗസ് കർസർ മറയ്ക്കുക\" പ്രവർത്തനക്ഷമമാക്കുക",
+        "description": "[options] FAQ instruction referencing UI path. Match translated labels for optPageGeneral, optSectionDelays, and optHideMouseCursor (without the trailing 'after:')."
     },
     "optFAQ_Q3": {
-        "message": "I need HoverZoom+ to be active for some sites only.",
+        "message": "ചില സൈറ്റുകളിൽ മാത്രം HoverZoom+ സജീവമാകണം.",
         "description": "[options] FAQ Question 3"
     },
     "optFAQ_A3_1": {
-        "message": "E.g. to activate HoverZoom+ on DeviantArt.com & 1X.com:",
-        "description": "[options] FAQ Answer 3 part 1"
+        "message": "ഉദാ. DeviantArt.com & 1X.com എന്നിവയിൽ HoverZoom+ സജീവമാക്കാൻ:",
+        "description": "[options] FAQ Answer 3 intro. Keep literal domain examples 'DeviantArt.com' and '1X.com'."
     },
     "optFAQ_A3_2": {
-        "message": "In Options -> Sites, activate \"Whitelist mode\"",
-        "description": "[options] FAQ Answer 3 part 2"
+        "message": "ഓപ്ഷനുകൾ -> സൈറ്റുകൾ എന്നതിൽ \"വൈറ്റ്‌ലിസ്റ്റ് മോഡ്\" പ്രവർത്തനക്ഷമമാക്കുക",
+        "description": "[options] FAQ instruction referencing UI path. Match translated labels for optPageSites and optWhitelistMode."
     },
     "optFAQ_A3_3": {
-        "message": "Add DeviantArt.com & 1X.com to list of URLs (not case-sensitive)",
-        "description": "[options] FAQ Answer 3 part 3"
+        "message": "URL പട്ടികയിലേക്ക് DeviantArt.com & 1X.com ചേർക്കുക (വലിയക്ഷര-ചെറിയക്ഷര വ്യത്യാസമില്ല)",
+        "description": "[options] FAQ Answer 3 step. Keep literal domain examples 'DeviantArt.com' and '1X.com'."
     },
     "optFAQ_Q4": {
-        "message": "I want to zoom an image or video to its original size even if larger than screen.",
+        "message": "സ്ക്രീനിനേക്കാൾ വലുതാണെങ്കിലും ഒരു ചിത്രമോ വീഡിയോയോ യഥാർത്ഥ വലിപ്പത്തിൽ സൂം ചെയ്യണം.",
         "description": "[options] FAQ Question 4"
     },
     "optFAQ_A4_1": {
-        "message": "Hover over an image or video then lock it on screen (default action key: \"L\")",
-        "description": "[options] FAQ Answer 4 part 1"
+        "message": "ഒരു ചിത്രത്തിന്മേലോ വീഡിയോയിലോ ഹോവർ ചെയ്ത് സ്ക്രീനിൽ ലോക്ക് ചെയ്യുക (സ്ഥിരസ്ഥിതി ആക്ഷൻ കീ: \"L\")",
+        "description": "[options] FAQ Answer 4 step 1. Keep literal default lock key \"L\" unchanged."
     },
     "optFAQ_A4_2": {
-        "message": "Image or video is now displayed fullsize. You can zoom in or out using mousewheel.",
+        "message": "ചിത്രമോ വീഡിയോയോ ഇപ്പോൾ പൂർണ്ണ വലിപ്പത്തിൽ കാണിക്കുന്നു. മൗസ് വീൽ ഉപയോഗിച്ച് സൂം ഇൻ അല്ലെങ്കിൽ സൂം ഔട്ട് ചെയ്യാം.",
         "description": "[options] FAQ Answer 4 part 2"
     },
     "optFAQ_Q5": {
-        "message": "Action keys do not work!",
+        "message": "ആക്ഷൻ കീകൾ പ്രവർത്തിക്കുന്നില്ല!",
         "description": "[options] FAQ Question 5"
     },
     "optFAQ_A5_1": {
-        "message": "Sometimes action keys seem to be broken, this usually happens when page has lost focus.",
+        "message": "ചിലപ്പോൾ ആക്ഷൻ കീകൾ പ്രവർത്തിക്കാത്തതായി തോന്നാം; പേജിന് ഫോക്കസ് നഷ്ടപ്പെടുമ്പോഴാണ് ഇത് സാധാരണയായി സംഭവിക്കുന്നത്.",
         "description": "[options] FAQ Answer 5 part 1"
     },
     "optFAQ_A5_2": {
-        "message": "Just click anywhere on page to regain focus.",
+        "message": "ഫോക്കസ് തിരികെ ലഭിക്കാൻ പേജിൽ എവിടെയെങ്കിലും ക്ലിക്ക് ചെയ്യുക.",
         "description": "[options] FAQ Answer 5 part 2"
     },
     "optFAQ_A5_3": {
-        "message": "In Options -> Advanced, you can activate \"Enable Action Keys focus overlay message\", so you'll get a warning message when focus is lost.",
-        "description": "[options] FAQ Answer 5 part 3"
+        "message": "ഓപ്ഷനുകൾ -> വിപുലമായത് എന്നതിൽ നിങ്ങൾക്ക് \"ഫോക്കസ് ഇല്ലെന്ന സന്ദേശം പ്രവർത്തനക്ഷമമാക്കുക\" തിരഞ്ഞെടുക്കാം, അതുവഴി ഫോക്കസ് നഷ്ടപ്പെടുമ്പോൾ മുന്നറിയിപ്പ് സന്ദേശം ലഭിക്കും.",
+        "description": "[options] FAQ instruction referencing UI path. Match translated labels for optPageAdvanced and optEnableNoFocusMsg."
     },
     "optFAQ_Q7": {
-        "message": "I hover an image or video but sometimes nothing happens!",
+        "message": "ഒരു ചിത്രത്തിലോ വീഡിയോയിലോ ഹോവർ ചെയ്യുമ്പോൾ ചിലപ്പോൾ ഒന്നും സംഭവിക്കുന്നില്ല!",
         "description": "[options] FAQ Question 7"
     },
     "optFAQ_A7": {
-        "message": "Scroll down or click anywhere on page to wake up HoverZoom+!",
+        "message": "HoverZoom+ വീണ്ടും സജീവമാക്കാൻ താഴേക്ക് സ്ക്രോൾ ചെയ്യുകയോ പേജിൽ എവിടെയെങ്കിലും ക്ലിക്ക് ചെയ്യുകയോ ചെയ്യുക!",
         "description": "[options] FAQ Answer 7"
     },
-    "optPixelsUnitName": {
-        "message": "pixels",
-        "description": "[options] Unit name (pixels)"
-    },
     "optActionKeyTitle": {
-        "message": "Activate HoverZoom+",
+        "message": "HoverZoom+ സജീവമാക്കുക",
         "description": "[options] Action key title"
     },
     "optActionKeyDescription": {
-        "message": "If a key is set, HoverZoom+ will be active only when this key is held down.",
+        "message": "ഒരു കീ സജ്ജമാക്കിയാൽ, ആ കീ അമർത്തിപ്പിടിച്ചിരിക്കുമ്പോൾ മാത്രമേ HoverZoom+ സജീവമാകൂ.",
         "description": "[options] Action key description"
     },
     "optToggleKeyTitle": {
-        "message": "Toggle HoverZoom+",
+        "message": "HoverZoom+ ടോഗിൾ ചെയ്യുക",
         "description": "[options] Action key title"
     },
     "optToggleKeyDescription": {
-        "message": "Enable/disable HoverZoom+",
+        "message": "HoverZoom+ പ്രവർത്തനക്ഷമമാക്കുക/പ്രവർത്തനരഹിതമാക്കുക",
         "description": "[options] Action key description"
     },
     "optCloseKeyTitle": {
-        "message": "Close image",
+        "message": "ചിത്രം അടയ്ക്കുക",
         "description": "[options] Action key title"
     },
     "optCloseKeyDescription": {
-        "message": "Press this key to close zoomed image or video.",
+        "message": "സൂം ചെയ്ത ചിത്രമോ വീഡിയോയോ അടയ്ക്കാൻ ഈ കീ അമർത്തുക.",
         "description": "[options] Action key description"
     },
     "optHideKeyTitle": {
-        "message": "Hide image",
+        "message": "ചിത്രം മറയ്ക്കുക",
         "description": "[options] Action key title"
     },
     "optHideKeyDescription": {
-        "message": "Holding this key down hides the zoomed image or video. Use it when the picture hides elements that are also displayed on mouseover.",
+        "message": "ഈ കീ അമർത്തിപ്പിടിക്കുമ്പോൾ സൂം ചെയ്ത ചിത്രമോ വീഡിയോയോ മറയ്ക്കുന്നു. മൗസ്ഓവറിൽ കാണിക്കുന്ന മറ്റ് ഘടകങ്ങളെ ചിത്രം മറയ്ക്കുമ്പോൾ ഇത് ഉപയോഗിക്കുക.",
         "description": "[options] Action key description"
     },
     "optBanKeyTitle": {
-        "message": "Ban image",
+        "message": "ചിത്രം നിരോധിക്കുക",
         "description": "[options] Action key title"
     },
     "optBanKeyDescription": {
-        "message": "Holding this key down adds the zoomed image or video to ban list. Use it when you do not want an image or video to be zoomed again on this page.",
+        "message": "ഈ കീ അമർത്തിപ്പിടിക്കുമ്പോൾ സൂം ചെയ്ത ചിത്രമോ വീഡിയോയോ നിരോധന പട്ടികയിലേക്ക് ചേർക്കുന്നു. ഈ പേജിൽ ഒരു ചിത്രമോ വീഡിയോയോ വീണ്ടും സൂം ചെയ്യാതിരിക്കാൻ ഇത് ഉപയോഗിക്കുക.",
         "description": "[options] Action key description"
     },
     "optOpenImageInWindowKeyTitle": {
-        "message": "Open image in a new window",
+        "message": "ചിത്രം പുതിയ വിൻഡോയിൽ തുറക്കുക",
         "description": "[options] Action key title"
     },
     "optOpenImageInWindowKeyDescription": {
-        "message": "Press this key to open the image or video you are currently viewing in a new window. Press this key again to close the window.",
+        "message": "നിലവിൽ കാണുന്ന ചിത്രമോ വീഡിയോയോ പുതിയ വിൻഡോയിൽ തുറക്കാൻ ഈ കീ അമർത്തുക. വിൻഡോ അടയ്ക്കാൻ ഈ കീ വീണ്ടും അമർത്തുക.",
         "description": "[options] Action key description"
     },
     "optOpenImageInTabKeyTitle": {
-        "message": "Open image in a new tab",
+        "message": "ചിത്രം പുതിയ ടാബിൽ തുറക്കുക",
         "description": "[options] Action key title"
     },
     "optOpenImageInTabKeyDescription": {
-        "message": "Press this key to open the image or video you are currently viewing in a new tab. Press this key again to close the tab. Shift+key opens the image in a background tab.",
+        "message": "നിലവിൽ കാണുന്ന ചിത്രമോ വീഡിയോയോ പുതിയ ടാബിൽ തുറക്കാൻ ഈ കീ അമർത്തുക. ടാബ് അടയ്ക്കാൻ ഈ കീ വീണ്ടും അമർത്തുക. Shift+കീ ഉപയോഗിച്ചാൽ ചിത്രം പശ്ചാത്തല ടാബിൽ തുറക്കും.",
         "description": "[options] Action key description"
     },
     "optLockImageKeyTitle": {
-        "message": "Lock image on screen",
+        "message": "ചിത്രം ലോക്ക് ചെയ്യുക",
         "description": "[options] Action key title"
     },
     "optLockImageKeyDescription": {
-        "message": "Press this key to lock the image or video in the center of the page, allowing you to zoom and pan around. Press close key or click outside the image to unlock.",
+        "message": "ചിത്രമോ വീഡിയോയോ പേജിന്റെ മധ്യത്തിൽ ലോക്ക് ചെയ്യാൻ ഈ കീ അമർത്തുക; ഇതിലൂടെ സൂം ചെയ്യാനും ചുറ്റും നീക്കാനും കഴിയും. അൺലോക്ക് ചെയ്യാൻ ക്ലോസ് കീ അമർത്തുകയോ ചിത്രത്തിന് പുറത്ത് ക്ലിക്ക് ചെയ്യുകയോ ചെയ്യുക.",
         "description": "[options] Action key description"
     },
     "optSaveImageKeyTitle": {
-        "message": "Save image",
+        "message": "ചിത്രം സംരക്ഷിക്കുക",
         "description": "[options] Action key title"
     },
     "optSaveImageKeyDescription": {
-        "message": "Press this key to save the image or video you are currently viewing. (Requires 'Enable saving media with action key' to be checked)",
-        "description": "[options] Action key description"
+        "message": "നിലവിൽ കാണുന്ന ചിത്രമോ വീഡിയോയോ സംരക്ഷിക്കാൻ ഈ കീ അമർത്തുക. ('മീഡിയ സംരക്ഷിക്കാൻ അനുവദിക്കുക' എന്നത് തിരഞ്ഞെടുത്തിരിക്കണം)",
+        "description": "[options] Action key description. Match the translated label for optAllowMediaSaving."
     },
     "optFullZoomKeyTitle": {
-        "message": "Activate full zoom",
+        "message": "പൂർണ്ണ സൂം സജീവമാക്കുക",
         "description": "[options] Action key title"
     },
     "optFullZoomKeyDescription": {
-        "message": "When this key is held down, the picture is displayed using all available space. Useful for high resolution pictures only.",
+        "message": "ഈ കീ അമർത്തിപ്പിടിക്കുമ്പോൾ, ലഭ്യമായ എല്ലാ ഇടവും ഉപയോഗിച്ച് ചിത്രം പ്രദർശിപ്പിക്കും. ഉയർന്ന റെസല്യൂഷനുള്ള ചിത്രങ്ങൾക്ക് മാത്രമേ ഇത് ഉപയോഗപ്രദമാകൂ.",
         "description": "[options] Action key description"
     },
     "optCopyImageKeyTitle": {
-        "message": "Copy image to clipboard",
+        "message": "ചിത്രം ക്ലിപ്പ്ബോർഡിലേക്ക് പകർത്തുക",
         "description": "[options] Action key title"
     },
     "optCopyImageKeyDescription": {
-        "message": "When this key is pressed, the image is copied into the clipboard.",
+        "message": "ഈ കീ അമർത്തുമ്പോൾ ചിത്രം ക്ലിപ്പ്ബോർഡിലേക്ക് പകർത്തപ്പെടും.",
         "description": "[options] Action key description"
     },
     "optCopyImageUrlKeyTitle": {
-        "message": "Copy image URL to clipboard",
+        "message": "ചിത്രത്തിന്റെ URL ക്ലിപ്പ്ബോർഡിലേക്ക് പകർത്തുക",
         "description": "[options] Action key title"
     },
     "optCopyImageUrlKeyDescription": {
-        "message": "When this key is pressed, the image's or video's URL is copied into the clipboard.",
+        "message": "ഈ കീ അമർത്തുമ്പോൾ ചിത്രത്തിന്റെയോ വീഡിയോയുടെയോ URL ക്ലിപ്പ്ബോർഡിലേക്ക് പകർത്തപ്പെടും.",
         "description": "[options] Action key description"
     },
     "optPrevImgKeyTitle": {
-        "message": "View previous image in a gallery",
+        "message": "ആൽബത്തിലെ മുൻ ചിത്രം കാണുക",
         "description": "[options] Action key title"
     },
     "optPrevImgKeyDescription": {
-        "message": "Press this key to view the previous image in a gallery.",
+        "message": "ആൽബത്തിലെ മുൻ ചിത്രം കാണാൻ ഈ കീ അമർത്തുക.",
         "description": "[options] Action key description"
     },
     "optNextImgKeyTitle": {
-        "message": "View next image in a gallery",
+        "message": "ആൽബത്തിലെ അടുത്ത ചിത്രം കാണുക",
         "description": "[options] Action key title"
     },
     "optNextImgKeyDescription": {
-        "message": "Press this key to view the next image in a gallery.",
+        "message": "ആൽബത്തിലെ അടുത്ത ചിത്രം കാണാൻ ഈ കീ അമർത്തുക.",
         "description": "[options] Action key description"
     },
     "optFlipImageKeyTitle": {
-        "message": "Flip image",
+        "message": "ചിത്രം ഫ്ലിപ്പ് ചെയ്യുക",
         "description": "[options] Action key title"
     },
     "optFlipImageKeyDescription": {
-        "message": "Press this key to alternately flip image vertically and horizontally. Handy for reading texts & logos in mirrored images or videos.",
+        "message": "ചിത്രം മാറിമാറി ലംബമായും തിരശ്ചീനമായും ഫ്ലിപ്പ് ചെയ്യാൻ ഈ കീ അമർത്തുക. കണ്ണാടിപോലെ തിരിഞ്ഞ ചിത്രങ്ങളിലോ വീഡിയോകളിലോ ഉള്ള ടെക്സ്റ്റും ലോഗോകളും വായിക്കാൻ ഇത് സഹായകരമാണ്.",
         "description": "[options] Action key description"
     },
-    "optrotateImageKeyTitle": {
-        "message": "Rotate image",
-        "description": "[options] Action key title"
+    "optRotateImageKeyTitle": {
+        "message": "ചിത്രം തിരിക്കുക",
+        "description": "[options] Action key title. Rotates the image or video."
     },
-    "optrotateImageKeyDescription": {
-        "message": "Press this key to rotate image.",
-        "description": "[options] Action key description"
+    "optRotateImageKeyDescription": {
+        "message": "ചിത്രം തിരിക്കാൻ ഈ കീ അമർത്തുക.",
+        "description": "[options] Action key description. Rotates the image or video."
     },
     "optFooterSourceCode": {
-        "message": "Source code",
+        "message": "സോഴ്സ് കോഡ്",
         "description": "[options] Source code link in page footer"
     },
     "optFooterChangelog": {
-        "message": "Changelog",
+        "message": "ചേഞ്ച്‌ലോഗ്",
         "description": "[options] Changelog link in page footer"
     },
     "optFooterReportIssue": {
-        "message": "Report a bug",
+        "message": "ബഗ് റിപ്പോർട്ട് ചെയ്യുക",
         "description": "[options] Report a bug link in page footer"
     },
     "optFooterVersionCopyright": {
-        "message": "Version $1 - © 2014-$2 Oleg Anashkin",
-        "description": "[options] Copyright and version number in page footer"
+        "message": "പതിപ്പ് $1 - © 2014-$2 Oleg Anashkin",
+        "description": "[options] Copyright and version line in sidebar footer. '$1' is version, '$2' is current year. Keep '$1', '$2', '2014-$2', and 'Oleg Anashkin' unchanged."
     },
     "msgClickPageToPlayVideo": {
-        "message": "click anywhere on the page then hover again",
-        "description": "User must interact with the document first to play video: https://goo.gl/xX8pDD"
+        "message": "പേജിൽ എവിടെയെങ്കിലും ക്ലിക്ക് ചെയ്തശേഷം വീണ്ടും ഹോവർ ചെയ്യുക",
+        "description": "[viewer] Overlay message shown when browser autoplay policy requires a click on the page before playing zoomed video."
     },
     "msgClickPageToActivateActionKeys": {
-        "message": "click anywhere on the page to activate Action Keys",
-        "description": "Action keys are active only if page is focused"
+        "message": "ആക്ഷൻ കീകൾ സജീവമാക്കാൻ പേജിൽ എവിടെയെങ്കിലും ക്ലിക്ക് ചെയ്യുക",
+        "description": "[viewer] One-time overlay warning shown when the page lacks focus and action keys cannot fire."
     },
     "optTheme": {
-        "message": "Theme:",
+        "message": "തീം:",
         "description": "[options] Theme selector label"
     },
     "optThemeSystem": {
-        "message": "System",
+        "message": "സിസ്റ്റം",
         "description": "[options] Follow operating system color scheme"
     },
     "optThemeLight": {
-        "message": "Light",
+        "message": "ലൈറ്റ്",
         "description": "[options] Light color scheme"
     },
     "optThemeDark": {
-        "message": "Dark",
+        "message": "ഡാർക്ക്",
         "description": "[options] Dark color scheme"
     },
     "optFilterPluginsPlaceholder": {
-        "message": "Filter plugins...",
+        "message": "പ്ലഗിനുകൾ ഫിൽട്ടർ ചെയ്യുക...",
         "description": "[options] Search placeholder for filtering plugins list"
     },
     "optPluginCount": {
-        "message": "$1 of $2 enabled",
-        "description": "[options] Count of enabled plugins out of total"
+        "message": "$2 എണ്ണത്തിൽ $1 എണ്ണം പ്രവർത്തനക്ഷമം",
+        "description": "[options] Counter in Plugins toolbar. '$1' is enabled count, '$2' is total count. Keep '$1' and '$2' unchanged."
     },
     "optButtonResetConfirm": {
-        "message": "Click again to confirm",
-        "description": "[options] Confirmation prompt shown on first click of Reset button"
+        "message": "സ്ഥിരീകരിക്കാൻ വീണ്ടും ക്ലിക്ക് ചെയ്യുക",
+        "description": "[popup] Inline confirmation label shown on Reset button after first click (2-click confirm)."
     },
     "optResetConfirmMessage": {
-        "message": "Reset all Hover Zoom+ options to factory defaults?",
-        "description": "[options] Confirmation dialog text before resetting all options to factory defaults"
+        "message": "എല്ലാ Hover Zoom+ ഓപ്ഷനുകളും സ്ഥിരസ്ഥിതി ക്രമീകരണങ്ങളിലേക്ക് പുനഃക്രമീകരിക്കണോ?",
+        "description": "[options] Confirmation dialog body text before resetting all options to factory defaults."
     },
     "optResetDone": {
-        "message": "Options reset to factory settings.",
+        "message": "ഓപ്ഷനുകൾ സ്ഥിരസ്ഥിതി ക്രമീകരണങ്ങളിലേക്ക് പുനഃക്രമീകരിച്ചു.",
         "description": "[options] Notification after resetting options to factory settings"
     },
     "optButtonCopy": {
-        "message": "Copy",
+        "message": "പകർത്തുക",
         "description": "[options] Copy exported settings button label"
     },
     "optCopied": {
-        "message": "Copied to clipboard.",
+        "message": "ക്ലിപ്പ്ബോർഡിലേക്ക് പകർത്തി.",
         "description": "[options] Notification after copying exported settings"
     },
     "popUnavailableSite": {
-        "message": "Not available on this page",
-        "description": "[popup] Shown when per-site toggle cannot be used on browser internal pages"
+        "message": "ഈ പേജിൽ ലഭ്യമല്ല",
+        "description": "[popup] Status text shown on browser internal pages (chrome://, about:, store pages) where the per-site toggle cannot be used."
     }
 }

@@ -1,5 +1,11 @@
-Zoom images/videos on all your favorite websites (Facebook, Amazon, etc). Hover your mouse over any image on the supported websites and the extension will automatically enlarge the image to its full size, making sure that it still fits into the browser window.
+Halakan tetikus anda pada mana-mana imej atau lakaran kecil video untuk melihatnya pada saiz penuh, diskalakan secara automatik agar muat dalam tetingkap pelayar anda. Tidak perlu mengklik pautan atau membuka tab tambahan hanya untuk melihat gambar.
 
-This is an open source version of the original HoverZoom extension which is now overrun by malware and deleted from store. In this version all spyware has been removed, many bugs were fixed and new features were added. It doesn't collect any statistics whatsoever. The only permission it needs is to access data on all websites (to extract full images), and *optional* permissions to access browser history, download/save images or get tab urls for per-site configuration.
+Ciri:
+- Berfungsi pada lebih 350 laman web (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr, dan banyak lagi), serta pautan imej, video dan audio terus di mana-mana sahaja di web.
+- Menyokong galeri berbilang imej (tatal atau gunakan kekunci anak panah untuk menukar imej) serta main balik video/audio secara terus.
+- Pintasan papan kekunci dan tetikus untuk mengunci, menzum dan menyorot pratonton, menyimpan fail, menyalin imej atau pautan, atau memerlukan kekunci tahan sebelum menzum.
+- Lumpuhkan sambungan pada laman tertentu, atau tukar ke mod senarai putih, terus daripada tetingkap timbul bar alat.
 
-Sometimes sites change design and when it happens, the extension needs to be updated. Please report any issues with zoom not working by using Support tab or https://github.com/extesy/hoverzoom/issues page.
+Hover Zoom+ adalah percuma, sumber terbuka dan tidak mengumpul sebarang data pengguna atau analitik. Akses laman hanya digunakan untuk mencari dan memuatkan imej serta video bersaiz penuh. Memuat turun fail dan menambahkan pautan yang dilihat ke sejarah pelayar menggunakan kebenaran pilihan yang hanya diminta jika anda mendayakan ciri tersebut.
+
+Laman web kadangkala menukar reka letaknya, yang boleh mengganggu fungsi zum sehingga sambungan dikemas kini. Jika sesuatu tidak berfungsi, sila laporkannya dalam tab Sokongan atau di GitHub: https://github.com/extesy/hoverzoom/issues

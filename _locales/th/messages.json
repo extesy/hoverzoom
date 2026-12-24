@@ -1,42 +1,26 @@
 {
     "extName": {
         "message": "Hover Zoom+",
-        "description": "Extension name"
+        "description": "Extension brand name displayed in toolbar, store listings, and headers. Do not translate."
     },
     "extShortName": {
-        "message": "Hover Zoom+",
-        "description": "Short extension name"
+        "message": "HoverZoom",
+        "description": "Short internal extension name. Do not translate."
     },
     "extDescription": {
-        "message": "ซูมรูปภาพ/วิดีโอบนเว็บไซต์โปรดทั้งหมดของคุณ (Facebook, Amazon ฯลฯ) เพียงลากเมาส์ไปเหนือรูปภาพเพื่อขยาย",
-        "description": "Extension description in Chrome webstore (max. 132 characters)"
-    },
-    "popDisableForAllSites": {
-        "message": "ปิดใช้งานสําหรับทุกไซต์",
-        "description": "[popup] Disable the extension"
-    },
-    "popAllowPerSiteToggle": {
-        "message": "อนุญาตให้กำหนดค่าส่วนขยายแยกตามแต่ละเว็บไซต์",
-        "description": "[popup] Allow per-site extension configuration"
+        "message": "ซูมรูปภาพ/วิดีโอบนเว็บไซต์โปรดทั้งหมดของคุณ (Facebook, Amazon ฯลฯ) เพียงวางเมาส์เหนือรูปภาพเพื่อขยาย",
+        "description": "Short extension description for Chrome Web Store listing (strict max. 132 characters)."
     },
     "popDisableForSite": {
-        "message": "ปิดใช้งานสำหรับเว็บไซต์นี้ $1",
-        "description": "[popup] Disables the extension for a specific site"
+        "message": "ปิดใช้งานสำหรับ $1",
+        "description": "[popup] Toggle label in blacklist mode. '$1' is replaced with the current site hostname (e.g. reddit.com). Keep '$1' unchanged."
     },
     "popEnableForSite": {
-        "message": "เปิดใช้งานสำหรับเว็บไซต์นี้ $1",
-        "description": "[popup] Enables the extension for a specific site"
-    },
-    "popPreloadImages": {
-        "message": "โหลดภาพที่ซูมไว้ล่วงหน้า",
-        "description": "[popup] Preload zoomed images"
-    },
-    "popPreloadingImages": {
-        "message": "โหลดล่วงหน้า...",
-        "description": "[popup] Preloading zoomed images"
+        "message": "เปิดใช้งานสำหรับ $1",
+        "description": "[popup] Toggle label in whitelist mode. '$1' is replaced with the current site hostname (e.g. reddit.com). Keep '$1' unchanged."
     },
     "popMoreOptions": {
-        "message": "ดูตัวเลือกอื่น ๆ",
+        "message": "ตัวเลือกเพิ่มเติม",
         "description": "[popup] More options"
     },
     "optTitle": {
@@ -44,55 +28,39 @@
         "description": "[options] Page title"
     },
     "optButtonDisableAllPlugins": {
-        "message": "ปิดการใช้งานทั้งหมด",
-        "description": "[options] disable all plugins button label"
+        "message": "ปิดใช้งานทั้งหมด",
+        "description": "[options] Button label on Plugins tab to disable all visible plugins. Use an antonym pair with optButtonEnableAllPlugins (Disable/Enable)."
     },
     "optButtonEnableAllPlugins": {
         "message": "เปิดใช้งานทั้งหมด",
-        "description": "[options] enable all plugins button label"
-    },
-    "optButtonSave": {
-        "message": "บันทึก",
-        "description": "[options] Save button label"
+        "description": "[options] Button label on Plugins tab to enable all visible plugins. Use an antonym pair with optButtonDisableAllPlugins (Enable/Disable)."
     },
     "optButtonCancel": {
         "message": "ยกเลิก",
-        "description": "[options] Cancel button label"
+        "description": "[options] Cancel button label inside the Options reset confirmation dialog."
     },
     "optButtonReset": {
         "message": "รีเซ็ต",
-        "description": "[options] Reset button label"
+        "description": "[options] Button label in Options sidebar footer, reset dialog, and Popup footer. Keep identical to optButtonResetAllBannedImages."
     },
     "optSaved": {
-        "message": "บันทึกตัวเลือกแล้ว, การตั้งค่าบางอย่างอาจต้องรีเฟรชหน้าเว็บ",
-        "description": "[options] Notification after saving options"
-    },
-    "optCancel": {
-        "message": "การปรับเปลี่ยน(s) ถูกยกเลิก",
-        "description": "[options] Notification after cancelling modification(s) to options"
-    },
-    "optReset": {
-        "message": "ตัวเลือกรีเซ็ตเป็นการตั้งค่าจากโรงงาน บันทึกเพื่อนําไปใช้",
-        "description": "[options] Notification after resetting options to factory settings"
+        "message": "บันทึกตัวเลือกแล้ว การตั้งค่าบางอย่างอาจต้องรีเฟรชหน้าเว็บ",
+        "description": "[options] Toast notification shown after options are auto-saved."
     },
     "optPageGeneral": {
         "message": "ทั่วไป",
         "description": "[options] Page title for general options"
     },
     "optExtensionEnabled": {
-        "message": "เปิดใช้งาน Hover Zoom+",
+        "message": "เปิดใช้งาน Hover Zoom",
         "description": "[options] Enable Hover Zoom+ option"
     },
-    "optDarkMode": {
-        "message": "โหมดกลางคืน",
-        "description": "[options] Enable dark mode for Options & Popup"
-    },
     "optSectionView": {
-        "message": "ดูผลลัพธ์",
+        "message": "ตัวแสดงภาพ",
         "description": "[options] Page section for viewer options"
     },
     "optSectionVideo": {
-        "message": "วีดิโอ",
+        "message": "วิดีโอ",
         "description": "[options] Page section for video options"
     },
     "optSectionAudio": {
@@ -100,91 +68,91 @@
         "description": "[options] Page section for audio options"
     },
     "optZoomFactor": {
-        "message": "ขยายภาพที่ซูมแล้วโดยใช้ปัจจัยนี้:",
+        "message": "ขยายภาพที่ซูมด้วยอัตราส่วนนี้:",
         "description": "[options] Adjust the size of zoomed images option"
     },
     "optZoomFactorUnitName": {
-        "message": "เวลา",
-        "description": "[options] Unit name (percentage) for zoomed images size option"
+        "message": "เท่า",
+        "description": "[options] Multiplier unit right after the zoom factor number (e.g. '2 times'), NOT clock time or percentage."
     },
     "optZoomFactorTooltip": {
-        "message": "คูณขนาดของภาพที่ซูมเข้าด้วยค่าตัวเลขนี้",
+        "message": "คูณขนาดของภาพที่ซูมด้วยค่านี้",
         "description": "[options] Tooltip for adjust the size of zoomed images option"
     },
     "optMaxWidth": {
         "message": "กำหนดความกว้างสูงสุดของภาพที่ซูม:",
-        "description": "[options] Adjust the size of zoomed images option"
+        "description": "[options] Label before pixel input setting max width of zoomed images (0 = no limit)."
     },
     "optMaxWidthTooltip": {
-        "message": "กำหนดความกว้างสูงสุดของภาพที่ซูมด้วยค่านี้ (หากเป็น 0 แสดงว่าไม่มีการจำกัดความกว้าง)",
-        "description": "[options] Tooltip for adjust the size of zoomed images option"
+        "message": "กำหนดความกว้างสูงสุดของภาพที่ซูมด้วยค่านี้ (0 หมายถึงไม่จำกัด)",
+        "description": "[options] Tooltip for max width of zoomed images option."
     },
     "optMaxHeight": {
         "message": "กำหนดความสูงสูงสุดของภาพที่ซูม:",
-        "description": "[options] Adjust the size of zoomed images option"
+        "description": "[options] Label before pixel input setting max height of zoomed images (0 = no limit)."
     },
     "optMaxHeightTooltip": {
-        "message": "ตั้งค่าความสูงสูงสุดของภาพที่ซูมโดยใช้ค่าตัวเลขนี้ (ถ้าเป็น 0 จะไม่มีการจำกัดความสูงสูงสุด)",
-        "description": "[options] Tooltip for adjust the size of zoomed images option"
+        "message": "กำหนดความสูงสูงสุดของภาพที่ซูมด้วยค่านี้ (0 หมายถึงไม่จำกัด)",
+        "description": "[options] Tooltip for max height of zoomed images option."
     },
     "optMaxSizeUnitName": {
-        "message": "พิกเซล",
-        "description": "[options] Unit name (px) for zoomed images size option"
+        "message": "px",
+        "description": "[options] Unit badge ('px') for max width and max height inputs."
     },
     "optCaptionLocation": {
         "message": "ตำแหน่งคำบรรยาย:",
         "description": "[options] Adjust the position of the caption"
     },
     "optCaptionLocationTooltip": {
-        "message": "ดูคำบรรยายด้านบน/ด้านล่างของภาพ, หรือไม่แสดงเลยก็ได้",
+        "message": "แสดงคำบรรยายด้านบน/ด้านล่างของภาพ หรือไม่แสดงเลย",
         "description": "[options] Tooltip for adjusting the position of the caption"
     },
     "optCaptionLocationAbove": {
         "message": "ด้านบน",
-        "description": "[options] Caption location option to put captions above the image"
+        "description": "[options] Caption dropdown option placing captions above the image. Keep identical to optDetailsLocationAbove."
     },
     "optCaptionLocationBelow": {
         "message": "ด้านล่าง",
-        "description": "[options] Caption location option to put captions below the image"
+        "description": "[options] Caption dropdown option placing captions below the image. Keep identical to optDetailsLocationBelow."
     },
     "optCaptionLocationNone": {
         "message": "ไม่มี",
-        "description": "[options] Caption location option to disable captions"
+        "description": "[options] Caption dropdown option hiding captions completely. Keep identical to optDetailsLocationNone."
     },
     "optDetailsLocation": {
-        "message": "ตําแหน่งรายละเอียด:",
+        "message": "ตำแหน่งรายละเอียด:",
         "description": "[options] Adjust the position of details"
     },
     "optDetailsLocationTooltip": {
-        "message": "ดูรายละเอียด (ขนาด, รูปแบบ...) ด้านบน/ด้านล่างของภาพ, หรือไม่แสดงเลยก็ได้",
+        "message": "แสดงรายละเอียด (ขนาด, รูปแบบ...) ด้านบน/ด้านล่างของภาพ หรือไม่แสดงเลย",
         "description": "[options] Tooltip for adjusting the position of details"
     },
     "optDetailsLocationAbove": {
         "message": "ด้านบน",
-        "description": "[options] Details location option to put details above the image"
+        "description": "[options] Details dropdown option placing metadata above the image. Keep identical to optCaptionLocationAbove."
     },
     "optDetailsLocationBelow": {
         "message": "ด้านล่าง",
-        "description": "[options] Details location option to put details below the image"
+        "description": "[options] Details dropdown option placing metadata below the image. Keep identical to optCaptionLocationBelow."
     },
     "optDetailsLocationNone": {
         "message": "ไม่มี",
-        "description": "[options] Details location option to disable details"
+        "description": "[options] Details dropdown option hiding metadata completely. Keep identical to optCaptionLocationNone."
     },
     "optFontOutline": {
         "message": "ขอบตัวอักษร",
-        "description": "[options] Outline option"
+        "description": "[options] Checkbox label enabling white text with a thin black outline for caption and details legibility."
     },
     "optFontOutlineTooltip": {
-        "message": "หากเลือกแล้ว: ใช้ฟอนต์สีขาว + ขอบสีดำบางสำหรับคำบรรยายและรายละเอียด",
+        "message": "หากเลือก: ใช้ตัวอักษรสีขาว + ขอบสีดำบางสำหรับคำบรรยายและรายละเอียด",
         "description": "[options] Tooltip for outline option"
     },
     "optMouseUnderlap": {
-        "message": "ขยายภาพที่ซูมลงไปด้านล่างของเคอร์เซอร์เมาส์",
-        "description": "[options] Extend zoomed images below the mouse cursor option"
+        "message": "ขยายภาพที่ซูมลงใต้เคอร์เซอร์เมาส์",
+        "description": "[options] Toggle allowing zoomed previews to extend underneath the mouse cursor (when unchecked, previews shrink to avoid covering the cursor)."
     },
     "optMouseUnderlapTooltip": {
-        "message": "หากไม่เลือก, ภาพที่ซูมจะถูกปรับขนาดโดยอัตโนมัติ",
+        "message": "หากไม่เลือก ภาพที่ซูมจะถูกปรับขนาดโดยอัตโนมัติ",
         "description": "[options] Tooltip for extend zoomed images below the mouse cursor option"
     },
     "optHideMouseCursor": {
@@ -192,91 +160,91 @@
         "description": "[options] Hide mouse cursor option"
     },
     "optHideMouseCursorTooltip": {
-        "message": "หากเลือก, เมาส์จะถูกซ่อนหลังจากดีเลย์",
+        "message": "หากเลือก เคอร์เซอร์เมาส์จะถูกซ่อนหลังจากหน่วงเวลา",
         "description": "[options] Tooltip for hide mouse cursor option"
     },
     "optLockImageZoomFactorEnabled": {
-        "message": "Use zoom factor for lock image",
+        "message": "ใช้ตัวคูณการซูมเมื่อล็อกภาพ",
         "description": "[options] Use zoom factor for lock image option"
     },
     "optLockImageZoomFactorEnabledTooltip": {
-        "message": "Pressing the 'Lock Image' action key twice will make the image zoom to 100% by default. Enabling this instead will make it zoom by the image factor amount",
-        "description": "[options] Tooltip for use zoom factor for lock image option"
+        "message": "โดยปกติการกดปุ่มการทำงาน 'ล็อกภาพบนหน้าจอ' สองครั้งจะซูมภาพเป็น 100% หากเปิดใช้งานตัวเลือกนี้จะซูมตามตัวคูณที่กำหนดแทน",
+        "description": "[options] Tooltip for lock zoom factor option. Match the translated label of optLockImageKeyTitle."
     },
     "optLockImageZoomDefaultEnabled": {
-        "message": "Locked images start zoomed in",
+        "message": "ซูมภาพที่ล็อกไว้ทันทีเมื่อเปิด",
         "description": "[options] Locked images start zoomed in option"
     },
     "optLockImageZoomDefaultEnabledTooltip": {
-        "message": "Pressing the 'Lock Image' action key twice will make the image zoom by default. Enabling this instead will make it zoom by on first press",
-        "description": "[options] Tooltip for locked images start zoomed in option"
+        "message": "โดยปกติการกดปุ่มการทำงาน 'ล็อกภาพบนหน้าจอ' สองครั้งจะทำการซูมภาพ หากเปิดใช้งานตัวเลือกนี้จะซูมตั้งแต่การกดครั้งแรก",
+        "description": "[options] Tooltip for locked images start zoomed in option. Match the translated label of optLockImageKeyTitle."
     },
     "optPageActionEnabled": {
-        "message": "Change toolbar icon when images can be zoomed",
+        "message": "เปลี่ยนสีไอคอนบนแถบเครื่องมือเมื่อสามารถซูมภาพได้",
         "description": "[options] Change toolbar icon option"
     },
     "optPageActionEnabledTooltip": {
-        "message": "Toolbar icon changes color when images can be zoomed",
-        "description": "[options] Tooltip for change toolbar icons option"
+        "message": "ไอคอนบนแถบเครื่องมือจะเปลี่ยนสีเมื่อมีภาพที่สามารถซูมได้",
+        "description": "[options] Tooltip for change toolbar icon option."
     },
     "optShowWhileLoading": {
         "message": "แสดงภาพที่ซูมขณะโหลด",
         "description": "[options] Show zoomed pictures while loading option"
     },
     "optShowWhileLoadingTooltip": {
-        "message": "ภาพที่ซูมจะถูกแสดงก่อนที่จะโหลดเสร็จสมบูรณ์",
+        "message": "ภาพที่ซูมจะแสดงขึ้นก่อนที่จะโหลดเสร็จสมบูรณ์",
         "description": "[options] Tooltip for show zoomed pictures while loading option"
     },
     "optShowHighRes": {
-        "message": "แสดงภาพความละเอียดสูงเมื่อพร้อมใช้งาน",
+        "message": "แสดงภาพความละเอียดสูงเมื่อมีให้ใช้",
         "description": "[options] Show high resolution pictures when available option"
     },
     "optShowHighResTooltip": {
-        "message": "รูปภาพอาจใช้เวลาในการโหลดมากขึ้น",
+        "message": "รูปภาพอาจใช้เวลาโหลดนานขึ้น",
         "description": "[options] Tooltip for show high resolution pictures when available option"
     },
     "optGalleriesMouseWheel": {
-        "message": "ใช้ล้อเลื่อนเพื่อนําทางอัลบั้ม",
+        "message": "ใช้ล้อเลื่อนเมาส์เพื่อเลื่อนดูอัลบั้ม",
         "description": "[options] Use mousewheel to navigate albums option"
     },
     "optGalleriesMouseWheelTooltip": {
-        "message": "นําทางอัลบั้มด้วยล้อเลื่อนของเมาส์",
+        "message": "เลื่อนดูอัลบั้มด้วยล้อเลื่อนของเมาส์",
         "description": "[options] Tooltip for use mousewheel to navigate albums option"
     },
     "optGalleriesLoopEnabled": {
-        "message": "Loop albums",
+        "message": "วนซ้ำอัลบั้ม",
         "description": "[options] Loop albums option"
     },
     "optGalleriesLoopEnabledTooltip": {
-        "message": "When navigating past the end of an album, loop back to the start",
+        "message": "เมื่อเลื่อนเกินภาพสุดท้ายของอัลบั้ม ให้วนกลับไปที่ภาพแรก",
         "description": "[options] Tooltip for loop albums option"
     },
     "optDisableMouseWheelForVideo": {
-        "message": "อย่าใช้ล้อเลื่อนเลื่อนเพื่อนําทางภายในวิดีโอ (ปุ่มการทํางานจะยังคงใช้งานได้)",
-        "description": "[options] Allows you to scroll through albums with the mousewheel but does not change behavior of GFY/Videos"
+        "message": "ไม่ใช้ล้อเลื่อนเมาส์เพื่อเลื่อนตำแหน่งในวิดีโอ (ปุ่มการทำงานจะยังคงใช้ได้)",
+        "description": "[options] NEGATED checkbox: when checked, scrolling the mouse wheel does NOT seek inside videos (album wheel navigation still works)."
     },
     "optDisableMouseWheelForVideoTooltip": {
-        "message": "เลื่อนดูอัลบั้ม แต่อย่ากระโดดไปข้างหน้า/ถอยหลังในวิดีโอ",
-        "description": "[options] Allows you to scroll through albums with the mousewheel but does not change behavior of GFY/Videos"
+        "message": "เลื่อนดูอัลบั้มได้ แต่ไม่ข้ามไปข้างหน้าหรือถอยหลังในวิดีโอ",
+        "description": "[options] Tooltip clarifying that checking this option disables wheel seeking in videos while keeping album wheel navigation enabled."
     },
     "optZoomVideos": {
         "message": "ซูมวิดีโอ",
         "description": "[options] Zoom videos option"
     },
     "optZoomVideosTooltip": {
-        "message": "Supported formats: 3gpp m4v mkv mp4 mpeg-dash ogv webm",
+        "message": "รูปแบบที่รองรับ: 3gpp m4v mkv mp4 mpeg-dash ogv webm",
         "description": "[options] Tooltip for zoom videos option"
     },
     "optVideoPositionStep": {
-        "message": "ใช้ปุ่มการทํางานก่อนหน้า/ถัดไป (หรือล้อเลื่อน) เพื่อเปลี่ยนตําแหน่งวิดีโอโดย",
+        "message": "ใช้ปุ่มการทำงานก่อนหน้า/ถัดไป (หรือล้อเลื่อนเมาส์) เพื่อเลื่อนตำแหน่งวิดีโอทีละ",
         "description": "[options] Changing video position amount option"
     },
     "optVideoPositionStepUnitName": {
         "message": "วินาที",
-        "description": "[options] Unit name (seconds) for changing video position option"
+        "description": "[options] Short unit abbreviation for seconds next to video seek step input. Keep identical to optDurationUnitName."
     },
     "optVideoPositionStepTooltip": {
-        "message": "ข้ามวิดีโอไปมาในระยะเวลานี้",
+        "message": "ข้ามวิดีโอไปข้างหน้าหรือถอยหลังตามจำนวนวินาทีนี้",
         "description": "[options] Tooltip for changing video position option"
     },
     "optMuteVideos": {
@@ -284,27 +252,27 @@
         "description": "[options] Mute zoomed videos option"
     },
     "optMuteVideosTooltip": {
-        "message": "ปิดใช้งานเสียงในวิดีโอที่ซูม",
+        "message": "ปิดเสียงในวิดีโอที่ซูม",
         "description": "[options] Tooltip for mute zoomed videos option"
     },
     "optVideoTimestamp": {
-        "message": "แสดงการประทับเวลาบนวิดีโอ",
+        "message": "แสดงเวลาบนวิดีโอ",
         "description": "[options] Enable timestamp / video length on videos"
     },
     "optVideoTimestampTooltip": {
-        "message": "เปิดใช้การประทับเวลา/ความยาววิดีโอบนวิดีโอ",
+        "message": "แสดงเวลาปัจจุบันและระยะเวลาทั้งหมดบนวิดีโอ",
         "description": "[options] Tooltip for video length countdown on videos"
     },
     "optVideoPlaybackProgress": {
-        "message": "Show playback progress on videos",
+        "message": "แสดงแถบความคืบหน้าการเล่นบนวิดีโอ",
         "description": "[options] Enable playback progress overlay on videos"
     },
     "optVideoPlaybackProgressTooltip": {
-        "message": "Show elapsed time, total duration, and a progress bar on videos",
+        "message": "แสดงเวลาที่เล่นไปแล้ว ระยะเวลาทั้งหมด และแถบความคืบหน้าบนวิดีโอ",
         "description": "[options] Tooltip for video playback progress overlay"
     },
     "optVideoVolume": {
-        "message": "ระดับเสียงสําหรับวิดีโอที่ไม่ได้ปิดเสียง:",
+        "message": "ระดับเสียงสำหรับวิดีโอที่ไม่ได้ปิดเสียง:",
         "description": "[options] Audio volume for unmuted videos option"
     },
     "optVideoVolumeUnitName": {
@@ -312,7 +280,7 @@
         "description": "[options] Unit name (percentage) for video volume option"
     },
     "optVideoVolumeTooltip": {
-        "message": "หากวิดีโอไม่ได้ปิดเสียงอย่างสมบูรณ์, ให้ตั้งค่าระดับเสียงเป็นเปอร์เซ็นต์นี้ (0-100)",
+        "message": "หากวิดีโอไม่ได้ปิดเสียง ให้ตั้งค่าระดับเสียงเป็นเปอร์เซ็นต์นี้ (0-100)",
         "description": "[options] Tooltip for audio volume for unmuted videos option"
     },
     "optPlayAudio": {
@@ -336,19 +304,19 @@
         "description": "[options] Tooltip for audio volume option"
     },
     "optEnableViewerShadow": {
-        "message": "Enable shadow behind image viewer",
+        "message": "เปิดใช้งานเงาด้านหลังตัวแสดงภาพ",
         "description": "[options] Enable shadow behind image viewer option"
     },
     "optEnableViewerShadowTooltip": {
-        "message": "Adds a small shadow behind the zoomed image viewer, making it more visible from the background",
-        "description": "[options] Tooltip for enable shadow behind caption and details option"
+        "message": "เพิ่มเงาบาง ๆ ด้านหลังตัวแสดงภาพที่ซูมเพื่อให้โดดเด่นจากพื้นหลังมากขึ้น",
+        "description": "[options] Tooltip for enable shadow behind image viewer option."
     },
     "optEnableCaptionDetailShadow": {
-        "message": "Enable shadow behind caption and details",
+        "message": "เปิดใช้งานเงาด้านหลังคำบรรยายและรายละเอียด",
         "description": "[options] Enable shadow behind caption and details option"
     },
     "optEnableCaptionDetailShadowTooltip": {
-        "message": "Adds a small shadow any captions or details, making it pop out more from the background",
+        "message": "เพิ่มเงาบาง ๆ ด้านหลังคำบรรยายและรายละเอียดเพื่อให้เด่นชัดจากพื้นหลังมากขึ้น",
         "description": "[options] Tooltip for enable shadow behind caption and details option"
     },
     "optEnableAmbilight": {
@@ -356,11 +324,11 @@
         "description": "[options] Enable ambient light behind images option"
     },
     "optEnableAmbilightTooltip": {
-        "message": "สร้างเอฟเฟกต์เรืองแสงที่ละเอียดอ่อนคล้ายกับเทคโนโลยี Philips Ambilight",
+        "message": "สร้างเอฟเฟกต์เรืองแสงอ่อน ๆ คล้ายกับเทคโนโลยี Philips Ambilight",
         "description": "[options] Tooltip for enable ambient light behind images option"
     },
     "optAmbilightHaloSize": {
-        "message": "ขนาดของรัศมี :",
+        "message": "ขนาดของรัศมี:",
         "description": "[options] Size of halo option"
     },
     "optAmbilightHaloSizeUnitName": {
@@ -368,11 +336,11 @@
         "description": "[options] Unit name (percentage) for halo size"
     },
     "optAmbilightHaloSizeTooltip": {
-        "message": "ขนาดของรัศมีรอบภาพที่ซูม (0% : ไม่มีรัศมี)",
+        "message": "ขนาดของรัศมีรอบภาพที่ซูม (0%: ไม่มีรัศมี)",
         "description": "[options] Tooltip for size of halo"
     },
     "optAmbilightBackgroundOpacity": {
-        "message": "ความทึบของพื้นหลัง :",
+        "message": "ความทึบของพื้นหลัง:",
         "description": "[options] Background opacity option"
     },
     "optAmbilightBackgroundOpacityUnitName": {
@@ -380,59 +348,59 @@
         "description": "[options] Unit name (percentage) for background opacity"
     },
     "optAmbilightBackgroundOpacityTooltip": {
-        "message": "0% : โปร่งใส, 100% : สีดํา",
+        "message": "0%: โปร่งใส, 100%: สีดำ",
         "description": "[options] Tooltip for background opacity"
     },
     "optImagePaddingSize": {
-        "message": "ขนาดช่องว่างภายในรูปภาพ:",
+        "message": "ขนาดระยะห่างขอบภาพ:",
         "description": "[options] Adjust the zoomed image padding size option"
     },
     "optImagePaddingSizeUnitName": {
         "message": "พิกเซล",
-        "description": "[options] Unit name (pixels) for zoomed images padding option"
+        "description": "[options] Unit name (pixels) for image padding size. Keep identical to optFrameThicknessUnitName and optFontSizeUnitName."
     },
     "optImagePaddingSizeTooltip": {
-        "message": "ปรับขนาดช่องว่างรอบภาพที่ซูม, ช่องว่างจะกำหนดระยะห่างของภาพจากขอบของหน้าต่างการแสดงผล",
+        "message": "ปรับขนาดระยะห่างรอบภาพที่ซูม ซึ่งกำหนดว่าภาพจะอยู่ใกล้ขอบหน้าต่างได้มากแค่ไหน",
         "description": "[options] Tooltip for adjust the zoomed image padding size option"
     },
     "optFullZoomHidesDetailsCaptions": {
-        "message": "ปุ่มซูมเต็มที่ซ่อนรายละเอียดและคำบรรยาย",
+        "message": "ปุ่มซูมเต็มจอจะซ่อนรายละเอียดและคำบรรยาย",
         "description": "[options] Full zoom key hides details and captions option"
     },
     "optFullZoomHidesDetailsCaptionsTooltip": {
-        "message": "เมื่อกดซูมเต็มที่, รายละเอียดและคำบรรยายจะถูกซ่อน, เพื่อให้ภาพสามารถขยายได้มากขึ้นในแนวตั้ง",
+        "message": "เมื่อกดปุ่มซูมเต็มจอ รายละเอียดและคำบรรยายจะถูกซ่อนเพื่อให้ภาพขยายในแนวตั้งได้มากขึ้น",
         "description": "[options] Tooltip for full zoom key hides details and captions option"
     },
     "optStatusBarOverlap": {
-        "message": "อนุญาตให้ภาพที่ซูมทับซ้อนกับแถบสถานะ",
+        "message": "อนุญาตให้ภาพที่ซูมซ้อนทับแถบสถานะ",
         "description": "[options] Allow zoomed images to overlap the status bar option"
     },
     "optStatusBarOverlapTooltip": {
-        "message": "อนุญาตให้ภาพที่ซูมทับแถบสถานะ, เพื่อให้สามารถใช้พื้นที่ของหน้าต่างได้มากขึ้น",
+        "message": "อนุญาตให้ภาพที่ซูมซ้อนทับแถบสถานะเพื่อใช้พื้นที่หน้าต่างได้มากขึ้น",
         "description": "[options] Tooltip for allow zoomed images to overlap the status bar option"
     },
     "optHScrollBarOverlap": {
-        "message": "อนุญาตให้ภาพที่ซูมทับแถบเลื่อนแนวนอนได้",
+        "message": "อนุญาตให้ภาพที่ซูมซ้อนทับแถบเลื่อนแนวนอน",
         "description": "[options] Allow zoomed images to overlap the horizontal scroll bar option"
     },
     "optHScrollBarOverlapTooltip": {
-        "message": "อนุญาตให้ภาพที่ซูมทับแถบแนวนอนเพื่อให้สามารถใช้พื้นที่ของหน้าต่างได้มากขึ้น",
+        "message": "อนุญาตให้ภาพที่ซูมซ้อนทับแถบเลื่อนแนวนอนเพื่อใช้พื้นที่หน้าต่างได้มากขึ้น",
         "description": "[options] Tooltip for allow zoomed images to overlap the horizontal scroll bar option"
     },
     "optCenterImages": {
-        "message": "แสดงรูปภาพตรงกลาง",
+        "message": "จัดรูปภาพกึ่งกลาง",
         "description": "[options] Center images in the middle of the page option"
     },
     "optCenterImagesTooltip": {
-        "message": "จัดกลางภาพแทนที่จะให้ภาพตามเคอร์เซอร์",
+        "message": "จัดภาพไว้กึ่งกลางแทนการให้ภาพเคลื่อนตามเคอร์เซอร์",
         "description": "[options] Tooltip for center images in the middle of the page option"
     },
     "optAutoLockImages": {
-        "message": "ล็อคภาพโดยอัตโนมัติ",
+        "message": "ล็อกภาพโดยอัตโนมัติ",
         "description": "[options] Automatically lock images option"
     },
     "optAutoLockImagesTooltip": {
-        "message": "ล็อคภาพโดยอัตโนมัติเมื่อเปิดใช้งาน Hover Zoom+",
+        "message": "ล็อกภาพโดยอัตโนมัติเมื่อเปิดใช้งาน Hover Zoom+",
         "description": "[options] Tooltip for automatically lock images option"
     },
     "optFrameBackgroundColor": {
@@ -440,112 +408,104 @@
         "description": "[options] Frame background color option"
     },
     "optFrameBackgroundColorTooltip": {
-        "message": "สีพื้นหลังของกรอบที่รูปภาพปรากฏ",
+        "message": "สีพื้นหลังของกรอบที่แสดงรูปภาพ",
         "description": "[options] Tooltip for frame background color option"
     },
-    "optFrameBackgroundColorChooseText": {
-        "message": "เลือก",
-        "description": "[options] Frame background color button - Select"
-    },
-    "optFrameBackgroundColorCancelText": {
-        "message": "ยกเลิก",
-        "description": "[options] Frame background color button - Cancel"
-    },
     "optFrameThickness": {
-        "message": "",
+        "message": "ความหนาของกรอบ:",
         "description": "[options] Frame thickness option"
     },
     "optFrameThicknessTooltip": {
-        "message": "ความหนาของขอบสำหรับภาพปรากฏ (0 : ไม่มีขอบ)",
+        "message": "ความหนาของเส้นกรอบรอบภาพ (0: ไม่มีกรอบ)",
         "description": "[options] Tooltip for frame thickness option"
     },
     "optFrameThicknessUnitName": {
         "message": "พิกเซล",
-        "description": "[options] Unit name (pixel) for frame thickness"
+        "description": "[options] Unit name (pixels) for frame thickness. Keep identical to optImagePaddingSizeUnitName and optFontSizeUnitName."
     },
     "optFontSize": {
         "message": "ขนาดตัวอักษร:",
         "description": "[options] Font size option"
     },
     "optFontSizeTooltip": {
-        "message": "ขนาดของแบบอักษรที่ใช้สําหรับคําบรรยายและรายละเอียด",
+        "message": "ขนาดตัวอักษรที่ใช้สำหรับคำบรรยายและรายละเอียด",
         "description": "[options] Tooltip for font size option"
     },
     "optFontSizeUnitName": {
         "message": "พิกเซล",
-        "description": "[options] Unit name (pixel) for font size"
+        "description": "[options] Unit name (pixels) for font size. Keep identical to optImagePaddingSizeUnitName and optFrameThicknessUnitName."
     },
     "optSectionDelays": {
-        "message": "ดีเลย์",
+        "message": "การหน่วงเวลา",
         "description": "[options] Page section for delay options"
     },
     "optDisplayDelay": {
-        "message": "เพิ่มดีเลย์ก่อนแสดงภาพ:",
+        "message": "การหน่วงเวลาก่อนแสดงภาพ:",
         "description": "[options] Delay before displaying a picture option"
     },
     "optDisplayDelayVideo": {
-        "message": "เพิ่มดีเลย์ก่อนแสดงวิดีโอ:",
+        "message": "การหน่วงเวลาก่อนแสดงวิดีโอ:",
         "description": "[options] Delay before displaying a video option"
     },
     "optFadeDuration": {
-        "message": "ระยะเวลาแอนิเมชั่นจางหายไป:",
+        "message": "ระยะเวลาแอนิเมชันจางหาย:",
         "description": "[options] Fading animation duration option"
     },
     "optDurationUnitName": {
         "message": "วินาที",
-        "description": "[options] Short form of \"second\" for delay duration"
+        "description": "[options] Short unit abbreviation for seconds next to delay inputs. Keep identical to optVideoPositionStepUnitName."
     },
     "optMouseClickHoldTime": {
-        "message": "เวลาคลิกเมาส์ค้างไว้:",
+        "message": "ระยะเวลาการคลิกเมาส์ค้างไว้:",
         "description": "[options] Mouse click hold time option"
     },
     "optMouseClickHoldTimeTooltip": {
-        "message": "ระยะเวลาที่ต้องใช้ในการกดปุ่มการทํางานคลิกเมาส์ค้างไว้ก่อนที่การดําเนินการพักจะถูกทริกเกอร์",
+        "message": "ระยะเวลาที่ต้องคลิกเมาส์ค้างไว้สำหรับปุ่มการทำงานก่อนที่จะเริ่มทำงาน",
         "description": "[options] Tooltip for mouse click hold time option"
     },
     "optClickHoldTimeUnit": {
         "message": "มิลลิวินาที",
-        "description": "[options] Unit name (pixel) for hold time amount"
+        "description": "[options] Unit name (milliseconds) for mouse click hold time. Keep identical to optScrollWheelCooldownUnit."
     },
     "optScrollWheelCooldown": {
-        "message": "Scrollwheel cooldown:",
+        "message": "ช่วงพักระหว่างการเลื่อนล้อเมาส์:",
         "description": "[options] Mouse scroll wheel cooldown"
     },
     "optScrollWheelCooldownTooltip": {
-        "message": "Amount of time required between mouse scroll events before another action is triggered",
+        "message": "ระยะเวลาระหว่างเหตุการณ์การเลื่อนล้อเมาส์ก่อนที่จะเรียกใช้การทำงานครั้งถัดไป",
         "description": "[options] Tooltip for mouse scrollwheel delay"
     },
     "optScrollWheelCooldownUnit": {
         "message": "มิลลิวินาที",
-        "description": "[options] Unit name (pixel) for hold time amount"
+        "description": "[options] Unit name (milliseconds) for scroll wheel cooldown. Keep identical to optClickHoldTimeUnit."
     },
     "optSectionZoomSpeed": {
         "message": "ความเร็วในการซูม",
         "description": "[options] Page section for zoom speed"
     },
     "optZoomSpeed_P1": {
-        "message": "เมื่อรูปภาพหรือวิดีโอถูกล็อกบนหน้าจอ, สามารถซูมเข้าหรือออกได้โดยใช้ล้อเลื่อนของเมาส์",
-        "description": "[options] Zoom speed Part 1"
+        "message": "เมื่อรูปภาพหรือวิดีโอถูกล็อกบนหน้าจอ สามารถซูมเข้าหรือออกได้โดยใช้ล้อเลื่อนของเมาส์",
+        "description": "[options] Intro sentence under General -> Zoom speed explaining mouse wheel zoom while locked."
     },
     "optZoomSpeed_P2": {
         "message": "กด",
-        "description": "[options] Zoom speed Part 2"
+        "description": "[options] Inline text before keycap badges: 'press [+] or [Up] while scrolling to zoom faster'."
     },
     "optZoomSpeed_P3": {
         "message": "หรือ",
-        "description": "[options] Zoom speed Part 3"
+        "description": "[options] Inline conjunction between two keycap badges: '[+] or [Up]'."
     },
     "optZoomSpeed_P4": {
-        "message": " ขณะเลื่อนเพื่อซูม",
-        "description": "[options] Zoom speed Part 4"
+        "message": "ขณะเลื่อนเพื่อซูม",
+        "description": "[options] Inline fragment directly after a keycap badge and before bold 'faster'/'slower'. Keep leading space for space-delimited languages."
     },
     "optZoomSpeed_P41": {
-        "message": "เร็ว",
-        "description": "[options] Zoom speed Part 41"
+        "message": "เร็วขึ้น",
+        "description": "[options] Bold text at end of '+' / 'Up' zoom speed bullet ('faster')."
     },
     "optZoomSpeed_P42": {
-        "message": "ช้า",
-        "description": "[options] Zoom speed Part 42"
+        "message": "ช้าลง",
+        "description": "[options] Bold text at end of '-' / 'Down' zoom speed bullet ('slower')."
     },
     "optPagePlugins": {
         "message": "ปลั๊กอิน",
@@ -553,7 +513,7 @@
     },
     "optPlugins": {
         "message": "เปิด/ปิดปลั๊กอินเฉพาะ",
-        "description": "[options] Section which contains checkboxes for disabling plugins"
+        "description": "[options] Panel heading on Plugins tab for enabling or disabling site plugins."
     },
     "optPageSites": {
         "message": "ไซต์",
@@ -561,18 +521,18 @@
     },
     "optSectionSitesEnabled": {
         "message": "URL ที่ต้องเปิดใช้งาน Hover Zoom+",
-        "description": "[options] Page section for enabling extension for specific sites"
+        "description": "[options] Page section heading for enabling Hover Zoom+ on specific sites (whitelist mode)."
     },
     "optSectionSitesDisabled": {
         "message": "URL ที่ต้องปิดใช้งาน Hover Zoom+",
-        "description": "[options] Page section for enabling extension for specific sites"
+        "description": "[options] Page section heading for disabling Hover Zoom+ on specific sites (blacklist mode)."
     },
     "optWhitelistMode": {
-        "message": "โหมดรายการที่อนุญาตพิเศษ",
+        "message": "โหมดรายการที่อนุญาต",
         "description": "[options] Whitelist mode checkbox"
     },
     "optWhitelistModeTooltip": {
-        "message": "เปิดใช้งาน Hover Zoom+ สําหรับไซต์ที่ระบุไว้ด้านล่างเท่านั้น",
+        "message": "เปิดใช้งาน Hover Zoom+ เฉพาะไซต์ที่ระบุไว้ด้านล่างเท่านั้น",
         "description": "[options] Tooltip for whitelist mode checkbox"
     },
     "optSitePlaceholder": {
@@ -580,7 +540,7 @@
         "description": "[options] Placeholder for a site url input box"
     },
     "optSiteDisclaimer": {
-        "message": "โปรดทราบว่า ฟิลเตอร์โดเมนอาจทับซ้อนกันได้ ตัวอย่างเช่น หากคุณกรอง \"picasaweb.google.com\" และ \"google.com\" การลบ \"picasaweb.google.com\" จะไม่ทำให้ Picasa Web Albums ถูกเปิดใช้งานอีกครั้ง เนื่องจากมันยังคงถูกยกเว้นโดยฟิลเตอร์ \"google.com\"",
+        "message": "โปรดทราบว่าตัวกรองโดเมนอาจทับซ้อนกันได้ ตัวอย่างเช่น หากคุณกรอง \"picasaweb.google.com\" และ \"google.com\" การลบ \"picasaweb.google.com\" จะไม่ทำให้ Picasa Web Albums กลับมาทำงานอีกครั้ง เนื่องจากยังคงถูกยกเว้นโดยตัวกรอง \"google.com\"",
         "description": "[options] Disclaimer on the sites option page"
     },
     "optButtonAddSite": {
@@ -588,11 +548,11 @@
         "description": "[options] Button for adding a site on sites option page"
     },
     "optPageActionKeys": {
-        "message": "ปุ่มการทํางาน",
+        "message": "ปุ่มการทำงาน",
         "description": "[options] Page title for action key options"
     },
     "optPageAdvanced": {
-        "message": "ดึกดึก",
+        "message": "ขั้นสูง",
         "description": "[options] Page title for advanced options"
     },
     "optSectionAdvanced": {
@@ -604,7 +564,7 @@
         "description": "[options] Add viewed pictures to the browser's history option"
     },
     "optAllowMediaSaving": {
-        "message": "Enable saving media with action key",
+        "message": "เปิดใช้งานการบันทึกสื่อด้วยปุ่มการทำงาน",
         "description": "[options] Enable saving media with action key option"
     },
     "optFilterNSFW": {
@@ -612,7 +572,7 @@
         "description": "[options] Exclude NSFW images (Reddit only) option"
     },
     "optAlwaysPreload": {
-        "message": "โหลดภาพที่ซูมไว้ล่วงหน้าโดยอัตโนมัติ",
+        "message": "โหลดภาพที่ซูมล่วงหน้าโดยอัตโนมัติ",
         "description": "[options] Automatically preload zoomed images option"
     },
     "optEnableGalleries": {
@@ -620,11 +580,11 @@
         "description": "[options] Enable albums support option"
     },
     "optEnableNoFocusMsg": {
-        "message": "เปิดใช้งานข้อความซ้อนทับโฟกัสของปุ่มการดำเนินการ",
+        "message": "เปิดใช้งานข้อความแจ้งเตือนโฟกัสของปุ่มการทำงาน",
         "description": "[options] Enable Action Keys focus overlay message option"
     },
     "optEnableNoFocusMsgTooltip": {
-        "message": "บางครั้งปุ่มลัดอาจไม่ทำงาน, ซึ่งมักเกิดขึ้นเมื่อหน้าเว็บสูญเสียการโฟกัส หากเลือกตัวเลือกนี้ ข้อความเตือนจะถูกแสดง (แสดงเพียงครั้งเดียว)",
+        "message": "บางครั้งปุ่มการทำงานอาจดูเหมือนไม่ทำงาน ซึ่งมักเกิดขึ้นเมื่อหน้าเว็บหลุดโฟกัส หากเลือกตัวเลือกนี้ จะแสดงข้อความเตือน (แสดงเพียงครั้งเดียว)",
         "description": "[options] Tooltip for enable Action Keys focus overlay message option"
     },
     "optPicturesOpacity": {
@@ -632,11 +592,11 @@
         "description": "[options] Zoomed pictures opacity option"
     },
     "optCaptionOpacity": {
-        "message": "ความทึบของคําบรรยายภาพ:",
+        "message": "ความทึบของคำบรรยาย:",
         "description": "[options] Caption opacity option"
     },
     "optDetailsOpacity": {
-        "message": "รายละเอียดความทึบ:",
+        "message": "ความทึบของรายละเอียด:",
         "description": "[options] Details opacity option"
     },
     "optOpacityUnitName": {
@@ -644,227 +604,219 @@
         "description": "[options] Unit name (percentage) for opacity option"
     },
     "optDetailsSelectorTooltip": {
-        "message": "เลือกรายละเอียด(s) ควรแสดง, หากแสดงรายละเอียด",
+        "message": "เลือกรายละเอียดที่ต้องการแสดงหากเปิดใช้งานการแสดงรายละเอียด",
         "description": "[options] Tooltip for details selector"
     },
     "optTitleBoxDetails": {
-        "message": "Detail(s) shown:",
+        "message": "รายละเอียดที่แสดง:",
         "description": "[options] Title for details selector"
     },
     "optShowDetailHost": {
         "message": "โฮสต์",
-        "description": "[options] Show Host Detail"
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays media domain/hostname."
     },
     "optShowDetailFilename": {
         "message": "ชื่อไฟล์",
-        "description": "[options] Show File Name Detail"
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays media file name."
     },
     "optShowDetailLastModified": {
         "message": "แก้ไขล่าสุด",
-        "description": "[options] Show Last Modified Detail"
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays server Last-Modified timestamp."
     },
     "optShowDetailExtension": {
-        "message": "การเพิ่ม",
-        "description": "[options] Show Extension Detail"
+        "message": "นามสกุลไฟล์",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays FILE extension (e.g. .jpg, .mp4), NOT browser extension."
     },
     "optShowDetailContentLength": {
-        "message": "Content Length",
-        "description": "[options] Show Content Length Detail"
+        "message": "ขนาดไฟล์",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays file size (Content-Length)."
     },
     "optShowDetailDuration": {
         "message": "ระยะเวลา",
-        "description": "[options] Show Duration Detail"
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays video or audio duration."
     },
     "optShowDetailScale": {
-        "message": "ปรับขนาด",
-        "description": "[options] Show Scale Detail"
+        "message": "อัตราขยาย",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays display scale percentage relative to natural size."
     },
     "optShowDetailRatio": {
         "message": "อัตราส่วน",
-        "description": "[options] Show Ratio Detail"
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays width-to-height aspect ratio."
     },
     "optShowDetailDimensions": {
-        "message": "มิติ",
-        "description": "[options] Show Dimensions Detail"
+        "message": "ขนาดภาพ",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays pixel dimensions (width x height)."
     },
     "optBelowPositionOffset": {
-        "message": "ปรับตำแหน่งด้านล่าง",
+        "message": "ระยะเยื้องตำแหน่งด้านล่าง:",
         "description": "[options] Below offset option"
     },
     "optBelowPositionOffsetTooltip": {
-        "message": "Amount to vertically offset the text in the below position (positive values move text down, negative values move text up)",
+        "message": "ระยะเลื่อนข้อความในแนวตั้งสำหรับตำแหน่งด้านล่าง (ค่าบวกเลื่อนลง ค่าลบเลื่อนขึ้น)",
         "description": "[options] Tooltip for below position offset"
     },
     "optAbovePositionOffset": {
-        "message": "ปรับตำแหน่งด้านบน",
+        "message": "ระยะเยื้องตำแหน่งด้านบน:",
         "description": "[options] Above offset option"
     },
     "optAbovePositionOffsetTooltip": {
-        "message": "Amount to vertically offset the text in the above position (positive values move text up, negative values move text down)",
+        "message": "ระยะเลื่อนข้อความในแนวตั้งสำหรับตำแหน่งด้านบน (ค่าบวกเลื่อนขึ้น ค่าลบเลื่อนลง)",
         "description": "[options] Tooltip for above position offset"
     },
     "optOffsetUnitName": {
         "message": "px/%",
-        "description": "[options] Unit name (pixel) for offset amount"
-    },
-    "optBelowPositionOffsetUnit": {
-        "message": "Unit Type:",
-        "description": "[options] Set unit type for below offset"
+        "description": "[options] Unit badge showing pixels or percent ('px/%') for text offset input."
     },
     "optBelowPositionOffsetUnitTooltip": {
-        "message": "Choose between pixel or percentage based offset",
+        "message": "เลือกระหว่างหน่วยพิกเซลหรือเปอร์เซ็นต์",
         "description": "[options] Tooltip for setting unit for below position offset"
     },
     "optBelowPositionOffsetUnitPixel": {
-        "message": "พิกเซล",
-        "description": "[options] unit type pixel"
+        "message": "px",
+        "description": "[options] Unit dropdown option: pixel ('px'). Keep identical to optAbovePositionOffsetUnitPixel."
     },
     "optBelowPositionOffsetUnitPercent": {
         "message": "%",
-        "description": "[options] Unit type percent"
-    },
-    "optAbovePositionOffsetUnit": {
-        "message": "Unit Type:",
-        "description": "[options] Set unit type for above offset"
+        "description": "[options] Unit dropdown option: percent ('%'). Keep identical to optAbovePositionOffsetUnitPercent."
     },
     "optAbovePositionOffsetUnitTooltip": {
-        "message": "Choose between pixel or percentage based offset",
+        "message": "เลือกระหว่างหน่วยพิกเซลหรือเปอร์เซ็นต์",
         "description": "[options] Tooltip for setting unit for above position offset"
     },
     "optAbovePositionOffsetUnitPixel": {
-        "message": "พิกเซล",
-        "description": "[options] unit type pixel"
+        "message": "px",
+        "description": "[options] Unit dropdown option: pixel ('px'). Keep identical to optBelowPositionOffsetUnitPixel."
     },
     "optAbovePositionOffsetUnitPercent": {
         "message": "%",
-        "description": "[options] Unit type percent"
+        "description": "[options] Unit dropdown option: percent ('%'). Keep identical to optBelowPositionOffsetUnitPercent."
     },
     "optUseClipboardNameWhenSavingTooltip": {
-        "message": "Use the text in the clipboard as the file name when saving an image",
+        "message": "ใช้ข้อความในคลิปบอร์ดเป็นชื่อไฟล์เมื่อบันทึกรูปภาพ",
         "description": "[options] Tooltip for use clipboard text as file name option"
     },
     "optUseClipboardNameWhenSaving": {
-        "message": "Use clipboard text as file name",
+        "message": "ใช้ข้อความในคลิปบอร์ดเป็นชื่อไฟล์",
         "description": "[options] Use clipboard text as file name option"
     },
     "optDisplayImageLoaderTooltip": {
-        "message": "แสดงวงแหวนเล็กๆ เมื่อภาพกำลังโหลด (เขียว: กำลังโหลด, แดง: ผิดพลาด) วงแหวนสีแดงเป็นตัวเลือก",
+        "message": "แสดงตัวหมุนโหลดขนาดเล็กขณะกำลังโหลดภาพ (สีเขียว: กำลังโหลด, สีแดง: ผิดพลาด) ตัวหมุนสีแดงเป็นตัวเลือกเสริม",
         "description": "[options] Tooltip for display image loader option"
     },
     "optDisplayImageLoader": {
-        "message": "แสดงวงแหวนสีแดงเมื่อการโหลดภาพล้มเหลว",
+        "message": "แสดงตัวหมุนสีแดงเมื่อโหลดภาพไม่สำเร็จ",
         "description": "[options] Display image loader option"
     },
     "optUseSeparateTabOrWindowForUnloadableUrlsTooltip": {
-        "message": "มีประโยชน์สำหรับเว็บไซต์ HTTPS เช่น Google Images ที่ป้องกันการโหลดภาพ HTTP",
+        "message": "มีประโยชน์สำหรับเว็บไซต์ HTTPS เช่น Google Images ที่บล็อกการโหลดภาพ HTTP",
         "description": "[options] Tooltip for using separate tab or window for unloadable urls option"
     },
     "optUseSeparateTabOrWindowForUnloadableUrls": {
-        "message": "ลองเปิด url ที่ไม่สามารถโหลดได้ในส่วนแยกต่างหาก:",
+        "message": "ลองเปิด URL ที่ไม่สามารถโหลดได้แยกใน:",
         "description": "[options] Use separate tab or window for unloadable urls option"
     },
     "optUseSeparateTabForUnloadableUrls": {
-        "message": "เปิดในแท็บใหม่",
+        "message": "แท็บ",
         "description": "[options] Use separate tab for unloadable urls option"
     },
     "optUseSeparateWindowForUnloadableUrls": {
-        "message": "เปิดในหน้าต่างใหม่",
+        "message": "หน้าต่าง",
         "description": "[options] Use separate window for unloadable urls option"
     },
     "optDownloadFolderTooltip": {
-        "message": "จะสร้างโฟลเดอร์ย่อย(s) ถ้าจำเป็น",
+        "message": "จะสร้างโฟลเดอร์ย่อยให้หากจำเป็น",
         "description": "[options] Tooltip for download folder option"
     },
     "optDownloadFolderPlaceholder": {
-        "message": "ตัวอย่าง: สัตว์/แมว",
+        "message": "ตัวอย่าง: animals/cats",
         "description": "[options] Placeholder for download folder option"
     },
     "optDownloadFolder": {
-        "message": "บันทึกภาพ, วิดีโอ และเสียงไปยังโฟลเดอร์: Downloads/",
-        "description": "[options] Download folder option"
+        "message": "บันทึกภาพ วิดีโอ และเสียงไปยังโฟลเดอร์: Downloads/",
+        "description": "[options] Label directly before subfolder input. Keep the literal 'Downloads/' prefix."
     },
     "optRenameDownloadsTooltip": {
-        "message": "เพิ่มข้อมูลแหล่งที่มา, ขนาด, เวลาเล่น และอื่นๆ หน้าชื่อไฟล์ดั้งเดิมเพื่อการจัดการที่ง่ายขึ้น",
+        "message": "เติมแหล่งที่มา ขนาด ความยาว และข้อมูลอื่น ๆ ไว้หน้าชื่อไฟล์เดิมเพื่อการจัดการที่ง่ายขึ้น",
         "description": "[options] Tooltip for rename downloads option"
     },
     "optRenameDownloads": {
-        "message": "ตั้งชื่อไฟล์ที่บันทึกโดยเพิ่ม:",
-        "description": "[options] Rename downloads option"
+        "message": "เปลี่ยนชื่อไฟล์ที่บันทึกโดยเพิ่ม:",
+        "description": "[options] Label preceding five compact checkbox chips (origin, size, duration, index, caption) that prefix saved filenames."
     },
     "optAddDownloadOriginTooltip": {
-        "message": "เพิ่มแหล่งที่มา (e.g. www.deviantart.com)",
+        "message": "เพิ่มแหล่งที่มา (เช่น www.deviantart.com)",
         "description": "[options] Tooltip for add download origin option"
     },
     "optAddDownloadOrigin": {
         "message": "แหล่งที่มา",
-        "description": "[options] Add download origin option"
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends source hostname to saved filenames."
     },
     "optAddDownloadSizeTooltip": {
-        "message": "เพิ่มขนาด (กว้างxสูง) ในพิกเซล (เช่น 1024x750)",
+        "message": "เพิ่มขนาด (กว้างxสูง) เป็นพิกเซล (เช่น 1024x750)",
         "description": "[options] Tooltip for add download size option"
     },
     "optAddDownloadSize": {
         "message": "ขนาด",
-        "description": "[options] Add download size option"
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends pixel dimensions (WxH) to saved filenames."
     },
     "optAddDownloadDurationTooltip": {
-        "message": "เพิ่มเวลาเล่น (ชั่วโมง:นาที:วินาที) ของวิดีโอ (เช่น 00:16:35)",
+        "message": "เพิ่มความยาว (ชม. นาที วินาที) ของวิดีโอ (เช่น 00 16 35)",
         "description": "[options] Tooltip for add download duration option"
     },
     "optAddDownloadDuration": {
-        "message": "เวลาเล่น",
-        "description": "[options] Add download duration option"
+        "message": "ความยาว",
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends video duration to saved filenames."
     },
     "optAddDownloadIndexTooltip": {
-        "message": "เพิ่มลำดับของภาพในแกลเลอรี (เช่น: ภาพที่สามจากทั้งหมดสิบภาพ: 03-10)",
+        "message": "เพิ่มลำดับของภาพในแกลเลอรี (เช่น ภาพที่สามจากทั้งหมดสิบภาพ: 03-10)",
         "description": "[options] Tooltip for add download index option"
     },
     "optAddDownloadIndex": {
         "message": "ลำดับ",
-        "description": "[options] Add download index option"
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends gallery index (e.g. 03-10) to saved filenames."
     },
     "optAddDownloadCaptionTooltip": {
-        "message": "เพิ่มคำบรรยาย (เช่น: โมนาลิซ่า โดย เลโอนาร์โด ดา วินซี)",
+        "message": "เพิ่มคำบรรยาย (เช่น โมนาลิซ่า โดย เลโอนาร์โด ดา วินซี)",
         "description": "[options] Tooltip for add download caption option"
     },
     "optAddDownloadCaption": {
-        "message": "บรรยาย",
-        "description": "[options] Add download caption option"
+        "message": "คำบรรยาย",
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends caption to saved filenames."
     },
     "optDownloadReplaceOriginalFilenameTooltip": {
-        "message": "แทนที่ชื่อไฟล์เดิมหรือลบถ้าไม่มีค่าให้ (รักษาส่วนขยายไว้)",
+        "message": "แทนที่ชื่อไฟล์เดิม หรือลบออกหากไม่ได้ระบุค่า (ยังคงนามสกุลไฟล์เดิมไว้)",
         "description": "[options] Tooltip for replace original filename when downloading option"
     },
     "optDownloadReplaceOriginalFilenamePlaceholder": {
-        "message": "ตัวอย่าง: ภาพเต็มหน้าจอ",
-        "description": "[options] Placeholder for download folder option"
+        "message": "ตัวอย่าง: fullsize_image",
+        "description": "[options] Placeholder example for replacement filename (without extension)."
     },
     "optDownloadReplaceOriginalFilename": {
-        "message": "เมื่อบันทึก, แทนที่ชื่อไฟล์เดิมด้วย:",
+        "message": "เมื่อบันทึก ให้แทนที่ชื่อไฟล์เดิมด้วย:",
         "description": "[options] Replace original filename when downloading option"
     },
     "optResetAllBannedImagesTooltip": {
-        "message": "หลังจากเรียกคืน การซูมภาพ, วิดีโอ และเสียงที่ถูกแบนทั้งหมดสามารถทำได้อีกครั้ง",
+        "message": "หลังจากรีเซ็ต ภาพ วิดีโอ และเสียงที่ถูกแบนทั้งหมดจะสามารถซูมได้อีกครั้ง",
         "description": "[options] Tooltip for reset all banned images option"
     },
     "optResetAllBannedImages": {
-        "message": "เรียกคืนภาพ, วิดีโอ และเสียงที่ถูกแบนทั้งหมด",
+        "message": "รีเซ็ตภาพ วิดีโอ และเสียงที่ถูกแบนทั้งหมด",
         "description": "[options] Reset all banned images option"
     },
     "optButtonResetAllBannedImages": {
         "message": "รีเซ็ต",
-        "description": "[options] Reset all banned images button"
+        "description": "[options] Reset button label on Advanced tab next to banned media reset. Keep identical to optButtonReset."
     },
     "optSectionTroubleshooting": {
         "message": "การแก้ไขปัญหา",
         "description": "[options] Page section for troubleshooting"
     },
     "optEnableDebugTooltip": {
-        "message": "แสดงข้อความการตรวจสอบในคอนโซลของเบราว์เซอร์ (เพื่อเปิดคอนโซล: กด F12)",
+        "message": "แสดงข้อความดีบักในคอนโซลของเบราว์เซอร์ (เปิดคอนโซลโดยกด F12)",
         "description": "[options] Tooltip for enable debug option"
     },
     "optEnableDebug": {
-        "message": "เปิดใช้งานบันทึกการตรวจสอบ",
+        "message": "เปิดใช้งานบันทึกการดีบัก",
         "description": "[options] Enable debug option"
     },
     "optSectionSupportedFormats": {
@@ -872,24 +824,24 @@
         "description": "[options] Page section for supported formats"
     },
     "optSupportedImageFormats": {
-        "message": "ภาพ :",
-        "description": "[options] Page section for supported image formats"
+        "message": "รูปภาพ:",
+        "description": "[options] Inline group label before supported image format chips on Advanced tab."
     },
     "optSupportedVideoFormats": {
-        "message": "วิดีโอ :",
-        "description": "[options] Page section for supported video formats"
+        "message": "วิดีโอ:",
+        "description": "[options] Inline group label before supported video format chips on Advanced tab."
     },
     "optSupportedAudioFormats": {
-        "message": "เสียง :",
-        "description": "[options] Page section for supported audio formats"
+        "message": "เสียง:",
+        "description": "[options] Inline group label before supported audio format chips on Advanced tab."
     },
     "optSectionImportExportSettings": {
         "message": "นำเข้า/ส่งออก",
         "description": "[options] Page section for import/export"
     },
     "optSectionImportExportSettingsTooltip": {
-        "message": "กดส่งออกเพื่อรับสายของตั้งค่าปัจจุบันของคุณ กดนำเข้าเพื่อโหลดการตั้งค่าที่คุณวาง",
-        "description": "[options] Tooltip for input and export options"
+        "message": "กดส่งออกเพื่อรับข้อความการตั้งค่าปัจจุบันของคุณ กดนำเข้าเพื่อโหลดการตั้งค่าที่วางไว้",
+        "description": "[options] Tooltip for import and export settings controls."
     },
     "optImportExportTextArea": {
         "message": "วางการตั้งค่าที่บันทึกไว้ที่นี่",
@@ -904,111 +856,107 @@
         "description": "[options] Export a save string into the textarea"
     },
     "optImport": {
-        "message": "นําเข้าความสําเร็จ!",
+        "message": "นำเข้าสำเร็จ!",
         "description": "[options] Notification after successful import to options"
     },
     "optImportFailed": {
-        "message": "นําเข้าล้มเหลว",
+        "message": "นำเข้าไม่สำเร็จ",
         "description": "[options] Notification after failed import to options"
     },
     "optPageFAQ": {
-        "message": "คำถามที่ถามบ่อย",
+        "message": "คำถามที่พบบ่อย",
         "description": "[options] Page title for FAQ"
     },
     "optSectionFAQ": {
-        "message": "คําถามที่พบบ่อย",
+        "message": "คำถามที่พบบ่อย",
         "description": "[options] Page section for Frequently Asked Questions"
     },
     "optFAQ_Q1": {
-        "message": "I edited some options, but I see no changes.",
+        "message": "ฉันแก้ไขตัวเลือกบางอย่างแล้ว แต่ไม่เห็นการเปลี่ยนแปลง",
         "description": "[options] FAQ Question 1"
     },
     "optFAQ_A1_AutoSave": {
-        "message": "Options are saved automatically as soon as you change them (no Save button needed).",
+        "message": "ตัวเลือกจะถูกบันทึกโดยอัตโนมัติทันทีที่คุณเปลี่ยนค่า (ไม่ต้องกดปุ่มบันทึก)",
         "description": "[options] FAQ Answer 1 part 1 (auto-save)"
     },
     "optFAQ_Reload": {
-        "message": "Reload the page (F5) if a setting doesn't apply immediately.",
+        "message": "รีเฟรชหน้าเว็บ (F5) หากการตั้งค่ายังไม่มีผลทันที",
         "description": "[options] FAQ generic reload hint"
     },
     "optFAQ_OpenSetting": {
-        "message": "Open setting",
+        "message": "เปิดการตั้งค่า",
         "description": "[options] Link label in FAQ that jumps directly to a setting"
     },
     "optFAQ_Q2": {
-        "message": "ฉันต้องการซ่อนเคอร์เซอร์เมื่อขยายภาพหรือวิดีโอ",
+        "message": "ฉันต้องการซ่อนเคอร์เซอร์เมาส์เมื่อขยายภาพหรือวิดีโอ",
         "description": "[options] FAQ Question 2"
     },
     "optFAQ_A2_1": {
-        "message": "ในตัวเลือก > ทั่วไป > เวลาช่วง, ให้เปิดใช้งาน \"ซ่อนเคอร์เซอร์\"",
-        "description": "[options] FAQ Answer 2 part 1"
+        "message": "ในตัวเลือก -> ทั่วไป -> การหน่วงเวลา ให้เปิดใช้งาน \"ซ่อนเคอร์เซอร์เมาส์หลังจาก\"",
+        "description": "[options] FAQ instruction referencing UI path. Match translated labels for optPageGeneral, optSectionDelays, and optHideMouseCursor (without the trailing 'after:')."
     },
     "optFAQ_Q3": {
-        "message": "ฉันต้องการให้ HoverZoom+ เปิดใช้งานเฉพาะเว็บไซต์บางแห่งเท่านั้น",
+        "message": "ฉันต้องการให้ HoverZoom+ ทำงานเฉพาะบางเว็บไซต์เท่านั้น",
         "description": "[options] FAQ Question 3"
     },
     "optFAQ_A3_1": {
         "message": "เช่น เพื่อเปิดใช้งาน HoverZoom+ บน DeviantArt.com และ 1X.com:",
-        "description": "[options] FAQ Answer 3 part 1"
+        "description": "[options] FAQ Answer 3 intro. Keep literal domain examples 'DeviantArt.com' and '1X.com'."
     },
     "optFAQ_A3_2": {
-        "message": "ในตัวเลือก > เว็บไซต์, ให้เปิดใช้งาน \"โหมดรายชื่อขาว\"",
-        "description": "[options] FAQ Answer 3 part 2"
+        "message": "ในตัวเลือก -> ไซต์ ให้เปิดใช้งาน \"โหมดรายการที่อนุญาต\"",
+        "description": "[options] FAQ instruction referencing UI path. Match translated labels for optPageSites and optWhitelistMode."
     },
     "optFAQ_A3_3": {
-        "message": "เพิ่ม DeviantArt.com และ 1X.com ลงในรายการ URL (ไม่สนใจตัวพิมพ์ใหญ่/เล็ก)",
-        "description": "[options] FAQ Answer 3 part 3"
+        "message": "เพิ่ม DeviantArt.com และ 1X.com ลงในรายการ URL (ไม่คำนึงถึงตัวพิมพ์ใหญ่/เล็ก)",
+        "description": "[options] FAQ Answer 3 step. Keep literal domain examples 'DeviantArt.com' and '1X.com'."
     },
     "optFAQ_Q4": {
-        "message": "ฉันต้องการขยายภาพหรือวิดีโอให้กลับไปที่ขนาดเดิมแม้ว่าจะใหญ่กว่าหน้าจอ",
+        "message": "ฉันต้องการซูมภาพหรือวิดีโอให้เป็นขนาดเดิมแม้จะใหญ่กว่าหน้าจอ",
         "description": "[options] FAQ Question 4"
     },
     "optFAQ_A4_1": {
-        "message": "วางเมาส์เหนือภาพหรือวิดีโอแล้วล็อกไว้บนหน้าจอ (คีย์การทำงานเริ่มต้น: 'L')",
-        "description": "[options] FAQ Answer 4 part 1"
+        "message": "วางเมาส์เหนือภาพหรือวิดีโอ แล้วล็อกไว้บนหน้าจอ (ปุ่มการทำงานเริ่มต้น: \"L\")",
+        "description": "[options] FAQ Answer 4 step 1. Keep literal default lock key \"L\" unchanged."
     },
     "optFAQ_A4_2": {
-        "message": "ภาพหรือวิดีโอจะแสดงแบบเต็มหน้าจอ, คุณสามารถซูมเข้าหรือออกโดยใช้ล้อเลื่อนเมาส์",
+        "message": "ภาพหรือวิดีโอจะแสดงขนาดเต็ม คุณสามารถซูมเข้าหรือออกได้โดยใช้ล้อเลื่อนเมาส์",
         "description": "[options] FAQ Answer 4 part 2"
     },
     "optFAQ_Q5": {
-        "message": "คีย์การทำงานไม่ทำงาน!",
+        "message": "ปุ่มการทำงานไม่ทำงาน!",
         "description": "[options] FAQ Question 5"
     },
     "optFAQ_A5_1": {
-        "message": "บางครั้งคีย์การทำงานดูเหมือนจะเสียหาย, ซึ่งมักเกิดขึ้นเมื่อหน้าเว็บสูญเสียโฟกัส",
+        "message": "บางครั้งปุ่มการทำงานอาจดูเหมือนไม่ทำงาน ซึ่งมักเกิดขึ้นเมื่อหน้าเว็บหลุดโฟกัส",
         "description": "[options] FAQ Answer 5 part 1"
     },
     "optFAQ_A5_2": {
-        "message": "เพียงคลิกที่ใดก็ได้บนหน้าเพื่อรับโฟกัสกลับมา",
+        "message": "เพียงคลิกที่ใดก็ได้บนหน้าเว็บเพื่อให้กลับมาโฟกัส",
         "description": "[options] FAQ Answer 5 part 2"
     },
     "optFAQ_A5_3": {
-        "message": "ในตัวเลือก > ขั้นสูง, คุณสามารถเปิดใช้งาน \"เปิดใช้งานข้อความทับซ้อนโฟกัสของคีย์การทำงาน\", ดังนั้นคุณจะได้รับข้อความเตือนเมื่อสูญเสียโฟกัส",
-        "description": "[options] FAQ Answer 5 part 3"
+        "message": "ในตัวเลือก -> ขั้นสูง คุณสามารถเปิดใช้งาน \"เปิดใช้งานข้อความแจ้งเตือนโฟกัสของปุ่มการทำงาน\" เพื่อให้ระบบแสดงข้อความเตือนเมื่อหลุดโฟกัส",
+        "description": "[options] FAQ instruction referencing UI path. Match translated labels for optPageAdvanced and optEnableNoFocusMsg."
     },
     "optFAQ_Q7": {
         "message": "ฉันวางเมาส์เหนือรูปภาพหรือวิดีโอ แต่บางครั้งก็ไม่มีอะไรเกิดขึ้น!",
         "description": "[options] FAQ Question 7"
     },
     "optFAQ_A7": {
-        "message": "เลื่อนลงหรือคลิกที่ใดก็ได้บนหน้าเพื่อปลุก HoverZoom+!",
+        "message": "เลื่อนหน้าลงหรือคลิกที่ใดก็ได้บนหน้าเว็บเพื่อปลุก HoverZoom+!",
         "description": "[options] FAQ Answer 7"
-    },
-    "optPixelsUnitName": {
-        "message": "พิกเซล",
-        "description": "[options] Unit name (pixels)"
     },
     "optActionKeyTitle": {
         "message": "เปิดใช้งาน HoverZoom+",
         "description": "[options] Action key title"
     },
     "optActionKeyDescription": {
-        "message": "หากตั้งค่าคีย์ HoverZoom+ จะทํางานก็ต่อเมื่อกดปุ่มนี้ค้างไว้เท่านั้น",
+        "message": "หากตั้งค่าปุ่มไว้ HoverZoom+ จะทำงานเฉพาะเมื่อกดปุ่มนี้ค้างไว้เท่านั้น",
         "description": "[options] Action key description"
     },
     "optToggleKeyTitle": {
-        "message": "สลับ HoverZoom+",
+        "message": "สลับสถานะ HoverZoom+",
         "description": "[options] Action key title"
     },
     "optToggleKeyDescription": {
@@ -1028,15 +976,15 @@
         "description": "[options] Action key title"
     },
     "optHideKeyDescription": {
-        "message": "การกดปุ่มนี้ค้างไว้จะซ่อนรูปภาพหรือวิดีโอที่ซูม ใช้เมื่อรูปภาพซ่อนองค์ประกอบที่แสดงบนเมาส์ด้วย",
+        "message": "การกดปุ่มนี้ค้างไว้จะซ่อนรูปภาพหรือวิดีโอที่ซูม ใช้เมื่อภาพบังองค์ประกอบอื่นที่แสดงเมื่อวางเมาส์",
         "description": "[options] Action key description"
     },
     "optBanKeyTitle": {
-        "message": "ภาพแบน",
+        "message": "แบนภาพ",
         "description": "[options] Action key title"
     },
     "optBanKeyDescription": {
-        "message": "การกดปุ่มนี้ค้างไว้จะเพิ่มรูปภาพหรือวิดีโอที่ซูมลงในรายการแบน, ใช้เมื่อคุณไม่ต้องการให้รูปภาพหรือวิดีโอถูกซูมอีกครั้งในหน้านี้",
+        "message": "การกดปุ่มนี้ค้างไว้จะเพิ่มรูปภาพหรือวิดีโอที่ซูมลงในรายการแบน ใช้เมื่อไม่ต้องการให้ภาพหรือวิดีโอนั้นถูกซูมอีกในหน้านี้",
         "description": "[options] Action key description"
     },
     "optOpenImageInWindowKeyTitle": {
@@ -1044,7 +992,7 @@
         "description": "[options] Action key title"
     },
     "optOpenImageInWindowKeyDescription": {
-        "message": "กดปุ่มนี้เพื่อเปิดรูปภาพหรือวิดีโอที่คุณกําลังดูอยู่ในหน้าต่างใหม่ กดปุ่มนี้อีกครั้งเพื่อปิดหน้าต่าง",
+        "message": "กดปุ่มนี้เพื่อเปิดรูปภาพหรือวิดีโอที่กำลังดูอยู่ในหน้าต่างใหม่ กดปุ่มนี้อีกครั้งเพื่อปิดหน้าต่าง",
         "description": "[options] Action key description"
     },
     "optOpenImageInTabKeyTitle": {
@@ -1052,15 +1000,15 @@
         "description": "[options] Action key title"
     },
     "optOpenImageInTabKeyDescription": {
-        "message": "กดปุ่มนี้เพื่อเปิดภาพหรือวิดีโอที่คุณกำลังดูอยู่ในแท็บใหม่, กดปุ่มนี้อีกครั้งเพื่อปิดแท็บนั้น Shift + ปุ่ม จะเปิดภาพในแท็บพื้นหลัง",
+        "message": "กดปุ่มนี้เพื่อเปิดภาพหรือวิดีโอที่กำลังดูอยู่ในแท็บใหม่ กดปุ่มนี้อีกครั้งเพื่อปิดแท็บนั้น Shift+ปุ่ม จะเปิดภาพในแท็บเบื้องหลัง",
         "description": "[options] Action key description"
     },
     "optLockImageKeyTitle": {
-        "message": "ล็อคภาพบนหน้าจอ",
+        "message": "ล็อกภาพบนหน้าจอ",
         "description": "[options] Action key title"
     },
     "optLockImageKeyDescription": {
-        "message": "กดปุ่มนี้เพื่อล็อครูปภาพหรือวิดีโอที่กึ่งกลางของหน้า, ให้คุณซูมและเลื่อนไปรอบๆ กดปุ่มปิดหรือคลิกด้านนอกภาพเพื่อปลดล็อก",
+        "message": "กดปุ่มนี้เพื่อล็อกรูปภาพหรือวิดีโอไว้กึ่งกลางหน้าจอ เพื่อให้คุณซูมและเลื่อนดูรอบ ๆ ได้ กดปุ่มปิดหรือคลิกนอกภาพเพื่อปลดล็อก",
         "description": "[options] Action key description"
     },
     "optSaveImageKeyTitle": {
@@ -1068,15 +1016,15 @@
         "description": "[options] Action key title"
     },
     "optSaveImageKeyDescription": {
-        "message": "Press this key to save the image or video you are currently viewing. (Requires 'Enable saving media with action key' to be checked)",
-        "description": "[options] Action key description"
+        "message": "กดปุ่มนี้เพื่อบันทึกภาพหรือวิดีโอที่กำลังดูอยู่ (ต้องเลือก 'เปิดใช้งานการบันทึกสื่อด้วยปุ่มการทำงาน')",
+        "description": "[options] Action key description. Match the translated label for optAllowMediaSaving."
     },
     "optFullZoomKeyTitle": {
         "message": "เปิดใช้งานการซูมเต็ม",
         "description": "[options] Action key title"
     },
     "optFullZoomKeyDescription": {
-        "message": "เมื่อกดปุ่มนี้ค้างไว้, รูปภาพจะแสดงโดยใช้พื้นที่ว่างทั้งหมด, มีประโยชน์สําหรับภาพความละเอียดสูงเท่านั้น",
+        "message": "เมื่อกดปุ่มนี้ค้างไว้ รูปภาพจะแสดงเต็มพื้นที่ว่างทั้งหมด เหมาะสำหรับภาพความละเอียดสูงเท่านั้น",
         "description": "[options] Action key description"
     },
     "optCopyImageKeyTitle": {
@@ -1084,7 +1032,7 @@
         "description": "[options] Action key title"
     },
     "optCopyImageKeyDescription": {
-        "message": "เมื่อกดปุ่มนี้, รูปภาพจะถูกคัดลอกลงในคลิปบอร์ด",
+        "message": "เมื่อกดปุ่มนี้ รูปภาพจะถูกคัดลอกไปยังคลิปบอร์ด",
         "description": "[options] Action key description"
     },
     "optCopyImageUrlKeyTitle": {
@@ -1116,19 +1064,19 @@
         "description": "[options] Action key title"
     },
     "optFlipImageKeyDescription": {
-        "message": "กดปุ่มนี้เพื่อสลับการพลิกภาพทั้งแนวตั้งและแนวนอน, สะดวกสำหรับการอ่านข้อความและโลโก้ในภาพหรือวิดีโอที่สะท้อนกลับ",
+        "message": "กดปุ่มนี้เพื่อสลับการพลิกภาพในแนวตั้งและแนวนอน มีประโยชน์สำหรับการอ่านข้อความและโลโก้ในภาพหรือวิดีโอที่กลับด้าน",
         "description": "[options] Action key description"
     },
-    "optrotateImageKeyTitle": {
-        "message": "Rotate image",
-        "description": "[options] Action key title"
+    "optRotateImageKeyTitle": {
+        "message": "หมุนภาพ",
+        "description": "[options] Action key title. Rotates the image or video."
     },
-    "optrotateImageKeyDescription": {
-        "message": "Press this key to rotate image.",
-        "description": "[options] Action key description"
+    "optRotateImageKeyDescription": {
+        "message": "กดปุ่มนี้เพื่อหมุนภาพ",
+        "description": "[options] Action key description. Rotates the image or video."
     },
     "optFooterSourceCode": {
-        "message": "โค้ดต้นฉบับ",
+        "message": "ซอร์สโค้ด",
         "description": "[options] Source code link in page footer"
     },
     "optFooterChangelog": {
@@ -1141,62 +1089,62 @@
     },
     "optFooterVersionCopyright": {
         "message": "เวอร์ชัน $1 - © 2014-$2 Oleg Anashkin",
-        "description": "[options] Copyright and version number in page footer"
+        "description": "[options] Copyright and version line in sidebar footer. '$1' is version, '$2' is current year. Keep '$1', '$2', '2014-$2', and 'Oleg Anashkin' unchanged."
     },
     "msgClickPageToPlayVideo": {
-        "message": "คลิกที่ใดก็ได้บนหน้าเว็บแล้ววางเมาส์เหนืออีกครั้ง",
-        "description": "User must interact with the document first to play video: https://goo.gl/xX8pDD"
+        "message": "คลิกที่ใดก็ได้บนหน้าเว็บแล้ววางเมาส์อีกครั้ง",
+        "description": "[viewer] Overlay message shown when browser autoplay policy requires a click on the page before playing zoomed video."
     },
     "msgClickPageToActivateActionKeys": {
-        "message": "คลิกที่ใดก็ได้บนหน้าเพื่อเปิดใช้งานปุ่มการดําเนินการ",
-        "description": "Action keys are active only if page is focused"
+        "message": "คลิกที่ใดก็ได้บนหน้าเว็บเพื่อเปิดใช้งานปุ่มการทำงาน",
+        "description": "[viewer] One-time overlay warning shown when the page lacks focus and action keys cannot fire."
     },
     "optTheme": {
-        "message": "Theme:",
+        "message": "ธีม:",
         "description": "[options] Theme selector label"
     },
     "optThemeSystem": {
-        "message": "System",
+        "message": "ระบบ",
         "description": "[options] Follow operating system color scheme"
     },
     "optThemeLight": {
-        "message": "Light",
+        "message": "สว่าง",
         "description": "[options] Light color scheme"
     },
     "optThemeDark": {
-        "message": "Dark",
+        "message": "มืด",
         "description": "[options] Dark color scheme"
     },
     "optFilterPluginsPlaceholder": {
-        "message": "Filter plugins...",
+        "message": "กรองปลั๊กอิน...",
         "description": "[options] Search placeholder for filtering plugins list"
     },
     "optPluginCount": {
-        "message": "$1 of $2 enabled",
-        "description": "[options] Count of enabled plugins out of total"
+        "message": "เปิดใช้งานแล้ว $1 จาก $2",
+        "description": "[options] Counter in Plugins toolbar. '$1' is enabled count, '$2' is total count. Keep '$1' and '$2' unchanged."
     },
     "optButtonResetConfirm": {
-        "message": "Click again to confirm",
-        "description": "[options] Confirmation prompt shown on first click of Reset button"
+        "message": "คลิกอีกครั้งเพื่อยืนยัน",
+        "description": "[popup] Inline confirmation label shown on Reset button after first click (2-click confirm)."
     },
     "optResetConfirmMessage": {
-        "message": "Reset all Hover Zoom+ options to factory defaults?",
-        "description": "[options] Confirmation dialog text before resetting all options to factory defaults"
+        "message": "รีเซ็ตตัวเลือกทั้งหมดของ Hover Zoom+ กลับเป็นค่าเริ่มต้นจากโรงงานหรือไม่?",
+        "description": "[options] Confirmation dialog body text before resetting all options to factory defaults."
     },
     "optResetDone": {
-        "message": "Options reset to factory settings.",
+        "message": "รีเซ็ตตัวเลือกกลับเป็นค่าเริ่มต้นจากโรงงานแล้ว",
         "description": "[options] Notification after resetting options to factory settings"
     },
     "optButtonCopy": {
-        "message": "Copy",
+        "message": "คัดลอก",
         "description": "[options] Copy exported settings button label"
     },
     "optCopied": {
-        "message": "Copied to clipboard.",
+        "message": "คัดลอกไปยังคลิปบอร์ดแล้ว",
         "description": "[options] Notification after copying exported settings"
     },
     "popUnavailableSite": {
-        "message": "Not available on this page",
-        "description": "[popup] Shown when per-site toggle cannot be used on browser internal pages"
+        "message": "ไม่สามารถใช้งานได้ในหน้านี้",
+        "description": "[popup] Status text shown on browser internal pages (chrome://, about:, store pages) where the per-site toggle cannot be used."
     }
 }

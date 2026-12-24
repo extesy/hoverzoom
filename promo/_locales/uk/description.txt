@@ -1,5 +1,11 @@
-Zoom images/videos on all your favorite websites (Facebook, Amazon, etc). Hover your mouse over any image on the supported websites and the extension will automatically enlarge the image to its full size, making sure that it still fits into the browser window.
+Наведіть курсор на мініатюру будь-якого зображення або відео, щоб побачити його в повному розмірі, автоматично масштабованому під вікно браузера. Не потрібно переходити за посиланнями чи відкривати зайві вкладки, щоб просто переглянути зображення.
 
-This is an open source version of the original HoverZoom extension which is now overrun by malware and deleted from store. In this version all spyware has been removed, many bugs were fixed and new features were added. It doesn't collect any statistics whatsoever. The only permission it needs is to access data on all websites (to extract full images), and *optional* permissions to access browser history, download/save images or get tab urls for per-site configuration.
+Можливості:
+- Працює на понад 350 сайтах (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr та багатьох інших), а також із прямими посиланнями на зображення, відео й аудіо будь-де в інтернеті.
+- Підтримує галереї зображень (перемикайтеся коліщатком миші або клавішами зі стрілками) та вбудоване відтворення відео й аудіо.
+- Клавіатурні та мишачі комбінації для блокування, масштабування й панорамування перегляду, збереження файлів, копіювання зображень або посилань, а також утримання клавіші для активації.
+- Вимикайте розширення на окремих сайтах або переходьте в режим білого списку прямо зі спливного вікна на панелі інструментів.
 
-Sometimes sites change design and when it happens, the extension needs to be updated. Please report any issues with zoom not working by using Support tab or https://github.com/extesy/hoverzoom/issues page.
+Hover Zoom+ безкоштовний, має відкритий код і не збирає жодних даних користувачів чи аналітики. Доступ до сайтів використовується виключно для пошуку та завантаження повнорозмірних зображень і відео. Завантаження файлів і додавання переглянутих посилань до історії браузера використовують необов'язкові дозволи, які запитуються лише за умови ввімкнення цих функцій.
+
+Сайти іноді змінюють свою верстку, через що збільшення може тимчасово не працювати до оновлення розширення. Якщо щось перестало працювати, повідомте про це у вкладці підтримки або на GitHub: https://github.com/extesy/hoverzoom/issues

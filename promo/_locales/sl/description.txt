@@ -1,5 +1,11 @@
-Povečajte slike/videoposnetke na vseh priljubljenih spletnih mestih (Facebook, Amazon itd.). Ko se z miško pomaknete nad katero koli sliko na podprtih spletnih mestih, bo razširitev samodejno povečala sliko na celotno velikost in poskrbela, da se bo še vedno prilegala oknu brskalnika.
+Pomaknite miško nad sličico slike ali videoposnetka, da si jo ogledate v polni velikosti, samodejno prilagojeni oknu brskalnika. Za ogled slike vam ni treba klikati povezav ali odpirati dodatnih zavihkov.
 
-To je odprtokodna različica prvotne razširitve HoverZoom, ki jo je zdaj prekrila zlonamerna programska oprema in je izbrisana iz trgovine. V tej različici je bila odstranjena vsa vohunska programska oprema, popravljeni so bili številni hrošči, dodane pa so bile tudi nove funkcije. Ne zbira nobenih statističnih podatkov. Edino dovoljenje, ki ga potrebuje, je za dostop do podatkov na vseh spletnih mestih (za pridobivanje celotnih slik) in *izbirna* dovoljenja za dostop do zgodovine brskalnika, prenos/hranjenje slik ali pridobivanje naslovov zavihkov za konfiguracijo na posameznem spletnem mestu.
+Funkcije:
+- Deluje na več kot 350 spletnih mestih (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr in številna druga), ter na neposrednih povezavah do slik, videoposnetkov in zvoka kjer koli na spletu.
+- Podpira galerije z več slikami (za preklapljanje med slikami uporabite miškino kolešče ali smerne tipke) ter predvajanje videoposnetkov in zvoka neposredno v predogledu.
+- Tipkovne in miškine bližnjice za zaklepanje, povečavo in premikanje predogledov, shranjevanje datotek, kopiranje slik ali povezav ter nastavitev tipke, ki jo je treba držati pred povečavo.
+- Neposredno v pojavnem oknu orodne vrstice lahko razširitev onemogočite za posamezna spletna mesta ali preklopite na način bele liste.
 
-Včasih spletna mesta spremenijo zasnovo in ko se to zgodi, je treba razširitev posodobiti. Morebitne težave z nedelovanjem povečave sporočite prek zavihka Podpora ali strani https://github.com/extesy/hoverzoom/issues.
+Hover Zoom+ je brezplačen, odprtokoden in ne zbira nobenih uporabniških podatkov ali analitike. Dostop do spletnih mest se uporablja samo za iskanje in nalaganje slik in videoposnetkov v polni velikosti. Za prenos datotek in dodajanje ogledanih povezav v zgodovino brskalnika uporablja neobvezna dovoljenja, ki jih zahteva le, če ti funkciji vklopite.
+
+Spletna mesta občasno spremenijo svojo postavitev, kar lahko začasno pokvari povečavo, dokler razširitev ni posodobljena. Če kaj preneha delovati, to prijavite v zavihku Podpora ali na portalu GitHub: https://github.com/extesy/hoverzoom/issues

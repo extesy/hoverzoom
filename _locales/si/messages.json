@@ -1,310 +1,278 @@
 {
     "extName": {
-        "message": "හෝවර් සූම්+",
-        "description": "Extension name"
+        "message": "Hover Zoom+",
+        "description": "Extension brand name displayed in toolbar, store listings, and headers. Do not translate."
     },
     "extShortName": {
-        "message": "හෝවර්සූම්",
-        "description": "Short extension name"
+        "message": "HoverZoom",
+        "description": "Short internal extension name. Do not translate."
     },
     "extDescription": {
-        "message": "Zoom images/videos on all your favorite websites (Facebook, Amazon, etc). Simply hover your mouse over the image to enlarge it.",
-        "description": "Extension description in Chrome webstore (max. 132 characters)"
-    },
-    "popDisableForAllSites": {
-        "message": "සියලුම අඩවි සඳහා අබලකරන්න",
-        "description": "[popup] Disable the extension"
-    },
-    "popAllowPerSiteToggle": {
-        "message": "Allow per-site extension configuration",
-        "description": "[popup] Allow per-site extension configuration"
+        "message": "ඔබේ ප්‍රියතම වෙබ් අඩවිවල (Facebook, Amazon ආදී) පින්තූර/වීඩියෝ මත මවුසය ගෙන ගිය විට ඒවා විශාල කර පෙන්වයි.",
+        "description": "Short extension description for Chrome Web Store listing (strict max. 132 characters)."
     },
     "popDisableForSite": {
-        "message": "$1 කට අබල කරන්න",
-        "description": "[popup] Disables the extension for a specific site"
+        "message": "$1 සඳහා අබල කරන්න",
+        "description": "[popup] Toggle label in blacklist mode. '$1' is replaced with the current site hostname (e.g. reddit.com). Keep '$1' unchanged."
     },
     "popEnableForSite": {
-        "message": "$1 කට සබල කරන්න",
-        "description": "[popup] Enables the extension for a specific site"
-    },
-    "popPreloadImages": {
-        "message": "Preload zoomed images",
-        "description": "[popup] Preload zoomed images"
-    },
-    "popPreloadingImages": {
-        "message": "Preloading...",
-        "description": "[popup] Preloading zoomed images"
+        "message": "$1 සඳහා සබල කරන්න",
+        "description": "[popup] Toggle label in whitelist mode. '$1' is replaced with the current site hostname (e.g. reddit.com). Keep '$1' unchanged."
     },
     "popMoreOptions": {
-        "message": "තව විකල්ප",
+        "message": "තවත් විකල්ප",
         "description": "[popup] More options"
     },
     "optTitle": {
-        "message": "හෝවර් සූම්+ විකල්ප",
+        "message": "Hover Zoom+ විකල්ප",
         "description": "[options] Page title"
     },
     "optButtonDisableAllPlugins": {
-        "message": "Disable all",
-        "description": "[options] disable all plugins button label"
+        "message": "සියල්ල අබල කරන්න",
+        "description": "[options] Button label on Plugins tab to disable all visible plugins. Use an antonym pair with optButtonEnableAllPlugins (Disable/Enable)."
     },
     "optButtonEnableAllPlugins": {
-        "message": "Enable all",
-        "description": "[options] enable all plugins button label"
-    },
-    "optButtonSave": {
-        "message": "සුරකින්න",
-        "description": "[options] Save button label"
+        "message": "සියල්ල සබල කරන්න",
+        "description": "[options] Button label on Plugins tab to enable all visible plugins. Use an antonym pair with optButtonDisableAllPlugins (Enable/Disable)."
     },
     "optButtonCancel": {
-        "message": "අවලංගු",
-        "description": "[options] Cancel button label"
+        "message": "අවලංගු කරන්න",
+        "description": "[options] Cancel button label inside the Options reset confirmation dialog."
     },
     "optButtonReset": {
         "message": "නැවත සකසන්න",
-        "description": "[options] Reset button label"
+        "description": "[options] Button label in Options sidebar footer, reset dialog, and Popup footer. Keep identical to optButtonResetAllBannedImages."
     },
     "optSaved": {
-        "message": "Options saved. Some settings might need a page refresh.",
-        "description": "[options] Notification after saving options"
-    },
-    "optCancel": {
-        "message": "Modification(s) cancelled.",
-        "description": "[options] Notification after cancelling modification(s) to options"
-    },
-    "optReset": {
-        "message": "Options reset to factory settings, save to apply.",
-        "description": "[options] Notification after resetting options to factory settings"
+        "message": "විකල්ප සුරැකිණි. සමහර සැකසුම් සඳහා පිටුව නැවත පූරණය කිරීම අවශ්‍ය විය හැකිය.",
+        "description": "[options] Toast notification shown after options are auto-saved."
     },
     "optPageGeneral": {
-        "message": "General",
+        "message": "සාමාන්‍ය",
         "description": "[options] Page title for general options"
     },
     "optExtensionEnabled": {
-        "message": "හෝවර් සූම් සබලකරන්න",
+        "message": "Hover Zoom සබල කරන්න",
         "description": "[options] Enable Hover Zoom+ option"
     },
-    "optDarkMode": {
-        "message": "Dark mode",
-        "description": "[options] Enable dark mode for Options & Popup"
-    },
     "optSectionView": {
-        "message": "Viewer",
+        "message": "දර්ශකය",
         "description": "[options] Page section for viewer options"
     },
     "optSectionVideo": {
-        "message": "දෘශ්‍යකය",
+        "message": "වීඩියෝ",
         "description": "[options] Page section for video options"
     },
     "optSectionAudio": {
-        "message": "Audio",
+        "message": "ශ්‍රව්‍ය",
         "description": "[options] Page section for audio options"
     },
     "optZoomFactor": {
-        "message": "Enlarge zoomed images by this factor:",
+        "message": "විශාල කළ රූප මෙම ගුණාකාරයෙන් විශාල කරන්න:",
         "description": "[options] Adjust the size of zoomed images option"
     },
     "optZoomFactorUnitName": {
-        "message": "times",
-        "description": "[options] Unit name (percentage) for zoomed images size option"
+        "message": "ගුණයක්",
+        "description": "[options] Multiplier unit right after the zoom factor number (e.g. '2 times'), NOT clock time or percentage."
     },
     "optZoomFactorTooltip": {
-        "message": "Multiply the size of zoomed images by this amount",
+        "message": "විශාල කළ රූපවල ප්‍රමාණය මෙම අගයෙන් ගුණ කරන්න",
         "description": "[options] Tooltip for adjust the size of zoomed images option"
     },
     "optMaxWidth": {
-        "message": "Set max width of zoomed images:",
-        "description": "[options] Adjust the size of zoomed images option"
+        "message": "විශාල කළ රූපවල උපරිම පළල සකසන්න:",
+        "description": "[options] Label before pixel input setting max width of zoomed images (0 = no limit)."
     },
     "optMaxWidthTooltip": {
-        "message": "Set max width of zoomed images by this amount (if 0 then no max width)",
-        "description": "[options] Tooltip for adjust the size of zoomed images option"
+        "message": "විශාල කළ රූපවල උපරිම පළල මෙම අගයට සකසන්න (0 නම් උපරිම පළලක් නැත)",
+        "description": "[options] Tooltip for max width of zoomed images option."
     },
     "optMaxHeight": {
-        "message": "Set max height of zoomed images:",
-        "description": "[options] Adjust the size of zoomed images option"
+        "message": "විශාල කළ රූපවල උපරිම උස සකසන්න:",
+        "description": "[options] Label before pixel input setting max height of zoomed images (0 = no limit)."
     },
     "optMaxHeightTooltip": {
-        "message": "Set max height of zoomed images by this amount (if 0 then no max height)",
-        "description": "[options] Tooltip for adjust the size of zoomed images option"
+        "message": "විශාල කළ රූපවල උපරිම උස මෙම අගයට සකසන්න (0 නම් උපරිම උසක් නැත)",
+        "description": "[options] Tooltip for max height of zoomed images option."
     },
     "optMaxSizeUnitName": {
         "message": "px",
-        "description": "[options] Unit name (px) for zoomed images size option"
+        "description": "[options] Unit badge ('px') for max width and max height inputs."
     },
     "optCaptionLocation": {
-        "message": "Caption position:",
+        "message": "සිරස්තල පිහිටීම:",
         "description": "[options] Adjust the position of the caption"
     },
     "optCaptionLocationTooltip": {
-        "message": "View the caption above/below the image, or not at all",
+        "message": "සිරස්තලය රූපයට ඉහළින්/පහළින් පෙන්වන්න, නැතහොත් කිසිවිටෙක නොපෙන්වන්න",
         "description": "[options] Tooltip for adjusting the position of the caption"
     },
     "optCaptionLocationAbove": {
-        "message": "Above",
-        "description": "[options] Caption location option to put captions above the image"
+        "message": "ඉහළින්",
+        "description": "[options] Caption dropdown option placing captions above the image. Keep identical to optDetailsLocationAbove."
     },
     "optCaptionLocationBelow": {
-        "message": "Below",
-        "description": "[options] Caption location option to put captions below the image"
+        "message": "පහළින්",
+        "description": "[options] Caption dropdown option placing captions below the image. Keep identical to optDetailsLocationBelow."
     },
     "optCaptionLocationNone": {
-        "message": "None",
-        "description": "[options] Caption location option to disable captions"
+        "message": "කිසිවක් නැත",
+        "description": "[options] Caption dropdown option hiding captions completely. Keep identical to optDetailsLocationNone."
     },
     "optDetailsLocation": {
-        "message": "Details position:",
+        "message": "විස්තර පිහිටීම:",
         "description": "[options] Adjust the position of details"
     },
     "optDetailsLocationTooltip": {
-        "message": "View details (size, format...) above/below the image, or not at all",
+        "message": "විස්තර (ප්‍රමාණය, ආකෘතිය...) රූපයට ඉහළින්/පහළින් පෙන්වන්න, නැතහොත් කිසිවිටෙක නොපෙන්වන්න",
         "description": "[options] Tooltip for adjusting the position of details"
     },
     "optDetailsLocationAbove": {
-        "message": "Above",
-        "description": "[options] Details location option to put details above the image"
+        "message": "ඉහළින්",
+        "description": "[options] Details dropdown option placing metadata above the image. Keep identical to optCaptionLocationAbove."
     },
     "optDetailsLocationBelow": {
-        "message": "Below",
-        "description": "[options] Details location option to put details below the image"
+        "message": "පහළින්",
+        "description": "[options] Details dropdown option placing metadata below the image. Keep identical to optCaptionLocationBelow."
     },
     "optDetailsLocationNone": {
-        "message": "None",
-        "description": "[options] Details location option to disable details"
+        "message": "කිසිවක් නැත",
+        "description": "[options] Details dropdown option hiding metadata completely. Keep identical to optCaptionLocationNone."
     },
     "optFontOutline": {
-        "message": "Font outline",
-        "description": "[options] Outline option"
+        "message": "අකුරු දාරය",
+        "description": "[options] Checkbox label enabling white text with a thin black outline for caption and details legibility."
     },
     "optFontOutlineTooltip": {
-        "message": "If checked: use white font + thin black border for caption & details",
+        "message": "සලකුණු කර ඇත්නම්: සිරස්තලය සහ විස්තර සඳහා සුදු අකුරු + සිහින් කළු දාරයක් භාවිත කරන්න",
         "description": "[options] Tooltip for outline option"
     },
     "optMouseUnderlap": {
-        "message": "Extend zoomed images below the mouse cursor",
-        "description": "[options] Extend zoomed images below the mouse cursor option"
+        "message": "විශාල කළ රූප මවුස කර්සරයට යටින් විහිදීමට ඉඩ දෙන්න",
+        "description": "[options] Toggle allowing zoomed previews to extend underneath the mouse cursor (when unchecked, previews shrink to avoid covering the cursor)."
     },
     "optMouseUnderlapTooltip": {
-        "message": "If unchecked, zoomed images will be resized dynamically",
+        "message": "සලකුණු නොකළහොත්, විශාල කළ රූප ස්වයංක්‍රීයව නැවත ප්‍රමාණය වේ",
         "description": "[options] Tooltip for extend zoomed images below the mouse cursor option"
     },
     "optHideMouseCursor": {
-        "message": "Hide mouse cursor after:",
+        "message": "මවුස කර්සරය සඟවන්න (මෙපමණ පසු):",
         "description": "[options] Hide mouse cursor option"
     },
     "optHideMouseCursorTooltip": {
-        "message": "If checked, mouse cursor will be hidden after delay",
+        "message": "සලකුණු කර ඇත්නම්, ප්‍රමාදයකින් පසු මවුස කර්සරය සඟවනු ලැබේ",
         "description": "[options] Tooltip for hide mouse cursor option"
     },
     "optLockImageZoomFactorEnabled": {
-        "message": "Use zoom factor for lock image",
+        "message": "රූපය අගුළු දැමීම සඳහා විශාලන ගුණාකාරය භාවිත කරන්න",
         "description": "[options] Use zoom factor for lock image option"
     },
     "optLockImageZoomFactorEnabledTooltip": {
-        "message": "Pressing the 'Lock Image' action key twice will make the image zoom to 100% by default. Enabling this instead will make it zoom by the image factor amount",
-        "description": "[options] Tooltip for use zoom factor for lock image option"
+        "message": "'රූපය අගුළු දමන්න' ක්‍රියා යතුර දෙවරක් එබීමෙන් රූපය පෙරනිමියෙන් 100% දක්වා විශාල වේ. මෙය සබල කළහොත් රූප විශාලන ගුණාකාරය අනුව විශාල වේ",
+        "description": "[options] Tooltip for lock zoom factor option. Match the translated label of optLockImageKeyTitle."
     },
     "optLockImageZoomDefaultEnabled": {
-        "message": "Locked images start zoomed in",
+        "message": "අගුළු දැමූ රූප විශාල වූ ආකාරයෙන් ආරම්භ වේ",
         "description": "[options] Locked images start zoomed in option"
     },
     "optLockImageZoomDefaultEnabledTooltip": {
-        "message": "Pressing the 'Lock Image' action key twice will make the image zoom by default. Enabling this instead will make it zoom by on first press",
-        "description": "[options] Tooltip for locked images start zoomed in option"
+        "message": "'රූපය අගුළු දමන්න' ක්‍රියා යතුර දෙවරක් එබීමෙන් රූපය පෙරනිමියෙන් විශාල වේ. මෙය සබල කළහොත් පළමු එබීමේදීම විශාල වේ",
+        "description": "[options] Tooltip for locked images start zoomed in option. Match the translated label of optLockImageKeyTitle."
     },
     "optPageActionEnabled": {
-        "message": "Change toolbar icon when images can be zoomed",
+        "message": "රූප විශාල කළ හැකි විට මෙවලම් තීරු අයිකනය වෙනස් කරන්න",
         "description": "[options] Change toolbar icon option"
     },
     "optPageActionEnabledTooltip": {
-        "message": "Toolbar icon changes color when images can be zoomed",
-        "description": "[options] Tooltip for change toolbar icons option"
+        "message": "රූප විශාල කළ හැකි විට මෙවලම් තීරු අයිකනයේ වර්ණය වෙනස් වේ",
+        "description": "[options] Tooltip for change toolbar icon option."
     },
     "optShowWhileLoading": {
-        "message": "Show zoomed pictures while loading",
+        "message": "පූරණය වන අතරතුර විශාල කළ පින්තූර පෙන්වන්න",
         "description": "[options] Show zoomed pictures while loading option"
     },
     "optShowWhileLoadingTooltip": {
-        "message": "Zoomed image will be displayed before it is fully loaded",
+        "message": "විශාල කළ රූපය සම්පූර්ණයෙන් පූරණය වීමට පෙර පෙන්වනු ලැබේ",
         "description": "[options] Tooltip for show zoomed pictures while loading option"
     },
     "optShowHighRes": {
-        "message": "Show high resolution pictures when available",
+        "message": "ලබා ගත හැකි විට ඉහළ විභේදන පින්තූර පෙන්වන්න",
         "description": "[options] Show high resolution pictures when available option"
     },
     "optShowHighResTooltip": {
-        "message": "Pictures may take more time to load",
+        "message": "පින්තූර පූරණය වීමට වැඩි කාලයක් ගත විය හැකිය",
         "description": "[options] Tooltip for show high resolution pictures when available option"
     },
     "optGalleriesMouseWheel": {
-        "message": "Use mousewheel to navigate albums",
+        "message": "ඇල්බමවල සැරිසැරීමට මවුස රෝදය භාවිත කරන්න",
         "description": "[options] Use mousewheel to navigate albums option"
     },
     "optGalleriesMouseWheelTooltip": {
-        "message": "Navigate album with the mouse wheel",
+        "message": "මවුස රෝදයෙන් ඇල්බමය තුළ සැරිසරන්න",
         "description": "[options] Tooltip for use mousewheel to navigate albums option"
     },
     "optGalleriesLoopEnabled": {
-        "message": "Loop albums",
+        "message": "ඇල්බම නැවත ආරම්භයට යවන්න",
         "description": "[options] Loop albums option"
     },
     "optGalleriesLoopEnabledTooltip": {
-        "message": "When navigating past the end of an album, loop back to the start",
+        "message": "ඇල්බමයක අවසානය පසු කළ විට නැවත ආරම්භයට යන්න",
         "description": "[options] Tooltip for loop albums option"
     },
     "optDisableMouseWheelForVideo": {
-        "message": "Don't use mousewheel to navigate within video (action keys will still work)",
-        "description": "[options] Allows you to scroll through albums with the mousewheel but does not change behavior of GFY/Videos"
+        "message": "වීඩියෝව තුළ සැරිසැරීමට මවුස රෝදය භාවිත නොකරන්න (ක්‍රියා යතුරු තවදුරටත් ක්‍රියා කරයි)",
+        "description": "[options] NEGATED checkbox: when checked, scrolling the mouse wheel does NOT seek inside videos (album wheel navigation still works)."
     },
     "optDisableMouseWheelForVideoTooltip": {
-        "message": "Scroll through albums but don't jump forward/backward in videos",
-        "description": "[options] Allows you to scroll through albums with the mousewheel but does not change behavior of GFY/Videos"
+        "message": "ඇල්බමවල සැරිසරන්න, නමුත් වීඩියෝවල ඉදිරියට/පසුපසට නොයන්න",
+        "description": "[options] Tooltip clarifying that checking this option disables wheel seeking in videos while keeping album wheel navigation enabled."
     },
     "optZoomVideos": {
-        "message": "Zoom videos",
+        "message": "වීඩියෝ විශාල කරන්න",
         "description": "[options] Zoom videos option"
     },
     "optZoomVideosTooltip": {
-        "message": "Supported formats: 3gpp m4v mkv mp4 mpeg-dash ogv webm",
+        "message": "සහාය දක්වන ආකෘති: 3gpp m4v mkv mp4 mpeg-dash ogv webm",
         "description": "[options] Tooltip for zoom videos option"
     },
     "optVideoPositionStep": {
-        "message": "Use prev/next action keys (or mousewheel) to change video position by",
+        "message": "පෙර/ඊළඟ ක්‍රියා යතුරු (හෝ මවුස රෝදය) භාවිතයෙන් වීඩියෝව මාරු කළ යුතු කාලය",
         "description": "[options] Changing video position amount option"
     },
     "optVideoPositionStepUnitName": {
         "message": "තත්.",
-        "description": "[options] Unit name (seconds) for changing video position option"
+        "description": "[options] Short unit abbreviation for seconds next to video seek step input. Keep identical to optDurationUnitName."
     },
     "optVideoPositionStepTooltip": {
-        "message": "Skip video back or forth for this amount of seconds",
+        "message": "වීඩියෝව මෙම තත්පර ගණනකින් පසුපසට හෝ ඉදිරියට යවන්න",
         "description": "[options] Tooltip for changing video position option"
     },
     "optMuteVideos": {
-        "message": "Mute zoomed videos",
+        "message": "විශාල කළ වීඩියෝ නිශ්ශබ්ද කරන්න",
         "description": "[options] Mute zoomed videos option"
     },
     "optMuteVideosTooltip": {
-        "message": "Disable sound in zoomed videos",
+        "message": "විශාල කළ වීඩියෝවල ශබ්දය අබල කරන්න",
         "description": "[options] Tooltip for mute zoomed videos option"
     },
     "optVideoTimestamp": {
-        "message": "Show timestamp on videos",
+        "message": "වීඩියෝවල වේලා මුද්‍රාව පෙන්වන්න",
         "description": "[options] Enable timestamp / video length on videos"
     },
     "optVideoTimestampTooltip": {
-        "message": "Enable timestamp / video length on videos",
+        "message": "වීඩියෝවල වේලා මුද්‍රාව / වීඩියෝ දිග සබල කරන්න",
         "description": "[options] Tooltip for video length countdown on videos"
     },
     "optVideoPlaybackProgress": {
-        "message": "Show playback progress on videos",
+        "message": "වීඩියෝවල ධාවන ප්‍රගතිය පෙන්වන්න",
         "description": "[options] Enable playback progress overlay on videos"
     },
     "optVideoPlaybackProgressTooltip": {
-        "message": "Show elapsed time, total duration, and a progress bar on videos",
+        "message": "වීඩියෝවල ගත වූ කාලය, මුළු කාලය සහ ප්‍රගති තීරුව පෙන්වන්න",
         "description": "[options] Tooltip for video playback progress overlay"
     },
     "optVideoVolume": {
-        "message": "Audio volume for unmuted videos:",
+        "message": "නිශ්ශබ්ද නොකළ වීඩියෝ සඳහා ශබ්ද පරිමාව:",
         "description": "[options] Audio volume for unmuted videos option"
     },
     "optVideoVolumeUnitName": {
@@ -312,19 +280,19 @@
         "description": "[options] Unit name (percentage) for video volume option"
     },
     "optVideoVolumeTooltip": {
-        "message": "If the video is not completely muted, set the volume to this percentage (0-100)",
+        "message": "වීඩියෝව සම්පූර්ණයෙන් නිශ්ශබ්ද නොකර ඇත්නම්, ශබ්ද පරිමාව මෙම ප්‍රතිශතයට සකසන්න (0-100)",
         "description": "[options] Tooltip for audio volume for unmuted videos option"
     },
     "optPlayAudio": {
-        "message": "Play audio sources such as MP3",
+        "message": "MP3 වැනි ශ්‍රව්‍ය මූලාශ්‍ර ධාවනය කරන්න",
         "description": "[options] Play audio option"
     },
     "optPlayAudioTooltip": {
-        "message": "Supported formats: flac m4a mp3 oga ogg opus wav",
+        "message": "සහාය දක්වන ආකෘති: flac m4a mp3 oga ogg opus wav",
         "description": "[options] Tooltip for play audio option"
     },
     "optAudioVolume": {
-        "message": "Audio volume:",
+        "message": "ශබ්ද පරිමාව:",
         "description": "[options] Audio volume option"
     },
     "optAudioVolumeUnitName": {
@@ -332,35 +300,35 @@
         "description": "[options] Unit name (percentage) for audio volume option"
     },
     "optAudioVolumeTooltip": {
-        "message": "Set the volume to this percentage (0-100)",
+        "message": "ශබ්ද පරිමාව මෙම ප්‍රතිශතයට සකසන්න (0-100)",
         "description": "[options] Tooltip for audio volume option"
     },
     "optEnableViewerShadow": {
-        "message": "Enable shadow behind image viewer",
+        "message": "රූප දර්ශකය පිටුපස සෙවණැල්ලක් සබල කරන්න",
         "description": "[options] Enable shadow behind image viewer option"
     },
     "optEnableViewerShadowTooltip": {
-        "message": "Adds a small shadow behind the zoomed image viewer, making it more visible from the background",
-        "description": "[options] Tooltip for enable shadow behind caption and details option"
+        "message": "විශාල කළ රූප දර්ශකය පිටුපස කුඩා සෙවණැල්ලක් එක් කර, පසුබිමෙන් එය වඩාත් පැහැදිලිව පෙන්වයි",
+        "description": "[options] Tooltip for enable shadow behind image viewer option."
     },
     "optEnableCaptionDetailShadow": {
-        "message": "Enable shadow behind caption and details",
+        "message": "සිරස්තලය සහ විස්තර පිටුපස සෙවණැල්ලක් සබල කරන්න",
         "description": "[options] Enable shadow behind caption and details option"
     },
     "optEnableCaptionDetailShadowTooltip": {
-        "message": "Adds a small shadow any captions or details, making it pop out more from the background",
+        "message": "සිරස්තල හෝ විස්තර පිටුපස කුඩා සෙවණැල්ලක් එක් කර, පසුබිමෙන් ඒවා වඩාත් කැපී පෙනෙන සේ පෙන්වයි",
         "description": "[options] Tooltip for enable shadow behind caption and details option"
     },
     "optEnableAmbilight": {
-        "message": "Enable ambient light behind images",
+        "message": "රූප පිටුපස පරිසර ආලෝකය සබල කරන්න",
         "description": "[options] Enable ambient light behind images option"
     },
     "optEnableAmbilightTooltip": {
-        "message": "Create a subtle glow effect similar to Philips Ambilight technology",
+        "message": "Philips Ambilight තාක්ෂණයට සමාන සියුම් දිලිසෙන ආලෝක ප්‍රයෝගයක් සාදන්න",
         "description": "[options] Tooltip for enable ambient light behind images option"
     },
     "optAmbilightHaloSize": {
-        "message": "Size of halo :",
+        "message": "ආලෝක වළල්ලේ ප්‍රමාණය:",
         "description": "[options] Size of halo option"
     },
     "optAmbilightHaloSizeUnitName": {
@@ -368,11 +336,11 @@
         "description": "[options] Unit name (percentage) for halo size"
     },
     "optAmbilightHaloSizeTooltip": {
-        "message": "Size of halo around zoomed image (0% : no halo)",
+        "message": "විශාල කළ රූපය වටා ඇති ආලෝක වළල්ලේ ප්‍රමාණය (0% : වළල්ලක් නැත)",
         "description": "[options] Tooltip for size of halo"
     },
     "optAmbilightBackgroundOpacity": {
-        "message": "Background opacity :",
+        "message": "පසුබිම් පාරාන්ධතාව:",
         "description": "[options] Background opacity option"
     },
     "optAmbilightBackgroundOpacityUnitName": {
@@ -380,215 +348,207 @@
         "description": "[options] Unit name (percentage) for background opacity"
     },
     "optAmbilightBackgroundOpacityTooltip": {
-        "message": "0% : transparent, 100% : black",
+        "message": "0% : විනිවිද පෙනෙන, 100% : කළු",
         "description": "[options] Tooltip for background opacity"
     },
     "optImagePaddingSize": {
-        "message": "Image padding size:",
+        "message": "රූපයේ පිරවුම් ප්‍රමාණය:",
         "description": "[options] Adjust the zoomed image padding size option"
     },
     "optImagePaddingSizeUnitName": {
-        "message": "pixels",
-        "description": "[options] Unit name (pixels) for zoomed images padding option"
+        "message": "පික්සල",
+        "description": "[options] Unit name (pixels) for image padding size. Keep identical to optFrameThicknessUnitName and optFontSizeUnitName."
     },
     "optImagePaddingSizeTooltip": {
-        "message": "Changes the padding size for zoomed images. Padding determines how close the image can get to the edge of the viewing window",
+        "message": "විශාල කළ රූප සඳහා පිරවුම් ප්‍රමාණය වෙනස් කරයි. පිරවුම මගින් රූපය දර්ශන කවුළුවේ දාරයට කොපමණ ළං විය හැකිද යන්න තීරණය වේ",
         "description": "[options] Tooltip for adjust the zoomed image padding size option"
     },
     "optFullZoomHidesDetailsCaptions": {
-        "message": "Full zoom key hides details and captions",
+        "message": "සම්පූර්ණ විශාලන යතුර මගින් විස්තර සහ සිරස්තල සඟවයි",
         "description": "[options] Full zoom key hides details and captions option"
     },
     "optFullZoomHidesDetailsCaptionsTooltip": {
-        "message": "When pressing full zoom, details and captions will be hidden, allowing the image able to expand more vertically",
+        "message": "සම්පූර්ණ විශාලනය එබූ විට, රූපය සිරස් අතට තවත් පුළුල් වීමට ඉඩ දෙමින් විස්තර සහ සිරස්තල සැඟවේ",
         "description": "[options] Tooltip for full zoom key hides details and captions option"
     },
     "optStatusBarOverlap": {
-        "message": "Allow zoomed images to overlap the status bar",
+        "message": "විශාල කළ රූප තත්ත්ව තීරුව මත අතිච්ඡාදනය වීමට ඉඩ දෙන්න",
         "description": "[options] Allow zoomed images to overlap the status bar option"
     },
     "optStatusBarOverlapTooltip": {
-        "message": "Allow zoomed images to overlap the status bar, letting more of the window be used",
+        "message": "කවුළුවේ වැඩි ඉඩක් භාවිත කිරීමට හැකි වන පරිදි විශාල කළ රූප තත්ත්ව තීරුව මත අතිච්ඡාදනය වීමට ඉඩ දෙන්න",
         "description": "[options] Tooltip for allow zoomed images to overlap the status bar option"
     },
     "optHScrollBarOverlap": {
-        "message": "Allow zoomed images to overlap the horizontal scroll bar",
+        "message": "විශාල කළ රූප තිරස් අනුචලන තීරුව මත අතිච්ඡාදනය වීමට ඉඩ දෙන්න",
         "description": "[options] Allow zoomed images to overlap the horizontal scroll bar option"
     },
     "optHScrollBarOverlapTooltip": {
-        "message": "Allow zoomed images to overlap the horizontal bar, letting more of the window be used",
+        "message": "කවුළුවේ වැඩි ඉඩක් භාවිත කිරීමට හැකි වන පරිදි විශාල කළ රූප තිරස් තීරුව මත අතිච්ඡාදනය වීමට ඉඩ දෙන්න",
         "description": "[options] Tooltip for allow zoomed images to overlap the horizontal scroll bar option"
     },
     "optCenterImages": {
-        "message": "Center images",
+        "message": "රූප මධ්‍යගත කරන්න",
         "description": "[options] Center images in the middle of the page option"
     },
     "optCenterImagesTooltip": {
-        "message": "Center images as opposed to having them follow the cursor",
+        "message": "කර්සරය අනුගමනය කිරීම වෙනුවට රූප මධ්‍යයේ පෙන්වන්න",
         "description": "[options] Tooltip for center images in the middle of the page option"
     },
     "optAutoLockImages": {
-        "message": "Automatically lock images",
+        "message": "රූප ස්වයංක්‍රීයව අගුළු දමන්න",
         "description": "[options] Automatically lock images option"
     },
     "optAutoLockImagesTooltip": {
-        "message": "Automatically lock images when activating Hover Zoom+",
+        "message": "Hover Zoom+ සක්‍රිය කරන විට රූප ස්වයංක්‍රීයව අගුළු දමන්න",
         "description": "[options] Tooltip for automatically lock images option"
     },
     "optFrameBackgroundColor": {
-        "message": "Frame background color:",
+        "message": "රාමුවේ පසුබිම් වර්ණය:",
         "description": "[options] Frame background color option"
     },
     "optFrameBackgroundColorTooltip": {
-        "message": "Background color for the frame the image appears in",
+        "message": "රූපය දිස්වන රාමුවේ පසුබිම් වර්ණය",
         "description": "[options] Tooltip for frame background color option"
     },
-    "optFrameBackgroundColorChooseText": {
-        "message": "Select",
-        "description": "[options] Frame background color button - Select"
-    },
-    "optFrameBackgroundColorCancelText": {
-        "message": "අවලංගු",
-        "description": "[options] Frame background color button - Cancel"
-    },
     "optFrameThickness": {
-        "message": "Frame thickness:",
+        "message": "රාමුවේ ඝනකම:",
         "description": "[options] Frame thickness option"
     },
     "optFrameThicknessTooltip": {
-        "message": "Thickness of border for the frame the image appears in (0 : no frame)",
+        "message": "රූපය දිස්වන රාමුවේ දාරයේ ඝනකම (0 : රාමුවක් නැත)",
         "description": "[options] Tooltip for frame thickness option"
     },
     "optFrameThicknessUnitName": {
-        "message": "pixels",
-        "description": "[options] Unit name (pixel) for frame thickness"
+        "message": "පික්සල",
+        "description": "[options] Unit name (pixels) for frame thickness. Keep identical to optImagePaddingSizeUnitName and optFontSizeUnitName."
     },
     "optFontSize": {
-        "message": "මුද්‍රණඅකුරේ ප්‍රමාණය:",
+        "message": "අකුරු ප්‍රමාණය:",
         "description": "[options] Font size option"
     },
     "optFontSizeTooltip": {
-        "message": "Size of font used for captions & details",
+        "message": "සිරස්තල සහ විස්තර සඳහා භාවිත කරන අකුරු ප්‍රමාණය",
         "description": "[options] Tooltip for font size option"
     },
     "optFontSizeUnitName": {
-        "message": "pixels",
-        "description": "[options] Unit name (pixel) for font size"
+        "message": "පික්සල",
+        "description": "[options] Unit name (pixels) for font size. Keep identical to optImagePaddingSizeUnitName and optFrameThicknessUnitName."
     },
     "optSectionDelays": {
-        "message": "Delays",
+        "message": "ප්‍රමාදයන්",
         "description": "[options] Page section for delay options"
     },
     "optDisplayDelay": {
-        "message": "Delay before displaying a picture:",
+        "message": "පින්තූරයක් පෙන්වීමට පෙර ප්‍රමාදය:",
         "description": "[options] Delay before displaying a picture option"
     },
     "optDisplayDelayVideo": {
-        "message": "Delay before displaying a video:",
+        "message": "වීඩියෝවක් පෙන්වීමට පෙර ප්‍රමාදය:",
         "description": "[options] Delay before displaying a video option"
     },
     "optFadeDuration": {
-        "message": "Fading animation duration:",
+        "message": "මැකී යාමේ සජීවීකරණ කාලය:",
         "description": "[options] Fading animation duration option"
     },
     "optDurationUnitName": {
         "message": "තත්.",
-        "description": "[options] Short form of \"second\" for delay duration"
+        "description": "[options] Short unit abbreviation for seconds next to delay inputs. Keep identical to optVideoPositionStepUnitName."
     },
     "optMouseClickHoldTime": {
-        "message": "Mouse click hold time:",
+        "message": "මවුස ක්ලික් රඳවා තබා ගැනීමේ කාලය:",
         "description": "[options] Mouse click hold time option"
     },
     "optMouseClickHoldTimeTooltip": {
-        "message": "Amount of time required to hold a mouse click action key before the hold action is triggered",
+        "message": "රඳවා තබා ගැනීමේ ක්‍රියාව ක්‍රියාත්මක වීමට පෙර මවුස ක්ලික් ක්‍රියා යතුරක් රඳවා තබා ගත යුතු කාලය",
         "description": "[options] Tooltip for mouse click hold time option"
     },
     "optClickHoldTimeUnit": {
-        "message": "milliseconds",
-        "description": "[options] Unit name (pixel) for hold time amount"
+        "message": "මිලිතත්පර",
+        "description": "[options] Unit name (milliseconds) for mouse click hold time. Keep identical to optScrollWheelCooldownUnit."
     },
     "optScrollWheelCooldown": {
-        "message": "Scrollwheel cooldown:",
+        "message": "අනුචලන රෝදයේ විරාම කාලය:",
         "description": "[options] Mouse scroll wheel cooldown"
     },
     "optScrollWheelCooldownTooltip": {
-        "message": "Amount of time required between mouse scroll events before another action is triggered",
+        "message": "තවත් ක්‍රියාවක් ක්‍රියාත්මක වීමට පෙර මවුස අනුචලන සිදුවීම් අතර අවශ්‍ය කාලය",
         "description": "[options] Tooltip for mouse scrollwheel delay"
     },
     "optScrollWheelCooldownUnit": {
-        "message": "milliseconds",
-        "description": "[options] Unit name (pixel) for hold time amount"
+        "message": "මිලිතත්පර",
+        "description": "[options] Unit name (milliseconds) for scroll wheel cooldown. Keep identical to optClickHoldTimeUnit."
     },
     "optSectionZoomSpeed": {
-        "message": "Zoom speed",
+        "message": "විශාලන වේගය",
         "description": "[options] Page section for zoom speed"
     },
     "optZoomSpeed_P1": {
-        "message": "When an image or video is locked on screen, it can be zoomed in or out using mouse wheel.",
-        "description": "[options] Zoom speed Part 1"
+        "message": "රූපයක් හෝ වීඩියෝවක් තිරය මත අගුළු දමා ඇති විට, මවුස රෝදය භාවිතයෙන් එය විශාල හෝ කුඩා කළ හැකිය.",
+        "description": "[options] Intro sentence under General -> Zoom speed explaining mouse wheel zoom while locked."
     },
     "optZoomSpeed_P2": {
-        "message": "press",
-        "description": "[options] Zoom speed Part 2"
+        "message": "ඔබා",
+        "description": "[options] Inline text before keycap badges: 'press [+] or [Up] while scrolling to zoom faster'."
     },
     "optZoomSpeed_P3": {
-        "message": "or",
-        "description": "[options] Zoom speed Part 3"
+        "message": "හෝ",
+        "description": "[options] Inline conjunction between two keycap badges: '[+] or [Up]'."
     },
     "optZoomSpeed_P4": {
-        "message": " while scrolling to zoom",
-        "description": "[options] Zoom speed Part 4"
+        "message": " අනුචලනය කිරීමෙන් විශාලනය",
+        "description": "[options] Inline fragment directly after a keycap badge and before bold 'faster'/'slower'. Keep leading space for space-delimited languages."
     },
     "optZoomSpeed_P41": {
-        "message": "faster",
-        "description": "[options] Zoom speed Part 41"
+        "message": "වේගවත් කරන්න",
+        "description": "[options] Bold text at end of '+' / 'Up' zoom speed bullet ('faster')."
     },
     "optZoomSpeed_P42": {
-        "message": "slower",
-        "description": "[options] Zoom speed Part 42"
+        "message": "මන්දගාමී කරන්න",
+        "description": "[options] Bold text at end of '-' / 'Down' zoom speed bullet ('slower')."
     },
     "optPagePlugins": {
-        "message": "Plugins",
+        "message": "ප්ලගින",
         "description": "[options] Page title for plugin options"
     },
     "optPlugins": {
-        "message": "Enable/disable specific plugins",
-        "description": "[options] Section which contains checkboxes for disabling plugins"
+        "message": "විශේෂිත ප්ලගින සබල/අබල කරන්න",
+        "description": "[options] Panel heading on Plugins tab for enabling or disabling site plugins."
     },
     "optPageSites": {
         "message": "අඩවි",
         "description": "[options] Page title for site options"
     },
     "optSectionSitesEnabled": {
-        "message": "URLs for which Hover Zoom+ must be enabled",
-        "description": "[options] Page section for enabling extension for specific sites"
+        "message": "Hover Zoom+ සබල කළ යුතු URL",
+        "description": "[options] Page section heading for enabling Hover Zoom+ on specific sites (whitelist mode)."
     },
     "optSectionSitesDisabled": {
-        "message": "URLs for which Hover Zoom+ must be disabled",
-        "description": "[options] Page section for enabling extension for specific sites"
+        "message": "Hover Zoom+ අබල කළ යුතු URL",
+        "description": "[options] Page section heading for disabling Hover Zoom+ on specific sites (blacklist mode)."
     },
     "optWhitelistMode": {
-        "message": "Whitelist mode",
+        "message": "අනුමත ලැයිස්තු ප්‍රකාරය",
         "description": "[options] Whitelist mode checkbox"
     },
     "optWhitelistModeTooltip": {
-        "message": "Only enable Hover Zoom+ for the sites listed below",
+        "message": "පහත ලැයිස්තුගත කර ඇති අඩවි සඳහා පමණක් Hover Zoom+ සබල කරන්න",
         "description": "[options] Tooltip for whitelist mode checkbox"
     },
     "optSitePlaceholder": {
-        "message": "Examples: facebook.com, google.com/reader",
+        "message": "උදාහරණ: facebook.com, google.com/reader",
         "description": "[options] Placeholder for a site url input box"
     },
     "optSiteDisclaimer": {
-        "message": "Be aware that domain filters can overlap. Example: if you have filtered \"picasaweb.google.com\" and \"google.com\", removing \"picasaweb.google.com\" will not reactivate Picasa Web Albums, as it will still be excluded by the \"google.com\" filter.",
+        "message": "වසම් පෙරහන් එකිනෙක මත අතිච්ඡාදනය විය හැකි බව සලකන්න. උදාහරණය: ඔබ \"picasaweb.google.com\" සහ \"google.com\" පෙරා ඇත්නම්, \"picasaweb.google.com\" ඉවත් කිරීමෙන් Picasa Web Albums නැවත සක්‍රිය නොවේ, මන්ද එය තවමත් \"google.com\" පෙරහන මගින් බැහැර කර ඇති බැවිනි.",
         "description": "[options] Disclaimer on the sites option page"
     },
     "optButtonAddSite": {
-        "message": "එකතු",
+        "message": "එකතු කරන්න",
         "description": "[options] Button for adding a site on sites option page"
     },
     "optPageActionKeys": {
-        "message": "ක්‍රියාමාර්ග යතුරු",
+        "message": "ක්‍රියා යතුරු",
         "description": "[options] Page title for action key options"
     },
     "optPageAdvanced": {
@@ -600,43 +560,43 @@
         "description": "[options] Page section for advanced options"
     },
     "optAddToHistory": {
-        "message": "Add viewed pictures to the browser's history",
+        "message": "බැලූ පින්තූර බ්‍රව්සරයේ ඉතිහාසයට එකතු කරන්න",
         "description": "[options] Add viewed pictures to the browser's history option"
     },
     "optAllowMediaSaving": {
-        "message": "Enable saving media with action key",
+        "message": "මාධ්‍ය සුරැකීමට ඉඩ දෙන්න",
         "description": "[options] Enable saving media with action key option"
     },
     "optFilterNSFW": {
-        "message": "Exclude NSFW images (Reddit only)",
+        "message": "NSFW රූප බැහැර කරන්න (Reddit සඳහා පමණි)",
         "description": "[options] Exclude NSFW images (Reddit only) option"
     },
     "optAlwaysPreload": {
-        "message": "Automatically preload zoomed images",
+        "message": "විශාලනය කළ රූප ස්වයංක්‍රීයව පෙර-පූරණය කරන්න",
         "description": "[options] Automatically preload zoomed images option"
     },
     "optEnableGalleries": {
-        "message": "Enable albums support",
+        "message": "ඇල්බම සහාය සබල කරන්න",
         "description": "[options] Enable albums support option"
     },
     "optEnableNoFocusMsg": {
-        "message": "Enable Action Keys focus overlay message",
+        "message": "අවධානය නොමැති පණිවිඩය සබල කරන්න",
         "description": "[options] Enable Action Keys focus overlay message option"
     },
     "optEnableNoFocusMsgTooltip": {
-        "message": "Sometimes Action Keys seem to be broken, this usually happens when page has lost focus. If option is checked, a warning message will be displayed (only once).",
+        "message": "සමහර විට ක්‍රියා යතුරු ක්‍රියා නොකරන බව පෙනෙන්නට පුළුවන; මෙය සාමාන්‍යයෙන් සිදුවන්නේ පිටුවට අවධානය අහිමි වූ විටය. මෙම විකල්පය තෝරා ඇත්නම්, අනතුරු ඇඟවීමේ පණිවිඩයක් පෙන්වනු ලැබේ (එක් වරක් පමණි).",
         "description": "[options] Tooltip for enable Action Keys focus overlay message option"
     },
     "optPicturesOpacity": {
-        "message": "Zoomed pictures opacity:",
+        "message": "විශාලනය කළ පින්තූරවල පාරාන්ධතාව:",
         "description": "[options] Zoomed pictures opacity option"
     },
     "optCaptionOpacity": {
-        "message": "Caption opacity:",
+        "message": "ශීර්ෂපාඨයේ පාරාන්ධතාව:",
         "description": "[options] Caption opacity option"
     },
     "optDetailsOpacity": {
-        "message": "Details opacity:",
+        "message": "විස්තරවල පාරාන්ධතාව:",
         "description": "[options] Details opacity option"
     },
     "optOpacityUnitName": {
@@ -644,127 +604,119 @@
         "description": "[options] Unit name (percentage) for opacity option"
     },
     "optDetailsSelectorTooltip": {
-        "message": "Select which detail(s) should show, if details are displayed",
+        "message": "විස්තර පෙන්වන්නේ නම්, පෙන්විය යුතු විස්තර තෝරන්න",
         "description": "[options] Tooltip for details selector"
     },
     "optTitleBoxDetails": {
-        "message": "Detail(s) shown:",
+        "message": "පෙන්වන විස්තර:",
         "description": "[options] Title for details selector"
     },
     "optShowDetailHost": {
-        "message": "Host",
-        "description": "[options] Show Host Detail"
+        "message": "ධාරකය",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays media domain/hostname."
     },
     "optShowDetailFilename": {
-        "message": "File Name",
-        "description": "[options] Show File Name Detail"
+        "message": "ගොනු නාමය",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays media file name."
     },
     "optShowDetailLastModified": {
-        "message": "Last Modified",
-        "description": "[options] Show Last Modified Detail"
+        "message": "අවසන් වෙනස්කම",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays server Last-Modified timestamp."
     },
     "optShowDetailExtension": {
-        "message": "Extension",
-        "description": "[options] Show Extension Detail"
+        "message": "ගොනු දිගුව",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays FILE extension (e.g. .jpg, .mp4), NOT browser extension."
     },
     "optShowDetailContentLength": {
-        "message": "Content Length",
-        "description": "[options] Show Content Length Detail"
+        "message": "අන්තර්ගත ප්‍රමාණය",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays file size (Content-Length)."
     },
     "optShowDetailDuration": {
-        "message": "Duration",
-        "description": "[options] Show Duration Detail"
+        "message": "කාලසීමාව",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays video or audio duration."
     },
     "optShowDetailScale": {
-        "message": "Scale",
-        "description": "[options] Show Scale Detail"
+        "message": "පරිමාණය",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays display scale percentage relative to natural size."
     },
     "optShowDetailRatio": {
-        "message": "Ratio",
-        "description": "[options] Show Ratio Detail"
+        "message": "අනුපාතය",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays width-to-height aspect ratio."
     },
     "optShowDetailDimensions": {
-        "message": "Dimensions",
-        "description": "[options] Show Dimensions Detail"
+        "message": "මානයන්",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays pixel dimensions (width x height)."
     },
     "optBelowPositionOffset": {
-        "message": "Below position offset:",
+        "message": "පහළ පිහිටුම් විස්ථාපනය:",
         "description": "[options] Below offset option"
     },
     "optBelowPositionOffsetTooltip": {
-        "message": "Amount to vertically offset the text in the below position (positive values move text down, negative values move text up)",
+        "message": "පහළ පිහිටුමේ පෙළ සිරස් අතට විස්ථාපනය කළ යුතු ප්‍රමාණය (ධන අගයන් පෙළ පහළට ගෙන යයි, සෘණ අගයන් පෙළ ඉහළට ගෙන යයි)",
         "description": "[options] Tooltip for below position offset"
     },
     "optAbovePositionOffset": {
-        "message": "Above position offset:",
+        "message": "ඉහළ පිහිටුම් විස්ථාපනය:",
         "description": "[options] Above offset option"
     },
     "optAbovePositionOffsetTooltip": {
-        "message": "Amount to vertically offset the text in the above position (positive values move text up, negative values move text down)",
+        "message": "ඉහළ පිහිටුමේ පෙළ සිරස් අතට විස්ථාපනය කළ යුතු ප්‍රමාණය (ධන අගයන් පෙළ ඉහළට ගෙන යයි, සෘණ අගයන් පෙළ පහළට ගෙන යයි)",
         "description": "[options] Tooltip for above position offset"
     },
     "optOffsetUnitName": {
         "message": "px/%",
-        "description": "[options] Unit name (pixel) for offset amount"
-    },
-    "optBelowPositionOffsetUnit": {
-        "message": "Unit Type:",
-        "description": "[options] Set unit type for below offset"
+        "description": "[options] Unit badge showing pixels or percent ('px/%') for text offset input."
     },
     "optBelowPositionOffsetUnitTooltip": {
-        "message": "Choose between pixel or percentage based offset",
+        "message": "පික්සල හෝ ප්‍රතිශත පාදක විස්ථාපනය අතරින් තෝරන්න",
         "description": "[options] Tooltip for setting unit for below position offset"
     },
     "optBelowPositionOffsetUnitPixel": {
         "message": "px",
-        "description": "[options] unit type pixel"
+        "description": "[options] Unit dropdown option: pixel ('px'). Keep identical to optAbovePositionOffsetUnitPixel."
     },
     "optBelowPositionOffsetUnitPercent": {
         "message": "%",
-        "description": "[options] Unit type percent"
-    },
-    "optAbovePositionOffsetUnit": {
-        "message": "Unit Type:",
-        "description": "[options] Set unit type for above offset"
+        "description": "[options] Unit dropdown option: percent ('%'). Keep identical to optAbovePositionOffsetUnitPercent."
     },
     "optAbovePositionOffsetUnitTooltip": {
-        "message": "Choose between pixel or percentage based offset",
+        "message": "පික්සල හෝ ප්‍රතිශත පාදක විස්ථාපනය අතරින් තෝරන්න",
         "description": "[options] Tooltip for setting unit for above position offset"
     },
     "optAbovePositionOffsetUnitPixel": {
         "message": "px",
-        "description": "[options] unit type pixel"
+        "description": "[options] Unit dropdown option: pixel ('px'). Keep identical to optBelowPositionOffsetUnitPixel."
     },
     "optAbovePositionOffsetUnitPercent": {
         "message": "%",
-        "description": "[options] Unit type percent"
+        "description": "[options] Unit dropdown option: percent ('%'). Keep identical to optBelowPositionOffsetUnitPercent."
     },
     "optUseClipboardNameWhenSavingTooltip": {
-        "message": "Use the text in the clipboard as the file name when saving an image",
+        "message": "රූපයක් සුරැකීමේදී පසුරු පුවරුවේ ඇති පෙළ ගොනු නාමය ලෙස භාවිතා කරන්න",
         "description": "[options] Tooltip for use clipboard text as file name option"
     },
     "optUseClipboardNameWhenSaving": {
-        "message": "Use clipboard text as file name",
+        "message": "පසුරු පුවරු පෙළ ගොනු නාමය ලෙස භාවිතා කරන්න",
         "description": "[options] Use clipboard text as file name option"
     },
     "optDisplayImageLoaderTooltip": {
-        "message": "Display a little spinner as image is loading (green:loading, red:error). Red spinner is optional.",
+        "message": "රූපය පූරණය වන විට කුඩා කැරකෙන සංකේතයක් පෙන්වන්න (කොළ: පූරණය වෙමින්, රතු: දෝෂය). රතු සංකේතය විකල්ප වේ.",
         "description": "[options] Tooltip for display image loader option"
     },
     "optDisplayImageLoader": {
-        "message": "Display a red spinner when image loading failed",
+        "message": "රූපය පූරණය වීම අසාර්ථක වූ විට රතු කැරකෙන සංකේතයක් පෙන්වන්න",
         "description": "[options] Display image loader option"
     },
     "optUseSeparateTabOrWindowForUnloadableUrlsTooltip": {
-        "message": "Useful for HTTPS sites such as Google Images that prevent loading of HTTP images",
+        "message": "HTTP රූප පූරණය කිරීම වළක්වන Google Images වැනි HTTPS අඩවි සඳහා ප්‍රයෝජනවත් වේ",
         "description": "[options] Tooltip for using separate tab or window for unloadable urls option"
     },
     "optUseSeparateTabOrWindowForUnloadableUrls": {
-        "message": "Try to open unloadable urls in separate:",
+        "message": "පූරණය කළ නොහැකි URL වෙනම විවෘත කිරීමට උත්සාහ කරන්න:",
         "description": "[options] Use separate tab or window for unloadable urls option"
     },
     "optUseSeparateTabForUnloadableUrls": {
-        "message": "Tab",
+        "message": "ටැබය",
         "description": "[options] Use separate tab for unloadable urls option"
     },
     "optUseSeparateWindowForUnloadableUrls": {
@@ -772,143 +724,143 @@
         "description": "[options] Use separate window for unloadable urls option"
     },
     "optDownloadFolderTooltip": {
-        "message": "Subfolder(s) will be created if needed",
+        "message": "අවශ්‍ය නම් උප-ෆෝල්ඩර සාදනු ලැබේ",
         "description": "[options] Tooltip for download folder option"
     },
     "optDownloadFolderPlaceholder": {
-        "message": "උදාහරණය: සතුන්/බළලුන්",
+        "message": "උදාහරණය: animals/cats",
         "description": "[options] Placeholder for download folder option"
     },
     "optDownloadFolder": {
-        "message": "Save images, videos & audios to folder: Downloads/",
-        "description": "[options] Download folder option"
+        "message": "රූප, වීඩියෝ සහ ශ්‍රව්‍ය මෙම ෆෝල්ඩරයට සුරකින්න: Downloads/",
+        "description": "[options] Label directly before subfolder input. Keep the literal 'Downloads/' prefix."
     },
     "optRenameDownloadsTooltip": {
-        "message": "Prefix original names of downloads with origin, size, duration and so on for easier management",
+        "message": "පහසු කළමනාකරණය සඳහා බාගත කිරීම්වල මුල් නම්වලට මූලාශ්‍රය, ප්‍රමාණය, කාලසීමාව ආදිය මුලින් එකතු කරන්න",
         "description": "[options] Tooltip for rename downloads option"
     },
     "optRenameDownloads": {
-        "message": "Rename saved files by adding:",
-        "description": "[options] Rename downloads option"
+        "message": "මේවා එකතු කර සුරකින ලද ගොනු නැවත නම් කරන්න:",
+        "description": "[options] Label preceding five compact checkbox chips (origin, size, duration, index, caption) that prefix saved filenames."
     },
     "optAddDownloadOriginTooltip": {
-        "message": "Add origin (e.g. www.deviantart.com)",
+        "message": "මූලාශ්‍රය එකතු කරන්න (උදා. www.deviantart.com)",
         "description": "[options] Tooltip for add download origin option"
     },
     "optAddDownloadOrigin": {
-        "message": "origin",
-        "description": "[options] Add download origin option"
+        "message": "මූලාශ්‍රය",
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends source hostname to saved filenames."
     },
     "optAddDownloadSizeTooltip": {
-        "message": "Add size (WxH) in pixels (e.g. 1024x750)",
+        "message": "ප්‍රමාණය (WxH) පික්සලවලින් එකතු කරන්න (උදා. 1024x750)",
         "description": "[options] Tooltip for add download size option"
     },
     "optAddDownloadSize": {
         "message": "ප්‍රමාණය",
-        "description": "[options] Add download size option"
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends pixel dimensions (WxH) to saved filenames."
     },
     "optAddDownloadDurationTooltip": {
-        "message": "Add duration (hh mm ss) of video (e.g. 00 16 35)",
+        "message": "වීඩියෝවේ කාලසීමාව (hh mm ss) එකතු කරන්න (උදා. 00 16 35)",
         "description": "[options] Tooltip for add download duration option"
     },
     "optAddDownloadDuration": {
-        "message": "duration",
-        "description": "[options] Add download duration option"
+        "message": "කාලසීමාව",
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends video duration to saved filenames."
     },
     "optAddDownloadIndexTooltip": {
-        "message": "Add index of image in gallery (e.g: third image out of ten: 03-10)",
+        "message": "ගැලරියේ රූපයේ අනුක්‍රමික අංකය එකතු කරන්න (උදා: දහයෙන් තුන්වන රූපය: 03-10)",
         "description": "[options] Tooltip for add download index option"
     },
     "optAddDownloadIndex": {
-        "message": "index",
-        "description": "[options] Add download index option"
+        "message": "අනුක්‍රමික අංකය",
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends gallery index (e.g. 03-10) to saved filenames."
     },
     "optAddDownloadCaptionTooltip": {
-        "message": "Add caption (e.g: Mona Lisa by Leonardo da Vinci)",
+        "message": "ශීර්ෂපාඨය එකතු කරන්න (උදා: ලියනාඩෝ ඩා වින්චිගේ මෝනා ලීසා)",
         "description": "[options] Tooltip for add download caption option"
     },
     "optAddDownloadCaption": {
-        "message": "caption",
-        "description": "[options] Add download caption option"
+        "message": "ශීර්ෂපාඨය",
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends caption to saved filenames."
     },
     "optDownloadReplaceOriginalFilenameTooltip": {
-        "message": "Replace original filename or remove it if no value supplied (extension is preserved)",
+        "message": "මුල් ගොනු නාමය ප්‍රතිස්ථාපනය කරන්න හෝ අගයක් නොසපයන්නේ නම් එය ඉවත් කරන්න (ගොනු දිගුව සුරැකේ)",
         "description": "[options] Tooltip for replace original filename when downloading option"
     },
     "optDownloadReplaceOriginalFilenamePlaceholder": {
-        "message": "Example: fullsize_image",
-        "description": "[options] Placeholder for download folder option"
+        "message": "උදාහරණය: fullsize_image",
+        "description": "[options] Placeholder example for replacement filename (without extension)."
     },
     "optDownloadReplaceOriginalFilename": {
-        "message": "On save, replace original filename by:",
+        "message": "සුරැකීමේදී, මුල් ගොනු නාමය මේ සමඟ ප්‍රතිස්ථාපනය කරන්න:",
         "description": "[options] Replace original filename when downloading option"
     },
     "optResetAllBannedImagesTooltip": {
-        "message": "After reset, all banned images, videos & audio tracks can be zoomed again",
+        "message": "නැවත සැකසීමෙන් පසු, තහනම් කළ සියලුම රූප, වීඩියෝ සහ ශ්‍රව්‍ය ඛණ්ඩ නැවත විශාලනය කළ හැක",
         "description": "[options] Tooltip for reset all banned images option"
     },
     "optResetAllBannedImages": {
-        "message": "Reset all banned images, videos & audio tracks",
+        "message": "තහනම් කළ සියලුම රූප, වීඩියෝ සහ ශ්‍රව්‍ය ඛණ්ඩ නැවත සකසන්න",
         "description": "[options] Reset all banned images option"
     },
     "optButtonResetAllBannedImages": {
         "message": "නැවත සකසන්න",
-        "description": "[options] Reset all banned images button"
+        "description": "[options] Reset button label on Advanced tab next to banned media reset. Keep identical to optButtonReset."
     },
     "optSectionTroubleshooting": {
-        "message": "Troubleshooting",
+        "message": "දෝෂ නිරාකරණය",
         "description": "[options] Page section for troubleshooting"
     },
     "optEnableDebugTooltip": {
-        "message": "Display debug messages in browser's console (to open console: press F12)",
+        "message": "බ්‍රව්සරයේ කොන්සෝලයේ නිදොස්කරණ පණිවිඩ පෙන්වන්න (කොන්සෝලය විවෘත කිරීමට: F12 ඔබන්න)",
         "description": "[options] Tooltip for enable debug option"
     },
     "optEnableDebug": {
-        "message": "Enable debug logging",
+        "message": "නිදොස්කරණ සටහන් තැබීම සබල කරන්න",
         "description": "[options] Enable debug option"
     },
     "optSectionSupportedFormats": {
-        "message": "Supported formats",
+        "message": "සහාය දක්වන ආකෘති",
         "description": "[options] Page section for supported formats"
     },
     "optSupportedImageFormats": {
-        "message": "Images :",
-        "description": "[options] Page section for supported image formats"
+        "message": "රූප :",
+        "description": "[options] Inline group label before supported image format chips on Advanced tab."
     },
     "optSupportedVideoFormats": {
-        "message": "දෘශ්‍යකය :",
-        "description": "[options] Page section for supported video formats"
+        "message": "වීඩියෝ :",
+        "description": "[options] Inline group label before supported video format chips on Advanced tab."
     },
     "optSupportedAudioFormats": {
-        "message": "Audio :",
-        "description": "[options] Page section for supported audio formats"
+        "message": "ශ්‍රව්‍ය :",
+        "description": "[options] Inline group label before supported audio format chips on Advanced tab."
     },
     "optSectionImportExportSettings": {
-        "message": "Import/Export",
+        "message": "ආයාත/නිර්යාත",
         "description": "[options] Page section for import/export"
     },
     "optSectionImportExportSettingsTooltip": {
-        "message": "Press export to get a string of your current settings. Press import to load your pasted settings",
-        "description": "[options] Tooltip for input and export options"
+        "message": "ඔබගේ වත්මන් සැකසීම් පෙළක් ලබා ගැනීමට නිර්යාත ඔබන්න. අලවන ලද සැකසීම් පූරණය කිරීමට ආයාත ඔබන්න",
+        "description": "[options] Tooltip for import and export settings controls."
     },
     "optImportExportTextArea": {
-        "message": "Paste your saved settings here",
+        "message": "ඔබගේ සුරකින ලද සැකසීම් මෙහි අලවන්න",
         "description": "[options] Placeholder for import and export text area"
     },
     "optButtonImportSettings": {
-        "message": "Import",
+        "message": "ආයාත කරන්න",
         "description": "[options] Import a save string from the textarea"
     },
     "optButtonExportSettings": {
-        "message": "Export",
+        "message": "නිර්යාත කරන්න",
         "description": "[options] Export a save string into the textarea"
     },
     "optImport": {
-        "message": "Import Success!",
+        "message": "ආයාත කිරීම සාර්ථකයි!",
         "description": "[options] Notification after successful import to options"
     },
     "optImportFailed": {
-        "message": "Import Failed",
+        "message": "ආයාත කිරීම අසාර්ථක විය",
         "description": "[options] Notification after failed import to options"
     },
     "optPageFAQ": {
@@ -916,287 +868,283 @@
         "description": "[options] Page title for FAQ"
     },
     "optSectionFAQ": {
-        "message": "Frequently Asked Questions",
+        "message": "නිතර අසන ප්‍රශ්න",
         "description": "[options] Page section for Frequently Asked Questions"
     },
     "optFAQ_Q1": {
-        "message": "I edited some options, but I see no changes.",
+        "message": "මම සමහර විකල්ප සංස්කරණය කළෙමි, නමුත් කිසිදු වෙනසක් නොපෙනේ.",
         "description": "[options] FAQ Question 1"
     },
     "optFAQ_A1_AutoSave": {
-        "message": "Options are saved automatically as soon as you change them (no Save button needed).",
+        "message": "ඔබ විකල්ප වෙනස් කළ වහාම ඒවා ස්වයංක්‍රීයව සුරැකේ (සුරකින්න බොත්තමක් අවශ්‍ය නොවේ).",
         "description": "[options] FAQ Answer 1 part 1 (auto-save)"
     },
     "optFAQ_Reload": {
-        "message": "Reload the page (F5) if a setting doesn't apply immediately.",
+        "message": "සැකසීමක් වහාම ක්‍රියාත්මක නොවන්නේ නම් පිටුව නැවත පූරණය කරන්න (F5).",
         "description": "[options] FAQ generic reload hint"
     },
     "optFAQ_OpenSetting": {
-        "message": "Open setting",
+        "message": "සැකසීම විවෘත කරන්න",
         "description": "[options] Link label in FAQ that jumps directly to a setting"
     },
     "optFAQ_Q2": {
-        "message": "I want to hide the mouse cursor on zoomed image or video.",
+        "message": "විශාලනය කළ රූපය හෝ වීඩියෝව මත මවුස කර්සරය සැඟවීමට මට අවශ්‍යයි.",
         "description": "[options] FAQ Question 2"
     },
     "optFAQ_A2_1": {
-        "message": "In Options -> General -> Delays, activate \"Hide mouse cursor\"",
-        "description": "[options] FAQ Answer 2 part 1"
+        "message": "විකල්ප -> සාමාන්‍ය -> ප්‍රමාදයන් තුළ, \"මවුස කර්සරය සඟවන්න\" සක්‍රිය කරන්න",
+        "description": "[options] FAQ instruction referencing UI path. Match translated labels for optPageGeneral, optSectionDelays, and optHideMouseCursor (without the trailing 'after:')."
     },
     "optFAQ_Q3": {
-        "message": "I need HoverZoom+ to be active for some sites only.",
+        "message": "මට HoverZoom+ සක්‍රිය වීමට අවශ්‍ය සමහර අඩවි සඳහා පමණි.",
         "description": "[options] FAQ Question 3"
     },
     "optFAQ_A3_1": {
-        "message": "E.g. to activate HoverZoom+ on DeviantArt.com & 1X.com:",
-        "description": "[options] FAQ Answer 3 part 1"
+        "message": "උදා. DeviantArt.com සහ 1X.com හි HoverZoom+ සක්‍රිය කිරීමට:",
+        "description": "[options] FAQ Answer 3 intro. Keep literal domain examples 'DeviantArt.com' and '1X.com'."
     },
     "optFAQ_A3_2": {
-        "message": "In Options -> Sites, activate \"Whitelist mode\"",
-        "description": "[options] FAQ Answer 3 part 2"
+        "message": "විකල්ප -> අඩවි තුළ, \"අනුමත ලැයිස්තු ප්‍රකාරය\" සක්‍රිය කරන්න",
+        "description": "[options] FAQ instruction referencing UI path. Match translated labels for optPageSites and optWhitelistMode."
     },
     "optFAQ_A3_3": {
-        "message": "Add DeviantArt.com & 1X.com to list of URLs (not case-sensitive)",
-        "description": "[options] FAQ Answer 3 part 3"
+        "message": "URL ලැයිස්තුවට DeviantArt.com සහ 1X.com එකතු කරන්න (ලොකු/කුඩා අකුරු නොසලකා හරී)",
+        "description": "[options] FAQ Answer 3 step. Keep literal domain examples 'DeviantArt.com' and '1X.com'."
     },
     "optFAQ_Q4": {
-        "message": "I want to zoom an image or video to its original size even if larger than screen.",
+        "message": "තිරයට වඩා විශාල වුවද රූපයක් හෝ වීඩියෝවක් එහි මුල් ප්‍රමාණයට විශාලනය කිරීමට මට අවශ්‍යයි.",
         "description": "[options] FAQ Question 4"
     },
     "optFAQ_A4_1": {
-        "message": "Hover over an image or video then lock it on screen (default action key: \"L\")",
-        "description": "[options] FAQ Answer 4 part 1"
+        "message": "රූපයක් හෝ වීඩියෝවක් මත මවුසය තබා එය තිරය මත අගුළු දමන්න (පෙරනිමි ක්‍රියා යතුර: \"L\")",
+        "description": "[options] FAQ Answer 4 step 1. Keep literal default lock key \"L\" unchanged."
     },
     "optFAQ_A4_2": {
-        "message": "Image or video is now displayed fullsize. You can zoom in or out using mousewheel.",
+        "message": "දැන් රූපය හෝ වීඩියෝව සම්පූර්ණ ප්‍රමාණයෙන් පෙන්වයි. මවුස රෝදය භාවිතයෙන් ඔබට විශාලනය කිරීමට හෝ කුඩා කිරීමට හැක.",
         "description": "[options] FAQ Answer 4 part 2"
     },
     "optFAQ_Q5": {
-        "message": "Action keys do not work!",
+        "message": "ක්‍රියා යතුරු වැඩ නොකරයි!",
         "description": "[options] FAQ Question 5"
     },
     "optFAQ_A5_1": {
-        "message": "Sometimes action keys seem to be broken, this usually happens when page has lost focus.",
+        "message": "සමහර විට ක්‍රියා යතුරු ක්‍රියා නොකරන බව පෙනේ; මෙය සාමාන්‍යයෙන් සිදුවන්නේ පිටුවට අවධානය අහිමි වූ විටය.",
         "description": "[options] FAQ Answer 5 part 1"
     },
     "optFAQ_A5_2": {
-        "message": "Just click anywhere on page to regain focus.",
+        "message": "නැවත අවධානය ලබා ගැනීමට පිටුවේ ඕනෑම තැනක ක්ලික් කරන්න.",
         "description": "[options] FAQ Answer 5 part 2"
     },
     "optFAQ_A5_3": {
-        "message": "In Options -> Advanced, you can activate \"Enable Action Keys focus overlay message\", so you'll get a warning message when focus is lost.",
-        "description": "[options] FAQ Answer 5 part 3"
+        "message": "විකල්ප -> වැඩිදුර තුළ, ඔබට \"අවධානය නොමැති පණිවිඩය සබල කරන්න\" සක්‍රිය කළ හැක, එවිට අවධානය අහිමි වූ විට ඔබට අනතුරු ඇඟවීමේ පණිවිඩයක් ලැබෙනු ඇත.",
+        "description": "[options] FAQ instruction referencing UI path. Match translated labels for optPageAdvanced and optEnableNoFocusMsg."
     },
     "optFAQ_Q7": {
-        "message": "I hover an image or video but sometimes nothing happens!",
+        "message": "මම රූපයක් හෝ වීඩියෝවක් මත මවුසය තබමි, නමුත් සමහර විට කිසිවක් සිදු නොවේ!",
         "description": "[options] FAQ Question 7"
     },
     "optFAQ_A7": {
-        "message": "Scroll down or click anywhere on page to wake up HoverZoom+!",
+        "message": "HoverZoom+ සක්‍රිය කර ගැනීමට පහළට අනුචලනය කරන්න හෝ පිටුවේ ඕනෑම තැනක ක්ලික් කරන්න!",
         "description": "[options] FAQ Answer 7"
     },
-    "optPixelsUnitName": {
-        "message": "pixels",
-        "description": "[options] Unit name (pixels)"
-    },
     "optActionKeyTitle": {
-        "message": "Activate HoverZoom+",
+        "message": "HoverZoom+ සක්‍රිය කරන්න",
         "description": "[options] Action key title"
     },
     "optActionKeyDescription": {
-        "message": "If a key is set, HoverZoom+ will be active only when this key is held down.",
+        "message": "යතුරක් සකසා ඇත්නම්, HoverZoom+ සක්‍රිය වන්නේ මෙම යතුර ඔබාගෙන සිටින විට පමණි.",
         "description": "[options] Action key description"
     },
     "optToggleKeyTitle": {
-        "message": "Toggle HoverZoom+",
+        "message": "HoverZoom+ මාරු කරන්න",
         "description": "[options] Action key title"
     },
     "optToggleKeyDescription": {
-        "message": "Enable/disable HoverZoom+",
+        "message": "HoverZoom+ සබල/අබල කරන්න",
         "description": "[options] Action key description"
     },
     "optCloseKeyTitle": {
-        "message": "Close image",
+        "message": "රූපය වසන්න",
         "description": "[options] Action key title"
     },
     "optCloseKeyDescription": {
-        "message": "Press this key to close zoomed image or video.",
+        "message": "විශාලනය කළ රූපය හෝ වීඩියෝව වැසීමට මෙම යතුර ඔබන්න.",
         "description": "[options] Action key description"
     },
     "optHideKeyTitle": {
-        "message": "Hide image",
+        "message": "රූපය සඟවන්න",
         "description": "[options] Action key title"
     },
     "optHideKeyDescription": {
-        "message": "Holding this key down hides the zoomed image or video. Use it when the picture hides elements that are also displayed on mouseover.",
+        "message": "මෙම යතුර ඔබාගෙන සිටීමෙන් විශාලනය කළ රූපය හෝ වීඩියෝව සඟවනු ලැබේ. මවුසය මත තැබීමේදී පෙන්වන වෙනත් අංග පින්තූරයෙන් වැසෙන විට මෙය භාවිතා කරන්න.",
         "description": "[options] Action key description"
     },
     "optBanKeyTitle": {
-        "message": "Ban image",
+        "message": "රූපය තහනම් කරන්න",
         "description": "[options] Action key title"
     },
     "optBanKeyDescription": {
-        "message": "Holding this key down adds the zoomed image or video to ban list. Use it when you do not want an image or video to be zoomed again on this page.",
+        "message": "මෙම යතුර ඔබාගෙන සිටීමෙන් විශාලනය කළ රූපය හෝ වීඩියෝව තහනම් ලැයිස්තුවට එකතු කරනු ලැබේ. මෙම පිටුවේ රූපයක් හෝ වීඩියෝවක් නැවත විශාලනය කිරීමට අවශ්‍ය නොවන විට මෙය භාවිතා කරන්න.",
         "description": "[options] Action key description"
     },
     "optOpenImageInWindowKeyTitle": {
-        "message": "Open image in a new window",
+        "message": "රූපය නව කවුළුවක විවෘත කරන්න",
         "description": "[options] Action key title"
     },
     "optOpenImageInWindowKeyDescription": {
-        "message": "Press this key to open the image or video you are currently viewing in a new window. Press this key again to close the window.",
+        "message": "ඔබ දැනට නරඹන රූපය හෝ වීඩියෝව නව කවුළුවක විවෘත කිරීමට මෙම යතුර ඔබන්න. කවුළුව වැසීමට මෙම යතුර නැවත ඔබන්න.",
         "description": "[options] Action key description"
     },
     "optOpenImageInTabKeyTitle": {
-        "message": "Open image in a new tab",
+        "message": "රූපය නව ටැබයක විවෘත කරන්න",
         "description": "[options] Action key title"
     },
     "optOpenImageInTabKeyDescription": {
-        "message": "Press this key to open the image or video you are currently viewing in a new tab. Press this key again to close the tab. Shift+key opens the image in a background tab.",
+        "message": "ඔබ දැනට නරඹන රූපය හෝ වීඩියෝව නව ටැබයක විවෘත කිරීමට මෙම යතුර ඔබන්න. ටැබය වැසීමට මෙම යතුර නැවත ඔබන්න. Shift+යතුර මඟින් රූපය පසුබිම් ටැබයක විවෘත කරයි.",
         "description": "[options] Action key description"
     },
     "optLockImageKeyTitle": {
-        "message": "Lock image on screen",
+        "message": "රූපය අගුළු දමන්න",
         "description": "[options] Action key title"
     },
     "optLockImageKeyDescription": {
-        "message": "Press this key to lock the image or video in the center of the page, allowing you to zoom and pan around. Press close key or click outside the image to unlock.",
+        "message": "රූපය හෝ වීඩියෝව පිටුවේ මැද අගුළු දැමීමට මෙම යතුර ඔබන්න; එවිට ඔබට විශාලනය කර වටපිට ගෙන යා හැක. අගුළු ඇරීමට වසන යතුර ඔබන්න හෝ රූපයෙන් පිටත ක්ලික් කරන්න.",
         "description": "[options] Action key description"
     },
     "optSaveImageKeyTitle": {
-        "message": "Save image",
+        "message": "රූපය සුරකින්න",
         "description": "[options] Action key title"
     },
     "optSaveImageKeyDescription": {
-        "message": "Press this key to save the image or video you are currently viewing. (Requires 'Enable saving media with action key' to be checked)",
-        "description": "[options] Action key description"
+        "message": "ඔබ දැනට නරඹන රූපය හෝ වීඩියෝව සුරැකීමට මෙම යතුර ඔබන්න. ('මාධ්‍ය සුරැකීමට ඉඩ දෙන්න' තෝරා තිබීම අවශ්‍ය වේ)",
+        "description": "[options] Action key description. Match the translated label for optAllowMediaSaving."
     },
     "optFullZoomKeyTitle": {
-        "message": "Activate full zoom",
+        "message": "සම්පූර්ණ විශාලනය සක්‍රිය කරන්න",
         "description": "[options] Action key title"
     },
     "optFullZoomKeyDescription": {
-        "message": "When this key is held down, the picture is displayed using all available space. Useful for high resolution pictures only.",
+        "message": "මෙම යතුර ඔබාගෙන සිටින විට, ලබා ගත හැකි සියලුම ඉඩ භාවිතයෙන් පින්තූරය පෙන්වනු ලැබේ. ඉහළ විභේදනයකින් යුත් පින්තූර සඳහා පමණක් ප්‍රයෝජනවත් වේ.",
         "description": "[options] Action key description"
     },
     "optCopyImageKeyTitle": {
-        "message": "Copy image to clipboard",
+        "message": "රූපය පසුරු පුවරුවට පිටපත් කරන්න",
         "description": "[options] Action key title"
     },
     "optCopyImageKeyDescription": {
-        "message": "When this key is pressed, the image is copied into the clipboard.",
+        "message": "මෙම යතුර එබූ විට, රූපය පසුරු පුවරුවට පිටපත් කරනු ලැබේ.",
         "description": "[options] Action key description"
     },
     "optCopyImageUrlKeyTitle": {
-        "message": "Copy image URL to clipboard",
+        "message": "රූපයේ URL එක පසුරු පුවරුවට පිටපත් කරන්න",
         "description": "[options] Action key title"
     },
     "optCopyImageUrlKeyDescription": {
-        "message": "When this key is pressed, the image's or video's URL is copied into the clipboard.",
+        "message": "මෙම යතුර එබූ විට, රූපයේ හෝ වීඩියෝවේ URL එක පසුරු පුවරුවට පිටපත් කරනු ලැබේ.",
         "description": "[options] Action key description"
     },
     "optPrevImgKeyTitle": {
-        "message": "View previous image in a gallery",
+        "message": "ගැලරියේ පෙර රූපය බලන්න",
         "description": "[options] Action key title"
     },
     "optPrevImgKeyDescription": {
-        "message": "Press this key to view the previous image in a gallery.",
+        "message": "ගැලරියේ පෙර රූපය බැලීමට මෙම යතුර ඔබන්න.",
         "description": "[options] Action key description"
     },
     "optNextImgKeyTitle": {
-        "message": "View next image in a gallery",
+        "message": "ගැලරියේ ඊළඟ රූපය බලන්න",
         "description": "[options] Action key title"
     },
     "optNextImgKeyDescription": {
-        "message": "Press this key to view the next image in a gallery.",
+        "message": "ගැලරියේ ඊළඟ රූපය බැලීමට මෙම යතුර ඔබන්න.",
         "description": "[options] Action key description"
     },
     "optFlipImageKeyTitle": {
-        "message": "Flip image",
+        "message": "රූපය පෙරළන්න",
         "description": "[options] Action key title"
     },
     "optFlipImageKeyDescription": {
-        "message": "Press this key to alternately flip image vertically and horizontally. Handy for reading texts & logos in mirrored images or videos.",
+        "message": "රූපය සිරස්ව සහ තිරස්ව මාරුවෙන් මාරුවට පෙරළීමට මෙම යතුර ඔබන්න. කැඩපත් කළ රූප හෝ වීඩියෝවල පෙළ සහ ලාංඡන කියවීමට පහසු වේ.",
         "description": "[options] Action key description"
     },
-    "optrotateImageKeyTitle": {
-        "message": "Rotate image",
-        "description": "[options] Action key title"
+    "optRotateImageKeyTitle": {
+        "message": "රූපය කරකවන්න",
+        "description": "[options] Action key title. Rotates the image or video."
     },
-    "optrotateImageKeyDescription": {
-        "message": "Press this key to rotate image.",
-        "description": "[options] Action key description"
+    "optRotateImageKeyDescription": {
+        "message": "රූපය කරකැවීමට මෙම යතුර ඔබන්න.",
+        "description": "[options] Action key description. Rotates the image or video."
     },
     "optFooterSourceCode": {
-        "message": "Source code",
+        "message": "මූල කේතය",
         "description": "[options] Source code link in page footer"
     },
     "optFooterChangelog": {
-        "message": "Changelog",
+        "message": "වෙනස්කම් සටහන",
         "description": "[options] Changelog link in page footer"
     },
     "optFooterReportIssue": {
-        "message": "Report a bug",
+        "message": "දෝෂයක් වාර්තා කරන්න",
         "description": "[options] Report a bug link in page footer"
     },
     "optFooterVersionCopyright": {
-        "message": "Version $1 - © 2014-$2 Oleg Anashkin",
-        "description": "[options] Copyright and version number in page footer"
+        "message": "අනුවාදය $1 - © 2014-$2 Oleg Anashkin",
+        "description": "[options] Copyright and version line in sidebar footer. '$1' is version, '$2' is current year. Keep '$1', '$2', '2014-$2', and 'Oleg Anashkin' unchanged."
     },
     "msgClickPageToPlayVideo": {
-        "message": "click anywhere on the page then hover again",
-        "description": "User must interact with the document first to play video: https://goo.gl/xX8pDD"
+        "message": "පිටුවේ ඕනෑම තැනක ක්ලික් කර නැවත මවුසය තබන්න",
+        "description": "[viewer] Overlay message shown when browser autoplay policy requires a click on the page before playing zoomed video."
     },
     "msgClickPageToActivateActionKeys": {
-        "message": "click anywhere on the page to activate Action Keys",
-        "description": "Action keys are active only if page is focused"
+        "message": "ක්‍රියා යතුරු සක්‍රිය කිරීමට පිටුවේ ඕනෑම තැනක ක්ලික් කරන්න",
+        "description": "[viewer] One-time overlay warning shown when the page lacks focus and action keys cannot fire."
     },
     "optTheme": {
-        "message": "Theme:",
+        "message": "තේමාව:",
         "description": "[options] Theme selector label"
     },
     "optThemeSystem": {
-        "message": "System",
+        "message": "පද්ධතිය",
         "description": "[options] Follow operating system color scheme"
     },
     "optThemeLight": {
-        "message": "Light",
+        "message": "ආලෝකමත්",
         "description": "[options] Light color scheme"
     },
     "optThemeDark": {
-        "message": "Dark",
+        "message": "අඳුරු",
         "description": "[options] Dark color scheme"
     },
     "optFilterPluginsPlaceholder": {
-        "message": "Filter plugins...",
+        "message": "ප්ලගින පෙරන්න...",
         "description": "[options] Search placeholder for filtering plugins list"
     },
     "optPluginCount": {
-        "message": "$1 of $2 enabled",
-        "description": "[options] Count of enabled plugins out of total"
+        "message": "$2 න් $1 ක් සබල කර ඇත",
+        "description": "[options] Counter in Plugins toolbar. '$1' is enabled count, '$2' is total count. Keep '$1' and '$2' unchanged."
     },
     "optButtonResetConfirm": {
-        "message": "Click again to confirm",
-        "description": "[options] Confirmation prompt shown on first click of Reset button"
+        "message": "තහවුරු කිරීමට නැවත ක්ලික් කරන්න",
+        "description": "[popup] Inline confirmation label shown on Reset button after first click (2-click confirm)."
     },
     "optResetConfirmMessage": {
-        "message": "Reset all Hover Zoom+ options to factory defaults?",
-        "description": "[options] Confirmation dialog text before resetting all options to factory defaults"
+        "message": "සියලුම Hover Zoom+ විකල්ප කර්මාන්තශාලා පෙරනිමි වෙත නැවත සකසන්නද?",
+        "description": "[options] Confirmation dialog body text before resetting all options to factory defaults."
     },
     "optResetDone": {
-        "message": "Options reset to factory settings.",
+        "message": "විකල්ප කර්මාන්තශාලා සැකසීම් වෙත නැවත සකසන ලදී.",
         "description": "[options] Notification after resetting options to factory settings"
     },
     "optButtonCopy": {
-        "message": "Copy",
+        "message": "පිටපත් කරන්න",
         "description": "[options] Copy exported settings button label"
     },
     "optCopied": {
-        "message": "Copied to clipboard.",
+        "message": "පසුරු පුවරුවට පිටපත් කරන ලදී.",
         "description": "[options] Notification after copying exported settings"
     },
     "popUnavailableSite": {
-        "message": "Not available on this page",
-        "description": "[popup] Shown when per-site toggle cannot be used on browser internal pages"
+        "message": "මෙම පිටුවේ ලබා ගත නොහැක",
+        "description": "[popup] Status text shown on browser internal pages (chrome://, about:, store pages) where the per-site toggle cannot be used."
     }
 }

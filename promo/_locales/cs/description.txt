@@ -1,5 +1,11 @@
-Zvětšení obrázků/videí na všech vašich oblíbených webových stránkách (Facebook, Amazon atd.). Najeďte myší na libovolný obrázek na podporovaných webových stránkách a rozšíření automaticky zvětší obrázek na plnou velikost a zajistí, aby se stále vešel do okna prohlížeče.
+Najeďte myší na jakoukoli miniaturu obrázku nebo videa a zobrazte ji v plné velikosti, automaticky přizpůsobenou oknu prohlížeče. Nemusíte klikat na odkazy ani otevírat další karty, jen abyste si prohlédli obrázek.
 
-Jedná se o open source verzi původního rozšíření HoverZoom, které je nyní napadeno malwarem a odstraněno z obchodu. V této verzi byl odstraněn veškerý spyware, opraveno mnoho chyb a přidány nové funkce. Neshromažďuje žádné statistiky. Jediné oprávnění, které potřebuje, je přístup k datům na všech webových stránkách (pro extrakci celých obrázků) a *volitelná* oprávnění pro přístup k historii prohlížeče, stahování/ukládání obrázků nebo získávání adres záložek pro konfiguraci jednotlivých stránek.
+Funkce:
+- Funguje na více než 350 webech (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr a mnoho dalších) a také na přímých odkazech na obrázky, videa a zvuk kdekoli na webu.
+- Podporuje galerie s více obrázky (přepínejte obrázky kolečkem myši nebo šipkami) a přímé přehrávání videa a zvuku.
+- Klávesové zkratky a ovládání myší pro zamknutí, přibližování a posouvání náhledů, ukládání souborů, kopírování obrázků či odkazů nebo aktivaci zvětšení pouze při podržení klávesy.
+- Zakažte rozšíření na konkrétních webech nebo přepněte do režimu bílé listiny přímo z vyskakovacího okna na liště.
 
-Někdy se změní design stránek, a když se tak stane, je třeba rozšíření aktualizovat. Případné problémy s nefunkčním zoomem nahlaste na kartě Podpora nebo na stránce https://github.com/extesy/hoverzoom/issues.
+Hover Zoom+ je zdarma, má otevřený zdrojový kód a neshromažďuje žádná uživatelská data ani analytiku. Přístup k webům slouží pouze k vyhledávání a načítání obrázků a videí v plné velikosti. Stahování souborů a přidávání prohlížených odkazů do historie prohlížeče používají volitelná oprávnění, která jsou vyžadována pouze v případě, že tyto funkce zapnete.
+
+Weby občas mění své rozložení, což může dočasně narušit zvětšování až do aktualizace rozšíření. Pokud něco přestane fungovat, nahlaste to prosím na kartě Podpora nebo na stránce GitHub: https://github.com/extesy/hoverzoom/issues

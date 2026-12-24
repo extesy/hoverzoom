@@ -1,5 +1,11 @@
-Zoom images/videos on all your favorite websites (Facebook, Amazon, etc). Hover your mouse over any image on the supported websites and the extension will automatically enlarge the image to its full size, making sure that it still fits into the browser window.
+যেকোনো ছবি বা ভিডিও থাম্বনেইলের ওপর মাউস রাখলেই সেটি সম্পূর্ণ আকারে দেখা যাবে, যা আপনার ব্রাউজার উইন্ডো অনুযায়ী স্বয়ংক্রিয়ভাবে সমন্বয় হবে। শুধু একটি ছবি দেখার জন্য লিংকে ক্লিক করা বা অতিরিক্ত ট্যাব খোলার কোনো প্রয়োজন নেই।
 
-This is an open source version of the original HoverZoom extension which is now overrun by malware and deleted from store. In this version all spyware has been removed, many bugs were fixed and new features were added. It doesn't collect any statistics whatsoever. The only permission it needs is to access data on all websites (to extract full images), and *optional* permissions to access browser history, download/save images or get tab urls for per-site configuration.
+বৈশিষ্ট্য:
+- 350টিরও বেশি ওয়েবসাইটে (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr এবং আরও অনেক) কাজ করে, পাশাপাশি ওয়েবের যেকোনো জায়গার সরাসরি ছবি, ভিডিও ও অডিও লিংকেও কাজ করে।
+- একাধিক ছবির গ্যালারি (ছবি বদলাতে স্ক্রল করুন বা অ্যারো কী ব্যবহার করুন) এবং ইনলাইন ভিডিও/অডিও প্লেব্যাক সমর্থন করে।
+- প্রিভিউ লক, জুম ও প্যান করা, ফাইল সংরক্ষণ, ছবি বা লিংক কপি করা, অথবা জুম করার আগে কোনো কী ধরে রাখার জন্য কিবোর্ড ও মাউস শর্টকাট রয়েছে।
+- টুলবার পপআপ থেকেই সরাসরি নির্দিষ্ট সাইটে এক্সটেনশন নিষ্ক্রিয় করুন বা হোয়াইটলিস্ট মোডে যান।
 
-Sometimes sites change design and when it happens, the extension needs to be updated. Please report any issues with zoom not working by using Support tab or https://github.com/extesy/hoverzoom/issues page.
+Hover Zoom+ বিনামূল্যে ব্যবহারযোগ্য, ওপেন সোর্স এবং এটি কোনো ব্যবহারকারীর ডেটা বা অ্যানালিটিক্স সংগ্রহ করে না। সাইট অ্যাক্সেস শুধুমাত্র সম্পূর্ণ আকারের ছবি ও ভিডিও খুঁজে বের করা এবং লোড করার জন্য ব্যবহৃত হয়। ফাইল ডাউনলোড করা এবং দেখা লিংকগুলো ব্রাউজার হিস্ট্রিতে যোগ করার জন্য ঐচ্ছিক অনুমতি ব্যবহৃত হয়, যা শুধুমাত্র আপনি ওই বৈশিষ্ট্যগুলো চালু করলেই চাওয়া হয়।
+
+ওয়েবসাইটগুলো মাঝে মাঝে তাদের লেআউট পরিবর্তন করে, যার ফলে এক্সটেনশন আপডেট না হওয়া পর্যন্ত জুম করা বন্ধ হয়ে যেতে পারে। কোনো কিছু কাজ করা বন্ধ করলে অনুগ্রহ করে সাপোর্ট ট্যাবে অথবা GitHub-এ জানান: https://github.com/extesy/hoverzoom/issues

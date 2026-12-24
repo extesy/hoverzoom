@@ -1,5 +1,11 @@
-Vergroot afbeeldingen/video's op al je favoriete websites (Facebook, Amazon, etc). Houd uw muis over een plaatje op de ondersteunde websites en de extensie zal het desbetreffende plaatje vergroten tot zijn volledige grootte, het plaatje zal altijd dusdanig geschaald worden dat het wel in uw browser scherm past.
+Beweeg uw muis over een miniatuur van een afbeelding of video om deze op ware grootte te bekijken, automatisch geschaald naar uw browservenster. U hoeft geen links meer aan te klikken of extra tabbladen te openen om een foto te zien.
 
-Dit is een open source versie van de originele HoverZoom extensie die compleet is overspoeld door malware en is verwijderd uit de chrome web store. In deze versie is alle spyware verwijderd, veel bugs opgelost en zijn er nieuwe functies aan toegevoegd. Het verzamelt helemaal geen statistieken. De enige permissie die het nodig heeft is om toegang te krijgen tot data op alle websites (om volledige afbeeldingen te verkrijgen), en *optioneel* rechten om toegang te krijgen tot browsergeschiedenis, download/opslaan van afbeeldingen of tab-urls voor per-site configuratie.
+Functies:
+- Werkt op meer dan 350 websites (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr en nog veel meer), plus directe links naar afbeeldingen, video's en audio op het hele web.
+- Ondersteunt galerijen met meerdere afbeeldingen (scrol of gebruik de pijltjestoetsen om te wisselen) en direct afspelen van video en audio.
+- Toetsenbord- en muissneltoetsen om voorvertoningen te vergrendelen, te zoomen en te verschuiven, bestanden op te slaan, afbeeldingen of links te kopiëren, of een toets in te stellen die u ingedrukt moet houden voordat er wordt ingezoomd.
+- Schakel de extensie uit op specifieke sites, of schakel over naar de whitelistmodus, rechtstreeks vanuit de pop-up in de werkbalk.
 
-Soms veranderen sites van ontwerp en wanneer dat gebeurt, moet de extensie worden bijgewerkt. Meld eventuele problemen met de zoomfunctie via de Support tab of via https://github.com/extesy/hoverzoom/issues page.
+Hover Zoom+ is gratis, open source en verzamelt geen gebruikersgegevens of statistieken. Sitetoegang wordt alleen gebruikt om afbeeldingen en video's op ware grootte te vinden en te laden. Het downloaden van bestanden en het toevoegen van bekeken links aan de browsergeschiedenis gebruiken optionele machtigingen die alleen worden gevraagd als u die functies inschakelt.
+
+Websites wijzigen soms hun indeling, waardoor inzoomen tijdelijk niet kan werken totdat de extensie is bijgewerkt. Werkt iets niet meer? Meld het dan op het tabblad Ondersteuning of op GitHub: https://github.com/extesy/hoverzoom/issues

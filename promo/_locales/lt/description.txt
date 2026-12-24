@@ -1,5 +1,11 @@
-Padidinkite vaizdus ir vaizdo įrašus visose mėgstamiausiose svetainėse ("Facebook", "Amazon" ir kt.). Užveskite pelę ant bet kurio palaikomų svetainių paveikslėlio ir plėtinys automatiškai padidins paveikslėlį iki pilno dydžio, užtikrindamas, kad jis vis dar tilptų į naršyklės langą.
+Užveskite pelės žymeklį ant bet kurios vaizdo ar vaizdo įrašo miniatiūros ir peržiūrėkite ją visu dydžiu, automatiškai pritaikytu prie naršyklės lango. Nebereikės spaudinėti nuorodų ar atidaryti papildomų skirtukų vien tam, kad pamatytumėte paveikslėlį.
 
-Tai atvirojo kodo originalaus "HoverZoom" plėtinio, kuris dabar yra užvaldytas kenkėjiškų programų ir ištrintas iš parduotuvės, versija. Šioje versijoje pašalintos visos šnipinėjimo programos, ištaisyta daug klaidų ir pridėta naujų funkcijų. Joje nerenkama jokia statistika. Vienintelis leidimas, kurio jai reikia, yra prieiga prie visų svetainių duomenų (kad būtų galima išgauti visus vaizdus), ir *neprivalomi* leidimai prieiti prie naršyklės istorijos, atsisiųsti/išsaugoti vaizdus arba gauti skirtukų adresus, kad būtų galima konfigūruoti kiekvieną svetainę.
+Galimybės:
+- Veikia daugiau nei 350 svetainių (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr ir daugelyje kitų), taip pat palaiko tiesiogines vaizdų, vaizdo ir garso įrašų nuorodas bet kur internete.
+- Palaiko kelių vaizdų galerijas (slinkite arba naudokite rodyklių klavišus vaizdams perjungti) ir tiesioginį vaizdo bei garso įrašų atkūrimą.
+- Klaviatūros ir pelės spartieji klavišai peržiūrai užrakinti, priartinti, slinkti, failams išsaugoti, vaizdams ar nuorodoms kopijuoti arba nustatyti klavišą, kurį reikia laikyti norint padidinti.
+- Išjunkite plėtinį konkrečiose svetainėse arba įjunkite baltojo sąrašo režimą tiesiog iš įrankių juostos iššokančiojo lango.
 
-Kartais svetainės keičia dizainą, o kai tai įvyksta, plėtinį reikia atnaujinti. Praneškite apie bet kokias problemas, susijusias su neveikiančiu priartinimu, naudodamiesi palaikymo skirtuku arba puslapiu https://github.com/extesy/hoverzoom/issues.
+Hover Zoom+ yra nemokamas, atvirojo kodo ir nerenka jokių naudotojų duomenų ar statistikos. Prieiga prie svetainių naudojama tik viso dydžio vaizdams ir vaizdo įrašams rasti bei įkelti. Failų atsisiuntimui ir peržiūrėtų nuorodų įtraukimui į naršyklės istoriją naudojami pasirenkami leidimai, kurių prašoma tik įjungus šias funkcijas.
+
+Svetainės kartais keičia savo išdėstymą, todėl didinimas gali laikinai neveikti, kol plėtinys bus atnaujintas. Jei kas nors nustojo veikti, praneškite apie tai skirtuke „Palaikymas“ arba GitHub: https://github.com/extesy/hoverzoom/issues

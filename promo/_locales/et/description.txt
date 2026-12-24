@@ -1,5 +1,11 @@
-Suurendage pilte/videosid kõigil oma lemmikveebisaitidel (Facebook, Amazon jne). Viige hiirega mis tahes pildi kohale toetatud veebisaitidel ja laiendus suurendab pilti automaatselt täissuurusesse, tagades, et see mahub endiselt brauseriaknasse.
+Liiguta hiir mis tahes pildi või video pisipildi kohale, et näha seda täissuuruses ja automaatselt brauseriaknasse sobitatuna. Pildi vaatamiseks ei pea enam linkidel klõpsama ega uusi vahekaarte avama.
 
-See on avatud lähtekoodiga versioon algsest HoverZoomi laiendusest, mis on nüüd pahavara poolt üle käidud ja poest kustutatud. Selles versioonis on eemaldatud kõik nuhkvara, parandatud paljud vead ja lisatud uusi funktsioone. See ei kogu mingit statistikat. Ainus luba, mida ta vajab, on juurdepääs kõikidele veebisaitide andmetele (täiskujutiste väljavõtmiseks) ja *valikulised* õigused juurdepääsuks brauseri ajaloole, piltide allalaadimiseks/salvestamiseks või vahekaartide URL-ide saamiseks veebisaidipõhise konfiguratsiooni jaoks.
+Omadused:
+- Töötab enam kui 350 veebisaidil (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr ja paljud teised) ning otseste pildi-, video- ja helilinkidega kogu veebis.
+- Toetab mitme pildiga galeriisid (piltide vahetamiseks keri hiireratta abil või kasuta nooleklahve) ning video ja heli esitamist otse eelvaates.
+- Klaviatuuri- ja hiireotseteed eelvaate lukustamiseks, suumimiseks ja nihutamiseks, failide salvestamiseks, piltide või linkide kopeerimiseks ning hoidmisklahvi nõudmiseks enne suumimist.
+- Keela laiendus kindlatel saitidel või lülitu valge nimekirja režiimile otse tööriistariba hüpikaknast.
 
-Mõnikord muutub veebilehtede kujundus ja kui see juhtub, tuleb laiendust uuendada. Palun teatage kõigist probleemidest, mille puhul suum ei tööta, kasutades vahekaarti Support või lehekülge https://github.com/extesy/hoverzoom/issues.
+Hover Zoom+ on tasuta ja avatud lähtekoodiga ning ei kogu kasutajaandmeid ega analüütikat. Saitidele juurdepääsu kasutatakse ainult täissuuruses piltide ja videote leidmiseks ning laadimiseks. Failide allalaadimine ja vaadatud linkide lisamine brauseri ajalukku kasutavad valikulisi õigusi, mida küsitakse ainult nende funktsioonide sisselülitamisel.
+
+Veebisaidid muudavad aeg-ajalt oma paigutust, mistõttu võib suumimine kuni laienduse uuendamiseni lakata töötamast. Kui miski ei tööta, teata sellest vahekaardil Tugi või GitHubis: https://github.com/extesy/hoverzoom/issues

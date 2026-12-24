@@ -1,5 +1,11 @@
-Zoom images/videos on all your favorite websites (Facebook, Amazon, etc). Hover your mouse over any image on the supported websites and the extension will automatically enlarge the image to its full size, making sure that it still fits into the browser window.
+કોઈપણ છબી અથવા વિડિઓ થંબનેલને તેના પૂરા કદમાં જોવા માટે તેના પર માઉસ લઈ જાઓ, તે આપમેળે તમારી બ્રાઉઝર વિન્ડો મુજબ ગોઠવાઈ જશે. ફક્ત એક છબી જોવા માટે લિંક પર ક્લિક કરવાની કે વધારાના ટેબ ખોલવાની કોઈ જરૂર નથી.
 
-This is an open source version of the original HoverZoom extension which is now overrun by malware and deleted from store. In this version all spyware has been removed, many bugs were fixed and new features were added. It doesn't collect any statistics whatsoever. The only permission it needs is to access data on all websites (to extract full images), and *optional* permissions to access browser history, download/save images or get tab urls for per-site configuration.
+વિશેષતાઓ:
+- 350 થી વધુ વેબસાઇટ્સ (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr અને ઘણી વધુ) તેમજ વેબ પર ક્યાંય પણ સીધી છબી, વિડિઓ અને ઑડિઓ લિંક પર કામ કરે છે.
+- બહુવિધ છબીઓની ગેલેરીઓ (છબીઓ બદલવા સ્ક્રોલ કરો અથવા એરો કી વાપરો) અને ઇનલાઇન વિડિઓ/ઑડિઓ પ્લેબેકને સમર્થન આપે છે.
+- પૂર્વાવલોકન લૉક, ઝૂમ અને પેન કરવા, ફાઇલો સાચવવા, છબીઓ કે લિંક કોપી કરવા અથવા ઝૂમ કરતા પહેલા કી દબાવી રાખવા માટે કીબોર્ડ અને માઉસ શોર્ટકટ ઉપલબ્ધ છે.
+- ટૂલબાર પોપઅપમાંથી સીધા જ ચોક્કસ સાઇટ્સ પર એક્સટેન્શન અક્ષમ કરો અથવા વ્હાઇટલિસ્ટ મોડ પર સ્વિચ કરો.
 
-Sometimes sites change design and when it happens, the extension needs to be updated. Please report any issues with zoom not working by using Support tab or https://github.com/extesy/hoverzoom/issues page.
+Hover Zoom+ મફત અને ઓપન સોર્સ છે, અને તે કોઈપણ વપરાશકર્તા ડેટા કે એનાલિટિક્સ એકત્રિત કરતું નથી. સાઇટ એક્સેસનો ઉપયોગ માત્ર પૂરા કદની છબીઓ અને વિડિઓ શોધવા અને લોડ કરવા માટે થાય છે. ફાઇલો ડાઉનલોડ કરવા અને જોયેલી લિંક્સ બ્રાઉઝર ઇતિહાસમાં ઉમેરવા માટે વૈકલ્પિક પરવાનગીઓ વપરાય છે, જે માત્ર તમે તે સુવિધાઓ ચાલુ કરો ત્યારે જ માગવામાં આવે છે.
+
+વેબસાઇટ્સ ક્યારેક પોતાનો લેઆઉટ બદલી નાખે છે, જેનાથી એક્સટેન્શન અપડેટ ન થાય ત્યાં સુધી ઝૂમ કામ કરવાનું બંધ થઈ શકે છે. જો કંઈક કામ કરવાનું બંધ કરે, તો કૃપા કરીને સપોર્ટ ટેબમાં અથવા GitHub પર જાણ કરો: https://github.com/extesy/hoverzoom/issues

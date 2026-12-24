@@ -1,5 +1,11 @@
-Mărește imaginile/videoclipurile de pe toate site-urile tale preferate (Facebook, Amazon, etc). Treci cu mouse-ul peste orice imagine de pe site-urile suportate iar extensia o va mari în mod automat la dimensiune completă, încadrând-o la dimensiunea ferestrei browser-ului.
+Treci cu mouse-ul peste orice miniatură de imagine sau videoclip pentru a o vedea la dimensiune completă, redimensionată automat pentru fereastra browser-ului. Nu mai trebuie să dai clic pe linkuri sau să deschizi file suplimentare doar ca să vezi o poză.
 
-Aceasta este o versiune open source a extensiei originale HoverZoom, ștearsă din magazin din cauza malware-ului. În această versiune codul malițios a fost eliminat, multe erori au fost reparate și noi caracteristici au fost adăugate. Extensia nu colectează niciun fel de informații. Singura permisiune necesară este accesul la date pe toate site-urile (pentru a extrage imaginile). Pentru funcții opționale pot fi necesare permisuni de citire a istoricului, descărcare de imagini și access la adresele filelor.
+Funcționalități:
+- Funcționează pe peste 350 de site-uri (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr și multe altele), plus linkuri directe către imagini, videoclipuri și fișiere audio oriunde pe web.
+- Suportă galerii cu mai multe imagini (derulează sau folosește tastele săgeți pentru a schimba imaginile) și redare integrată video/audio.
+- Comenzi rapide de tastatură și mouse pentru a bloca, mări și deplasa previzualizările, a salva fișiere, a copia imagini sau linkuri ori a solicita menținerea unei taste înainte de mărire.
+- Dezactivează extensia pe anumite site-uri sau treci la modul listă albă direct din fereastra pop-up a barei de instrumente.
 
-Uneori site-urile se schimbă fundamental și extensia trebuie actualizată. Vă rugăm să raportați orice problemă folosind pagina Support sau la https://github.com/extesy/hoverzoom/issues.
+Hover Zoom+ este gratuit, open source și nu colectează date despre utilizatori sau statistici de analiză. Accesul la site-uri este folosit doar pentru a găsi și încărca imagini și videoclipuri la dimensiune completă. Descărcarea fișierelor și adăugarea linkurilor vizualizate în istoricul browser-ului folosesc permisiuni opționale, solicitate doar dacă activezi aceste funcții.
+
+Site-urile își schimbă uneori structura, ceea ce poate opri mărirea până la actualizarea extensiei. Dacă ceva nu mai funcționează, te rugăm să raportezi problema în fila de asistență sau pe GitHub: https://github.com/extesy/hoverzoom/issues

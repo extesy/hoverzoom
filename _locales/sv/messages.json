@@ -1,91 +1,59 @@
 {
     "extName": {
-        "message": "Hover Zoom +",
-        "description": "Extension name"
+        "message": "Hover Zoom+",
+        "description": "Extension brand name displayed in toolbar, store listings, and headers. Do not translate."
     },
     "extShortName": {
         "message": "HoverZoom",
-        "description": "Short extension name"
+        "description": "Short internal extension name. Do not translate."
     },
     "extDescription": {
-        "message": "Zooma bilder/video på alla dina favoritwebbplatser (Facebook, YouTube, etc) Håll muspekaren över bilden för att enkelt förstora den.",
-        "description": "Extension description in Chrome webstore (max. 132 characters)"
-    },
-    "popDisableForAllSites": {
-        "message": "Inaktivera för alla webbplatser",
-        "description": "[popup] Disable the extension"
-    },
-    "popAllowPerSiteToggle": {
-        "message": "Tillåt per-sida-konfiguration för tillägget",
-        "description": "[popup] Allow per-site extension configuration"
+        "message": "Zooma bilder/videor på alla dina favoritwebbplatser (Facebook, Amazon m.fl.). Håll muspekaren över bilden för att förstora den.",
+        "description": "Short extension description for Chrome Web Store listing (strict max. 132 characters)."
     },
     "popDisableForSite": {
         "message": "Inaktivera för $1",
-        "description": "[popup] Disables the extension for a specific site"
+        "description": "[popup] Toggle label in blacklist mode. '$1' is replaced with the current site hostname (e.g. reddit.com). Keep '$1' unchanged."
     },
     "popEnableForSite": {
         "message": "Aktivera för $1",
-        "description": "[popup] Enables the extension for a specific site"
-    },
-    "popPreloadImages": {
-        "message": "Ladda zoomade bilder i förväg",
-        "description": "[popup] Preload zoomed images"
-    },
-    "popPreloadingImages": {
-        "message": "Förladdning...",
-        "description": "[popup] Preloading zoomed images"
+        "description": "[popup] Toggle label in whitelist mode. '$1' is replaced with the current site hostname (e.g. reddit.com). Keep '$1' unchanged."
     },
     "popMoreOptions": {
         "message": "Fler alternativ",
         "description": "[popup] More options"
     },
     "optTitle": {
-        "message": "Hover Zoom + alternativ",
+        "message": "Alternativ för Hover Zoom+",
         "description": "[options] Page title"
     },
     "optButtonDisableAllPlugins": {
         "message": "Inaktivera alla",
-        "description": "[options] disable all plugins button label"
+        "description": "[options] Button label on Plugins tab to disable all visible plugins. Use an antonym pair with optButtonEnableAllPlugins (Disable/Enable)."
     },
     "optButtonEnableAllPlugins": {
         "message": "Aktivera alla",
-        "description": "[options] enable all plugins button label"
-    },
-    "optButtonSave": {
-        "message": "Spara",
-        "description": "[options] Save button label"
+        "description": "[options] Button label on Plugins tab to enable all visible plugins. Use an antonym pair with optButtonDisableAllPlugins (Enable/Disable)."
     },
     "optButtonCancel": {
         "message": "Avbryt",
-        "description": "[options] Cancel button label"
+        "description": "[options] Cancel button label inside the Options reset confirmation dialog."
     },
     "optButtonReset": {
-        "message": "återställ",
-        "description": "[options] Reset button label"
+        "message": "Återställ",
+        "description": "[options] Button label in Options sidebar footer, reset dialog, and Popup footer. Keep identical to optButtonResetAllBannedImages."
     },
     "optSaved": {
         "message": "Alternativ sparade. Vissa inställningar kan behöva en siduppdatering.",
-        "description": "[options] Notification after saving options"
-    },
-    "optCancel": {
-        "message": "Ändring(ar) som upphävts.",
-        "description": "[options] Notification after cancelling modification(s) to options"
-    },
-    "optReset": {
-        "message": "Alternativ återställs till fabriksinställningarna, spara för att tillämpa.",
-        "description": "[options] Notification after resetting options to factory settings"
+        "description": "[options] Toast notification shown after options are auto-saved."
     },
     "optPageGeneral": {
-        "message": "Generellt",
+        "message": "Allmänt",
         "description": "[options] Page title for general options"
     },
     "optExtensionEnabled": {
         "message": "Aktivera Hover Zoom",
         "description": "[options] Enable Hover Zoom+ option"
-    },
-    "optDarkMode": {
-        "message": "Mörkt läge",
-        "description": "[options] Enable dark mode for Options & Popup"
     },
     "optSectionView": {
         "message": "Visare",
@@ -105,31 +73,31 @@
     },
     "optZoomFactorUnitName": {
         "message": "gånger",
-        "description": "[options] Unit name (percentage) for zoomed images size option"
+        "description": "[options] Multiplier unit right after the zoom factor number (e.g. '2 times'), NOT clock time or percentage."
     },
     "optZoomFactorTooltip": {
         "message": "Multiplicera storleken på zoomade bilder med så här mycket",
         "description": "[options] Tooltip for adjust the size of zoomed images option"
     },
     "optMaxWidth": {
-        "message": "Set max width of zoomed images:",
-        "description": "[options] Adjust the size of zoomed images option"
+        "message": "Ange maxbredd för zoomade bilder:",
+        "description": "[options] Label before pixel input setting max width of zoomed images (0 = no limit)."
     },
     "optMaxWidthTooltip": {
-        "message": "Set max width of zoomed images by this amount (if 0 then no max width)",
-        "description": "[options] Tooltip for adjust the size of zoomed images option"
+        "message": "Ange maxbredd för zoomade bilder med detta värde (0 betyder ingen maxbredd)",
+        "description": "[options] Tooltip for max width of zoomed images option."
     },
     "optMaxHeight": {
-        "message": "Set max height of zoomed images:",
-        "description": "[options] Adjust the size of zoomed images option"
+        "message": "Ange maxhöjd för zoomade bilder:",
+        "description": "[options] Label before pixel input setting max height of zoomed images (0 = no limit)."
     },
     "optMaxHeightTooltip": {
-        "message": "Set max height of zoomed images by this amount (if 0 then no max height)",
-        "description": "[options] Tooltip for adjust the size of zoomed images option"
+        "message": "Ange maxhöjd för zoomade bilder med detta värde (0 betyder ingen maxhöjd)",
+        "description": "[options] Tooltip for max height of zoomed images option."
     },
     "optMaxSizeUnitName": {
         "message": "px",
-        "description": "[options] Unit name (px) for zoomed images size option"
+        "description": "[options] Unit badge ('px') for max width and max height inputs."
     },
     "optCaptionLocation": {
         "message": "Position för bildtext:",
@@ -140,95 +108,95 @@
         "description": "[options] Tooltip for adjusting the position of the caption"
     },
     "optCaptionLocationAbove": {
-        "message": "Över",
-        "description": "[options] Caption location option to put captions above the image"
+        "message": "Ovanför",
+        "description": "[options] Caption dropdown option placing captions above the image. Keep identical to optDetailsLocationAbove."
     },
     "optCaptionLocationBelow": {
         "message": "Under",
-        "description": "[options] Caption location option to put captions below the image"
+        "description": "[options] Caption dropdown option placing captions below the image. Keep identical to optDetailsLocationBelow."
     },
     "optCaptionLocationNone": {
         "message": "Ingen",
-        "description": "[options] Caption location option to disable captions"
+        "description": "[options] Caption dropdown option hiding captions completely. Keep identical to optDetailsLocationNone."
     },
     "optDetailsLocation": {
-        "message": "Uppgifter om positionen:",
+        "message": "Position för detaljer:",
         "description": "[options] Adjust the position of details"
     },
     "optDetailsLocationTooltip": {
-        "message": "Visa detaljer (storlek, format...) ovanför/under bilden, eller inte alls.",
+        "message": "Visa detaljer (storlek, format...) ovanför/under bilden, eller inte alls",
         "description": "[options] Tooltip for adjusting the position of details"
     },
     "optDetailsLocationAbove": {
-        "message": "Över",
-        "description": "[options] Details location option to put details above the image"
+        "message": "Ovanför",
+        "description": "[options] Details dropdown option placing metadata above the image. Keep identical to optCaptionLocationAbove."
     },
     "optDetailsLocationBelow": {
         "message": "Under",
-        "description": "[options] Details location option to put details below the image"
+        "description": "[options] Details dropdown option placing metadata below the image. Keep identical to optCaptionLocationBelow."
     },
     "optDetailsLocationNone": {
         "message": "Ingen",
-        "description": "[options] Details location option to disable details"
+        "description": "[options] Details dropdown option hiding metadata completely. Keep identical to optCaptionLocationNone."
     },
     "optFontOutline": {
-        "message": "Skrifttypens kontur",
-        "description": "[options] Outline option"
+        "message": "Textkontur",
+        "description": "[options] Checkbox label enabling white text with a thin black outline for caption and details legibility."
     },
     "optFontOutlineTooltip": {
-        "message": "Om kryssat: använd vitt typsnitt + tunn svart kant för bildtext och detaljer.",
+        "message": "Om markerad: använd vit text + tunn svart kant för bildtext och detaljer",
         "description": "[options] Tooltip for outline option"
     },
     "optMouseUnderlap": {
-        "message": "Utöka zoomade bilder under muspekaren",
-        "description": "[options] Extend zoomed images below the mouse cursor option"
+        "message": "Låt zoomade bilder sträcka sig under muspekaren",
+        "description": "[options] Toggle allowing zoomed previews to extend underneath the mouse cursor (when unchecked, previews shrink to avoid covering the cursor)."
     },
     "optMouseUnderlapTooltip": {
-        "message": "Om den är omarkerad kommer zoomade bilder att ändras dynamiskt",
+        "message": "Om avmarkerad kommer zoomade bilders storlek att ändras dynamiskt",
         "description": "[options] Tooltip for extend zoomed images below the mouse cursor option"
     },
     "optHideMouseCursor": {
-        "message": "Döljer muspekaren efter:",
+        "message": "Dölj muspekaren efter:",
         "description": "[options] Hide mouse cursor option"
     },
     "optHideMouseCursorTooltip": {
-        "message": "Om markerad, kommer muspekaren att döljas efter en fördröjning.",
+        "message": "Om markerad kommer muspekaren att döljas efter en fördröjning",
         "description": "[options] Tooltip for hide mouse cursor option"
     },
     "optLockImageZoomFactorEnabled": {
-        "message": "Use zoom factor for lock image",
+        "message": "Använd zoomfaktor för låst bild",
         "description": "[options] Use zoom factor for lock image option"
     },
     "optLockImageZoomFactorEnabledTooltip": {
-        "message": "Pressing the 'Lock Image' action key twice will make the image zoom to 100% by default. Enabling this instead will make it zoom by the image factor amount",
-        "description": "[options] Tooltip for use zoom factor for lock image option"
+        "message": "Om du trycker på åtgärdstangenten 'Lås bilden på skärmen' två gånger zoomas bilden till 100% som standard. Om du aktiverar detta zoomas den istället med den valda zoomfaktorn",
+        "description": "[options] Tooltip for lock zoom factor option. Match the translated label of optLockImageKeyTitle."
     },
     "optLockImageZoomDefaultEnabled": {
-        "message": "Locked images start zoomed in",
+        "message": "Låsta bilder startar inzoomade",
         "description": "[options] Locked images start zoomed in option"
     },
     "optLockImageZoomDefaultEnabledTooltip": {
-        "message": "Pressing the 'Lock Image' action key twice will make the image zoom by default. Enabling this instead will make it zoom by on first press",
-        "description": "[options] Tooltip for locked images start zoomed in option"
+        "message": "Om du trycker på åtgärdstangenten 'Lås bilden på skärmen' två gånger zoomas bilden som standard. Om du aktiverar detta zoomas den redan vid första trycket",
+        "description": "[options] Tooltip for locked images start zoomed in option. Match the translated label of optLockImageKeyTitle."
     },
     "optPageActionEnabled": {
-        "message": "Change toolbar icon when images can be zoomed",
+        "message": "Ändra verktygsfältsikonen när bilder kan zoomas",
         "description": "[options] Change toolbar icon option"
     },
     "optPageActionEnabledTooltip": {
-        "message": "Toolbar icon changes color when images can be zoomed",
-        "description": "[options] Tooltip for change toolbar icons option"
+        "message": "Verktygsfältsikonen byter färg när bilder kan zoomas",
+        "description": "[options] Tooltip for change toolbar icon option."
     },
     "optShowWhileLoading": {
-        "message": "Visa zoomade bilder medan de laddar",
+        "message": "Visa zoomade bilder medan de laddas",
         "description": "[options] Show zoomed pictures while loading option"
     },
     "optShowWhileLoadingTooltip": {
-        "message": "Zoomad bild kommer att visas innan den är fulladdad",
+        "message": "Zoomad bild visas innan den är färdigladdad",
         "description": "[options] Tooltip for show zoomed pictures while loading option"
     },
     "optShowHighRes": {
-        "message": "Visa högupplösta bilder när det är tillgängligt",
+        "message": "Visa högupplösta bilder när de finns tillgängliga",
         "description": "[options] Show high resolution pictures when available option"
     },
     "optShowHighResTooltip": {
@@ -236,7 +204,7 @@
         "description": "[options] Tooltip for show high resolution pictures when available option"
     },
     "optGalleriesMouseWheel": {
-        "message": "Använda mushjulet för att navigera album",
+        "message": "Använd mushjulet för att bläddra i album",
         "description": "[options] Use mousewheel to navigate albums option"
     },
     "optGalleriesMouseWheelTooltip": {
@@ -244,47 +212,47 @@
         "description": "[options] Tooltip for use mousewheel to navigate albums option"
     },
     "optGalleriesLoopEnabled": {
-        "message": "Loop albums",
+        "message": "Loopa album",
         "description": "[options] Loop albums option"
     },
     "optGalleriesLoopEnabledTooltip": {
-        "message": "When navigating past the end of an album, loop back to the start",
+        "message": "När du navigerar förbi slutet av ett album, börja om från början",
         "description": "[options] Tooltip for loop albums option"
     },
     "optDisableMouseWheelForVideo": {
-        "message": "Använd inte mushjulet för att navigera i videon (prev/next kommer fortfarande att fungera)",
-        "description": "[options] Allows you to scroll through albums with the mousewheel but does not change behavior of GFY/Videos"
+        "message": "Använd inte mushjulet för att navigera i videor (åtgärdstangenter fungerar fortfarande)",
+        "description": "[options] NEGATED checkbox: when checked, scrolling the mouse wheel does NOT seek inside videos (album wheel navigation still works)."
     },
     "optDisableMouseWheelForVideoTooltip": {
         "message": "Skrolla igenom album men hoppa inte framåt/bakåt i videor",
-        "description": "[options] Allows you to scroll through albums with the mousewheel but does not change behavior of GFY/Videos"
+        "description": "[options] Tooltip clarifying that checking this option disables wheel seeking in videos while keeping album wheel navigation enabled."
     },
     "optZoomVideos": {
-        "message": "Zoom-videor",
+        "message": "Zooma videor",
         "description": "[options] Zoom videos option"
     },
     "optZoomVideosTooltip": {
-        "message": "Supported formats: 3gpp m4v mkv mp4 mpeg-dash ogv webm",
+        "message": "Format som stöds: 3gpp m4v mkv mp4 mpeg-dash ogv webm",
         "description": "[options] Tooltip for zoom videos option"
     },
     "optVideoPositionStep": {
-        "message": "Använd prev/next knapparna (eller mushjulet) för att ändra videons position med",
+        "message": "Använd föregående/nästa-tangenterna (eller mushjulet) för att ändra videons position med",
         "description": "[options] Changing video position amount option"
     },
     "optVideoPositionStepUnitName": {
         "message": "sek",
-        "description": "[options] Unit name (seconds) for changing video position option"
+        "description": "[options] Short unit abbreviation for seconds next to video seek step input. Keep identical to optDurationUnitName."
     },
     "optVideoPositionStepTooltip": {
         "message": "Hoppa fram eller bak i videon med så här många sekunder",
         "description": "[options] Tooltip for changing video position option"
     },
     "optMuteVideos": {
-        "message": "Tysta ned zoomade videor",
+        "message": "Tysta zoomade videor",
         "description": "[options] Mute zoomed videos option"
     },
     "optMuteVideosTooltip": {
-        "message": "Stänga av ljudet i zoomade videor",
+        "message": "Stäng av ljudet i zoomade videor",
         "description": "[options] Tooltip for mute zoomed videos option"
     },
     "optVideoTimestamp": {
@@ -296,15 +264,15 @@
         "description": "[options] Tooltip for video length countdown on videos"
     },
     "optVideoPlaybackProgress": {
-        "message": "Show playback progress on videos",
+        "message": "Visa uppspelningsförlopp på videor",
         "description": "[options] Enable playback progress overlay on videos"
     },
     "optVideoPlaybackProgressTooltip": {
-        "message": "Show elapsed time, total duration, and a progress bar on videos",
+        "message": "Visa förfluten tid, total längd och en förloppsindikator på videor",
         "description": "[options] Tooltip for video playback progress overlay"
     },
     "optVideoVolume": {
-        "message": "Ljudvolym för videoklipp:",
+        "message": "Ljudvolym för otystade videor:",
         "description": "[options] Audio volume for unmuted videos option"
     },
     "optVideoVolumeUnitName": {
@@ -312,7 +280,7 @@
         "description": "[options] Unit name (percentage) for video volume option"
     },
     "optVideoVolumeTooltip": {
-        "message": "Om videon är inte helt tyst, ställ in volym mellan 0-100%",
+        "message": "Om videon inte är helt tystad, ställ in volymen till denna procentandel (0-100)",
         "description": "[options] Tooltip for audio volume for unmuted videos option"
     },
     "optPlayAudio": {
@@ -320,7 +288,7 @@
         "description": "[options] Play audio option"
     },
     "optPlayAudioTooltip": {
-        "message": "Format som stöds: Format: flac m4a mp3 oga ogg opus wav",
+        "message": "Format som stöds: flac m4a mp3 oga ogg opus wav",
         "description": "[options] Tooltip for play audio option"
     },
     "optAudioVolume": {
@@ -336,19 +304,19 @@
         "description": "[options] Tooltip for audio volume option"
     },
     "optEnableViewerShadow": {
-        "message": "Enable shadow behind image viewer",
+        "message": "Aktivera skugga bakom bildvisaren",
         "description": "[options] Enable shadow behind image viewer option"
     },
     "optEnableViewerShadowTooltip": {
-        "message": "Adds a small shadow behind the zoomed image viewer, making it more visible from the background",
-        "description": "[options] Tooltip for enable shadow behind caption and details option"
+        "message": "Lägger till en liten skugga bakom den zoomade bildvisaren så att den syns tydligare mot bakgrunden",
+        "description": "[options] Tooltip for enable shadow behind image viewer option."
     },
     "optEnableCaptionDetailShadow": {
-        "message": "Enable shadow behind caption and details",
+        "message": "Aktivera skugga bakom bildtext och detaljer",
         "description": "[options] Enable shadow behind caption and details option"
     },
     "optEnableCaptionDetailShadowTooltip": {
-        "message": "Adds a small shadow any captions or details, making it pop out more from the background",
+        "message": "Lägger till en liten skugga bakom bildtexter och detaljer så att de framträder tydligare mot bakgrunden",
         "description": "[options] Tooltip for enable shadow behind caption and details option"
     },
     "optEnableAmbilight": {
@@ -356,11 +324,11 @@
         "description": "[options] Enable ambient light behind images option"
     },
     "optEnableAmbilightTooltip": {
-        "message": "Skapa en subtil glödeffekt som liknar Philips Ambilight-teknologi.",
+        "message": "Skapa en subtil ljuseffekt som liknar Philips Ambilight-teknik",
         "description": "[options] Tooltip for enable ambient light behind images option"
     },
     "optAmbilightHaloSize": {
-        "message": "Storlek på halo :",
+        "message": "Storlek på halo:",
         "description": "[options] Size of halo option"
     },
     "optAmbilightHaloSizeUnitName": {
@@ -368,11 +336,11 @@
         "description": "[options] Unit name (percentage) for halo size"
     },
     "optAmbilightHaloSizeTooltip": {
-        "message": "Storleken på halo runt den inzoomade bilden (0% : ingen halo)",
+        "message": "Storleken på halon runt den inzoomade bilden (0%: ingen halo)",
         "description": "[options] Tooltip for size of halo"
     },
     "optAmbilightBackgroundOpacity": {
-        "message": "Bakgrundsopacitet :",
+        "message": "Bakgrundsopacitet:",
         "description": "[options] Background opacity option"
     },
     "optAmbilightBackgroundOpacityUnitName": {
@@ -380,43 +348,43 @@
         "description": "[options] Unit name (percentage) for background opacity"
     },
     "optAmbilightBackgroundOpacityTooltip": {
-        "message": "0% : transparent, 100% : svart",
+        "message": "0%: transparent, 100%: svart",
         "description": "[options] Tooltip for background opacity"
     },
     "optImagePaddingSize": {
-        "message": "Image padding size:",
+        "message": "Bildmarginal:",
         "description": "[options] Adjust the zoomed image padding size option"
     },
     "optImagePaddingSizeUnitName": {
-        "message": "pixels",
-        "description": "[options] Unit name (pixels) for zoomed images padding option"
+        "message": "pixlar",
+        "description": "[options] Unit name (pixels) for image padding size. Keep identical to optFrameThicknessUnitName and optFontSizeUnitName."
     },
     "optImagePaddingSizeTooltip": {
-        "message": "Changes the padding size for zoomed images. Padding determines how close the image can get to the edge of the viewing window",
+        "message": "Ändrar marginalen för zoomade bilder. Marginalen styr hur nära fönstrets kant bilden kan gå",
         "description": "[options] Tooltip for adjust the zoomed image padding size option"
     },
     "optFullZoomHidesDetailsCaptions": {
-        "message": "Full zoom key hides details and captions",
+        "message": "Full zoom döljer detaljer och bildtexter",
         "description": "[options] Full zoom key hides details and captions option"
     },
     "optFullZoomHidesDetailsCaptionsTooltip": {
-        "message": "When pressing full zoom, details and captions will be hidden, allowing the image able to expand more vertically",
+        "message": "När du trycker på full zoom döljs detaljer och bildtexter så att bilden kan ta upp mer plats på höjden",
         "description": "[options] Tooltip for full zoom key hides details and captions option"
     },
     "optStatusBarOverlap": {
-        "message": "Allow zoomed images to overlap the status bar",
+        "message": "Låt zoomade bilder överlappa statusfältet",
         "description": "[options] Allow zoomed images to overlap the status bar option"
     },
     "optStatusBarOverlapTooltip": {
-        "message": "Allow zoomed images to overlap the status bar, letting more of the window be used",
+        "message": "Låt zoomade bilder överlappa statusfältet så att mer av fönstret kan användas",
         "description": "[options] Tooltip for allow zoomed images to overlap the status bar option"
     },
     "optHScrollBarOverlap": {
-        "message": "Allow zoomed images to overlap the horizontal scroll bar",
+        "message": "Låt zoomade bilder överlappa den horisontella rullningslisten",
         "description": "[options] Allow zoomed images to overlap the horizontal scroll bar option"
     },
     "optHScrollBarOverlapTooltip": {
-        "message": "Allow zoomed images to overlap the horizontal bar, letting more of the window be used",
+        "message": "Låt zoomade bilder överlappa den horisontella rullningslisten så att mer av fönstret kan användas",
         "description": "[options] Tooltip for allow zoomed images to overlap the horizontal scroll bar option"
     },
     "optCenterImages": {
@@ -424,15 +392,15 @@
         "description": "[options] Center images in the middle of the page option"
     },
     "optCenterImagesTooltip": {
-        "message": "Centrera bilder istället för att de följer markören",
+        "message": "Centrera bilder istället för att de följer muspekaren",
         "description": "[options] Tooltip for center images in the middle of the page option"
     },
     "optAutoLockImages": {
-        "message": "Automatically lock images",
+        "message": "Lås bilder automatiskt",
         "description": "[options] Automatically lock images option"
     },
     "optAutoLockImagesTooltip": {
-        "message": "Automatically lock images when activating Hover Zoom+",
+        "message": "Lås bilder automatiskt när Hover Zoom+ aktiveras",
         "description": "[options] Tooltip for automatically lock images option"
     },
     "optFrameBackgroundColor": {
@@ -443,25 +411,17 @@
         "message": "Bakgrundsfärg för ramen som bilden visas i",
         "description": "[options] Tooltip for frame background color option"
     },
-    "optFrameBackgroundColorChooseText": {
-        "message": "Välj",
-        "description": "[options] Frame background color button - Select"
-    },
-    "optFrameBackgroundColorCancelText": {
-        "message": "Avbryt",
-        "description": "[options] Frame background color button - Cancel"
-    },
     "optFrameThickness": {
         "message": "Ramens tjocklek:",
         "description": "[options] Frame thickness option"
     },
     "optFrameThicknessTooltip": {
-        "message": "Tjockleken på ramen för den ram som bilden visas i (0 : ingen ram)",
+        "message": "Tjockleken på kanten för ramen som bilden visas i (0: ingen ram)",
         "description": "[options] Tooltip for frame thickness option"
     },
     "optFrameThicknessUnitName": {
         "message": "pixlar",
-        "description": "[options] Unit name (pixel) for frame thickness"
+        "description": "[options] Unit name (pixels) for frame thickness. Keep identical to optImagePaddingSizeUnitName and optFontSizeUnitName."
     },
     "optFontSize": {
         "message": "Teckenstorlek:",
@@ -473,79 +433,79 @@
     },
     "optFontSizeUnitName": {
         "message": "pixlar",
-        "description": "[options] Unit name (pixel) for font size"
+        "description": "[options] Unit name (pixels) for font size. Keep identical to optImagePaddingSizeUnitName and optFrameThicknessUnitName."
     },
     "optSectionDelays": {
         "message": "Fördröjningar",
         "description": "[options] Page section for delay options"
     },
     "optDisplayDelay": {
-        "message": "Fördröjning innan du visar en bild:",
+        "message": "Fördröjning innan en bild visas:",
         "description": "[options] Delay before displaying a picture option"
     },
     "optDisplayDelayVideo": {
-        "message": "Fördröjning innan du visar en video:",
+        "message": "Fördröjning innan en video visas:",
         "description": "[options] Delay before displaying a video option"
     },
     "optFadeDuration": {
-        "message": "Avtagande animationstid:",
+        "message": "Toningsanimationens längd:",
         "description": "[options] Fading animation duration option"
     },
     "optDurationUnitName": {
         "message": "sek",
-        "description": "[options] Short form of \"second\" for delay duration"
+        "description": "[options] Short unit abbreviation for seconds next to delay inputs. Keep identical to optVideoPositionStepUnitName."
     },
     "optMouseClickHoldTime": {
-        "message": "Mouse click hold time:",
+        "message": "Hålltid för musklick:",
         "description": "[options] Mouse click hold time option"
     },
     "optMouseClickHoldTimeTooltip": {
-        "message": "Amount of time required to hold a mouse click action key before the hold action is triggered",
+        "message": "Hur länge ett musklick som åtgärdstangent måste hållas inne innan åtgärden utlöses",
         "description": "[options] Tooltip for mouse click hold time option"
     },
     "optClickHoldTimeUnit": {
-        "message": "milliseconds",
-        "description": "[options] Unit name (pixel) for hold time amount"
+        "message": "millisekunder",
+        "description": "[options] Unit name (milliseconds) for mouse click hold time. Keep identical to optScrollWheelCooldownUnit."
     },
     "optScrollWheelCooldown": {
-        "message": "Scrollwheel cooldown:",
+        "message": "Fördröjning mellan skrollhjulshändelser:",
         "description": "[options] Mouse scroll wheel cooldown"
     },
     "optScrollWheelCooldownTooltip": {
-        "message": "Amount of time required between mouse scroll events before another action is triggered",
+        "message": "Tid som måste gå mellan skrollhjulshändelser innan nästa åtgärd utlöses",
         "description": "[options] Tooltip for mouse scrollwheel delay"
     },
     "optScrollWheelCooldownUnit": {
-        "message": "milliseconds",
-        "description": "[options] Unit name (pixel) for hold time amount"
+        "message": "millisekunder",
+        "description": "[options] Unit name (milliseconds) for scroll wheel cooldown. Keep identical to optClickHoldTimeUnit."
     },
     "optSectionZoomSpeed": {
-        "message": "Zooma hastighet",
+        "message": "Zoomhastighet",
         "description": "[options] Page section for zoom speed"
     },
     "optZoomSpeed_P1": {
         "message": "När en bild eller video är låst på skärmen kan den zoomas in eller ut med hjälp av mushjulet.",
-        "description": "[options] Zoom speed Part 1"
+        "description": "[options] Intro sentence under General -> Zoom speed explaining mouse wheel zoom while locked."
     },
     "optZoomSpeed_P2": {
         "message": "tryck",
-        "description": "[options] Zoom speed Part 2"
+        "description": "[options] Inline text before keycap badges: 'press [+] or [Up] while scrolling to zoom faster'."
     },
     "optZoomSpeed_P3": {
         "message": "eller",
-        "description": "[options] Zoom speed Part 3"
+        "description": "[options] Inline conjunction between two keycap badges: '[+] or [Up]'."
     },
     "optZoomSpeed_P4": {
-        "message": " medan du rullar för att zooma",
-        "description": "[options] Zoom speed Part 4"
+        "message": " medan du skrollar för att zooma",
+        "description": "[options] Inline fragment directly after a keycap badge and before bold 'faster'/'slower'. Keep leading space for space-delimited languages."
     },
     "optZoomSpeed_P41": {
         "message": "snabbare",
-        "description": "[options] Zoom speed Part 41"
+        "description": "[options] Bold text at end of '+' / 'Up' zoom speed bullet ('faster')."
     },
     "optZoomSpeed_P42": {
         "message": "långsammare",
-        "description": "[options] Zoom speed Part 42"
+        "description": "[options] Bold text at end of '-' / 'Down' zoom speed bullet ('slower')."
     },
     "optPagePlugins": {
         "message": "Plugins",
@@ -553,26 +513,26 @@
     },
     "optPlugins": {
         "message": "Aktivera/inaktivera specifika plugins",
-        "description": "[options] Section which contains checkboxes for disabling plugins"
+        "description": "[options] Panel heading on Plugins tab for enabling or disabling site plugins."
     },
     "optPageSites": {
-        "message": "Hemsidor",
+        "message": "Webbplatser",
         "description": "[options] Page title for site options"
     },
     "optSectionSitesEnabled": {
-        "message": "Webbadresser där Hover Zoom+ måste vara aktiverad",
-        "description": "[options] Page section for enabling extension for specific sites"
+        "message": "Webbadresser där Hover Zoom+ ska vara aktiverat",
+        "description": "[options] Page section heading for enabling Hover Zoom+ on specific sites (whitelist mode)."
     },
     "optSectionSitesDisabled": {
-        "message": "Webbadresser där Hover Zoom+ måste vara inaktiverad",
-        "description": "[options] Page section for enabling extension for specific sites"
+        "message": "Webbadresser där Hover Zoom+ ska vara inaktiverat",
+        "description": "[options] Page section heading for disabling Hover Zoom+ on specific sites (blacklist mode)."
     },
     "optWhitelistMode": {
-        "message": "Tillåtna sidor",
+        "message": "Vitlistningsläge",
         "description": "[options] Whitelist mode checkbox"
     },
     "optWhitelistModeTooltip": {
-        "message": "Aktivera bara Hover Zoom+ för de sidor som anges nedan",
+        "message": "Aktivera bara Hover Zoom+ för de webbplatser som anges nedan",
         "description": "[options] Tooltip for whitelist mode checkbox"
     },
     "optSitePlaceholder": {
@@ -580,7 +540,7 @@
         "description": "[options] Placeholder for a site url input box"
     },
     "optSiteDisclaimer": {
-        "message": "Var medveten om att domänfilter kan överlappa varandra. Exempel: om du har filtrerat \"picasaweb.google.com\" och \"google.com\", kan du inte enbart ta bort \"picasaweb.google.com\" för att återaktivera Picasa Webbalbum eftersom det fortfarande kommer att uteslutas av \"google.com\" filtret.",
+        "message": "Var medveten om att domänfilter kan överlappa varandra. Exempel: om du har filtrerat \"picasaweb.google.com\" och \"google.com\" kan du inte enbart ta bort \"picasaweb.google.com\" för att återaktivera Picasa Webbalbum eftersom det fortfarande kommer att uteslutas av \"google.com\"-filtret.",
         "description": "[options] Disclaimer on the sites option page"
     },
     "optButtonAddSite": {
@@ -588,7 +548,7 @@
         "description": "[options] Button for adding a site on sites option page"
     },
     "optPageActionKeys": {
-        "message": "Kortkommandon",
+        "message": "Åtgärdstangenter",
         "description": "[options] Page title for action key options"
     },
     "optPageAdvanced": {
@@ -604,11 +564,11 @@
         "description": "[options] Add viewed pictures to the browser's history option"
     },
     "optAllowMediaSaving": {
-        "message": "Enable saving media with action key",
+        "message": "Aktivera spara media med åtgärdstangent",
         "description": "[options] Enable saving media with action key option"
     },
     "optFilterNSFW": {
-        "message": "Uteslut NSFW bilder (Reddit)",
+        "message": "Uteslut NSFW-bilder (endast Reddit)",
         "description": "[options] Exclude NSFW images (Reddit only) option"
     },
     "optAlwaysPreload": {
@@ -620,11 +580,11 @@
         "description": "[options] Enable albums support option"
     },
     "optEnableNoFocusMsg": {
-        "message": "Aktivera fokusmeddelande för Åtgärdstangenterna",
+        "message": "Aktivera fokusmeddelande för åtgärdstangenter",
         "description": "[options] Enable Action Keys focus overlay message option"
     },
     "optEnableNoFocusMsgTooltip": {
-        "message": "Ibland verkar Action Keys vara trasiga, det händer oftast när sidan har tappat fokus. Om alternativet är markerat visas ett varningsmeddelande (endast en gång).",
+        "message": "Ibland verkar åtgärdstangenterna inte fungera, det händer oftast när sidan har tappat fokus. Om alternativet är markerat visas ett varningsmeddelande (endast en gång).",
         "description": "[options] Tooltip for enable Action Keys focus overlay message option"
     },
     "optPicturesOpacity": {
@@ -632,11 +592,11 @@
         "description": "[options] Zoomed pictures opacity option"
     },
     "optCaptionOpacity": {
-        "message": "Caption opacity:",
+        "message": "Bildtextens opacitet:",
         "description": "[options] Caption opacity option"
     },
     "optDetailsOpacity": {
-        "message": "Details opacity:",
+        "message": "Detaljernas opacitet:",
         "description": "[options] Details opacity option"
     },
     "optOpacityUnitName": {
@@ -644,127 +604,119 @@
         "description": "[options] Unit name (percentage) for opacity option"
     },
     "optDetailsSelectorTooltip": {
-        "message": "Select which detail(s) should show, if details are displayed",
+        "message": "Välj vilka detaljer som ska visas om detaljer är aktiverade",
         "description": "[options] Tooltip for details selector"
     },
     "optTitleBoxDetails": {
-        "message": "Detail(s) shown:",
+        "message": "Detalj(er) som visas:",
         "description": "[options] Title for details selector"
     },
     "optShowDetailHost": {
-        "message": "Host",
-        "description": "[options] Show Host Detail"
+        "message": "Värd",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays media domain/hostname."
     },
     "optShowDetailFilename": {
-        "message": "File Name",
-        "description": "[options] Show File Name Detail"
+        "message": "Filnamn",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays media file name."
     },
     "optShowDetailLastModified": {
-        "message": "Last Modified",
-        "description": "[options] Show Last Modified Detail"
+        "message": "Senast ändrad",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays server Last-Modified timestamp."
     },
     "optShowDetailExtension": {
-        "message": "Extension",
-        "description": "[options] Show Extension Detail"
+        "message": "Filändelse",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays FILE extension (e.g. .jpg, .mp4), NOT browser extension."
     },
     "optShowDetailContentLength": {
-        "message": "Content Length",
-        "description": "[options] Show Content Length Detail"
+        "message": "Filstorlek",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays file size (Content-Length)."
     },
     "optShowDetailDuration": {
-        "message": "Duration",
-        "description": "[options] Show Duration Detail"
+        "message": "Längd",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays video or audio duration."
     },
     "optShowDetailScale": {
-        "message": "Scale",
-        "description": "[options] Show Scale Detail"
+        "message": "Skala",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays display scale percentage relative to natural size."
     },
     "optShowDetailRatio": {
-        "message": "Ratio",
-        "description": "[options] Show Ratio Detail"
+        "message": "Bildförhållande",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays width-to-height aspect ratio."
     },
     "optShowDetailDimensions": {
-        "message": "Dimensions",
-        "description": "[options] Show Dimensions Detail"
+        "message": "Dimensioner",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays pixel dimensions (width x height)."
     },
     "optBelowPositionOffset": {
-        "message": "Below position offset:",
+        "message": "Förskjutning nedanför:",
         "description": "[options] Below offset option"
     },
     "optBelowPositionOffsetTooltip": {
-        "message": "Amount to vertically offset the text in the below position (positive values move text down, negative values move text up)",
+        "message": "Vertikal förskjutning för texten under bilden (positiva värden flyttar texten nedåt, negativa flyttar den uppåt)",
         "description": "[options] Tooltip for below position offset"
     },
     "optAbovePositionOffset": {
-        "message": "Above position offset:",
+        "message": "Förskjutning ovanför:",
         "description": "[options] Above offset option"
     },
     "optAbovePositionOffsetTooltip": {
-        "message": "Amount to vertically offset the text in the above position (positive values move text up, negative values move text down)",
+        "message": "Vertikal förskjutning för texten ovanför bilden (positiva värden flyttar texten uppåt, negativa flyttar den nedåt)",
         "description": "[options] Tooltip for above position offset"
     },
     "optOffsetUnitName": {
         "message": "px/%",
-        "description": "[options] Unit name (pixel) for offset amount"
-    },
-    "optBelowPositionOffsetUnit": {
-        "message": "Unit Type:",
-        "description": "[options] Set unit type for below offset"
+        "description": "[options] Unit badge showing pixels or percent ('px/%') for text offset input."
     },
     "optBelowPositionOffsetUnitTooltip": {
-        "message": "Choose between pixel or percentage based offset",
+        "message": "Välj mellan pixel- eller procentbaserad förskjutning",
         "description": "[options] Tooltip for setting unit for below position offset"
     },
     "optBelowPositionOffsetUnitPixel": {
         "message": "px",
-        "description": "[options] unit type pixel"
+        "description": "[options] Unit dropdown option: pixel ('px'). Keep identical to optAbovePositionOffsetUnitPixel."
     },
     "optBelowPositionOffsetUnitPercent": {
         "message": "%",
-        "description": "[options] Unit type percent"
-    },
-    "optAbovePositionOffsetUnit": {
-        "message": "Unit Type:",
-        "description": "[options] Set unit type for above offset"
+        "description": "[options] Unit dropdown option: percent ('%'). Keep identical to optAbovePositionOffsetUnitPercent."
     },
     "optAbovePositionOffsetUnitTooltip": {
-        "message": "Choose between pixel or percentage based offset",
+        "message": "Välj mellan pixel- eller procentbaserad förskjutning",
         "description": "[options] Tooltip for setting unit for above position offset"
     },
     "optAbovePositionOffsetUnitPixel": {
         "message": "px",
-        "description": "[options] unit type pixel"
+        "description": "[options] Unit dropdown option: pixel ('px'). Keep identical to optBelowPositionOffsetUnitPixel."
     },
     "optAbovePositionOffsetUnitPercent": {
         "message": "%",
-        "description": "[options] Unit type percent"
+        "description": "[options] Unit dropdown option: percent ('%'). Keep identical to optBelowPositionOffsetUnitPercent."
     },
     "optUseClipboardNameWhenSavingTooltip": {
-        "message": "Use the text in the clipboard as the file name when saving an image",
+        "message": "Använd texten i urklipp som filnamn när en bild sparas",
         "description": "[options] Tooltip for use clipboard text as file name option"
     },
     "optUseClipboardNameWhenSaving": {
-        "message": "Use clipboard text as file name",
+        "message": "Använd urklippstext som filnamn",
         "description": "[options] Use clipboard text as file name option"
     },
     "optDisplayImageLoaderTooltip": {
-        "message": "Visa en liten spinner när bilden laddas (grön: laddning, röd: fel). Den röda spinnern är valfri.",
+        "message": "Visa en liten laddningsindikator medan bilden laddas (grön: laddar, röd: fel). Den röda indikatorn är valfri.",
         "description": "[options] Tooltip for display image loader option"
     },
     "optDisplayImageLoader": {
-        "message": "Visa en röd spinner när bildladdningen misslyckades",
+        "message": "Visa en röd laddningsindikator när bildladdningen misslyckades",
         "description": "[options] Display image loader option"
     },
     "optUseSeparateTabOrWindowForUnloadableUrlsTooltip": {
-        "message": "Användbart för HTTPS-webbplatser, t.ex. Google Images, som förhindrar att HTTP-bilder laddas.",
+        "message": "Användbart för HTTPS-webbplatser, t.ex. Google Images, som förhindrar att HTTP-bilder laddas",
         "description": "[options] Tooltip for using separate tab or window for unloadable urls option"
     },
     "optUseSeparateTabOrWindowForUnloadableUrls": {
-        "message": "Försök att öppna oladdningsbara webbadresser separat:",
+        "message": "Försök öppna oladdningsbara webbadresser i separat:",
         "description": "[options] Use separate tab or window for unloadable urls option"
     },
     "optUseSeparateTabForUnloadableUrls": {
-        "message": "Fliken",
+        "message": "Flik",
         "description": "[options] Use separate tab for unloadable urls option"
     },
     "optUseSeparateWindowForUnloadableUrls": {
@@ -772,32 +724,32 @@
         "description": "[options] Use separate window for unloadable urls option"
     },
     "optDownloadFolderTooltip": {
-        "message": "En eller flera undermappar skapas vid behov.",
+        "message": "En eller flera undermappar skapas vid behov",
         "description": "[options] Tooltip for download folder option"
     },
     "optDownloadFolderPlaceholder": {
-        "message": "Exempel: djur/katter",
+        "message": "Exempel: animals/cats",
         "description": "[options] Placeholder for download folder option"
     },
     "optDownloadFolder": {
-        "message": "Save images, videos & audios to folder: Downloads/",
-        "description": "[options] Download folder option"
+        "message": "Spara bilder, videor och ljud till mappen: Downloads/",
+        "description": "[options] Label directly before subfolder input. Keep the literal 'Downloads/' prefix."
     },
     "optRenameDownloadsTooltip": {
-        "message": "Prefix original names of downloads with origin, size, duration and so on for easier management",
+        "message": "Lägg till ursprung, storlek, längd osv. före originalnamnen på nedladdningar för enklare hantering",
         "description": "[options] Tooltip for rename downloads option"
     },
     "optRenameDownloads": {
-        "message": "Rename saved files by adding:",
-        "description": "[options] Rename downloads option"
+        "message": "Byt namn på sparade filer genom att lägga till:",
+        "description": "[options] Label preceding five compact checkbox chips (origin, size, duration, index, caption) that prefix saved filenames."
     },
     "optAddDownloadOriginTooltip": {
-        "message": "Lägg till ursprung (t.ex. www.deviantart.com).",
+        "message": "Lägg till ursprung (t.ex. www.deviantart.com)",
         "description": "[options] Tooltip for add download origin option"
     },
     "optAddDownloadOrigin": {
         "message": "ursprung",
-        "description": "[options] Add download origin option"
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends source hostname to saved filenames."
     },
     "optAddDownloadSizeTooltip": {
         "message": "Lägg till storlek (BxH) i pixlar (t.ex. 1024x750)",
@@ -805,62 +757,62 @@
     },
     "optAddDownloadSize": {
         "message": "storlek",
-        "description": "[options] Add download size option"
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends pixel dimensions (WxH) to saved filenames."
     },
     "optAddDownloadDurationTooltip": {
-        "message": "Lägg till videons längd (hh mm ss) (t.ex. 00 16 35).",
+        "message": "Lägg till videons längd (hh mm ss) (t.ex. 00 16 35)",
         "description": "[options] Tooltip for add download duration option"
     },
     "optAddDownloadDuration": {
-        "message": "varaktighet",
-        "description": "[options] Add download duration option"
+        "message": "längd",
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends video duration to saved filenames."
     },
     "optAddDownloadIndexTooltip": {
-        "message": "Add index of image in gallery (e.g: third image out of ten: 03-10)",
+        "message": "Lägg till bildens index i galleriet (t.ex. tredje bilden av tio: 03-10)",
         "description": "[options] Tooltip for add download index option"
     },
     "optAddDownloadIndex": {
         "message": "index",
-        "description": "[options] Add download index option"
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends gallery index (e.g. 03-10) to saved filenames."
     },
     "optAddDownloadCaptionTooltip": {
-        "message": "Add caption (e.g: Mona Lisa by Leonardo da Vinci)",
+        "message": "Lägg till bildtext (t.ex. Mona Lisa av Leonardo da Vinci)",
         "description": "[options] Tooltip for add download caption option"
     },
     "optAddDownloadCaption": {
-        "message": "caption",
-        "description": "[options] Add download caption option"
+        "message": "bildtext",
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends caption to saved filenames."
     },
     "optDownloadReplaceOriginalFilenameTooltip": {
-        "message": "Replace original filename or remove it if no value supplied (extension is preserved)",
+        "message": "Ersätt originalfilnamnet eller ta bort det om inget värde anges (filändelsen behålls)",
         "description": "[options] Tooltip for replace original filename when downloading option"
     },
     "optDownloadReplaceOriginalFilenamePlaceholder": {
-        "message": "Example: fullsize_image",
-        "description": "[options] Placeholder for download folder option"
+        "message": "Exempel: fullsize_image",
+        "description": "[options] Placeholder example for replacement filename (without extension)."
     },
     "optDownloadReplaceOriginalFilename": {
-        "message": "On save, replace original filename by:",
+        "message": "Vid sparning, ersätt originalfilnamnet med:",
         "description": "[options] Replace original filename when downloading option"
     },
     "optResetAllBannedImagesTooltip": {
-        "message": "After reset, all banned images, videos & audio tracks can be zoomed again",
+        "message": "Efter återställning kan alla blockerade bilder, videor och ljudspår zoomas igen",
         "description": "[options] Tooltip for reset all banned images option"
     },
     "optResetAllBannedImages": {
-        "message": "Reset all banned images, videos & audio tracks",
+        "message": "Återställ alla blockerade bilder, videor och ljudspår",
         "description": "[options] Reset all banned images option"
     },
     "optButtonResetAllBannedImages": {
-        "message": "återställ",
-        "description": "[options] Reset all banned images button"
+        "message": "Återställ",
+        "description": "[options] Reset button label on Advanced tab next to banned media reset. Keep identical to optButtonReset."
     },
     "optSectionTroubleshooting": {
         "message": "Felsökning",
         "description": "[options] Page section for troubleshooting"
     },
     "optEnableDebugTooltip": {
-        "message": "Visa felsökningsmeddelanden i webbläsarens konsol (för att öppna konsolen: tryck på F12).",
+        "message": "Visa felsökningsmeddelanden i webbläsarens konsol (för att öppna konsolen: tryck på F12)",
         "description": "[options] Tooltip for enable debug option"
     },
     "optEnableDebug": {
@@ -872,67 +824,67 @@
         "description": "[options] Page section for supported formats"
     },
     "optSupportedImageFormats": {
-        "message": "Bilder :",
-        "description": "[options] Page section for supported image formats"
+        "message": "Bilder:",
+        "description": "[options] Inline group label before supported image format chips on Advanced tab."
     },
     "optSupportedVideoFormats": {
-        "message": "Video :",
-        "description": "[options] Page section for supported video formats"
+        "message": "Video:",
+        "description": "[options] Inline group label before supported video format chips on Advanced tab."
     },
     "optSupportedAudioFormats": {
-        "message": "Ljud :",
-        "description": "[options] Page section for supported audio formats"
+        "message": "Ljud:",
+        "description": "[options] Inline group label before supported audio format chips on Advanced tab."
     },
     "optSectionImportExportSettings": {
-        "message": "Import/Export",
+        "message": "Importera/exportera",
         "description": "[options] Page section for import/export"
     },
     "optSectionImportExportSettingsTooltip": {
-        "message": "Press export to get a string of your current settings. Press import to load your pasted settings",
-        "description": "[options] Tooltip for input and export options"
+        "message": "Tryck på exportera för att få en sträng med dina nuvarande inställningar. Tryck på importera för att läsa in inklistrade inställningar",
+        "description": "[options] Tooltip for import and export settings controls."
     },
     "optImportExportTextArea": {
-        "message": "Paste your saved settings here",
+        "message": "Klistra in dina sparade inställningar här",
         "description": "[options] Placeholder for import and export text area"
     },
     "optButtonImportSettings": {
-        "message": "Import",
+        "message": "Importera",
         "description": "[options] Import a save string from the textarea"
     },
     "optButtonExportSettings": {
-        "message": "Export",
+        "message": "Exportera",
         "description": "[options] Export a save string into the textarea"
     },
     "optImport": {
-        "message": "Import Success!",
+        "message": "Importen lyckades!",
         "description": "[options] Notification after successful import to options"
     },
     "optImportFailed": {
-        "message": "Import Failed",
+        "message": "Importen misslyckades",
         "description": "[options] Notification after failed import to options"
     },
     "optPageFAQ": {
-        "message": "VANLIGA FRÅGOR",
+        "message": "FAQ",
         "description": "[options] Page title for FAQ"
     },
     "optSectionFAQ": {
-        "message": "Ofta ställda frågor",
+        "message": "Vanliga frågor",
         "description": "[options] Page section for Frequently Asked Questions"
     },
     "optFAQ_Q1": {
-        "message": "I edited some options, but I see no changes.",
+        "message": "Jag har ändrat några alternativ, men ser inga ändringar.",
         "description": "[options] FAQ Question 1"
     },
     "optFAQ_A1_AutoSave": {
-        "message": "Options are saved automatically as soon as you change them (no Save button needed).",
+        "message": "Alternativ sparas automatiskt så snart du ändrar dem (ingen Spara-knapp behövs).",
         "description": "[options] FAQ Answer 1 part 1 (auto-save)"
     },
     "optFAQ_Reload": {
-        "message": "Reload the page (F5) if a setting doesn't apply immediately.",
+        "message": "Ladda om sidan (F5) om en inställning inte börjar gälla direkt.",
         "description": "[options] FAQ generic reload hint"
     },
     "optFAQ_OpenSetting": {
-        "message": "Open setting",
+        "message": "Öppna inställning",
         "description": "[options] Link label in FAQ that jumps directly to a setting"
     },
     "optFAQ_Q2": {
@@ -940,43 +892,43 @@
         "description": "[options] FAQ Question 2"
     },
     "optFAQ_A2_1": {
-        "message": "Aktivera \"Dölj muspekaren\" i Alternativ -> Allmänt -> Fördröjningar.",
-        "description": "[options] FAQ Answer 2 part 1"
+        "message": "I Alternativ -> Allmänt -> Fördröjningar aktiverar du \"Dölj muspekaren efter:\"",
+        "description": "[options] FAQ instruction referencing UI path. Match translated labels for optPageGeneral, optSectionDelays, and optHideMouseCursor (without the trailing 'after:')."
     },
     "optFAQ_Q3": {
-        "message": "Jag behöver HoverZoom+ för att vara aktiv endast på vissa webbplatser.",
+        "message": "Jag vill att HoverZoom+ bara ska vara aktivt på vissa webbplatser.",
         "description": "[options] FAQ Question 3"
     },
     "optFAQ_A3_1": {
         "message": "Till exempel för att aktivera HoverZoom+ på DeviantArt.com och 1X.com:",
-        "description": "[options] FAQ Answer 3 part 1"
+        "description": "[options] FAQ Answer 3 intro. Keep literal domain examples 'DeviantArt.com' and '1X.com'."
     },
     "optFAQ_A3_2": {
-        "message": "Aktivera \"Whitelist-läge\" i Alternativ -> Webbplatser.",
-        "description": "[options] FAQ Answer 3 part 2"
+        "message": "I Alternativ -> Webbplatser aktiverar du \"Vitlistningsläge\"",
+        "description": "[options] FAQ instruction referencing UI path. Match translated labels for optPageSites and optWhitelistMode."
     },
     "optFAQ_A3_3": {
         "message": "Lägg till DeviantArt.com & 1X.com i listan över webbadresser (inte skiftlägeskänslig)",
-        "description": "[options] FAQ Answer 3 part 3"
+        "description": "[options] FAQ Answer 3 step. Keep literal domain examples 'DeviantArt.com' and '1X.com'."
     },
     "optFAQ_Q4": {
         "message": "Jag vill zooma in en bild eller video till dess ursprungliga storlek även om den är större än skärmen.",
         "description": "[options] FAQ Question 4"
     },
     "optFAQ_A4_1": {
-        "message": "Håll muspekaren över en bild eller video och lås den på skärmen (standardhandlingstangent: \"L\").",
-        "description": "[options] FAQ Answer 4 part 1"
+        "message": "Håll muspekaren över en bild eller video och lås den på skärmen (standardåtgärdstangent: \"L\")",
+        "description": "[options] FAQ Answer 4 step 1. Keep literal default lock key \"L\" unchanged."
     },
     "optFAQ_A4_2": {
         "message": "Bilden eller videon visas nu i full storlek. Du kan zooma in eller ut med hjälp av mushjulet.",
         "description": "[options] FAQ Answer 4 part 2"
     },
     "optFAQ_Q5": {
-        "message": "Handlingstangenterna fungerar inte!",
+        "message": "Åtgärdstangenterna fungerar inte!",
         "description": "[options] FAQ Question 5"
     },
     "optFAQ_A5_1": {
-        "message": "Ibland verkar handlingstangenterna vara trasiga, det händer oftast när sidan har tappat fokus.",
+        "message": "Ibland verkar åtgärdstangenterna inte fungera, det händer oftast när sidan har tappat fokus.",
         "description": "[options] FAQ Answer 5 part 1"
     },
     "optFAQ_A5_2": {
@@ -984,27 +936,23 @@
         "description": "[options] FAQ Answer 5 part 2"
     },
     "optFAQ_A5_3": {
-        "message": "I Alternativ -> Avancerat kan du aktivera \"Enable Action Keys focus overlay message\", så att du får ett varningsmeddelande när fokus försvinner.",
-        "description": "[options] FAQ Answer 5 part 3"
+        "message": "I Alternativ -> Avancerat kan du aktivera \"Aktivera fokusmeddelande för åtgärdstangenter\", så får du ett varningsmeddelande när sidan tappar fokus.",
+        "description": "[options] FAQ instruction referencing UI path. Match translated labels for optPageAdvanced and optEnableNoFocusMsg."
     },
     "optFAQ_Q7": {
-        "message": "Jag håller en bild eller video men ibland händer ingenting!",
+        "message": "Jag håller muspekaren över en bild eller video men ibland händer ingenting!",
         "description": "[options] FAQ Question 7"
     },
     "optFAQ_A7": {
-        "message": "Bläddra nedåt eller klicka någonstans på sidan för att vakna upp HoverZoom+!",
+        "message": "Skrolla nedåt eller klicka var som helst på sidan för att väcka HoverZoom+!",
         "description": "[options] FAQ Answer 7"
-    },
-    "optPixelsUnitName": {
-        "message": "pixlar",
-        "description": "[options] Unit name (pixels)"
     },
     "optActionKeyTitle": {
         "message": "Aktivera HoverZoom+",
         "description": "[options] Action key title"
     },
     "optActionKeyDescription": {
-        "message": "Om en tangent är inställd är HoverZoom+ endast aktiv när denna tangent hålls nedtryckt.",
+        "message": "Om en tangent är inställd är HoverZoom+ endast aktivt när denna tangent hålls nedtryckt.",
         "description": "[options] Action key description"
     },
     "optToggleKeyTitle": {
@@ -1012,7 +960,7 @@
         "description": "[options] Action key title"
     },
     "optToggleKeyDescription": {
-        "message": "Aktivera/avaktivera HoverZoom+",
+        "message": "Aktivera/inaktivera HoverZoom+",
         "description": "[options] Action key description"
     },
     "optCloseKeyTitle": {
@@ -1028,15 +976,15 @@
         "description": "[options] Action key title"
     },
     "optHideKeyDescription": {
-        "message": "Om du håller den här tangenten nedtryckt döljs den inzoomade bilden eller videon. Använd den när bilden döljer element som också visas när du klickar över musen.",
+        "message": "Om du håller den här tangenten nedtryckt döljs den inzoomade bilden eller videon. Använd den när bilden döljer element som också visas när du håller muspekaren över.",
         "description": "[options] Action key description"
     },
     "optBanKeyTitle": {
-        "message": "Ban image",
+        "message": "Blockera bilden",
         "description": "[options] Action key title"
     },
     "optBanKeyDescription": {
-        "message": "Holding this key down adds the zoomed image or video to ban list. Use it when you do not want an image or video to be zoomed again on this page.",
+        "message": "Om du håller den här tangenten nedtryckt läggs den zoomade bilden eller videon till i blockeringslistan. Använd den när du inte vill att en bild eller video ska zoomas igen på den här sidan.",
         "description": "[options] Action key description"
     },
     "optOpenImageInWindowKeyTitle": {
@@ -1052,15 +1000,15 @@
         "description": "[options] Action key title"
     },
     "optOpenImageInTabKeyDescription": {
-        "message": "Tryck på den här tangenten för att öppna bilden eller videon du tittar på i en ny flik. Tryck på den här tangenten igen för att stänga fliken. Shift+tangenten öppnar bilden i en bakgrundsflik.",
+        "message": "Tryck på den här tangenten för att öppna bilden eller videon du tittar på i en ny flik. Tryck på den här tangenten igen för att stänga fliken. Shift+tangent öppnar bilden i en bakgrundsflik.",
         "description": "[options] Action key description"
     },
     "optLockImageKeyTitle": {
-        "message": "Låsa bilden på skärmen",
+        "message": "Lås bilden på skärmen",
         "description": "[options] Action key title"
     },
     "optLockImageKeyDescription": {
-        "message": "Tryck på den här tangenten för att låsa bilden eller videon i mitten av sidan så att du kan zooma och panorera runt. Tryck på stängningsknappen eller klicka utanför bilden för att låsa upp den.",
+        "message": "Tryck på den här tangenten för att låsa bilden eller videon i mitten av sidan så att du kan zooma och panorera runt. Tryck på stängningstangenten eller klicka utanför bilden för att låsa upp den.",
         "description": "[options] Action key description"
     },
     "optSaveImageKeyTitle": {
@@ -1068,15 +1016,15 @@
         "description": "[options] Action key title"
     },
     "optSaveImageKeyDescription": {
-        "message": "Press this key to save the image or video you are currently viewing. (Requires 'Enable saving media with action key' to be checked)",
-        "description": "[options] Action key description"
+        "message": "Tryck på den här tangenten för att spara bilden eller videon du tittar på. (Kräver att 'Aktivera spara media med åtgärdstangent' är markerat)",
+        "description": "[options] Action key description. Match the translated label for optAllowMediaSaving."
     },
     "optFullZoomKeyTitle": {
         "message": "Aktivera full zoom",
         "description": "[options] Action key title"
     },
     "optFullZoomKeyDescription": {
-        "message": "När denna knapp är nedtryckt, visas bilden med allt tillgängliga utrymme. Användbart enbart för bilder med hög upplösning.",
+        "message": "När den här tangenten hålls nedtryckt visas bilden med allt tillgängligt utrymme. Användbart endast för högupplösta bilder.",
         "description": "[options] Action key description"
     },
     "optCopyImageKeyTitle": {
@@ -1084,7 +1032,7 @@
         "description": "[options] Action key title"
     },
     "optCopyImageKeyDescription": {
-        "message": "När du trycker på den här tangenten kopieras bilden till klippbordet.",
+        "message": "När du trycker på den här tangenten kopieras bilden till urklipp.",
         "description": "[options] Action key description"
     },
     "optCopyImageUrlKeyTitle": {
@@ -1092,7 +1040,7 @@
         "description": "[options] Action key title"
     },
     "optCopyImageUrlKeyDescription": {
-        "message": "När du trycker på den här tangenten kopieras bildens eller videons URL till klippbordet.",
+        "message": "När du trycker på den här tangenten kopieras bildens eller videons URL till urklipp.",
         "description": "[options] Action key description"
     },
     "optPrevImgKeyTitle": {
@@ -1100,7 +1048,7 @@
         "description": "[options] Action key title"
     },
     "optPrevImgKeyDescription": {
-        "message": "Tryck på denna knapp för att visa föregående bild i ett galleri.",
+        "message": "Tryck på denna tangent för att visa föregående bild i ett galleri.",
         "description": "[options] Action key description"
     },
     "optNextImgKeyTitle": {
@@ -1108,7 +1056,7 @@
         "description": "[options] Action key title"
     },
     "optNextImgKeyDescription": {
-        "message": "Tryck på denna knapp för att visa nästa bild i ett galleri.",
+        "message": "Tryck på denna tangent för att visa nästa bild i ett galleri.",
         "description": "[options] Action key description"
     },
     "optFlipImageKeyTitle": {
@@ -1119,20 +1067,20 @@
         "message": "Tryck på den här tangenten för att växelvis vända bilden vertikalt och horisontellt. Praktiskt för att läsa texter och logotyper i speglade bilder eller videor.",
         "description": "[options] Action key description"
     },
-    "optrotateImageKeyTitle": {
-        "message": "Rotate image",
-        "description": "[options] Action key title"
+    "optRotateImageKeyTitle": {
+        "message": "Rotera bilden",
+        "description": "[options] Action key title. Rotates the image or video."
     },
-    "optrotateImageKeyDescription": {
-        "message": "Press this key to rotate image.",
-        "description": "[options] Action key description"
+    "optRotateImageKeyDescription": {
+        "message": "Tryck på den här tangenten för att rotera bilden.",
+        "description": "[options] Action key description. Rotates the image or video."
     },
     "optFooterSourceCode": {
         "message": "Källkod",
         "description": "[options] Source code link in page footer"
     },
     "optFooterChangelog": {
-        "message": "Ändringslista",
+        "message": "Ändringslogg",
         "description": "[options] Changelog link in page footer"
     },
     "optFooterReportIssue": {
@@ -1141,18 +1089,18 @@
     },
     "optFooterVersionCopyright": {
         "message": "Version $1 - © 2014-$2 Oleg Anashkin",
-        "description": "[options] Copyright and version number in page footer"
+        "description": "[options] Copyright and version line in sidebar footer. '$1' is version, '$2' is current year. Keep '$1', '$2', '2014-$2', and 'Oleg Anashkin' unchanged."
     },
     "msgClickPageToPlayVideo": {
-        "message": "klicka någonstans på sidan och hover sedan igen",
-        "description": "User must interact with the document first to play video: https://goo.gl/xX8pDD"
+        "message": "klicka var som helst på sidan och håll sedan muspekaren över igen",
+        "description": "[viewer] Overlay message shown when browser autoplay policy requires a click on the page before playing zoomed video."
     },
     "msgClickPageToActivateActionKeys": {
-        "message": "Klicka var som helst på sidan för att aktivera Action Keys.",
-        "description": "Action keys are active only if page is focused"
+        "message": "klicka var som helst på sidan för att aktivera åtgärdstangenter",
+        "description": "[viewer] One-time overlay warning shown when the page lacks focus and action keys cannot fire."
     },
     "optTheme": {
-        "message": "Theme:",
+        "message": "Tema:",
         "description": "[options] Theme selector label"
     },
     "optThemeSystem": {
@@ -1160,43 +1108,43 @@
         "description": "[options] Follow operating system color scheme"
     },
     "optThemeLight": {
-        "message": "Light",
+        "message": "Ljust",
         "description": "[options] Light color scheme"
     },
     "optThemeDark": {
-        "message": "Dark",
+        "message": "Mörkt",
         "description": "[options] Dark color scheme"
     },
     "optFilterPluginsPlaceholder": {
-        "message": "Filter plugins...",
+        "message": "Filtrera plugins...",
         "description": "[options] Search placeholder for filtering plugins list"
     },
     "optPluginCount": {
-        "message": "$1 of $2 enabled",
-        "description": "[options] Count of enabled plugins out of total"
+        "message": "$1 av $2 aktiverade",
+        "description": "[options] Counter in Plugins toolbar. '$1' is enabled count, '$2' is total count. Keep '$1' and '$2' unchanged."
     },
     "optButtonResetConfirm": {
-        "message": "Click again to confirm",
-        "description": "[options] Confirmation prompt shown on first click of Reset button"
+        "message": "Klicka igen för att bekräfta",
+        "description": "[popup] Inline confirmation label shown on Reset button after first click (2-click confirm)."
     },
     "optResetConfirmMessage": {
-        "message": "Reset all Hover Zoom+ options to factory defaults?",
-        "description": "[options] Confirmation dialog text before resetting all options to factory defaults"
+        "message": "Återställa alla alternativ i Hover Zoom+ till fabriksinställningarna?",
+        "description": "[options] Confirmation dialog body text before resetting all options to factory defaults."
     },
     "optResetDone": {
-        "message": "Options reset to factory settings.",
+        "message": "Alternativen har återställts till fabriksinställningarna.",
         "description": "[options] Notification after resetting options to factory settings"
     },
     "optButtonCopy": {
-        "message": "Copy",
+        "message": "Kopiera",
         "description": "[options] Copy exported settings button label"
     },
     "optCopied": {
-        "message": "Copied to clipboard.",
+        "message": "Kopierat till urklipp.",
         "description": "[options] Notification after copying exported settings"
     },
     "popUnavailableSite": {
-        "message": "Not available on this page",
-        "description": "[popup] Shown when per-site toggle cannot be used on browser internal pages"
+        "message": "Inte tillgänglig på den här sidan",
+        "description": "[popup] Status text shown on browser internal pages (chrome://, about:, store pages) where the per-site toggle cannot be used."
     }
 }

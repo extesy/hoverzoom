@@ -1,5 +1,11 @@
-Zoom images/videos on all your favorite websites (Facebook, Amazon, etc). Hover your mouse over any image on the supported websites and the extension will automatically enlarge the image to its full size, making sure that it still fits into the browser window.
+Di chuột lên bất kỳ ảnh thu nhỏ hoặc video nào để xem ở kích thước đầy đủ, tự động vừa với cửa sổ trình duyệt. Không cần nhấp vào liên kết hay mở thêm thẻ mới chỉ để xem ảnh.
 
-This is an open source version of the original HoverZoom extension which is now overrun by malware and deleted from store. In this version all spyware has been removed, many bugs were fixed and new features were added. It doesn't collect any statistics whatsoever. The only permission it needs is to access data on all websites (to extract full images), and *optional* permissions to access browser history, download/save images or get tab urls for per-site configuration.
+Tính năng:
+- Hoạt động trên hơn 350 trang web (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr và nhiều trang khác), cùng các liên kết ảnh, video và âm thanh trực tiếp ở khắp mọi nơi trên web.
+- Hỗ trợ bộ sưu tập nhiều ảnh (cuộn chuột hoặc dùng phím mũi tên để chuyển ảnh) và phát video/âm thanh trực tiếp.
+- Phím tắt bàn phím và chuột để khóa, thu phóng và di chuyển khung xem trước, lưu tệp, sao chép ảnh hoặc liên kết, hoặc yêu cầu giữ phím trước khi phóng to.
+- Vô hiệu hóa tiện ích trên từng trang web cụ thể hoặc chuyển sang chế độ danh sách trắng ngay từ cửa sổ bật lên trên thanh công cụ.
 
-Sometimes sites change design and when it happens, the extension needs to be updated. Please report any issues with zoom not working by using Support tab or https://github.com/extesy/hoverzoom/issues page.
+Hover Zoom+ miễn phí, mã nguồn mở và không thu thập bất kỳ dữ liệu người dùng hay phân tích nào. Quyền truy cập trang web chỉ được dùng để tìm và tải ảnh, video kích thước đầy đủ. Việc tải tệp và thêm liên kết đã xem vào lịch sử duyệt web sử dụng các quyền tùy chọn, chỉ được yêu cầu khi bạn bật các tính năng đó.
+
+Các trang web đôi khi thay đổi bố cục, điều này có thể khiến việc phóng to tạm ngừng hoạt động cho đến khi tiện ích được cập nhật. Nếu có lỗi xảy ra, vui lòng báo cáo trong thẻ Hỗ trợ hoặc trên GitHub: https://github.com/extesy/hoverzoom/issues

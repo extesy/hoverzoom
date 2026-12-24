@@ -1,5 +1,11 @@
-Amplía las imágenes/vídeos en todos tus sitios favoritos (Facebook, Amazon, etc). Coloca el ratón sobre cualquier imagen en cualquiera de los sitios soportados y la extensión lo ampliará automáticamente a su tamaño original, asegurándose que queda dentro de la ventana del navegador.
+Pase el cursor sobre cualquier miniatura de imagen o vídeo para verla a tamaño completo, escalada automáticamente para ajustarse a la ventana del navegador. No necesita hacer clic en enlaces ni abrir pestañas adicionales solo para ver una imagen.
 
-Esta es una versión de código abierto (open source) de la extensión original HoverZoom, la cual fue plagada de virus y borrada de la tienda. En esta versión todos los virus fueron eliminados, varios errores corregidos, y nuevas características fueron agregadas. Por defecto, no recopila ninguna estadística. El único permiso que necesita es acceder a los datos en todos los sitios web (para extraer imágenes completas), y permisos *opcionales* para acceder al historial del navegador, descargar/guardar imágenes u obtener las urls de las fichas para la configuración por sitio.
+Características:
+- Funciona en más de 350 sitios web (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr y muchos más), además de enlaces directos a imágenes, vídeos y audio en cualquier lugar de la web.
+- Compatible con galerías de varias imágenes (desplace la rueda o use las teclas de flecha para cambiar de imagen) y reproducción integrada de vídeo y audio.
+- Atajos de teclado y ratón para bloquear, hacer zoom y desplazar vistas previas, guardar archivos, copiar imágenes o enlaces, o exigir una tecla mantenida antes de ampliar.
+- Desactive la extensión en sitios específicos o cambie al modo de lista blanca directamente desde la ventana emergente de la barra de herramientas.
 
-Algunas veces los sitios cambian su diseño o estructura interna, y cuando eso pase la extensión necesita ser actualizada. Por favor reporta cualquier inconveniente cuando el zoom no esté funcionando usando la pestaña de soporte, o en nuestra página de github 'https://github.com/extesy/hoverzoom/issues'.
+Hover Zoom+ es gratuito, de código abierto y no recopila datos de usuario ni análisis. El acceso a los sitios solo se utiliza para localizar y cargar imágenes y vídeos a tamaño completo. La descarga de archivos y la adición de enlaces vistos al historial del navegador utilizan permisos opcionales que solo se solicitan si activa esas funciones.
+
+Los sitios web cambian su diseño en ocasiones, lo que puede impedir el zoom hasta que se actualice la extensión. Si algo deja de funcionar, infórmelo en la pestaña Soporte o en GitHub: https://github.com/extesy/hoverzoom/issues

@@ -1,5 +1,11 @@
-Zoom images/videos on all your favorite websites (Facebook, Amazon, etc). Hover your mouse over any image on the supported websites and the extension will automatically enlarge the image to its full size, making sure that it still fits into the browser window.
+Peleka kielekezi cha kipanya juu ya kijipicha chochote cha picha au video ili kukiona kwa ukubwa kamili, kikiwa kimerekebishwa kiotomatiki kutoshea dirisha la kivinjari chako. Hakuna haja ya kubofya viungo au kufungua vichupo vya ziada ili tu kutazama picha.
 
-This is an open source version of the original HoverZoom extension which is now overrun by malware and deleted from store. In this version all spyware has been removed, many bugs were fixed and new features were added. It doesn't collect any statistics whatsoever. The only permission it needs is to access data on all websites (to extract full images), and *optional* permissions to access browser history, download/save images or get tab urls for per-site configuration.
+Vipengele:
+- Inafanya kazi kwenye zaidi ya tovuti 350 (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr, na nyingine nyingi), pamoja na viungo vya moja kwa moja vya picha, video, na sauti popote mtandaoni.
+- Inasaidia albamu za picha nyingi (sogeza gurudumu au tumia vitufe vya mishale kubadilisha picha) na uchezaji wa video/sauti moja kwa moja.
+- Njia za mkato za kibodi na kipanya za kufunga, kukuza, na kusogeza mwonekano wa hakiki, kuhifadhi faili, kunakili picha au viungo, au kuhitaji kitufe cha kushikilia kabla ya kukuza.
+- Zima kiendelezi kwenye tovuti mahususi, au badili hadi hali ya orodha iliyoidhinishwa, moja kwa moja kutoka kwenye dirisha ibukizi la upau wa zana.
 
-Sometimes sites change design and when it happens, the extension needs to be updated. Please report any issues with zoom not working by using Support tab or https://github.com/extesy/hoverzoom/issues page.
+Hover Zoom+ ni bure, ina chanzo huria, na haikusanyi data yoyote ya mtumiaji au takwimu. Ufikiaji wa tovuti unatumika tu kupata na kupakia picha na video za ukubwa kamili. Kupakua faili na kuongeza viungo vilivyotazamwa kwenye historia ya kivinjari kunatumia ruhusa za hiari ambazo huombwa tu ikiwa utawasha vipengele hivyo.
+
+Wakati mwingine tovuti hubadilisha muundo wao, jambo ambalo linaweza kuvuruga ukuzaji hadi kiendelezi kitakaposasishwa. Ikiwa kitu kitaacha kufanya kazi, tafadhali kiripoti kwenye kichupo cha Usaidizi au kwenye GitHub: https://github.com/extesy/hoverzoom/issues
