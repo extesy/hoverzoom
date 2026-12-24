@@ -1,91 +1,59 @@
 {
     "extName": {
-        "message": "Virziena tālummaiņa+",
-        "description": "Extension name"
+        "message": "Hover Zoom+",
+        "description": "Extension brand name displayed in toolbar, store listings, and headers. Do not translate."
     },
     "extShortName": {
         "message": "HoverZoom",
-        "description": "Short extension name"
+        "description": "Short internal extension name. Do not translate."
     },
     "extDescription": {
-        "message": "Palielina attēlus/video populārās vietnēs (Facebook u. c.). Vienkārši novietojiet peles kursoru virs attēla, lai to palielinātu.",
-        "description": "Extension description in Chrome webstore (max. 132 characters)"
-    },
-    "popDisableForAllSites": {
-        "message": "Atslēgt visām vietnēm",
-        "description": "[popup] Disable the extension"
-    },
-    "popAllowPerSiteToggle": {
-        "message": "Atļaut katras vietnes paplašinājuma konfigurāciju",
-        "description": "[popup] Allow per-site extension configuration"
+        "message": "Palielina attēlus/video iecienītajās vietnēs (Facebook, Amazon u. c.). Novietojiet kursoru virs attēla, lai to palielinātu.",
+        "description": "Short extension description for Chrome Web Store listing (strict max. 132 characters)."
     },
     "popDisableForSite": {
-        "message": "Izslēgt par $1",
-        "description": "[popup] Disables the extension for a specific site"
+        "message": "Izslēgt vietnei $1",
+        "description": "[popup] Toggle label in blacklist mode. '$1' is replaced with the current site hostname (e.g. reddit.com). Keep '$1' unchanged."
     },
     "popEnableForSite": {
-        "message": "Iespēja par 1 ASV dolāru",
-        "description": "[popup] Enables the extension for a specific site"
-    },
-    "popPreloadImages": {
-        "message": "Iepriekš ielādējiet tālummaiņas attēlus",
-        "description": "[popup] Preload zoomed images"
-    },
-    "popPreloadingImages": {
-        "message": "Iepriekšēja ielāde...",
-        "description": "[popup] Preloading zoomed images"
+        "message": "Ieslēgt vietnei $1",
+        "description": "[popup] Toggle label in whitelist mode. '$1' is replaced with the current site hostname (e.g. reddit.com). Keep '$1' unchanged."
     },
     "popMoreOptions": {
-        "message": "Vairāk iespēju",
+        "message": "Vairāk opciju",
         "description": "[popup] More options"
     },
     "optTitle": {
-        "message": "Virziena tālummaiņas+ opcijas",
+        "message": "Hover Zoom+ opcijas",
         "description": "[options] Page title"
     },
     "optButtonDisableAllPlugins": {
         "message": "Izslēgt visus",
-        "description": "[options] disable all plugins button label"
+        "description": "[options] Button label on Plugins tab to disable all visible plugins. Use an antonym pair with optButtonEnableAllPlugins (Disable/Enable)."
     },
     "optButtonEnableAllPlugins": {
         "message": "Ieslēgt visus",
-        "description": "[options] enable all plugins button label"
-    },
-    "optButtonSave": {
-        "message": "Saglabāt",
-        "description": "[options] Save button label"
+        "description": "[options] Button label on Plugins tab to enable all visible plugins. Use an antonym pair with optButtonDisableAllPlugins (Enable/Disable)."
     },
     "optButtonCancel": {
         "message": "Atcelt",
-        "description": "[options] Cancel button label"
+        "description": "[options] Cancel button label inside the Options reset confirmation dialog."
     },
     "optButtonReset": {
         "message": "Atiestatīt",
-        "description": "[options] Reset button label"
+        "description": "[options] Button label in Options sidebar footer, reset dialog, and Popup footer. Keep identical to optButtonResetAllBannedImages."
     },
     "optSaved": {
-        "message": "Saglabātas opcijas. Dažiem iestatījumiem var būt nepieciešams atjaunināt lapu.",
-        "description": "[options] Notification after saving options"
-    },
-    "optCancel": {
-        "message": "Grozījumi atcelti.",
-        "description": "[options] Notification after cancelling modification(s) to options"
-    },
-    "optReset": {
-        "message": "Iespējas atjaunot rūpnīcas iestatījumus, saglabāt, lai piemērotu.",
-        "description": "[options] Notification after resetting options to factory settings"
+        "message": "Opcijas saglabātas. Dažiem iestatījumiem var būt nepieciešams pārlādēt lapu.",
+        "description": "[options] Toast notification shown after options are auto-saved."
     },
     "optPageGeneral": {
         "message": "Vispārīgi",
         "description": "[options] Page title for general options"
     },
     "optExtensionEnabled": {
-        "message": "Ieslēgt tālummaiņu ar kursoru",
+        "message": "Ieslēgt Hover Zoom",
         "description": "[options] Enable Hover Zoom+ option"
-    },
-    "optDarkMode": {
-        "message": "Tumšais režīms",
-        "description": "[options] Enable dark mode for Options & Popup"
     },
     "optSectionView": {
         "message": "Skatītājs",
@@ -100,88 +68,88 @@
         "description": "[options] Page section for audio options"
     },
     "optZoomFactor": {
-        "message": "Palieliniet tālinātos attēlus ar šo koeficientu:",
+        "message": "Palielināt attēlus ar šo koeficientu:",
         "description": "[options] Adjust the size of zoomed images option"
     },
     "optZoomFactorUnitName": {
-        "message": "laiki",
-        "description": "[options] Unit name (percentage) for zoomed images size option"
+        "message": "reizes",
+        "description": "[options] Multiplier unit right after the zoom factor number (e.g. '2 times'), NOT clock time or percentage."
     },
     "optZoomFactorTooltip": {
-        "message": "Palielināto attēlu izmēru reiziniet ar šo lielumu.",
+        "message": "Reiziniet palielināto attēlu izmēru ar šo vērtību",
         "description": "[options] Tooltip for adjust the size of zoomed images option"
     },
     "optMaxWidth": {
-        "message": "Pietuvināto attēlu maksimālais platums:",
-        "description": "[options] Adjust the size of zoomed images option"
+        "message": "Palielināto attēlu maksimālais platums:",
+        "description": "[options] Label before pixel input setting max width of zoomed images (0 = no limit)."
     },
     "optMaxWidthTooltip": {
-        "message": "Pietuvināt palielināto attēlu maksimālo platumu par šo lielumu (ja 0, tad maksimālā platuma nav)",
-        "description": "[options] Tooltip for adjust the size of zoomed images option"
+        "message": "Iestatiet palielināto attēlu maksimālo platumu (0 nozīmē bez ierobežojuma)",
+        "description": "[options] Tooltip for max width of zoomed images option."
     },
     "optMaxHeight": {
-        "message": "Pietuvināto attēlu maksimālais augstums:",
-        "description": "[options] Adjust the size of zoomed images option"
+        "message": "Palielināto attēlu maksimālais augstums:",
+        "description": "[options] Label before pixel input setting max height of zoomed images (0 = no limit)."
     },
     "optMaxHeightTooltip": {
-        "message": "Pietuvināt palielināto attēlu maksimālo augstumu par šo lielumu (ja 0, tad maksimālā augstuma nav)",
-        "description": "[options] Tooltip for adjust the size of zoomed images option"
+        "message": "Iestatiet palielināto attēlu maksimālo augstumu (0 nozīmē bez ierobežojuma)",
+        "description": "[options] Tooltip for max height of zoomed images option."
     },
     "optMaxSizeUnitName": {
         "message": "px",
-        "description": "[options] Unit name (px) for zoomed images size option"
+        "description": "[options] Unit badge ('px') for max width and max height inputs."
     },
     "optCaptionLocation": {
-        "message": "Virsraksta pozīcija:",
+        "message": "Paraksta pozīcija:",
         "description": "[options] Adjust the position of the caption"
     },
     "optCaptionLocationTooltip": {
-        "message": "Paraksta skatīšana virs/pēc attēla vai arī tā vispār nav skatāms.",
+        "message": "Rādīt parakstu virs vai zem attēla, vai nerādīt nemaz",
         "description": "[options] Tooltip for adjusting the position of the caption"
     },
     "optCaptionLocationAbove": {
         "message": "Virs",
-        "description": "[options] Caption location option to put captions above the image"
+        "description": "[options] Caption dropdown option placing captions above the image. Keep identical to optDetailsLocationAbove."
     },
     "optCaptionLocationBelow": {
-        "message": "Zemāk",
-        "description": "[options] Caption location option to put captions below the image"
+        "message": "Zem",
+        "description": "[options] Caption dropdown option placing captions below the image. Keep identical to optDetailsLocationBelow."
     },
     "optCaptionLocationNone": {
         "message": "Nav",
-        "description": "[options] Caption location option to disable captions"
+        "description": "[options] Caption dropdown option hiding captions completely. Keep identical to optDetailsLocationNone."
     },
     "optDetailsLocation": {
-        "message": "Sīkāka informācija par pozīciju:",
+        "message": "Detaļu pozīcija:",
         "description": "[options] Adjust the position of details"
     },
     "optDetailsLocationTooltip": {
-        "message": "Sīkāka informācija (izmērs, formāts...) virs/zem attēla vai vispār netiek rādīta.",
+        "message": "Rādīt detaļas (izmērs, formāts...) virs vai zem attēla, vai nerādīt nemaz",
         "description": "[options] Tooltip for adjusting the position of details"
     },
     "optDetailsLocationAbove": {
         "message": "Virs",
-        "description": "[options] Details location option to put details above the image"
+        "description": "[options] Details dropdown option placing metadata above the image. Keep identical to optCaptionLocationAbove."
     },
     "optDetailsLocationBelow": {
-        "message": "Zemāk",
-        "description": "[options] Details location option to put details below the image"
+        "message": "Zem",
+        "description": "[options] Details dropdown option placing metadata below the image. Keep identical to optCaptionLocationBelow."
     },
     "optDetailsLocationNone": {
         "message": "Nav",
-        "description": "[options] Details location option to disable details"
+        "description": "[options] Details dropdown option hiding metadata completely. Keep identical to optCaptionLocationNone."
     },
     "optFontOutline": {
         "message": "Fonta kontūra",
-        "description": "[options] Outline option"
+        "description": "[options] Checkbox label enabling white text with a thin black outline for caption and details legibility."
     },
     "optFontOutlineTooltip": {
-        "message": "Ja atzīmēts: virsrakstam un informācijai izmantot baltu fontu + plānas melnas apmales.",
+        "message": "Ja atzīmēts: parakstam un detaļām izmantot baltu fontu ar plānu melnu kontūru",
         "description": "[options] Tooltip for outline option"
     },
     "optMouseUnderlap": {
-        "message": "Palielinātu attēlu paplašināšana zem peles kursora",
-        "description": "[options] Extend zoomed images below the mouse cursor option"
+        "message": "Atļaut palielinātajam attēlam sniegties zem peles kursora",
+        "description": "[options] Toggle allowing zoomed previews to extend underneath the mouse cursor (when unchecked, previews shrink to avoid covering the cursor)."
     },
     "optMouseUnderlapTooltip": {
         "message": "Ja izvēles rūtiņa nav atzīmēta, palielināto attēlu izmērs tiks mainīts dinamiski.",
@@ -196,31 +164,31 @@
         "description": "[options] Tooltip for hide mouse cursor option"
     },
     "optLockImageZoomFactorEnabled": {
-        "message": "Use zoom factor for lock image",
+        "message": "Izmantot tālummaiņas koeficientu bloķētam attēlam",
         "description": "[options] Use zoom factor for lock image option"
     },
     "optLockImageZoomFactorEnabledTooltip": {
-        "message": "Pressing the 'Lock Image' action key twice will make the image zoom to 100% by default. Enabling this instead will make it zoom by the image factor amount",
-        "description": "[options] Tooltip for use zoom factor for lock image option"
+        "message": "Divreiz nospiežot darbības taustiņu 'Bloķēt attēlu ekrānā', attēls pēc noklusējuma tiek tuvināts līdz 100%. Ieslēdzot šo opciju, tas tiks palielināts ar attēla koeficientu",
+        "description": "[options] Tooltip for lock zoom factor option. Match the translated label of optLockImageKeyTitle."
     },
     "optLockImageZoomDefaultEnabled": {
-        "message": "Locked images start zoomed in",
+        "message": "Bloķēti attēli sākumā tiek tuvināti",
         "description": "[options] Locked images start zoomed in option"
     },
     "optLockImageZoomDefaultEnabledTooltip": {
-        "message": "Pressing the 'Lock Image' action key twice will make the image zoom by default. Enabling this instead will make it zoom by on first press",
-        "description": "[options] Tooltip for locked images start zoomed in option"
+        "message": "Divreiz nospiežot darbības taustiņu 'Bloķēt attēlu ekrānā', attēls tiek tuvināts pēc noklusējuma. Ieslēdzot šo opciju, tas tiks tuvināts jau ar pirmo nospiešanu",
+        "description": "[options] Tooltip for locked images start zoomed in option. Match the translated label of optLockImageKeyTitle."
     },
     "optPageActionEnabled": {
-        "message": "Change toolbar icon when images can be zoomed",
+        "message": "Mainīt rīkjoslas ikonu, kad attēlus var palielināt",
         "description": "[options] Change toolbar icon option"
     },
     "optPageActionEnabledTooltip": {
-        "message": "Toolbar icon changes color when images can be zoomed",
-        "description": "[options] Tooltip for change toolbar icons option"
+        "message": "Rīkjoslas ikona maina krāsu, kad lapā ir palielināmi attēli",
+        "description": "[options] Tooltip for change toolbar icon option."
     },
     "optShowWhileLoading": {
-        "message": "Rādīt palielinātas bildes iekraušanas laikā",
+        "message": "Rādīt palielinātos attēlus ielādes laikā",
         "description": "[options] Show zoomed pictures while loading option"
     },
     "optShowWhileLoadingTooltip": {
@@ -236,55 +204,55 @@
         "description": "[options] Tooltip for show high resolution pictures when available option"
     },
     "optGalleriesMouseWheel": {
-        "message": "Izmantojiet peles ritenīti, lai pārvietotos pa albumiem",
+        "message": "Izmantot peles ritenīti pārvietošanai pa albumiem",
         "description": "[options] Use mousewheel to navigate albums option"
     },
     "optGalleriesMouseWheelTooltip": {
-        "message": "Pārvietojiet albumu ar peles ritenīti",
+        "message": "Pārvietoties pa albumu ar peles ritenīti",
         "description": "[options] Tooltip for use mousewheel to navigate albums option"
     },
     "optGalleriesLoopEnabled": {
-        "message": "Loop albums",
+        "message": "Pārlūkot albumus pa apli",
         "description": "[options] Loop albums option"
     },
     "optGalleriesLoopEnabledTooltip": {
-        "message": "When navigating past the end of an album, loop back to the start",
+        "message": "Sasniedzot albuma beigas, pāriet atpakaļ uz tā sākumu",
         "description": "[options] Tooltip for loop albums option"
     },
     "optDisableMouseWheelForVideo": {
-        "message": "Neizmantojiet peles ritenīti, lai pārvietotos videoklipā (darbību taustiņi joprojām darbojas).",
-        "description": "[options] Allows you to scroll through albums with the mousewheel but does not change behavior of GFY/Videos"
+        "message": "Neizmantot peles ritenīti pārvietošanai videoklipā (darbības taustiņi joprojām darbosies)",
+        "description": "[options] NEGATED checkbox: when checked, scrolling the mouse wheel does NOT seek inside videos (album wheel navigation still works)."
     },
     "optDisableMouseWheelForVideoTooltip": {
         "message": "Ritiniet pa albumiem, bet nepārlēciet uz priekšu/atpakaļ videoklipos.",
-        "description": "[options] Allows you to scroll through albums with the mousewheel but does not change behavior of GFY/Videos"
+        "description": "[options] Tooltip clarifying that checking this option disables wheel seeking in videos while keeping album wheel navigation enabled."
     },
     "optZoomVideos": {
         "message": "Palielināt video",
         "description": "[options] Zoom videos option"
     },
     "optZoomVideosTooltip": {
-        "message": "Supported formats: 3gpp m4v mkv mp4 mpeg-dash ogv webm",
+        "message": "Atbalstītie formāti: 3gpp m4v mkv mp4 mpeg-dash ogv webm",
         "description": "[options] Tooltip for zoom videos option"
     },
     "optVideoPositionStep": {
-        "message": "Lai mainītu videoklipa pozīciju, izmantojiet iepriekšējās/nākamās darbības taustiņus (vai peles ritenīti), izmantojot",
+        "message": "Izmantot iepriekšējā/nākamā darbības taustiņus (vai peles ritenīti), lai mainītu video pozīciju par",
         "description": "[options] Changing video position amount option"
     },
     "optVideoPositionStepUnitName": {
-        "message": "sec",
-        "description": "[options] Unit name (seconds) for changing video position option"
+        "message": "sek.",
+        "description": "[options] Short unit abbreviation for seconds next to video seek step input. Keep identical to optDurationUnitName."
     },
     "optVideoPositionStepTooltip": {
-        "message": "Pārlaižiet video uz priekšu vai atpakaļ uz šo sekunžu skaitu.",
+        "message": "Pārtiniet video uz priekšu vai atpakaļ par šo sekunžu skaitu",
         "description": "[options] Tooltip for changing video position option"
     },
     "optMuteVideos": {
-        "message": "Tālummaiņas videoklipu izslēgšana",
+        "message": "Izslēgt skaņu palielinātajiem video",
         "description": "[options] Mute zoomed videos option"
     },
     "optMuteVideosTooltip": {
-        "message": "Izslēgt skaņu tālummaiņas videoklipos",
+        "message": "Izslēgt skaņu palielinātajos videoklipos",
         "description": "[options] Tooltip for mute zoomed videos option"
     },
     "optVideoTimestamp": {
@@ -296,15 +264,15 @@
         "description": "[options] Tooltip for video length countdown on videos"
     },
     "optVideoPlaybackProgress": {
-        "message": "Show playback progress on videos",
+        "message": "Rādīt atskaņošanas progresu videoklipos",
         "description": "[options] Enable playback progress overlay on videos"
     },
     "optVideoPlaybackProgressTooltip": {
-        "message": "Show elapsed time, total duration, and a progress bar on videos",
+        "message": "Rādīt pagājušo laiku, kopējo ilgumu un progresa joslu videoklipos",
         "description": "[options] Tooltip for video playback progress overlay"
     },
     "optVideoVolume": {
-        "message": "Audio skaļums bez skaņas izslēgšanas videoklipiem:",
+        "message": "Skaļums video ar ieslēgtu skaņu:",
         "description": "[options] Audio volume for unmuted videos option"
     },
     "optVideoVolumeUnitName": {
@@ -312,7 +280,7 @@
         "description": "[options] Unit name (percentage) for video volume option"
     },
     "optVideoVolumeTooltip": {
-        "message": "Ja video nav pilnībā izslēgts, iestatiet skaļumu uz šo procentuālo vērtību (0-100).",
+        "message": "Ja video skaņa nav izslēgta, iestatiet skaļumu uz šo procentuālo vērtību (0-100)",
         "description": "[options] Tooltip for audio volume for unmuted videos option"
     },
     "optPlayAudio": {
@@ -324,7 +292,7 @@
         "description": "[options] Tooltip for play audio option"
     },
     "optAudioVolume": {
-        "message": "Skaņas skaļums:",
+        "message": "Audio skaļums:",
         "description": "[options] Audio volume option"
     },
     "optAudioVolumeUnitName": {
@@ -332,27 +300,27 @@
         "description": "[options] Unit name (percentage) for audio volume option"
     },
     "optAudioVolumeTooltip": {
-        "message": "Iestatiet skaļumu uz šo procentuālo daļu (0-100)",
+        "message": "Iestatiet skaļumu uz šo procentuālo vērtību (0-100)",
         "description": "[options] Tooltip for audio volume option"
     },
     "optEnableViewerShadow": {
-        "message": "Enable shadow behind image viewer",
+        "message": "Rādīt ēnu aiz attēlu skatītāja",
         "description": "[options] Enable shadow behind image viewer option"
     },
     "optEnableViewerShadowTooltip": {
-        "message": "Adds a small shadow behind the zoomed image viewer, making it more visible from the background",
-        "description": "[options] Tooltip for enable shadow behind caption and details option"
+        "message": "Pievieno nelielu ēnu aiz palielinātā attēla skatītāja, padarot to labāk redzamu uz fona",
+        "description": "[options] Tooltip for enable shadow behind image viewer option."
     },
     "optEnableCaptionDetailShadow": {
-        "message": "Enable shadow behind caption and details",
+        "message": "Rādīt ēnu aiz paraksta un detaļām",
         "description": "[options] Enable shadow behind caption and details option"
     },
     "optEnableCaptionDetailShadowTooltip": {
-        "message": "Adds a small shadow any captions or details, making it pop out more from the background",
+        "message": "Pievieno nelielu ēnu parakstiem un detaļām, lai tie labāk izceltos uz fona",
         "description": "[options] Tooltip for enable shadow behind caption and details option"
     },
     "optEnableAmbilight": {
-        "message": "Apkārtējās gaismas ieslēgšana aiz attēliem",
+        "message": "Ieslēgt apkārtējo gaismu aiz attēliem",
         "description": "[options] Enable ambient light behind images option"
     },
     "optEnableAmbilightTooltip": {
@@ -360,7 +328,7 @@
         "description": "[options] Tooltip for enable ambient light behind images option"
     },
     "optAmbilightHaloSize": {
-        "message": "Aroles lielums :",
+        "message": "Oreola izmērs:",
         "description": "[options] Size of halo option"
     },
     "optAmbilightHaloSizeUnitName": {
@@ -368,11 +336,11 @@
         "description": "[options] Unit name (percentage) for halo size"
     },
     "optAmbilightHaloSizeTooltip": {
-        "message": "Alo ap palielināto attēlu (0% : nav alo)",
+        "message": "Oreola izmērs ap palielināto attēlu (0%: bez oreola)",
         "description": "[options] Tooltip for size of halo"
     },
     "optAmbilightBackgroundOpacity": {
-        "message": "Fona necaurspīdīgums :",
+        "message": "Fona necaurspīdīgums:",
         "description": "[options] Background opacity option"
     },
     "optAmbilightBackgroundOpacityUnitName": {
@@ -380,59 +348,59 @@
         "description": "[options] Unit name (percentage) for background opacity"
     },
     "optAmbilightBackgroundOpacityTooltip": {
-        "message": "0% : caurspīdīgs, 100% : melns",
+        "message": "0%: caurspīdīgs, 100%: melns",
         "description": "[options] Tooltip for background opacity"
     },
     "optImagePaddingSize": {
-        "message": "Image padding size:",
+        "message": "Attēla iekšējā atkāpe:",
         "description": "[options] Adjust the zoomed image padding size option"
     },
     "optImagePaddingSizeUnitName": {
         "message": "pikseļi",
-        "description": "[options] Unit name (pixels) for zoomed images padding option"
+        "description": "[options] Unit name (pixels) for image padding size. Keep identical to optFrameThicknessUnitName and optFontSizeUnitName."
     },
     "optImagePaddingSizeTooltip": {
-        "message": "Changes the padding size for zoomed images. Padding determines how close the image can get to the edge of the viewing window",
+        "message": "Maina attēla atkāpes izmēru. Atkāpe nosaka, cik tuvu attēls var pietuvoties loga malai",
         "description": "[options] Tooltip for adjust the zoomed image padding size option"
     },
     "optFullZoomHidesDetailsCaptions": {
-        "message": "Full zoom key hides details and captions",
+        "message": "Pilnā tālummaiņa paslēpj detaļas un parakstus",
         "description": "[options] Full zoom key hides details and captions option"
     },
     "optFullZoomHidesDetailsCaptionsTooltip": {
-        "message": "When pressing full zoom, details and captions will be hidden, allowing the image able to expand more vertically",
+        "message": "Nospiežot pilnās tālummaiņas taustiņu, detaļas un paraksti tiks paslēpti, ļaujot attēlam aizņemt vairāk vietas vertikāli",
         "description": "[options] Tooltip for full zoom key hides details and captions option"
     },
     "optStatusBarOverlap": {
-        "message": "Allow zoomed images to overlap the status bar",
+        "message": "Atļaut palielinātajiem attēliem pārklāt statusa joslu",
         "description": "[options] Allow zoomed images to overlap the status bar option"
     },
     "optStatusBarOverlapTooltip": {
-        "message": "Allow zoomed images to overlap the status bar, letting more of the window be used",
+        "message": "Atļauj palielinātajiem attēliem pārklāt statusa joslu, izmantojot vairāk loga vietas",
         "description": "[options] Tooltip for allow zoomed images to overlap the status bar option"
     },
     "optHScrollBarOverlap": {
-        "message": "Allow zoomed images to overlap the horizontal scroll bar",
+        "message": "Atļaut palielinātajiem attēliem pārklāt horizontālo ritjoslu",
         "description": "[options] Allow zoomed images to overlap the horizontal scroll bar option"
     },
     "optHScrollBarOverlapTooltip": {
-        "message": "Allow zoomed images to overlap the horizontal bar, letting more of the window be used",
+        "message": "Atļauj palielinātajiem attēliem pārklāt horizontālo ritjoslu, izmantojot vairāk loga vietas",
         "description": "[options] Tooltip for allow zoomed images to overlap the horizontal scroll bar option"
     },
     "optCenterImages": {
-        "message": "Centra attēli",
+        "message": "Centrēt attēlus",
         "description": "[options] Center images in the middle of the page option"
     },
     "optCenterImagesTooltip": {
-        "message": "Attēlu centrēšana, nevis to izvietošana pēc kursora",
+        "message": "Centrēt attēlus, nevis pārvietot tos līdzi kursoram",
         "description": "[options] Tooltip for center images in the middle of the page option"
     },
     "optAutoLockImages": {
-        "message": "Automatically lock images",
+        "message": "Automātiski bloķēt attēlus",
         "description": "[options] Automatically lock images option"
     },
     "optAutoLockImagesTooltip": {
-        "message": "Automatically lock images when activating Hover Zoom+",
+        "message": "Automātiski bloķēt attēlus, aktivizējot Hover Zoom+",
         "description": "[options] Tooltip for automatically lock images option"
     },
     "optFrameBackgroundColor": {
@@ -440,51 +408,43 @@
         "description": "[options] Frame background color option"
     },
     "optFrameBackgroundColorTooltip": {
-        "message": "Attēla attēla fona krāsa rāmī, kurā attēls tiek parādīts",
+        "message": "Fona krāsa rāmim, kurā attēls tiek parādīts",
         "description": "[options] Tooltip for frame background color option"
-    },
-    "optFrameBackgroundColorChooseText": {
-        "message": "Atlasiet",
-        "description": "[options] Frame background color button - Select"
-    },
-    "optFrameBackgroundColorCancelText": {
-        "message": "Atcelt",
-        "description": "[options] Frame background color button - Cancel"
     },
     "optFrameThickness": {
         "message": "Rāmja biezums:",
         "description": "[options] Frame thickness option"
     },
     "optFrameThicknessTooltip": {
-        "message": "Rāmīša, kurā attēls tiek parādīts, malas biezums (0 : bez rāmja)",
+        "message": "Rāmja, kurā attēls tiek parādīts, apmales biezums (0: bez rāmja)",
         "description": "[options] Tooltip for frame thickness option"
     },
     "optFrameThicknessUnitName": {
         "message": "pikseļi",
-        "description": "[options] Unit name (pixel) for frame thickness"
+        "description": "[options] Unit name (pixels) for frame thickness. Keep identical to optImagePaddingSizeUnitName and optFontSizeUnitName."
     },
     "optFontSize": {
         "message": "Fonta lielums:",
         "description": "[options] Font size option"
     },
     "optFontSizeTooltip": {
-        "message": "Virsrakstiem un informācijai izmantotā fonta lielums",
+        "message": "Parakstiem un detaļām izmantotā fonta lielums",
         "description": "[options] Tooltip for font size option"
     },
     "optFontSizeUnitName": {
         "message": "pikseļi",
-        "description": "[options] Unit name (pixel) for font size"
+        "description": "[options] Unit name (pixels) for font size. Keep identical to optImagePaddingSizeUnitName and optFrameThicknessUnitName."
     },
     "optSectionDelays": {
-        "message": "Kavējumi",
+        "message": "Aiztures",
         "description": "[options] Page section for delay options"
     },
     "optDisplayDelay": {
-        "message": "Kavēšanās pirms attēla parādīšanas:",
+        "message": "Aizture pirms attēla parādīšanas:",
         "description": "[options] Delay before displaying a picture option"
     },
     "optDisplayDelayVideo": {
-        "message": "Kavēšanās pirms videoklipa parādīšanas:",
+        "message": "Aizture pirms videoklipa parādīšanas:",
         "description": "[options] Delay before displaying a video option"
     },
     "optFadeDuration": {
@@ -492,32 +452,32 @@
         "description": "[options] Fading animation duration option"
     },
     "optDurationUnitName": {
-        "message": "sec",
-        "description": "[options] Short form of \"second\" for delay duration"
+        "message": "sek.",
+        "description": "[options] Short unit abbreviation for seconds next to delay inputs. Keep identical to optVideoPositionStepUnitName."
     },
     "optMouseClickHoldTime": {
-        "message": "Mouse click hold time:",
+        "message": "Peles klikšķa turēšanas laiks:",
         "description": "[options] Mouse click hold time option"
     },
     "optMouseClickHoldTimeTooltip": {
-        "message": "Amount of time required to hold a mouse click action key before the hold action is triggered",
+        "message": "Laiks, cik ilgi jātur nospiests peles klikšķa darbības taustiņš, pirms tiek izpildīta turēšanas darbība",
         "description": "[options] Tooltip for mouse click hold time option"
     },
     "optClickHoldTimeUnit": {
         "message": "milisekundes",
-        "description": "[options] Unit name (pixel) for hold time amount"
+        "description": "[options] Unit name (milliseconds) for mouse click hold time. Keep identical to optScrollWheelCooldownUnit."
     },
     "optScrollWheelCooldown": {
-        "message": "Scrollwheel cooldown:",
+        "message": "Ritināšanas riteņa pauzes laiks:",
         "description": "[options] Mouse scroll wheel cooldown"
     },
     "optScrollWheelCooldownTooltip": {
-        "message": "Amount of time required between mouse scroll events before another action is triggered",
+        "message": "Minimālais laiks starp peles ritināšanas notikumiem, pirms tiek izpildīta nākamā darbība",
         "description": "[options] Tooltip for mouse scrollwheel delay"
     },
     "optScrollWheelCooldownUnit": {
         "message": "milisekundes",
-        "description": "[options] Unit name (pixel) for hold time amount"
+        "description": "[options] Unit name (milliseconds) for scroll wheel cooldown. Keep identical to optClickHoldTimeUnit."
     },
     "optSectionZoomSpeed": {
         "message": "Tālummaiņas ātrums",
@@ -525,27 +485,27 @@
     },
     "optZoomSpeed_P1": {
         "message": "Kad attēls vai videoklips ir bloķēts ekrānā, to var tuvināt vai tālināt, izmantojot peles ritenīti.",
-        "description": "[options] Zoom speed Part 1"
+        "description": "[options] Intro sentence under General -> Zoom speed explaining mouse wheel zoom while locked."
     },
     "optZoomSpeed_P2": {
         "message": "nospiediet",
-        "description": "[options] Zoom speed Part 2"
+        "description": "[options] Inline text before keycap badges: 'press [+] or [Up] while scrolling to zoom faster'."
     },
     "optZoomSpeed_P3": {
         "message": "vai",
-        "description": "[options] Zoom speed Part 3"
+        "description": "[options] Inline conjunction between two keycap badges: '[+] or [Up]'."
     },
     "optZoomSpeed_P4": {
-        "message": " ritinot, lai tālinātu",
-        "description": "[options] Zoom speed Part 4"
+        "message": " ritinot, lai veiktu tālummaiņu",
+        "description": "[options] Inline fragment directly after a keycap badge and before bold 'faster'/'slower'. Keep leading space for space-delimited languages."
     },
     "optZoomSpeed_P41": {
         "message": "ātrāk",
-        "description": "[options] Zoom speed Part 41"
+        "description": "[options] Bold text at end of '+' / 'Up' zoom speed bullet ('faster')."
     },
     "optZoomSpeed_P42": {
         "message": "lēnāk",
-        "description": "[options] Zoom speed Part 42"
+        "description": "[options] Bold text at end of '-' / 'Down' zoom speed bullet ('slower')."
     },
     "optPagePlugins": {
         "message": "Spraudņi",
@@ -553,30 +513,30 @@
     },
     "optPlugins": {
         "message": "Ieslēgt/izslēgt konkrētus spraudņus",
-        "description": "[options] Section which contains checkboxes for disabling plugins"
+        "description": "[options] Panel heading on Plugins tab for enabling or disabling site plugins."
     },
     "optPageSites": {
         "message": "Vietnes",
         "description": "[options] Page title for site options"
     },
     "optSectionSitesEnabled": {
-        "message": "URL adresāti, kuriem jāaktivizē funkcija Hover Zoom+",
-        "description": "[options] Page section for enabling extension for specific sites"
+        "message": "URL adreses, kurās Hover Zoom+ jāieslēdz",
+        "description": "[options] Page section heading for enabling Hover Zoom+ on specific sites (whitelist mode)."
     },
     "optSectionSitesDisabled": {
-        "message": "URL adresāti, kuriem jābūt atspējotai funkcijai Hover Zoom+",
-        "description": "[options] Page section for enabling extension for specific sites"
+        "message": "URL adreses, kurās Hover Zoom+ jāizslēdz",
+        "description": "[options] Page section heading for disabling Hover Zoom+ on specific sites (blacklist mode)."
     },
     "optWhitelistMode": {
         "message": "Baltā saraksta režīms",
         "description": "[options] Whitelist mode checkbox"
     },
     "optWhitelistModeTooltip": {
-        "message": "Iespējiet Hover Zoom+ tikai turpmāk uzskaitītajās vietnēs",
+        "message": "Ieslēgt Hover Zoom+ tikai zemāk uzskaitītajās vietnēs",
         "description": "[options] Tooltip for whitelist mode checkbox"
     },
     "optSitePlaceholder": {
-        "message": "Piemēri: facebook.com, google.com/reader.",
+        "message": "Piemēri: facebook.com, google.com/reader",
         "description": "[options] Placeholder for a site url input box"
     },
     "optSiteDisclaimer": {
@@ -592,19 +552,19 @@
         "description": "[options] Page title for action key options"
     },
     "optPageAdvanced": {
-        "message": "Advanced",
+        "message": "Papildu",
         "description": "[options] Page title for advanced options"
     },
     "optSectionAdvanced": {
-        "message": "Paplašinātās opcijas",
+        "message": "Papildu opcijas",
         "description": "[options] Page section for advanced options"
     },
     "optAddToHistory": {
-        "message": "Skatīto attēlu pievienošana pārlūkprogrammas vēsturei",
+        "message": "Pievienot skatītos attēlus pārlūkprogrammas vēsturei",
         "description": "[options] Add viewed pictures to the browser's history option"
     },
     "optAllowMediaSaving": {
-        "message": "Enable saving media with action key",
+        "message": "Atļaut multivides saglabāšanu ar darbības taustiņu",
         "description": "[options] Enable saving media with action key option"
     },
     "optFilterNSFW": {
@@ -612,15 +572,15 @@
         "description": "[options] Exclude NSFW images (Reddit only) option"
     },
     "optAlwaysPreload": {
-        "message": "Automātiski iepriekš ielādējiet tālummaiņas attēlus",
+        "message": "Automātiski iepriekš ielādēt palielinātos attēlus",
         "description": "[options] Automatically preload zoomed images option"
     },
     "optEnableGalleries": {
-        "message": "Albumu atbalsta iespējošana",
+        "message": "Ieslēgt albumu atbalstu",
         "description": "[options] Enable albums support option"
     },
     "optEnableNoFocusMsg": {
-        "message": "Ieslēgt darbības taustiņu fokusa pārklāšanas ziņojumu",
+        "message": "Ieslēgt darbības taustiņu fokusa pārklājuma ziņojumu",
         "description": "[options] Enable Action Keys focus overlay message option"
     },
     "optEnableNoFocusMsgTooltip": {
@@ -628,15 +588,15 @@
         "description": "[options] Tooltip for enable Action Keys focus overlay message option"
     },
     "optPicturesOpacity": {
-        "message": "Palielinātu attēlu necaurredzamība:",
+        "message": "Palielināto attēlu necaurspīdīgums:",
         "description": "[options] Zoomed pictures opacity option"
     },
     "optCaptionOpacity": {
-        "message": "Caption opacity:",
+        "message": "Paraksta necaurspīdīgums:",
         "description": "[options] Caption opacity option"
     },
     "optDetailsOpacity": {
-        "message": "Details opacity:",
+        "message": "Detaļu necaurspīdīgums:",
         "description": "[options] Details opacity option"
     },
     "optOpacityUnitName": {
@@ -644,123 +604,115 @@
         "description": "[options] Unit name (percentage) for opacity option"
     },
     "optDetailsSelectorTooltip": {
-        "message": "Select which detail(s) should show, if details are displayed",
+        "message": "Atlasiet, kuras detaļas rādīt, ja detaļas ir ieslēgtas",
         "description": "[options] Tooltip for details selector"
     },
     "optTitleBoxDetails": {
-        "message": "Detail(s) shown:",
+        "message": "Rādāmās detaļas:",
         "description": "[options] Title for details selector"
     },
     "optShowDetailHost": {
-        "message": "Host",
-        "description": "[options] Show Host Detail"
+        "message": "Resursdators",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays media domain/hostname."
     },
     "optShowDetailFilename": {
-        "message": "File Name",
-        "description": "[options] Show File Name Detail"
+        "message": "Faila nosaukums",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays media file name."
     },
     "optShowDetailLastModified": {
-        "message": "Last Modified",
-        "description": "[options] Show Last Modified Detail"
+        "message": "Pēdējās izmaiņas",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays server Last-Modified timestamp."
     },
     "optShowDetailExtension": {
-        "message": "Extension",
-        "description": "[options] Show Extension Detail"
+        "message": "Paplašinājums",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays FILE extension (e.g. .jpg, .mp4), NOT browser extension."
     },
     "optShowDetailContentLength": {
-        "message": "Content Length",
-        "description": "[options] Show Content Length Detail"
+        "message": "Faila izmērs",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays file size (Content-Length)."
     },
     "optShowDetailDuration": {
-        "message": "Duration",
-        "description": "[options] Show Duration Detail"
+        "message": "Ilgums",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays video or audio duration."
     },
     "optShowDetailScale": {
-        "message": "Scale",
-        "description": "[options] Show Scale Detail"
+        "message": "Mērogs",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays display scale percentage relative to natural size."
     },
     "optShowDetailRatio": {
-        "message": "Ratio",
-        "description": "[options] Show Ratio Detail"
+        "message": "Attiecība",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays width-to-height aspect ratio."
     },
     "optShowDetailDimensions": {
-        "message": "Dimensions",
-        "description": "[options] Show Dimensions Detail"
+        "message": "Izmēri",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays pixel dimensions (width x height)."
     },
     "optBelowPositionOffset": {
-        "message": "Below position offset:",
+        "message": "Apakšējās pozīcijas nobīde:",
         "description": "[options] Below offset option"
     },
     "optBelowPositionOffsetTooltip": {
-        "message": "Amount to vertically offset the text in the below position (positive values move text down, negative values move text up)",
+        "message": "Teksta vertikālā nobīde apakšējā pozīcijā (pozitīvas vērtības bīda uz leju, negatīvas uz augšu)",
         "description": "[options] Tooltip for below position offset"
     },
     "optAbovePositionOffset": {
-        "message": "Above position offset:",
+        "message": "Augšējās pozīcijas nobīde:",
         "description": "[options] Above offset option"
     },
     "optAbovePositionOffsetTooltip": {
-        "message": "Amount to vertically offset the text in the above position (positive values move text up, negative values move text down)",
+        "message": "Teksta vertikālā nobīde augšējā pozīcijā (pozitīvas vērtības bīda uz augšu, negatīvas uz leju)",
         "description": "[options] Tooltip for above position offset"
     },
     "optOffsetUnitName": {
         "message": "px/%",
-        "description": "[options] Unit name (pixel) for offset amount"
-    },
-    "optBelowPositionOffsetUnit": {
-        "message": "Unit Type:",
-        "description": "[options] Set unit type for below offset"
+        "description": "[options] Unit badge showing pixels or percent ('px/%') for text offset input."
     },
     "optBelowPositionOffsetUnitTooltip": {
-        "message": "Choose between pixel or percentage based offset",
+        "message": "Izvēlieties nobīdi pikseļos vai procentos",
         "description": "[options] Tooltip for setting unit for below position offset"
     },
     "optBelowPositionOffsetUnitPixel": {
         "message": "px",
-        "description": "[options] unit type pixel"
+        "description": "[options] Unit dropdown option: pixel ('px'). Keep identical to optAbovePositionOffsetUnitPixel."
     },
     "optBelowPositionOffsetUnitPercent": {
         "message": "%",
-        "description": "[options] Unit type percent"
-    },
-    "optAbovePositionOffsetUnit": {
-        "message": "Unit Type:",
-        "description": "[options] Set unit type for above offset"
+        "description": "[options] Unit dropdown option: percent ('%'). Keep identical to optAbovePositionOffsetUnitPercent."
     },
     "optAbovePositionOffsetUnitTooltip": {
-        "message": "Choose between pixel or percentage based offset",
+        "message": "Izvēlieties nobīdi pikseļos vai procentos",
         "description": "[options] Tooltip for setting unit for above position offset"
     },
     "optAbovePositionOffsetUnitPixel": {
         "message": "px",
-        "description": "[options] unit type pixel"
+        "description": "[options] Unit dropdown option: pixel ('px'). Keep identical to optBelowPositionOffsetUnitPixel."
     },
     "optAbovePositionOffsetUnitPercent": {
         "message": "%",
-        "description": "[options] Unit type percent"
+        "description": "[options] Unit dropdown option: percent ('%'). Keep identical to optBelowPositionOffsetUnitPercent."
     },
     "optUseClipboardNameWhenSavingTooltip": {
-        "message": "Use the text in the clipboard as the file name when saving an image",
+        "message": "Saglabājot attēlu, izmantot starpliktuvē esošo tekstu kā faila nosaukumu",
         "description": "[options] Tooltip for use clipboard text as file name option"
     },
     "optUseClipboardNameWhenSaving": {
-        "message": "Use clipboard text as file name",
+        "message": "Izmantot starpliktuves tekstu kā faila nosaukumu",
         "description": "[options] Use clipboard text as file name option"
     },
     "optDisplayImageLoaderTooltip": {
-        "message": "Attēla ielādes laikā parādiet nelielu griezējrīku (zaļš:ielāde, sarkans:kļūda). Sarkanais rotators nav obligāts.",
+        "message": "Attēla ielādes laikā rādīt nelielu ielādes indikatoru (zaļš: ielāde, sarkans: kļūda). Sarkanais indikators nav obligāts.",
         "description": "[options] Tooltip for display image loader option"
     },
     "optDisplayImageLoader": {
-        "message": "Sarkana vērpēja rādīšana, kad attēla ielādēšana nav notikusi",
+        "message": "Rādīt sarkanu ielādes indikatoru, ja attēla ielāde neizdevās",
         "description": "[options] Display image loader option"
     },
     "optUseSeparateTabOrWindowForUnloadableUrlsTooltip": {
-        "message": "Noderīga HTTPS vietnēm, piemēram, Google Attēliem, kas neļauj ielādēt HTTP attēlus.",
+        "message": "Noderīgi HTTPS vietnēm, piemēram, Google Images, kas neļauj ielādēt HTTP attēlus",
         "description": "[options] Tooltip for using separate tab or window for unloadable urls option"
     },
     "optUseSeparateTabOrWindowForUnloadableUrls": {
-        "message": "Mēģiniet atvērt atsevišķus neiekraujamus urlus:",
+        "message": "Mēģināt atvērt neielādējamus URL atsevišķā:",
         "description": "[options] Use separate tab or window for unloadable urls option"
     },
     "optUseSeparateTabForUnloadableUrls": {
@@ -776,20 +728,20 @@
         "description": "[options] Tooltip for download folder option"
     },
     "optDownloadFolderPlaceholder": {
-        "message": "Piemērs: dzīvnieki/kaķi",
+        "message": "Piemērs: animals/cats",
         "description": "[options] Placeholder for download folder option"
     },
     "optDownloadFolder": {
-        "message": "Save images, videos & audios to folder: Downloads/",
-        "description": "[options] Download folder option"
+        "message": "Saglabāt attēlus, video un audio mapē: Downloads/",
+        "description": "[options] Label directly before subfolder input. Keep the literal 'Downloads/' prefix."
     },
     "optRenameDownloadsTooltip": {
-        "message": "Prefix original names of downloads with origin, size, duration and so on for easier management",
+        "message": "Pievienot sākotnējiem failu nosaukumiem izcelsmi, izmēru, ilgumu u. c. ērtākai pārvaldībai",
         "description": "[options] Tooltip for rename downloads option"
     },
     "optRenameDownloads": {
-        "message": "Rename saved files by adding:",
-        "description": "[options] Rename downloads option"
+        "message": "Pārdēvēt saglabātos failus, pievienojot:",
+        "description": "[options] Label preceding five compact checkbox chips (origin, size, duration, index, caption) that prefix saved filenames."
     },
     "optAddDownloadOriginTooltip": {
         "message": "Pievienot izcelsmi (piemēram, www.deviantart.com).",
@@ -797,7 +749,7 @@
     },
     "optAddDownloadOrigin": {
         "message": "izcelsme",
-        "description": "[options] Add download origin option"
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends source hostname to saved filenames."
     },
     "optAddDownloadSizeTooltip": {
         "message": "Pievienot izmēru (WxH) pikseļos (piemēram, 1024x750)",
@@ -805,62 +757,62 @@
     },
     "optAddDownloadSize": {
         "message": "izmērs",
-        "description": "[options] Add download size option"
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends pixel dimensions (WxH) to saved filenames."
     },
     "optAddDownloadDurationTooltip": {
-        "message": "Pievienojiet video ilgumu (hh mm ss) (piemēram, 00 16 35).",
+        "message": "Pievienot video ilgumu (hh mm ss) (piemēram, 00 16 35)",
         "description": "[options] Tooltip for add download duration option"
     },
     "optAddDownloadDuration": {
         "message": "ilgums",
-        "description": "[options] Add download duration option"
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends video duration to saved filenames."
     },
     "optAddDownloadIndexTooltip": {
-        "message": "Add index of image in gallery (e.g: third image out of ten: 03-10)",
+        "message": "Pievienot attēla kārtas numuru galerijā (piemēram, trešais attēls no desmit: 03-10)",
         "description": "[options] Tooltip for add download index option"
     },
     "optAddDownloadIndex": {
-        "message": "index",
-        "description": "[options] Add download index option"
+        "message": "indekss",
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends gallery index (e.g. 03-10) to saved filenames."
     },
     "optAddDownloadCaptionTooltip": {
-        "message": "Add caption (e.g: Mona Lisa by Leonardo da Vinci)",
+        "message": "Pievienot parakstu (piemēram: Leonardo da Vinči glezna Mona Liza)",
         "description": "[options] Tooltip for add download caption option"
     },
     "optAddDownloadCaption": {
-        "message": "caption",
-        "description": "[options] Add download caption option"
+        "message": "paraksts",
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends caption to saved filenames."
     },
     "optDownloadReplaceOriginalFilenameTooltip": {
-        "message": "Replace original filename or remove it if no value supplied (extension is preserved)",
+        "message": "Aizstāt sākotnējo faila nosaukumu vai noņemt to, ja vērtība nav norādīta (paplašinājums tiek saglabāts)",
         "description": "[options] Tooltip for replace original filename when downloading option"
     },
     "optDownloadReplaceOriginalFilenamePlaceholder": {
-        "message": "Example: fullsize_image",
-        "description": "[options] Placeholder for download folder option"
+        "message": "Piemērs: fullsize_image",
+        "description": "[options] Placeholder example for replacement filename (without extension)."
     },
     "optDownloadReplaceOriginalFilename": {
-        "message": "On save, replace original filename by:",
+        "message": "Saglabājot aizstāt sākotnējo faila nosaukumu ar:",
         "description": "[options] Replace original filename when downloading option"
     },
     "optResetAllBannedImagesTooltip": {
-        "message": "After reset, all banned images, videos & audio tracks can be zoomed again",
+        "message": "Pēc atiestatīšanas visus aizliegtos attēlus, video un audio celiņus varēs atkal palielināt",
         "description": "[options] Tooltip for reset all banned images option"
     },
     "optResetAllBannedImages": {
-        "message": "Reset all banned images, videos & audio tracks",
+        "message": "Atiestatīt visus aizliegtos attēlus, video un audio celiņus",
         "description": "[options] Reset all banned images option"
     },
     "optButtonResetAllBannedImages": {
-        "message": "Reset",
-        "description": "[options] Reset all banned images button"
+        "message": "Atiestatīt",
+        "description": "[options] Reset button label on Advanced tab next to banned media reset. Keep identical to optButtonReset."
     },
     "optSectionTroubleshooting": {
         "message": "Problēmu novēršana",
         "description": "[options] Page section for troubleshooting"
     },
     "optEnableDebugTooltip": {
-        "message": "Debug ziņojumu parādīšana pārlūkprogrammas konsoles logā (lai atvērtu konsoles logu: nospiediet F12).",
+        "message": "Rādīt atkļūdošanas ziņojumus pārlūkprogrammas konsolē (lai atvērtu konsoli: nospiediet F12)",
         "description": "[options] Tooltip for enable debug option"
     },
     "optEnableDebug": {
@@ -872,47 +824,47 @@
         "description": "[options] Page section for supported formats"
     },
     "optSupportedImageFormats": {
-        "message": "Attēli :",
-        "description": "[options] Page section for supported image formats"
+        "message": "Attēli:",
+        "description": "[options] Inline group label before supported image format chips on Advanced tab."
     },
     "optSupportedVideoFormats": {
-        "message": "Video :",
-        "description": "[options] Page section for supported video formats"
+        "message": "Video:",
+        "description": "[options] Inline group label before supported video format chips on Advanced tab."
     },
     "optSupportedAudioFormats": {
-        "message": "Audio :",
-        "description": "[options] Page section for supported audio formats"
+        "message": "Audio:",
+        "description": "[options] Inline group label before supported audio format chips on Advanced tab."
     },
     "optSectionImportExportSettings": {
-        "message": "Import/Export",
+        "message": "Imports/Eksports",
         "description": "[options] Page section for import/export"
     },
     "optSectionImportExportSettingsTooltip": {
-        "message": "Press export to get a string of your current settings. Press import to load your pasted settings",
-        "description": "[options] Tooltip for input and export options"
+        "message": "Nospiediet Eksportēt, lai iegūtu pašreizējo iestatījumu tekstu. Nospiediet Importēt, lai ielādētu ielīmētos iestatījumus",
+        "description": "[options] Tooltip for import and export settings controls."
     },
     "optImportExportTextArea": {
-        "message": "Paste your saved settings here",
+        "message": "Ielīmējiet saglabātos iestatījumus šeit",
         "description": "[options] Placeholder for import and export text area"
     },
     "optButtonImportSettings": {
-        "message": "Import",
+        "message": "Importēt",
         "description": "[options] Import a save string from the textarea"
     },
     "optButtonExportSettings": {
-        "message": "Export",
+        "message": "Eksportēt",
         "description": "[options] Export a save string into the textarea"
     },
     "optImport": {
-        "message": "Import Success!",
+        "message": "Imports izdevās!",
         "description": "[options] Notification after successful import to options"
     },
     "optImportFailed": {
-        "message": "Import Failed",
+        "message": "Imports neizdevās",
         "description": "[options] Notification after failed import to options"
     },
     "optPageFAQ": {
-        "message": "BIEŽĀK UZDOTIE JAUTĀJUMI",
+        "message": "BUJ",
         "description": "[options] Page title for FAQ"
     },
     "optSectionFAQ": {
@@ -920,44 +872,44 @@
         "description": "[options] Page section for Frequently Asked Questions"
     },
     "optFAQ_Q1": {
-        "message": "I edited some options, but I see no changes.",
+        "message": "Es izmainīju dažas opcijas, bet neredzu nekādas izmaiņas.",
         "description": "[options] FAQ Question 1"
     },
     "optFAQ_A1_AutoSave": {
-        "message": "Options are saved automatically as soon as you change them (no Save button needed).",
+        "message": "Opcijas tiek saglabātas automātiski, tiklīdz tās maināt (poga Saglabāt nav nepieciešama).",
         "description": "[options] FAQ Answer 1 part 1 (auto-save)"
     },
     "optFAQ_Reload": {
-        "message": "Reload the page (F5) if a setting doesn't apply immediately.",
+        "message": "Pārlādējiet lapu (F5), ja iestatījums nepiemērojas uzreiz.",
         "description": "[options] FAQ generic reload hint"
     },
     "optFAQ_OpenSetting": {
-        "message": "Open setting",
+        "message": "Atvērt iestatījumu",
         "description": "[options] Link label in FAQ that jumps directly to a setting"
     },
     "optFAQ_Q2": {
-        "message": "Vēlos paslēpt peles kursoru pie tālummaiņas attēla vai videoklipa.",
+        "message": "Vēlos paslēpt peles kursoru uz palielināta attēla vai videoklipa.",
         "description": "[options] FAQ Question 2"
     },
     "optFAQ_A2_1": {
-        "message": "Programmā Iespējas -> Vispārīgi -> Kavēšanās aktivizējiet \"Paslēpt peles kursoru\".",
-        "description": "[options] FAQ Answer 2 part 1"
+        "message": "Sadaļā Opcijas -> Vispārīgi -> Aiztures aktivizējiet \"Paslēpt peles kursoru\"",
+        "description": "[options] FAQ instruction referencing UI path. Match translated labels for optPageGeneral, optSectionDelays, and optHideMouseCursor (without the trailing 'after:')."
     },
     "optFAQ_Q3": {
         "message": "Man ir nepieciešams, lai HoverZoom+ būtu aktīvs tikai dažās vietnēs.",
         "description": "[options] FAQ Question 3"
     },
     "optFAQ_A3_1": {
-        "message": "Piemēram, lai aktivizētu HoverZoom+ vietnē DeviantArt.com un 1X.com:",
-        "description": "[options] FAQ Answer 3 part 1"
+        "message": "Piemēram, lai aktivizētu HoverZoom+ vietnēs DeviantArt.com un 1X.com:",
+        "description": "[options] FAQ Answer 3 intro. Keep literal domain examples 'DeviantArt.com' and '1X.com'."
     },
     "optFAQ_A3_2": {
-        "message": "Sadaļā Iespējas -> Vietnes aktivizējiet \"Baltā saraksta režīms\".",
-        "description": "[options] FAQ Answer 3 part 2"
+        "message": "Sadaļā Opcijas -> Vietnes aktivizējiet \"Baltā saraksta režīms\"",
+        "description": "[options] FAQ instruction referencing UI path. Match translated labels for optPageSites and optWhitelistMode."
     },
     "optFAQ_A3_3": {
-        "message": "Pievienojiet DeviantArt.com un 1X.com URL adresātu sarakstam (nav izšķirti mazie un lielie burti).",
-        "description": "[options] FAQ Answer 3 part 3"
+        "message": "Pievienojiet DeviantArt.com un 1X.com URL sarakstam (reģistrnejutīgi).",
+        "description": "[options] FAQ Answer 3 step. Keep literal domain examples 'DeviantArt.com' and '1X.com'."
     },
     "optFAQ_Q4": {
         "message": "Vēlos palielināt attēlu vai videoklipu līdz sākotnējam izmēram, pat ja tas ir lielāks par ekrāna izmēru.",
@@ -965,10 +917,10 @@
     },
     "optFAQ_A4_1": {
         "message": "Novietojiet kursoru virs attēla vai videoklipa un bloķējiet to ekrānā (noklusējuma darbības taustiņš: \"L\").",
-        "description": "[options] FAQ Answer 4 part 1"
+        "description": "[options] FAQ Answer 4 step 1. Keep literal default lock key \"L\" unchanged."
     },
     "optFAQ_A4_2": {
-        "message": "Attēls vai videoklips tagad tiek parādīts pilnā izmērā. Attēlu var palielināt vai samazināt, izmantojot peles riteni.",
+        "message": "Attēls vai videoklips tagad tiek parādīts pilnā izmērā. To var tuvināt vai tālināt, izmantojot peles ritenīti.",
         "description": "[options] FAQ Answer 4 part 2"
     },
     "optFAQ_Q5": {
@@ -984,20 +936,16 @@
         "description": "[options] FAQ Answer 5 part 2"
     },
     "optFAQ_A5_3": {
-        "message": "Programmā Iespējas -> Paplašinātie varat aktivizēt opciju \"Aktivizēt darbības taustiņu fokusa pārklāšanas ziņojumu\", lai fokusa zaudēšanas gadījumā tiktu parādīts brīdinājuma ziņojums.",
-        "description": "[options] FAQ Answer 5 part 3"
+        "message": "Sadaļā Opcijas -> Papildu varat aktivizēt opciju \"Ieslēgt darbības taustiņu fokusa pārklājuma ziņojumu\", lai fokusa zaudēšanas gadījumā tiktu parādīts brīdinājuma ziņojums.",
+        "description": "[options] FAQ instruction referencing UI path. Match translated labels for optPageAdvanced and optEnableNoFocusMsg."
     },
     "optFAQ_Q7": {
-        "message": "Es uzvelku attēlu vai videoklipu, bet dažreiz nekas nenotiek!",
+        "message": "Es novietoju kursoru virs attēla vai videoklipa, bet dažreiz nekas nenotiek!",
         "description": "[options] FAQ Question 7"
     },
     "optFAQ_A7": {
         "message": "Ritiniet uz leju vai noklikšķiniet uz jebkuras vietas lapā, lai pamodinātu HoverZoom+!",
         "description": "[options] FAQ Answer 7"
-    },
-    "optPixelsUnitName": {
-        "message": "pikseļi",
-        "description": "[options] Unit name (pixels)"
     },
     "optActionKeyTitle": {
         "message": "Aktivizēt HoverZoom+",
@@ -1028,15 +976,15 @@
         "description": "[options] Action key title"
     },
     "optHideKeyDescription": {
-        "message": "Nospiežot šo taustiņu, tiek paslēpts palielinātais attēls vai videoklips. Izmantojiet to, ja attēls slēpj elementus, kas tiek parādīti arī, uzbraucot ar peles kursoru.",
+        "message": "Turot nospiestu šo taustiņu, tiek paslēpts palielinātais attēls vai videoklips. Izmantojiet to, ja attēls slēpj elementus, kas tiek parādīti arī, uzbraucot ar peles kursoru.",
         "description": "[options] Action key description"
     },
     "optBanKeyTitle": {
-        "message": "Ban image",
+        "message": "Aizliegt attēlu",
         "description": "[options] Action key title"
     },
     "optBanKeyDescription": {
-        "message": "Holding this key down adds the zoomed image or video to ban list. Use it when you do not want an image or video to be zoomed again on this page.",
+        "message": "Turot nospiestu šo taustiņu, palielinātais attēls vai videoklips tiek pievienots aizliegto sarakstam. Izmantojiet to, ja nevēlaties, lai attēls vai videoklips šajā lapā atkal tiktu palielināts.",
         "description": "[options] Action key description"
     },
     "optOpenImageInWindowKeyTitle": {
@@ -1052,15 +1000,15 @@
         "description": "[options] Action key title"
     },
     "optOpenImageInTabKeyDescription": {
-        "message": "Nospiediet šo taustiņu, lai pašlaik skatāmo attēlu vai videoklipu atvērtu jaunā cilnē. Vēlreiz nospiediet šo taustiņu, lai aizvērtu cilni. Shift+ taustiņš atver attēlu fona cilnē.",
+        "message": "Nospiediet šo taustiņu, lai pašlaik skatāmo attēlu vai videoklipu atvērtu jaunā cilnē. Vēlreiz nospiediet šo taustiņu, lai aizvērtu cilni. Shift+taustiņš atver attēlu fona cilnē.",
         "description": "[options] Action key description"
     },
     "optLockImageKeyTitle": {
-        "message": "Ekrāna bloķēšanas attēls",
+        "message": "Bloķēt attēlu ekrānā",
         "description": "[options] Action key title"
     },
     "optLockImageKeyDescription": {
-        "message": "Nospiediet šo taustiņu, lai bloķētu attēlu vai videoklipu lapas centrā, ļaujot tālummaiņu un panoramēšanu. Nospiediet aizvēršanas taustiņu vai noklikšķiniet ārpus attēla, lai atbloķētu.",
+        "message": "Nospiediet šo taustiņu, lai bloķētu attēlu vai videoklipu lapas centrā, ļaujot to tuvināt, tālināt un panoramēt. Nospiediet aizvēršanas taustiņu vai noklikšķiniet ārpus attēla, lai atbloķētu.",
         "description": "[options] Action key description"
     },
     "optSaveImageKeyTitle": {
@@ -1068,11 +1016,11 @@
         "description": "[options] Action key title"
     },
     "optSaveImageKeyDescription": {
-        "message": "Press this key to save the image or video you are currently viewing. (Requires 'Enable saving media with action key' to be checked)",
-        "description": "[options] Action key description"
+        "message": "Nospiediet šo taustiņu, lai saglabātu pašlaik skatāmo attēlu vai videoklipu. (Nepieciešams atzīmēt 'Atļaut multivides saglabāšanu ar darbības taustiņu')",
+        "description": "[options] Action key description. Match the translated label for optAllowMediaSaving."
     },
     "optFullZoomKeyTitle": {
-        "message": "Pilnas tālummaiņas aktivizēšana",
+        "message": "Aktivizēt pilnu tālummaiņu",
         "description": "[options] Action key title"
     },
     "optFullZoomKeyDescription": {
@@ -1080,7 +1028,7 @@
         "description": "[options] Action key description"
     },
     "optCopyImageKeyTitle": {
-        "message": "Attēla kopēšana uz starpliktuvi",
+        "message": "Kopēt attēlu starpliktuvē",
         "description": "[options] Action key title"
     },
     "optCopyImageKeyDescription": {
@@ -1088,7 +1036,7 @@
         "description": "[options] Action key description"
     },
     "optCopyImageUrlKeyTitle": {
-        "message": "Attēla URL kopēšana uz starpliktuvi",
+        "message": "Kopēt attēla URL starpliktuvē",
         "description": "[options] Action key title"
     },
     "optCopyImageUrlKeyDescription": {
@@ -1112,20 +1060,20 @@
         "description": "[options] Action key description"
     },
     "optFlipImageKeyTitle": {
-        "message": "Attēla apgriešana",
+        "message": "Apmest attēlu",
         "description": "[options] Action key title"
     },
     "optFlipImageKeyDescription": {
-        "message": "Nospiediet šo taustiņu, lai pārmaiņus apgrieztu attēlu vertikāli un horizontāli. Ērti, lai lasītu tekstus un logotipus spoguļattēlos vai videoklipos.",
+        "message": "Nospiediet šo taustiņu, lai pārmaiņus apmestu attēlu vertikāli un horizontāli. Ērti, lai lasītu tekstus un logotipus spoguļattēlos vai videoklipos.",
         "description": "[options] Action key description"
     },
-    "optrotateImageKeyTitle": {
-        "message": "Rotate image",
-        "description": "[options] Action key title"
+    "optRotateImageKeyTitle": {
+        "message": "Pagriezt attēlu",
+        "description": "[options] Action key title. Rotates the image or video."
     },
-    "optrotateImageKeyDescription": {
-        "message": "Press this key to rotate image.",
-        "description": "[options] Action key description"
+    "optRotateImageKeyDescription": {
+        "message": "Nospiediet šo taustiņu, lai pagrieztu attēlu.",
+        "description": "[options] Action key description. Rotates the image or video."
     },
     "optFooterSourceCode": {
         "message": "Avota kods",
@@ -1140,63 +1088,63 @@
         "description": "[options] Report a bug link in page footer"
     },
     "optFooterVersionCopyright": {
-        "message": "Version $1 - © 2014-$2 Oleg Anashkin",
-        "description": "[options] Copyright and version number in page footer"
+        "message": "Versija $1 - © 2014-$2 Oleg Anashkin",
+        "description": "[options] Copyright and version line in sidebar footer. '$1' is version, '$2' is current year. Keep '$1', '$2', '2014-$2', and 'Oleg Anashkin' unchanged."
     },
     "msgClickPageToPlayVideo": {
-        "message": "noklikšķiniet uz jebkuras vietas lapā un pēc tam vēlreiz uzvelciet kursoru.",
-        "description": "User must interact with the document first to play video: https://goo.gl/xX8pDD"
+        "message": "noklikšķiniet uz jebkuras vietas lapā un pēc tam vēlreiz novietojiet kursoru",
+        "description": "[viewer] Overlay message shown when browser autoplay policy requires a click on the page before playing zoomed video."
     },
     "msgClickPageToActivateActionKeys": {
-        "message": "noklikšķiniet uz jebkuras vietas lapā, lai aktivizētu darbības taustiņus.",
-        "description": "Action keys are active only if page is focused"
+        "message": "noklikšķiniet uz jebkuras vietas lapā, lai aktivizētu darbības taustiņus",
+        "description": "[viewer] One-time overlay warning shown when the page lacks focus and action keys cannot fire."
     },
     "optTheme": {
-        "message": "Theme:",
+        "message": "Motīvs:",
         "description": "[options] Theme selector label"
     },
     "optThemeSystem": {
-        "message": "System",
+        "message": "Sistēmas",
         "description": "[options] Follow operating system color scheme"
     },
     "optThemeLight": {
-        "message": "Light",
+        "message": "Gaišs",
         "description": "[options] Light color scheme"
     },
     "optThemeDark": {
-        "message": "Dark",
+        "message": "Tumšs",
         "description": "[options] Dark color scheme"
     },
     "optFilterPluginsPlaceholder": {
-        "message": "Filter plugins...",
+        "message": "Filtrēt spraudņus...",
         "description": "[options] Search placeholder for filtering plugins list"
     },
     "optPluginCount": {
-        "message": "$1 of $2 enabled",
-        "description": "[options] Count of enabled plugins out of total"
+        "message": "Ieslēgti $1 no $2",
+        "description": "[options] Counter in Plugins toolbar. '$1' is enabled count, '$2' is total count. Keep '$1' and '$2' unchanged."
     },
     "optButtonResetConfirm": {
-        "message": "Click again to confirm",
-        "description": "[options] Confirmation prompt shown on first click of Reset button"
+        "message": "Noklikšķiniet vēlreiz, lai apstiprinātu",
+        "description": "[popup] Inline confirmation label shown on Reset button after first click (2-click confirm)."
     },
     "optResetConfirmMessage": {
-        "message": "Reset all Hover Zoom+ options to factory defaults?",
-        "description": "[options] Confirmation dialog text before resetting all options to factory defaults"
+        "message": "Vai atiestatīt visas Hover Zoom+ opcijas uz rūpnīcas iestatījumiem?",
+        "description": "[options] Confirmation dialog body text before resetting all options to factory defaults."
     },
     "optResetDone": {
-        "message": "Options reset to factory settings.",
+        "message": "Opcijas atiestatītas uz rūpnīcas iestatījumiem.",
         "description": "[options] Notification after resetting options to factory settings"
     },
     "optButtonCopy": {
-        "message": "Copy",
+        "message": "Kopēt",
         "description": "[options] Copy exported settings button label"
     },
     "optCopied": {
-        "message": "Copied to clipboard.",
+        "message": "Nokopēts starpliktuvē.",
         "description": "[options] Notification after copying exported settings"
     },
     "popUnavailableSite": {
-        "message": "Not available on this page",
-        "description": "[popup] Shown when per-site toggle cannot be used on browser internal pages"
+        "message": "Nav pieejams šajā lapā",
+        "description": "[popup] Status text shown on browser internal pages (chrome://, about:, store pages) where the per-site toggle cannot be used."
     }
 }
