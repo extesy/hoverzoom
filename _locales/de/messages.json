@@ -1,39 +1,23 @@
 {
     "extName": {
         "message": "Hover Zoom+",
-        "description": "Extension name"
+        "description": "Extension brand name displayed in toolbar, store listings, and headers. Do not translate."
     },
     "extShortName": {
         "message": "HoverZoom",
-        "description": "Short extension name"
+        "description": "Short internal extension name. Do not translate."
     },
     "extDescription": {
-        "message": "Vergrößern Sie Bilder und Videos auf Ihren bevorzugten Websites (Facebook, Amazon, etc.) indem Sie die Maus darüber bewegen.",
-        "description": "Extension description in Chrome webstore (max. 132 characters)"
-    },
-    "popDisableForAllSites": {
-        "message": "Für alle Websites deaktivieren",
-        "description": "[popup] Disable the extension"
-    },
-    "popAllowPerSiteToggle": {
-        "message": "Konfiguration pro Seite zulassen",
-        "description": "[popup] Allow per-site extension configuration"
+        "message": "Vergrößern Sie Bilder und Videos auf Ihren Lieblingswebsites (Facebook, Amazon usw.), indem Sie die Maus darüber bewegen.",
+        "description": "Short extension description for Chrome Web Store listing (strict max. 132 characters)."
     },
     "popDisableForSite": {
         "message": "Für $1 deaktivieren",
-        "description": "[popup] Disables the extension for a specific site"
+        "description": "[popup] Toggle label in blacklist mode. '$1' is replaced with the current site hostname (e.g. reddit.com). Keep '$1' unchanged."
     },
     "popEnableForSite": {
         "message": "Für $1 aktivieren",
-        "description": "[popup] Enables the extension for a specific site"
-    },
-    "popPreloadImages": {
-        "message": "Vergrößerte Bilder im Voraus laden",
-        "description": "[popup] Preload zoomed images"
-    },
-    "popPreloadingImages": {
-        "message": "Laden...",
-        "description": "[popup] Preloading zoomed images"
+        "description": "[popup] Toggle label in whitelist mode. '$1' is replaced with the current site hostname (e.g. reddit.com). Keep '$1' unchanged."
     },
     "popMoreOptions": {
         "message": "Weitere Optionen",
@@ -45,47 +29,31 @@
     },
     "optButtonDisableAllPlugins": {
         "message": "Alle deaktivieren",
-        "description": "[options] disable all plugins button label"
+        "description": "[options] Button label on Plugins tab to disable all visible plugins. Use an antonym pair with optButtonEnableAllPlugins (Disable/Enable)."
     },
     "optButtonEnableAllPlugins": {
-        "message": "Alle freigeben",
-        "description": "[options] enable all plugins button label"
-    },
-    "optButtonSave": {
-        "message": "Speichern",
-        "description": "[options] Save button label"
+        "message": "Alle aktivieren",
+        "description": "[options] Button label on Plugins tab to enable all visible plugins. Use an antonym pair with optButtonDisableAllPlugins (Enable/Disable)."
     },
     "optButtonCancel": {
         "message": "Abbrechen",
-        "description": "[options] Cancel button label"
+        "description": "[options] Cancel button label inside the Options reset confirmation dialog."
     },
     "optButtonReset": {
         "message": "Zurücksetzen",
-        "description": "[options] Reset button label"
+        "description": "[options] Button label in Options sidebar footer, reset dialog, and Popup footer. Keep identical to optButtonResetAllBannedImages."
     },
     "optSaved": {
         "message": "Optionen gespeichert. Eventuell müssen einige Seiten neu geladen werden.",
-        "description": "[options] Notification after saving options"
-    },
-    "optCancel": {
-        "message": "Die Änderung(en) wurde(n) aufgehoben.",
-        "description": "[options] Notification after cancelling modification(s) to options"
-    },
-    "optReset": {
-        "message": "Optionen auf Werkseinstellungen zurücksetzen, zum Übernehmen speichern.",
-        "description": "[options] Notification after resetting options to factory settings"
+        "description": "[options] Toast notification shown after options are auto-saved."
     },
     "optPageGeneral": {
-        "message": "Allgemeines",
+        "message": "Allgemein",
         "description": "[options] Page title for general options"
     },
     "optExtensionEnabled": {
         "message": "Hover Zoom aktivieren",
         "description": "[options] Enable Hover Zoom+ option"
-    },
-    "optDarkMode": {
-        "message": "Dunkler Modus",
-        "description": "[options] Enable dark mode for Options & Popup"
     },
     "optSectionView": {
         "message": "Betrachter",
@@ -104,55 +72,55 @@
         "description": "[options] Adjust the size of zoomed images option"
     },
     "optZoomFactorUnitName": {
-        "message": "fach",
-        "description": "[options] Unit name (percentage) for zoomed images size option"
+        "message": "Mal",
+        "description": "[options] Multiplier unit right after the zoom factor number (e.g. '2 times'), NOT clock time or percentage."
     },
     "optZoomFactorTooltip": {
-        "message": "Die Größe von gezoomten Bildern um diesen Faktor vergrößern",
+        "message": "Die Größe gezoomter Bilder mit diesem Faktor multiplizieren",
         "description": "[options] Tooltip for adjust the size of zoomed images option"
     },
     "optMaxWidth": {
         "message": "Maximale Breite gezoomter Bilder festlegen:",
-        "description": "[options] Adjust the size of zoomed images option"
+        "description": "[options] Label before pixel input setting max width of zoomed images (0 = no limit)."
     },
     "optMaxWidthTooltip": {
         "message": "Maximale Breite von gezoomten Bildern (0 für keine Breitenbeschränkung)",
-        "description": "[options] Tooltip for adjust the size of zoomed images option"
+        "description": "[options] Tooltip for max width of zoomed images option."
     },
     "optMaxHeight": {
         "message": "Maximale Höhe gezoomter Bilder festlegen:",
-        "description": "[options] Adjust the size of zoomed images option"
+        "description": "[options] Label before pixel input setting max height of zoomed images (0 = no limit)."
     },
     "optMaxHeightTooltip": {
         "message": "Maximale Höhe von gezoomten Bildern (0 für keine Höhenbeschränkung)",
-        "description": "[options] Tooltip for adjust the size of zoomed images option"
+        "description": "[options] Tooltip for max height of zoomed images option."
     },
     "optMaxSizeUnitName": {
         "message": "px",
-        "description": "[options] Unit name (px) for zoomed images size option"
+        "description": "[options] Unit badge ('px') for max width and max height inputs."
     },
     "optCaptionLocation": {
         "message": "Position der Beschriftung:",
         "description": "[options] Adjust the position of the caption"
     },
     "optCaptionLocationTooltip": {
-        "message": "Anzeigen der Beschriftung, über/unter dem Bild, oder gar nicht",
+        "message": "Beschriftung oberhalb/unterhalb des Bildes oder gar nicht anzeigen",
         "description": "[options] Tooltip for adjusting the position of the caption"
     },
     "optCaptionLocationAbove": {
         "message": "Oberhalb",
-        "description": "[options] Caption location option to put captions above the image"
+        "description": "[options] Caption dropdown option placing captions above the image. Keep identical to optDetailsLocationAbove."
     },
     "optCaptionLocationBelow": {
         "message": "Unterhalb",
-        "description": "[options] Caption location option to put captions below the image"
+        "description": "[options] Caption dropdown option placing captions below the image. Keep identical to optDetailsLocationBelow."
     },
     "optCaptionLocationNone": {
         "message": "Nicht anzeigen",
-        "description": "[options] Caption location option to disable captions"
+        "description": "[options] Caption dropdown option hiding captions completely. Keep identical to optDetailsLocationNone."
     },
     "optDetailsLocation": {
-        "message": "Details zur Position:",
+        "message": "Position der Details:",
         "description": "[options] Adjust the position of details"
     },
     "optDetailsLocationTooltip": {
@@ -161,30 +129,30 @@
     },
     "optDetailsLocationAbove": {
         "message": "Oberhalb",
-        "description": "[options] Details location option to put details above the image"
+        "description": "[options] Details dropdown option placing metadata above the image. Keep identical to optCaptionLocationAbove."
     },
     "optDetailsLocationBelow": {
         "message": "Unterhalb",
-        "description": "[options] Details location option to put details below the image"
+        "description": "[options] Details dropdown option placing metadata below the image. Keep identical to optCaptionLocationBelow."
     },
     "optDetailsLocationNone": {
         "message": "Nicht anzeigen",
-        "description": "[options] Details location option to disable details"
+        "description": "[options] Details dropdown option hiding metadata completely. Keep identical to optCaptionLocationNone."
     },
     "optFontOutline": {
-        "message": "Umriss der Schriftart",
-        "description": "[options] Outline option"
+        "message": "Schriftumriss",
+        "description": "[options] Checkbox label enabling white text with a thin black outline for caption and details legibility."
     },
     "optFontOutlineTooltip": {
-        "message": "Wenn angekreuzt: weiße Schrift + dünner schwarzer Rahmen für Beschriftung und Details verwenden",
+        "message": "Falls aktiviert: weiße Schrift mit dünnem schwarzen Rahmen für Beschriftung und Details verwenden",
         "description": "[options] Tooltip for outline option"
     },
     "optMouseUnderlap": {
-        "message": "Bilder bei Mouse-Hover vergrößern",
-        "description": "[options] Extend zoomed images below the mouse cursor option"
+        "message": "Gezoomte Bilder bis unter den Mauszeiger ausdehnen",
+        "description": "[options] Toggle allowing zoomed previews to extend underneath the mouse cursor (when unchecked, previews shrink to avoid covering the cursor)."
     },
     "optMouseUnderlapTooltip": {
-        "message": "Wenn nicht gesetzt, werden die Bilder in dynamischer Größe gezeigt",
+        "message": "Falls deaktiviert, wird die Größe gezoomter Bilder dynamisch angepasst",
         "description": "[options] Tooltip for extend zoomed images below the mouse cursor option"
     },
     "optHideMouseCursor": {
@@ -200,16 +168,16 @@
         "description": "[options] Use zoom factor for lock image option"
     },
     "optLockImageZoomFactorEnabledTooltip": {
-        "message": "Durch zweimaliges Drücken der Aktionstaste „Bild sperren“ wird das Bild standardmäßig auf 100 % gezoomt. Wenn Sie diese Option aktivieren, wird das Bild um den Bildfaktor vergrößert",
-        "description": "[options] Tooltip for use zoom factor for lock image option"
+        "message": "Durch zweimaliges Drücken der Aktionstaste „Bild auf dem Bildschirm sperren“ wird das Bild standardmäßig auf 100 % gezoomt. Wenn Sie diese Option aktivieren, wird es stattdessen um den Zoomfaktor vergrößert",
+        "description": "[options] Tooltip for lock zoom factor option. Match the translated label of optLockImageKeyTitle."
     },
     "optLockImageZoomDefaultEnabled": {
-        "message": "Gesperrte Bilder werden vergrößert",
+        "message": "Gesperrte Bilder starten vergrößert",
         "description": "[options] Locked images start zoomed in option"
     },
     "optLockImageZoomDefaultEnabledTooltip": {
-        "message": "Durch zweimaliges Drücken der Aktionstaste „Bild sperren“ wird das Bild standardmäßig gezoomt. Wenn Sie diese Option aktivieren, wird das Bild beim ersten Drücken gezoomt",
-        "description": "[options] Tooltip for locked images start zoomed in option"
+        "message": "Durch zweimaliges Drücken der Aktionstaste „Bild auf dem Bildschirm sperren“ wird das Bild standardmäßig gezoomt. Wenn Sie diese Option aktivieren, wird es bereits beim ersten Drücken gezoomt",
+        "description": "[options] Tooltip for locked images start zoomed in option. Match the translated label of optLockImageKeyTitle."
     },
     "optPageActionEnabled": {
         "message": "Symbolleistensymbol ändern, wenn Bilder gezoomt werden können",
@@ -217,18 +185,18 @@
     },
     "optPageActionEnabledTooltip": {
         "message": "Das Symbol in der Symbolleiste ändert seine Farbe, wenn Bilder gezoomt werden können",
-        "description": "[options] Tooltip for change toolbar icons option"
+        "description": "[options] Tooltip for change toolbar icon option."
     },
     "optShowWhileLoading": {
         "message": "Gezoomte Bilder während des Ladevorgangs anzeigen",
         "description": "[options] Show zoomed pictures while loading option"
     },
     "optShowWhileLoadingTooltip": {
-        "message": "Gezoomtes Bilder anzeigen, bevor es vollständig geladen ist",
+        "message": "Gezoomtes Bild anzeigen, bevor es vollständig geladen ist",
         "description": "[options] Tooltip for show zoomed pictures while loading option"
     },
     "optShowHighRes": {
-        "message": "Bilder wenn verfügbar in hoher Auflösung zeigen",
+        "message": "Bilder, wenn verfügbar, in hoher Auflösung anzeigen",
         "description": "[options] Show high resolution pictures when available option"
     },
     "optShowHighResTooltip": {
@@ -240,7 +208,7 @@
         "description": "[options] Use mousewheel to navigate albums option"
     },
     "optGalleriesMouseWheelTooltip": {
-        "message": "Navigieren Sie mit dem Mausrad in Alben",
+        "message": "Navigieren Sie mit dem Mausrad durch Alben",
         "description": "[options] Tooltip for use mousewheel to navigate albums option"
     },
     "optGalleriesLoopEnabled": {
@@ -248,16 +216,16 @@
         "description": "[options] Loop albums option"
     },
     "optGalleriesLoopEnabledTooltip": {
-        "message": "Beim Navigieren über das Ende eines Albums hinaus, zum Anfang zurückspringen",
+        "message": "Beim Navigieren über das Ende eines Albums hinaus zum Anfang zurückspringen",
         "description": "[options] Tooltip for loop albums option"
     },
     "optDisableMouseWheelForVideo": {
-        "message": "Nicht mit dem Mausrad in Videos navigieren (Tastaturkürzel gehen weiterhin)",
-        "description": "[options] Allows you to scroll through albums with the mousewheel but does not change behavior of GFY/Videos"
+        "message": "Mausrad nicht zur Navigation innerhalb von Videos verwenden (Aktionstasten funktionieren weiterhin)",
+        "description": "[options] NEGATED checkbox: when checked, scrolling the mouse wheel does NOT seek inside videos (album wheel navigation still works)."
     },
     "optDisableMouseWheelForVideoTooltip": {
-        "message": "Durch Alben scrollen, aber nicht vorwärts/rückwärts in videos springen",
-        "description": "[options] Allows you to scroll through albums with the mousewheel but does not change behavior of GFY/Videos"
+        "message": "Durch Alben scrollen, aber nicht vorwärts/rückwärts in Videos springen",
+        "description": "[options] Tooltip clarifying that checking this option disables wheel seeking in videos while keeping album wheel navigation enabled."
     },
     "optZoomVideos": {
         "message": "Videos vergrößern",
@@ -268,15 +236,15 @@
         "description": "[options] Tooltip for zoom videos option"
     },
     "optVideoPositionStep": {
-        "message": "Vorheriges/nächstes-Aktionstasten verwenden um vor bzw. zurück zu springen um",
+        "message": "Aktionstasten Vorheriges/Nächstes (oder Mausrad) verwenden, um im Video zu springen um",
         "description": "[options] Changing video position amount option"
     },
     "optVideoPositionStepUnitName": {
-        "message": "sek",
-        "description": "[options] Unit name (seconds) for changing video position option"
+        "message": "Sek.",
+        "description": "[options] Short unit abbreviation for seconds next to video seek step input. Keep identical to optDurationUnitName."
     },
     "optVideoPositionStepTooltip": {
-        "message": "Im Video für diese Zahl von Sekunden vor- oder zurückspringen",
+        "message": "Im Video um diese Anzahl Sekunden vor- oder zurückspringen",
         "description": "[options] Tooltip for changing video position option"
     },
     "optMuteVideos": {
@@ -284,7 +252,7 @@
         "description": "[options] Mute zoomed videos option"
     },
     "optMuteVideosTooltip": {
-        "message": "Deaktiviert den Ton im gezoomten Videos",
+        "message": "Deaktiviert den Ton in gezoomten Videos",
         "description": "[options] Tooltip for mute zoomed videos option"
     },
     "optVideoTimestamp": {
@@ -292,15 +260,15 @@
         "description": "[options] Enable timestamp / video length on videos"
     },
     "optVideoTimestampTooltip": {
-        "message": "Zeitstempel und Länge auf Videos aktivieren",
+        "message": "Zeitstempel und Videolänge auf Videos anzeigen",
         "description": "[options] Tooltip for video length countdown on videos"
     },
     "optVideoPlaybackProgress": {
-        "message": "Show playback progress on videos",
+        "message": "Wiedergabefortschritt auf Videos anzeigen",
         "description": "[options] Enable playback progress overlay on videos"
     },
     "optVideoPlaybackProgressTooltip": {
-        "message": "Show elapsed time, total duration, and a progress bar on videos",
+        "message": "Verstrichene Zeit, Gesamtdauer und einen Fortschrittsbalken auf Videos anzeigen",
         "description": "[options] Tooltip for video playback progress overlay"
     },
     "optVideoVolume": {
@@ -312,11 +280,11 @@
         "description": "[options] Unit name (percentage) for video volume option"
     },
     "optVideoVolumeTooltip": {
-        "message": "Falls das Video nicht komplett stumm geschaltet ist, die Lautstärke auf diesen Prozentsatz (0-100) stellen",
+        "message": "Falls das Video nicht vollständig stummgeschaltet ist, wird die Lautstärke auf diesen Prozentwert (0-100) gesetzt",
         "description": "[options] Tooltip for audio volume for unmuted videos option"
     },
     "optPlayAudio": {
-        "message": "Wiedergabe von Audioquellen wie MP3",
+        "message": "Audioquellen wie MP3 wiedergeben",
         "description": "[options] Play audio option"
     },
     "optPlayAudioTooltip": {
@@ -336,19 +304,19 @@
         "description": "[options] Tooltip for audio volume option"
     },
     "optEnableViewerShadow": {
-        "message": "Enable shadow behind image viewer",
+        "message": "Schatten hinter dem Bildbetrachter aktivieren",
         "description": "[options] Enable shadow behind image viewer option"
     },
     "optEnableViewerShadowTooltip": {
-        "message": "Adds a small shadow behind the zoomed image viewer, making it more visible from the background",
-        "description": "[options] Tooltip for enable shadow behind caption and details option"
+        "message": "Fügt einen dezenten Schatten hinter dem gezoomten Bildbetrachter hinzu, damit er sich besser vom Hintergrund abhebt",
+        "description": "[options] Tooltip for enable shadow behind image viewer option."
     },
     "optEnableCaptionDetailShadow": {
-        "message": "Enable shadow behind caption and details",
+        "message": "Schatten hinter Beschriftung und Details aktivieren",
         "description": "[options] Enable shadow behind caption and details option"
     },
     "optEnableCaptionDetailShadowTooltip": {
-        "message": "Adds a small shadow any captions or details, making it pop out more from the background",
+        "message": "Fügt einen dezenten Schatten hinter Beschriftungen und Details hinzu, damit sie sich besser vom Hintergrund abheben",
         "description": "[options] Tooltip for enable shadow behind caption and details option"
     },
     "optEnableAmbilight": {
@@ -360,7 +328,7 @@
         "description": "[options] Tooltip for enable ambient light behind images option"
     },
     "optAmbilightHaloSize": {
-        "message": "Größe des Lichthofs :",
+        "message": "Größe des Lichthofs:",
         "description": "[options] Size of halo option"
     },
     "optAmbilightHaloSizeUnitName": {
@@ -368,11 +336,11 @@
         "description": "[options] Unit name (percentage) for halo size"
     },
     "optAmbilightHaloSizeTooltip": {
-        "message": "Größe des Lichthofs um das gezoomte Bild (0% : kein Lichthof)",
+        "message": "Größe des Lichthofs um das gezoomte Bild (0 %: kein Lichthof)",
         "description": "[options] Tooltip for size of halo"
     },
     "optAmbilightBackgroundOpacity": {
-        "message": "Deckkraft des Hintergrunds :",
+        "message": "Deckkraft des Hintergrunds:",
         "description": "[options] Background opacity option"
     },
     "optAmbilightBackgroundOpacityUnitName": {
@@ -380,43 +348,43 @@
         "description": "[options] Unit name (percentage) for background opacity"
     },
     "optAmbilightBackgroundOpacityTooltip": {
-        "message": "0%: transparent, 100%: schwarz",
+        "message": "0 %: transparent, 100 %: schwarz",
         "description": "[options] Tooltip for background opacity"
     },
     "optImagePaddingSize": {
-        "message": "Bild Abstandsgröße:",
+        "message": "Bildabstand:",
         "description": "[options] Adjust the zoomed image padding size option"
     },
     "optImagePaddingSizeUnitName": {
         "message": "Pixel",
-        "description": "[options] Unit name (pixels) for zoomed images padding option"
+        "description": "[options] Unit name (pixels) for image padding size. Keep identical to optFrameThicknessUnitName and optFontSizeUnitName."
     },
     "optImagePaddingSizeTooltip": {
-        "message": "Ändert den Abstand für gezoomte Bilder. Abstand zum Ansichtsfensterrahmen.",
+        "message": "Ändert den Abstand für gezoomte Bilder. Der Abstand bestimmt, wie nah das Bild an den Rand des Ansichtsfensters rücken darf",
         "description": "[options] Tooltip for adjust the zoomed image padding size option"
     },
     "optFullZoomHidesDetailsCaptions": {
-        "message": "Voller Zoom versteckt Details und Bildunterschriften",
+        "message": "Voller Zoom blendet Details und Bildunterschriften aus",
         "description": "[options] Full zoom key hides details and captions option"
     },
     "optFullZoomHidesDetailsCaptionsTooltip": {
-        "message": "Wenn voller Zoom aktiviert wird, dann werden Details und Bilduntertitel versteckt. Das Bild selbst kann vertikal mehr Platz einnehmen.",
+        "message": "Wenn voller Zoom aktiviert ist, werden Details und Bildunterschriften ausgeblendet, sodass das Bild vertikal mehr Platz einnehmen kann",
         "description": "[options] Tooltip for full zoom key hides details and captions option"
     },
     "optStatusBarOverlap": {
-        "message": "Erlaube gezoomten Bildern die Statusbar zu überlappen",
+        "message": "Gezoomten Bildern erlauben, die Statusleiste zu überlappen",
         "description": "[options] Allow zoomed images to overlap the status bar option"
     },
     "optStatusBarOverlapTooltip": {
-        "message": "Erlaube gezoomten Bildern die Statusbar zu überlappen, um mehr Fläche des Fensters zu verwenden",
+        "message": "Erlaubt gezoomten Bildern, die Statusleiste zu überlappen, um mehr Fläche des Fensters zu nutzen",
         "description": "[options] Tooltip for allow zoomed images to overlap the status bar option"
     },
     "optHScrollBarOverlap": {
-        "message": "Erlaube gezoomten Bildern den horizontalen Scrollbalken zu überlappen",
+        "message": "Gezoomten Bildern erlauben, den horizontalen Scrollbalken zu überlappen",
         "description": "[options] Allow zoomed images to overlap the horizontal scroll bar option"
     },
     "optHScrollBarOverlapTooltip": {
-        "message": "Erlaube gezoomten Bildern den horizontalen Scrollbalken zu überlappen, um mehr Fläche des Fensters zu verwenden",
+        "message": "Erlaubt gezoomten Bildern, den horizontalen Scrollbalken zu überlappen, um mehr Fläche des Fensters zu nutzen",
         "description": "[options] Tooltip for allow zoomed images to overlap the horizontal scroll bar option"
     },
     "optCenterImages": {
@@ -424,15 +392,15 @@
         "description": "[options] Center images in the middle of the page option"
     },
     "optCenterImagesTooltip": {
-        "message": "Bilder zentrieren statt am Mauszeiger zu zeigen",
+        "message": "Bilder zentrieren, statt sie am Mauszeiger auszurichten",
         "description": "[options] Tooltip for center images in the middle of the page option"
     },
     "optAutoLockImages": {
-        "message": "Bilder automatisch festsetzen",
+        "message": "Bilder automatisch sperren",
         "description": "[options] Automatically lock images option"
     },
     "optAutoLockImagesTooltip": {
-        "message": "Setze Bilder automatisch fest wenn Hover Zoom+ aktiviert wird",
+        "message": "Bilder automatisch sperren, wenn Hover Zoom+ aktiviert wird",
         "description": "[options] Tooltip for automatically lock images option"
     },
     "optFrameBackgroundColor": {
@@ -443,25 +411,17 @@
         "message": "Hintergrundfarbe für den Rahmen, in dem das Bild erscheint",
         "description": "[options] Tooltip for frame background color option"
     },
-    "optFrameBackgroundColorChooseText": {
-        "message": "Wählen Sie",
-        "description": "[options] Frame background color button - Select"
-    },
-    "optFrameBackgroundColorCancelText": {
-        "message": "Abbrechen",
-        "description": "[options] Frame background color button - Cancel"
-    },
     "optFrameThickness": {
         "message": "Dicke des Rahmens:",
         "description": "[options] Frame thickness option"
     },
     "optFrameThicknessTooltip": {
-        "message": "Dicke des Rahmens, in dem das Bild erscheint (0 : kein Rahmen)",
+        "message": "Dicke des Rahmens, in dem das Bild erscheint (0: kein Rahmen)",
         "description": "[options] Tooltip for frame thickness option"
     },
     "optFrameThicknessUnitName": {
         "message": "Pixel",
-        "description": "[options] Unit name (pixel) for frame thickness"
+        "description": "[options] Unit name (pixels) for frame thickness. Keep identical to optImagePaddingSizeUnitName and optFontSizeUnitName."
     },
     "optFontSize": {
         "message": "Schriftgröße:",
@@ -473,7 +433,7 @@
     },
     "optFontSizeUnitName": {
         "message": "Pixel",
-        "description": "[options] Unit name (pixel) for font size"
+        "description": "[options] Unit name (pixels) for font size. Keep identical to optImagePaddingSizeUnitName and optFrameThicknessUnitName."
     },
     "optSectionDelays": {
         "message": "Verzögerungen",
@@ -488,36 +448,36 @@
         "description": "[options] Delay before displaying a video option"
     },
     "optFadeDuration": {
-        "message": "Dauer der verblassen-Animation:",
+        "message": "Dauer der Überblendanimation:",
         "description": "[options] Fading animation duration option"
     },
     "optDurationUnitName": {
-        "message": "sek",
-        "description": "[options] Short form of \"second\" for delay duration"
+        "message": "Sek.",
+        "description": "[options] Short unit abbreviation for seconds next to delay inputs. Keep identical to optVideoPositionStepUnitName."
     },
     "optMouseClickHoldTime": {
-        "message": "Mouse click hold time:",
+        "message": "Maustasten-Haltezeit:",
         "description": "[options] Mouse click hold time option"
     },
     "optMouseClickHoldTimeTooltip": {
-        "message": "Amount of time required to hold a mouse click action key before the hold action is triggered",
+        "message": "Zeitspanne, die eine Maustasten-Aktionstaste gedrückt gehalten werden muss, bevor die Halte-Aktion ausgelöst wird",
         "description": "[options] Tooltip for mouse click hold time option"
     },
     "optClickHoldTimeUnit": {
-        "message": "milliseconds",
-        "description": "[options] Unit name (pixel) for hold time amount"
+        "message": "Millisekunden",
+        "description": "[options] Unit name (milliseconds) for mouse click hold time. Keep identical to optScrollWheelCooldownUnit."
     },
     "optScrollWheelCooldown": {
-        "message": "Scrollwheel cooldown:",
+        "message": "Mausrad-Abklingzeit:",
         "description": "[options] Mouse scroll wheel cooldown"
     },
     "optScrollWheelCooldownTooltip": {
-        "message": "Amount of time required between mouse scroll events before another action is triggered",
+        "message": "Mindestzeit zwischen zwei Mausrad-Ereignissen, bevor eine weitere Aktion ausgelöst wird",
         "description": "[options] Tooltip for mouse scrollwheel delay"
     },
     "optScrollWheelCooldownUnit": {
-        "message": "milliseconds",
-        "description": "[options] Unit name (pixel) for hold time amount"
+        "message": "Millisekunden",
+        "description": "[options] Unit name (milliseconds) for scroll wheel cooldown. Keep identical to optClickHoldTimeUnit."
     },
     "optSectionZoomSpeed": {
         "message": "Zoomgeschwindigkeit",
@@ -525,47 +485,47 @@
     },
     "optZoomSpeed_P1": {
         "message": "Wenn ein Bild oder Video auf dem Bildschirm gesperrt ist, kann es mit dem Mausrad vergrößert oder verkleinert werden.",
-        "description": "[options] Zoom speed Part 1"
+        "description": "[options] Intro sentence under General -> Zoom speed explaining mouse wheel zoom while locked."
     },
     "optZoomSpeed_P2": {
-        "message": "drücken",
-        "description": "[options] Zoom speed Part 2"
+        "message": "Drücken Sie",
+        "description": "[options] Inline text before keycap badges: 'press [+] or [Up] while scrolling to zoom faster'."
     },
     "optZoomSpeed_P3": {
         "message": "oder",
-        "description": "[options] Zoom speed Part 3"
+        "description": "[options] Inline conjunction between two keycap badges: '[+] or [Up]'."
     },
     "optZoomSpeed_P4": {
-        "message": " beim Scrollen zum Zoomen",
-        "description": "[options] Zoom speed Part 4"
+        "message": " beim Scrollen:",
+        "description": "[options] Inline fragment directly after a keycap badge and before bold 'faster'/'slower'. Keep leading space for space-delimited languages."
     },
     "optZoomSpeed_P41": {
-        "message": "schneller",
-        "description": "[options] Zoom speed Part 41"
+        "message": "schneller zoomen",
+        "description": "[options] Bold text at end of '+' / 'Up' zoom speed bullet ('faster')."
     },
     "optZoomSpeed_P42": {
-        "message": "langsamer",
-        "description": "[options] Zoom speed Part 42"
+        "message": "langsamer zoomen",
+        "description": "[options] Bold text at end of '-' / 'Down' zoom speed bullet ('slower')."
     },
     "optPagePlugins": {
-        "message": "Erweiterungen",
+        "message": "Plugins",
         "description": "[options] Page title for plugin options"
     },
     "optPlugins": {
-        "message": "Aktivieren/Deaktivieren von bestimmten Plugins",
-        "description": "[options] Section which contains checkboxes for disabling plugins"
+        "message": "Bestimmte Plugins aktivieren/deaktivieren",
+        "description": "[options] Panel heading on Plugins tab for enabling or disabling site plugins."
     },
     "optPageSites": {
         "message": "Seiten",
         "description": "[options] Page title for site options"
     },
     "optSectionSitesEnabled": {
-        "message": "URLs für die Hover Zoom+ aktiviert sein soll",
-        "description": "[options] Page section for enabling extension for specific sites"
+        "message": "URLs, für die Hover Zoom+ aktiviert sein soll",
+        "description": "[options] Page section heading for enabling Hover Zoom+ on specific sites (whitelist mode)."
     },
     "optSectionSitesDisabled": {
-        "message": "URLs für die Hover Zoom+ deaktiviert sein soll",
-        "description": "[options] Page section for enabling extension for specific sites"
+        "message": "URLs, für die Hover Zoom+ deaktiviert sein soll",
+        "description": "[options] Page section heading for disabling Hover Zoom+ on specific sites (blacklist mode)."
     },
     "optWhitelistMode": {
         "message": "Whitelist-Modus",
@@ -580,7 +540,7 @@
         "description": "[options] Placeholder for a site url input box"
     },
     "optSiteDisclaimer": {
-        "message": "Beachten Sie, dass sich Domänenfilter überschneiden können. Beispiel: Wenn Sie \"picasaweb.google.com\" und \"google.com\" Filter angewendet haben, wird das Entfernen von \"picasaweb.google.com\" nicht Picasa-Webalben reaktivieren, da diese noch durch den Filter \"google.com\" ausgeschlossen sind.",
+        "message": "Beachten Sie, dass sich Domänenfilter überschneiden können. Beispiel: Wenn Sie die Filter \"picasaweb.google.com\" und \"google.com\" angewendet haben, wird das Entfernen von \"picasaweb.google.com\" Picasa-Webalben nicht reaktivieren, da diese noch durch den Filter \"google.com\" ausgeschlossen sind.",
         "description": "[options] Disclaimer on the sites option page"
     },
     "optButtonAddSite": {
@@ -600,11 +560,11 @@
         "description": "[options] Page section for advanced options"
     },
     "optAddToHistory": {
-        "message": "Betrachtete Bilder dem Verlauf des Browsers hinzufügen",
+        "message": "Betrachtete Bilder dem Browserverlauf hinzufügen",
         "description": "[options] Add viewed pictures to the browser's history option"
     },
     "optAllowMediaSaving": {
-        "message": "Enable saving media with action key",
+        "message": "Speichern von Medien mit Aktionstaste aktivieren",
         "description": "[options] Enable saving media with action key option"
     },
     "optFilterNSFW": {
@@ -620,11 +580,11 @@
         "description": "[options] Enable albums support option"
     },
     "optEnableNoFocusMsg": {
-        "message": "Aktivieren der Aktionstasten-Fokus-Overlay-Meldung",
+        "message": "Fokus-Overlay-Meldung für Aktionstasten aktivieren",
         "description": "[options] Enable Action Keys focus overlay message option"
     },
     "optEnableNoFocusMsgTooltip": {
-        "message": "Manchmal scheinen Aktionstasten defekt zu sein, dies geschieht normalerweise, wenn die Seite den Fokus verloren hat. Wenn die Option aktiviert ist, wird eine Warnmeldung angezeigt (nur einmal).",
+        "message": "Manchmal scheinen Aktionstasten nicht zu funktionieren; dies passiert normalerweise, wenn die Seite den Fokus verloren hat. Ist diese Option aktiviert, wird einmalig eine Warnmeldung angezeigt.",
         "description": "[options] Tooltip for enable Action Keys focus overlay message option"
     },
     "optPicturesOpacity": {
@@ -632,11 +592,11 @@
         "description": "[options] Zoomed pictures opacity option"
     },
     "optCaptionOpacity": {
-        "message": "Betitelung Transparenz:",
+        "message": "Deckkraft der Beschriftung:",
         "description": "[options] Caption opacity option"
     },
     "optDetailsOpacity": {
-        "message": "Details Transparenz:",
+        "message": "Deckkraft der Details:",
         "description": "[options] Details opacity option"
     },
     "optOpacityUnitName": {
@@ -644,55 +604,55 @@
         "description": "[options] Unit name (percentage) for opacity option"
     },
     "optDetailsSelectorTooltip": {
-        "message": "Auswahl der Details die angezeigt werden, wenn Details angezeigt werden",
+        "message": "Wählen Sie aus, welche Details angezeigt werden sollen, sofern Details aktiviert sind",
         "description": "[options] Tooltip for details selector"
     },
     "optTitleBoxDetails": {
-        "message": "Detail(s) shown:",
+        "message": "Angezeigte Details:",
         "description": "[options] Title for details selector"
     },
     "optShowDetailHost": {
         "message": "Host",
-        "description": "[options] Show Host Detail"
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays media domain/hostname."
     },
     "optShowDetailFilename": {
         "message": "Dateiname",
-        "description": "[options] Show File Name Detail"
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays media file name."
     },
     "optShowDetailLastModified": {
-        "message": "Zuletzt Geändert",
-        "description": "[options] Show Last Modified Detail"
+        "message": "Zuletzt geändert",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays server Last-Modified timestamp."
     },
     "optShowDetailExtension": {
-        "message": "Erweiterung",
-        "description": "[options] Show Extension Detail"
+        "message": "Dateiendung",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays FILE extension (e.g. .jpg, .mp4), NOT browser extension."
     },
     "optShowDetailContentLength": {
-        "message": "Content Length",
-        "description": "[options] Show Content Length Detail"
+        "message": "Dateigröße",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays file size (Content-Length)."
     },
     "optShowDetailDuration": {
-        "message": "Laufzeit",
-        "description": "[options] Show Duration Detail"
+        "message": "Dauer",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays video or audio duration."
     },
     "optShowDetailScale": {
         "message": "Skalierung",
-        "description": "[options] Show Scale Detail"
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays display scale percentage relative to natural size."
     },
     "optShowDetailRatio": {
-        "message": "Ratio",
-        "description": "[options] Show Ratio Detail"
+        "message": "Seitenverhältnis",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays width-to-height aspect ratio."
     },
     "optShowDetailDimensions": {
-        "message": "Dimensionen",
-        "description": "[options] Show Dimensions Detail"
+        "message": "Abmessungen",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays pixel dimensions (width x height)."
     },
     "optBelowPositionOffset": {
         "message": "Untere Positionsverschiebung:",
         "description": "[options] Below offset option"
     },
     "optBelowPositionOffsetTooltip": {
-        "message": "Amount to vertically offset the text in the below position (positive values move text down, negative values move text up)",
+        "message": "Vertikale Verschiebung des Textes in der unteren Position (positive Werte verschieben nach unten, negative nach oben)",
         "description": "[options] Tooltip for below position offset"
     },
     "optAbovePositionOffset": {
@@ -700,51 +660,43 @@
         "description": "[options] Above offset option"
     },
     "optAbovePositionOffsetTooltip": {
-        "message": "Amount to vertically offset the text in the above position (positive values move text up, negative values move text down)",
+        "message": "Vertikale Verschiebung des Textes in der oberen Position (positive Werte verschieben nach oben, negative nach unten)",
         "description": "[options] Tooltip for above position offset"
     },
     "optOffsetUnitName": {
         "message": "px/%",
-        "description": "[options] Unit name (pixel) for offset amount"
-    },
-    "optBelowPositionOffsetUnit": {
-        "message": "Unit Type:",
-        "description": "[options] Set unit type for below offset"
+        "description": "[options] Unit badge showing pixels or percent ('px/%') for text offset input."
     },
     "optBelowPositionOffsetUnitTooltip": {
-        "message": "Choose between pixel or percentage based offset",
+        "message": "Wählen Sie zwischen einer Verschiebung in Pixeln oder Prozent",
         "description": "[options] Tooltip for setting unit for below position offset"
     },
     "optBelowPositionOffsetUnitPixel": {
         "message": "px",
-        "description": "[options] unit type pixel"
+        "description": "[options] Unit dropdown option: pixel ('px'). Keep identical to optAbovePositionOffsetUnitPixel."
     },
     "optBelowPositionOffsetUnitPercent": {
         "message": "%",
-        "description": "[options] Unit type percent"
-    },
-    "optAbovePositionOffsetUnit": {
-        "message": "Unit Type:",
-        "description": "[options] Set unit type for above offset"
+        "description": "[options] Unit dropdown option: percent ('%'). Keep identical to optAbovePositionOffsetUnitPercent."
     },
     "optAbovePositionOffsetUnitTooltip": {
-        "message": "Choose between pixel or percentage based offset",
+        "message": "Wählen Sie zwischen einer Verschiebung in Pixeln oder Prozent",
         "description": "[options] Tooltip for setting unit for above position offset"
     },
     "optAbovePositionOffsetUnitPixel": {
         "message": "px",
-        "description": "[options] unit type pixel"
+        "description": "[options] Unit dropdown option: pixel ('px'). Keep identical to optBelowPositionOffsetUnitPixel."
     },
     "optAbovePositionOffsetUnitPercent": {
         "message": "%",
-        "description": "[options] Unit type percent"
+        "description": "[options] Unit dropdown option: percent ('%'). Keep identical to optBelowPositionOffsetUnitPercent."
     },
     "optUseClipboardNameWhenSavingTooltip": {
-        "message": "Use the text in the clipboard as the file name when saving an image",
+        "message": "Den Text aus der Zwischenablage als Dateinamen beim Speichern eines Bildes verwenden",
         "description": "[options] Tooltip for use clipboard text as file name option"
     },
     "optUseClipboardNameWhenSaving": {
-        "message": "Use clipboard text as file name",
+        "message": "Text aus der Zwischenablage als Dateinamen verwenden",
         "description": "[options] Use clipboard text as file name option"
     },
     "optDisplayImageLoaderTooltip": {
@@ -752,7 +704,7 @@
         "description": "[options] Tooltip for display image loader option"
     },
     "optDisplayImageLoader": {
-        "message": "Anzeige eines roten Spinners, wenn das Laden eines Bildes fehlgeschlagen ist",
+        "message": "Roten Spinner anzeigen, wenn das Laden eines Bildes fehlgeschlagen ist",
         "description": "[options] Display image loader option"
     },
     "optUseSeparateTabOrWindowForUnloadableUrlsTooltip": {
@@ -760,11 +712,11 @@
         "description": "[options] Tooltip for using separate tab or window for unloadable urls option"
     },
     "optUseSeparateTabOrWindowForUnloadableUrls": {
-        "message": "Versuchen Sie, nicht ladbare URLs in einem separaten Fenster zu öffnen:",
+        "message": "Versuchen, nicht ladbare URLs zu öffnen in:",
         "description": "[options] Use separate tab or window for unloadable urls option"
     },
     "optUseSeparateTabForUnloadableUrls": {
-        "message": "Registerkarte",
+        "message": "Tab",
         "description": "[options] Use separate tab for unloadable urls option"
     },
     "optUseSeparateWindowForUnloadableUrls": {
@@ -772,24 +724,24 @@
         "description": "[options] Use separate window for unloadable urls option"
     },
     "optDownloadFolderTooltip": {
-        "message": "Bei Bedarf werden Unterordner erstellt.",
+        "message": "Bei Bedarf werden Unterordner erstellt",
         "description": "[options] Tooltip for download folder option"
     },
     "optDownloadFolderPlaceholder": {
-        "message": "Beispiel: Tiere/Katzen",
+        "message": "Beispiel: animals/cats",
         "description": "[options] Placeholder for download folder option"
     },
     "optDownloadFolder": {
-        "message": "Speichere Bilder, Videos, und Audio in das Verzeichnis: Downloads/",
-        "description": "[options] Download folder option"
+        "message": "Bilder, Videos und Audio speichern im Ordner: Downloads/",
+        "description": "[options] Label directly before subfolder input. Keep the literal 'Downloads/' prefix."
     },
     "optRenameDownloadsTooltip": {
-        "message": "Füge vor die Namen von Downloads Ursprung, Größe, Laufzeit und so weiter an",
+        "message": "Den ursprünglichen Dateinamen von Downloads Herkunft, Größe, Dauer usw. voranstellen, um sie leichter zu verwalten",
         "description": "[options] Tooltip for rename downloads option"
     },
     "optRenameDownloads": {
-        "message": "Benenne gespeicherte Dateien um durch Anhängen von:",
-        "description": "[options] Rename downloads option"
+        "message": "Gespeicherte Dateien umbenennen durch Hinzufügen von:",
+        "description": "[options] Label preceding five compact checkbox chips (origin, size, duration, index, caption) that prefix saved filenames."
     },
     "optAddDownloadOriginTooltip": {
         "message": "Herkunft hinzufügen (z. B. www.deviantart.com)",
@@ -797,15 +749,15 @@
     },
     "optAddDownloadOrigin": {
         "message": "Herkunft",
-        "description": "[options] Add download origin option"
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends source hostname to saved filenames."
     },
     "optAddDownloadSizeTooltip": {
-        "message": "Größe (BxH) in Pixel hinzufügen (z.B. 1024x750)",
+        "message": "Größe (BxH) in Pixel hinzufügen (z. B. 1024x750)",
         "description": "[options] Tooltip for add download size option"
     },
     "optAddDownloadSize": {
         "message": "Größe",
-        "description": "[options] Add download size option"
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends pixel dimensions (WxH) to saved filenames."
     },
     "optAddDownloadDurationTooltip": {
         "message": "Dauer (hh mm ss) des Videos hinzufügen (z. B. 00 16 35)",
@@ -813,47 +765,47 @@
     },
     "optAddDownloadDuration": {
         "message": "Dauer",
-        "description": "[options] Add download duration option"
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends video duration to saved filenames."
     },
     "optAddDownloadIndexTooltip": {
-        "message": "Füge Index des Bildes in der Galerie hinzu (zum Beispiel 03-10 für das dritte von 10)",
+        "message": "Index des Bildes in der Galerie hinzufügen (z. B. drittes Bild von zehn: 03-10)",
         "description": "[options] Tooltip for add download index option"
     },
     "optAddDownloadIndex": {
         "message": "Index",
-        "description": "[options] Add download index option"
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends gallery index (e.g. 03-10) to saved filenames."
     },
     "optAddDownloadCaptionTooltip": {
-        "message": "Füge eine Bildunterschrift hinzu (z.B.: Mona Lisa von Leonardo da Vinci)",
+        "message": "Bildunterschrift hinzufügen (z. B. Mona Lisa von Leonardo da Vinci)",
         "description": "[options] Tooltip for add download caption option"
     },
     "optAddDownloadCaption": {
         "message": "Bildunterschrift",
-        "description": "[options] Add download caption option"
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends caption to saved filenames."
     },
     "optDownloadReplaceOriginalFilenameTooltip": {
-        "message": "Ersetze original Dateinamen, oder entferne ihn, wenn kein Wert angegeben wird (die Dateiendung wird beibehalten)",
+        "message": "Originaldateinamen ersetzen oder entfernen, wenn kein Wert angegeben wird (die Dateiendung bleibt erhalten)",
         "description": "[options] Tooltip for replace original filename when downloading option"
     },
     "optDownloadReplaceOriginalFilenamePlaceholder": {
-        "message": "Beispiel: volle-größe",
-        "description": "[options] Placeholder for download folder option"
+        "message": "Beispiel: fullsize_image",
+        "description": "[options] Placeholder example for replacement filename (without extension)."
     },
     "optDownloadReplaceOriginalFilename": {
-        "message": "Beim Speichern, ersetze den original Dateinamen mit:",
+        "message": "Beim Speichern den Originaldateinamen ersetzen durch:",
         "description": "[options] Replace original filename when downloading option"
     },
     "optResetAllBannedImagesTooltip": {
-        "message": "After reset, all banned images, videos & audio tracks can be zoomed again",
+        "message": "Nach dem Zurücksetzen können alle blockierten Bilder, Videos und Audiospuren wieder gezoomt werden",
         "description": "[options] Tooltip for reset all banned images option"
     },
     "optResetAllBannedImages": {
-        "message": "Reset all banned images, videos & audio tracks",
+        "message": "Alle blockierten Bilder, Videos und Audiospuren zurücksetzen",
         "description": "[options] Reset all banned images option"
     },
     "optButtonResetAllBannedImages": {
         "message": "Zurücksetzen",
-        "description": "[options] Reset all banned images button"
+        "description": "[options] Reset button label on Advanced tab next to banned media reset. Keep identical to optButtonReset."
     },
     "optSectionTroubleshooting": {
         "message": "Fehlersuche",
@@ -864,7 +816,7 @@
         "description": "[options] Tooltip for enable debug option"
     },
     "optEnableDebug": {
-        "message": "Debug-Protokollierung einschalten",
+        "message": "Debug-Protokollierung aktivieren",
         "description": "[options] Enable debug option"
     },
     "optSectionSupportedFormats": {
@@ -873,26 +825,26 @@
     },
     "optSupportedImageFormats": {
         "message": "Bilder:",
-        "description": "[options] Page section for supported image formats"
+        "description": "[options] Inline group label before supported image format chips on Advanced tab."
     },
     "optSupportedVideoFormats": {
         "message": "Video:",
-        "description": "[options] Page section for supported video formats"
+        "description": "[options] Inline group label before supported video format chips on Advanced tab."
     },
     "optSupportedAudioFormats": {
-        "message": "Audio :",
-        "description": "[options] Page section for supported audio formats"
+        "message": "Audio:",
+        "description": "[options] Inline group label before supported audio format chips on Advanced tab."
     },
     "optSectionImportExportSettings": {
         "message": "Import/Export",
         "description": "[options] Page section for import/export"
     },
     "optSectionImportExportSettingsTooltip": {
-        "message": "Betätige Export um die aktuellen Einstellungen als Text zu erhalten. Betätige Import um die eingefügten Einstellungen zu übernehmen.",
-        "description": "[options] Tooltip for input and export options"
+        "message": "Klicken Sie auf Export, um Ihre aktuellen Einstellungen als Text zu erhalten. Klicken Sie auf Import, um eingefügte Einstellungen zu laden.",
+        "description": "[options] Tooltip for import and export settings controls."
     },
     "optImportExportTextArea": {
-        "message": "Füge deine gespeicherten Einstellungen hier ein",
+        "message": "Fügen Sie Ihre gespeicherten Einstellungen hier ein",
         "description": "[options] Placeholder for import and export text area"
     },
     "optButtonImportSettings": {
@@ -908,7 +860,7 @@
         "description": "[options] Notification after successful import to options"
     },
     "optImportFailed": {
-        "message": "Import Fehlgeschlagen",
+        "message": "Import fehlgeschlagen",
         "description": "[options] Notification after failed import to options"
     },
     "optPageFAQ": {
@@ -920,19 +872,19 @@
         "description": "[options] Page section for Frequently Asked Questions"
     },
     "optFAQ_Q1": {
-        "message": "I edited some options, but I see no changes.",
+        "message": "Ich habe einige Optionen geändert, sehe aber keine Änderungen.",
         "description": "[options] FAQ Question 1"
     },
     "optFAQ_A1_AutoSave": {
-        "message": "Options are saved automatically as soon as you change them (no Save button needed).",
+        "message": "Optionen werden automatisch gespeichert, sobald Sie sie ändern (kein Speichern-Button erforderlich).",
         "description": "[options] FAQ Answer 1 part 1 (auto-save)"
     },
     "optFAQ_Reload": {
-        "message": "Reload the page (F5) if a setting doesn't apply immediately.",
+        "message": "Laden Sie die Seite neu (F5), falls eine Einstellung nicht sofort wirksam wird.",
         "description": "[options] FAQ generic reload hint"
     },
     "optFAQ_OpenSetting": {
-        "message": "Open setting",
+        "message": "Einstellung öffnen",
         "description": "[options] Link label in FAQ that jumps directly to a setting"
     },
     "optFAQ_Q2": {
@@ -940,24 +892,24 @@
         "description": "[options] FAQ Question 2"
     },
     "optFAQ_A2_1": {
-        "message": "Aktivieren Sie unter Optionen -> Allgemein -> Verzögerungen \"Mauszeiger ausblenden\".",
-        "description": "[options] FAQ Answer 2 part 1"
+        "message": "Aktivieren Sie unter Optionen -> Allgemein -> Verzögerungen „Mauszeiger ausblenden“.",
+        "description": "[options] FAQ instruction referencing UI path. Match translated labels for optPageGeneral, optSectionDelays, and optHideMouseCursor (without the trailing 'after:')."
     },
     "optFAQ_Q3": {
         "message": "Ich möchte, dass HoverZoom+ nur für einige Seiten aktiv ist.",
         "description": "[options] FAQ Question 3"
     },
     "optFAQ_A3_1": {
-        "message": "Z.B. um HoverZoom+ auf DeviantArt.com & 1X.com zu aktivieren:",
-        "description": "[options] FAQ Answer 3 part 1"
+        "message": "Z. B. um HoverZoom+ auf DeviantArt.com & 1X.com zu aktivieren:",
+        "description": "[options] FAQ Answer 3 intro. Keep literal domain examples 'DeviantArt.com' and '1X.com'."
     },
     "optFAQ_A3_2": {
-        "message": "Aktivieren Sie unter Optionen -> Standorte den \"Whitelist-Modus\".",
-        "description": "[options] FAQ Answer 3 part 2"
+        "message": "Aktivieren Sie unter Optionen -> Seiten den „Whitelist-Modus“.",
+        "description": "[options] FAQ instruction referencing UI path. Match translated labels for optPageSites and optWhitelistMode."
     },
     "optFAQ_A3_3": {
         "message": "DeviantArt.com & 1X.com zur Liste der URLs hinzufügen (Groß- und Kleinschreibung wird nicht beachtet)",
-        "description": "[options] FAQ Answer 3 part 3"
+        "description": "[options] FAQ Answer 3 step. Keep literal domain examples 'DeviantArt.com' and '1X.com'."
     },
     "optFAQ_Q4": {
         "message": "Ich möchte ein Bild oder Video auf seine Originalgröße zoomen, auch wenn es größer als der Bildschirm ist.",
@@ -965,7 +917,7 @@
     },
     "optFAQ_A4_1": {
         "message": "Bewegen Sie den Mauszeiger über ein Bild oder Video und sperren Sie es auf dem Bildschirm (Standardaktionstaste: \"L\")",
-        "description": "[options] FAQ Answer 4 part 1"
+        "description": "[options] FAQ Answer 4 step 1. Keep literal default lock key \"L\" unchanged."
     },
     "optFAQ_A4_2": {
         "message": "Das Bild oder Video wird nun in voller Größe angezeigt. Sie können mit dem Mausrad hinein- oder herauszoomen.",
@@ -976,7 +928,7 @@
         "description": "[options] FAQ Question 5"
     },
     "optFAQ_A5_1": {
-        "message": "Manchmal scheinen die Aktionstasten defekt zu sein. Dies passiert normalerweise, wenn die Seite den Fokus verloren hat.",
+        "message": "Manchmal scheinen die Aktionstasten nicht zu funktionieren. Dies passiert normalerweise, wenn die Seite den Fokus verloren hat.",
         "description": "[options] FAQ Answer 5 part 1"
     },
     "optFAQ_A5_2": {
@@ -984,8 +936,8 @@
         "description": "[options] FAQ Answer 5 part 2"
     },
     "optFAQ_A5_3": {
-        "message": "Unter Optionen -> Erweitert können Sie \"Aktiviere Aktionstasten-Fokus-Overlay-Meldung\" aktivieren, damit Sie eine Warnmeldung erhalten, wenn der Fokus verloren geht.",
-        "description": "[options] FAQ Answer 5 part 3"
+        "message": "Unter Optionen -> Erweitert können Sie „Fokus-Overlay-Meldung für Aktionstasten aktivieren“ einschalten, damit Sie eine Warnmeldung erhalten, wenn der Fokus verloren geht.",
+        "description": "[options] FAQ instruction referencing UI path. Match translated labels for optPageAdvanced and optEnableNoFocusMsg."
     },
     "optFAQ_Q7": {
         "message": "Ich bewege den Mauszeiger über ein Bild oder ein Video, aber manchmal passiert nichts!",
@@ -994,10 +946,6 @@
     "optFAQ_A7": {
         "message": "Scrollen Sie nach unten oder klicken Sie irgendwo auf der Seite, um HoverZoom+ zu aktivieren!",
         "description": "[options] FAQ Answer 7"
-    },
-    "optPixelsUnitName": {
-        "message": "Pixel",
-        "description": "[options] Unit name (pixels)"
     },
     "optActionKeyTitle": {
         "message": "HoverZoom+ aktivieren",
@@ -1028,15 +976,15 @@
         "description": "[options] Action key title"
     },
     "optHideKeyDescription": {
-        "message": "Wenn Sie diese Taste gedrückt halten, wird das gezoomte Bild oder Video ausgeblendet. Verwenden Sie diese Taste, wenn das Bild Elemente ausblendet, die auch bei Mouseover angezeigt werden.",
+        "message": "Wenn Sie diese Taste gedrückt halten, wird das gezoomte Bild oder Video ausgeblendet. Verwenden Sie diese Taste, wenn das Bild Elemente verdeckt, die auch bei Mouseover angezeigt werden.",
         "description": "[options] Action key description"
     },
     "optBanKeyTitle": {
-        "message": "Ban image",
+        "message": "Bild blockieren",
         "description": "[options] Action key title"
     },
     "optBanKeyDescription": {
-        "message": "Holding this key down adds the zoomed image or video to ban list. Use it when you do not want an image or video to be zoomed again on this page.",
+        "message": "Wenn Sie diese Taste gedrückt halten, wird das gezoomte Bild oder Video zur Blockierliste hinzugefügt. Verwenden Sie diese Taste, wenn ein Bild oder Video auf dieser Seite nicht wieder gezoomt werden soll.",
         "description": "[options] Action key description"
     },
     "optOpenImageInWindowKeyTitle": {
@@ -1052,7 +1000,7 @@
         "description": "[options] Action key title"
     },
     "optOpenImageInTabKeyDescription": {
-        "message": "Drücken Sie diese Taste, um das Bild oder Video, das Sie gerade betrachten, in einer neuen Registerkarte zu öffnen. Drücken Sie diese Taste erneut, um die Registerkarte zu schließen. Umschalttaste+Taste öffnet das Bild in einer Hintergrundregisterkarte.",
+        "message": "Drücken Sie diese Taste, um das Bild oder Video, das Sie gerade betrachten, in einem neuen Tab zu öffnen. Drücken Sie diese Taste erneut, um den Tab zu schließen. Umschalttaste+Taste öffnet das Bild in einem Hintergrund-Tab.",
         "description": "[options] Action key description"
     },
     "optLockImageKeyTitle": {
@@ -1060,7 +1008,7 @@
         "description": "[options] Action key title"
     },
     "optLockImageKeyDescription": {
-        "message": "Drücken Sie diese Taste, um das Bild oder Video in der Mitte der Seite zu fixieren, so dass Sie zoomen und herumschwenken können. Drücken Sie die Schließen-Taste oder klicken Sie außerhalb des Bildes, um die Sperre aufzuheben.",
+        "message": "Drücken Sie diese Taste, um das Bild oder Video in der Mitte der Seite zu fixieren, sodass Sie zoomen und herumschwenken können. Drücken Sie die Schließen-Taste oder klicken Sie außerhalb des Bildes, um die Sperre aufzuheben.",
         "description": "[options] Action key description"
     },
     "optSaveImageKeyTitle": {
@@ -1068,15 +1016,15 @@
         "description": "[options] Action key title"
     },
     "optSaveImageKeyDescription": {
-        "message": "Press this key to save the image or video you are currently viewing. (Requires 'Enable saving media with action key' to be checked)",
-        "description": "[options] Action key description"
+        "message": "Drücken Sie diese Taste, um das Bild oder Video, das Sie gerade betrachten, zu speichern. (Erfordert, dass „Speichern von Medien mit Aktionstaste aktivieren“ angekreuzt ist)",
+        "description": "[options] Action key description. Match the translated label for optAllowMediaSaving."
     },
     "optFullZoomKeyTitle": {
         "message": "Vollen Zoom aktivieren",
         "description": "[options] Action key title"
     },
     "optFullZoomKeyDescription": {
-        "message": "Wenn diese Taste gedrückt gehalten wird, wird das Bild in der maximal verfügbare Größe angezeigt. Nur für Bilder in hoher Auflösung nützlich.",
+        "message": "Wenn diese Taste gedrückt gehalten wird, wird das Bild in der maximal verfügbaren Größe angezeigt. Nur für Bilder in hoher Auflösung nützlich.",
         "description": "[options] Action key description"
     },
     "optCopyImageKeyTitle": {
@@ -1119,13 +1067,13 @@
         "message": "Drücken Sie diese Taste, um das Bild abwechselnd vertikal und horizontal zu spiegeln. Praktisch zum Lesen von Texten und Logos in gespiegelten Bildern oder Videos.",
         "description": "[options] Action key description"
     },
-    "optrotateImageKeyTitle": {
-        "message": "Rotate image",
-        "description": "[options] Action key title"
+    "optRotateImageKeyTitle": {
+        "message": "Bild drehen",
+        "description": "[options] Action key title. Rotates the image or video."
     },
-    "optrotateImageKeyDescription": {
-        "message": "Press this key to rotate image.",
-        "description": "[options] Action key description"
+    "optRotateImageKeyDescription": {
+        "message": "Drücken Sie diese Taste, um das Bild zu drehen.",
+        "description": "[options] Action key description. Rotates the image or video."
     },
     "optFooterSourceCode": {
         "message": "Quelltext",
@@ -1136,23 +1084,23 @@
         "description": "[options] Changelog link in page footer"
     },
     "optFooterReportIssue": {
-        "message": "Einen Bug melden",
+        "message": "Fehler melden",
         "description": "[options] Report a bug link in page footer"
     },
     "optFooterVersionCopyright": {
         "message": "Version $1 - © 2014-$2 Oleg Anashkin",
-        "description": "[options] Copyright and version number in page footer"
+        "description": "[options] Copyright and version line in sidebar footer. '$1' is version, '$2' is current year. Keep '$1', '$2', '2014-$2', and 'Oleg Anashkin' unchanged."
     },
     "msgClickPageToPlayVideo": {
         "message": "Klicken Sie auf eine beliebige Stelle der Seite und bewegen Sie den Mauszeiger erneut.",
-        "description": "User must interact with the document first to play video: https://goo.gl/xX8pDD"
+        "description": "[viewer] Overlay message shown when browser autoplay policy requires a click on the page before playing zoomed video."
     },
     "msgClickPageToActivateActionKeys": {
         "message": "Klicken Sie auf eine beliebige Stelle auf der Seite, um die Aktionstasten zu aktivieren.",
-        "description": "Action keys are active only if page is focused"
+        "description": "[viewer] One-time overlay warning shown when the page lacks focus and action keys cannot fire."
     },
     "optTheme": {
-        "message": "Theme:",
+        "message": "Design:",
         "description": "[options] Theme selector label"
     },
     "optThemeSystem": {
@@ -1160,43 +1108,43 @@
         "description": "[options] Follow operating system color scheme"
     },
     "optThemeLight": {
-        "message": "Light",
+        "message": "Hell",
         "description": "[options] Light color scheme"
     },
     "optThemeDark": {
-        "message": "Dark",
+        "message": "Dunkel",
         "description": "[options] Dark color scheme"
     },
     "optFilterPluginsPlaceholder": {
-        "message": "Filter plugins...",
+        "message": "Plugins filtern...",
         "description": "[options] Search placeholder for filtering plugins list"
     },
     "optPluginCount": {
-        "message": "$1 of $2 enabled",
-        "description": "[options] Count of enabled plugins out of total"
+        "message": "$1 von $2 aktiviert",
+        "description": "[options] Counter in Plugins toolbar. '$1' is enabled count, '$2' is total count. Keep '$1' and '$2' unchanged."
     },
     "optButtonResetConfirm": {
-        "message": "Click again to confirm",
-        "description": "[options] Confirmation prompt shown on first click of Reset button"
+        "message": "Zur Bestätigung erneut klicken",
+        "description": "[popup] Inline confirmation label shown on Reset button after first click (2-click confirm)."
     },
     "optResetConfirmMessage": {
-        "message": "Reset all Hover Zoom+ options to factory defaults?",
-        "description": "[options] Confirmation dialog text before resetting all options to factory defaults"
+        "message": "Alle Hover Zoom+ Optionen auf Werkseinstellungen zurücksetzen?",
+        "description": "[options] Confirmation dialog body text before resetting all options to factory defaults."
     },
     "optResetDone": {
-        "message": "Options reset to factory settings.",
+        "message": "Optionen auf Werkseinstellungen zurückgesetzt.",
         "description": "[options] Notification after resetting options to factory settings"
     },
     "optButtonCopy": {
-        "message": "Copy",
+        "message": "Kopieren",
         "description": "[options] Copy exported settings button label"
     },
     "optCopied": {
-        "message": "Copied to clipboard.",
+        "message": "In die Zwischenablage kopiert.",
         "description": "[options] Notification after copying exported settings"
     },
     "popUnavailableSite": {
-        "message": "Not available on this page",
-        "description": "[popup] Shown when per-site toggle cannot be used on browser internal pages"
+        "message": "Auf dieser Seite nicht verfügbar",
+        "description": "[popup] Status text shown on browser internal pages (chrome://, about:, store pages) where the per-site toggle cannot be used."
     }
 }
