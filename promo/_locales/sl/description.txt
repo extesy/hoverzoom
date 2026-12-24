@@ -1,5 +1,11 @@
-Povečajte slike/videoposnetke na vseh priljubljenih spletnih mestih (Facebook, Amazon itd.). Ko se z miško pomaknete nad katero koli sliko na podprtih spletnih mestih, bo razširitev samodejno povečala sliko na celotno velikost in poskrbela, da se bo še vedno prilegala oknu brskalnika.
+Hover your mouse over any image or video thumbnail to see it at full size, automatically scaled to fit your browser window. No need to click through links or open extra tabs just to view a picture.
 
-To je odprtokodna različica prvotne razširitve HoverZoom, ki jo je zdaj prekrila zlonamerna programska oprema in je izbrisana iz trgovine. V tej različici je bila odstranjena vsa vohunska programska oprema, popravljeni so bili številni hrošči, dodane pa so bile tudi nove funkcije. Ne zbira nobenih statističnih podatkov. Edino dovoljenje, ki ga potrebuje, je za dostop do podatkov na vseh spletnih mestih (za pridobivanje celotnih slik) in *izbirna* dovoljenja za dostop do zgodovine brskalnika, prenos/hranjenje slik ali pridobivanje naslovov zavihkov za konfiguracijo na posameznem spletnem mestu.
+Features:
+- Works on over 350 websites (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr, and many more), plus direct image, video, and audio links anywhere on the web.
+- Supports multi-image galleries (scroll or use arrow keys to switch images) and inline video/audio playback.
+- Keyboard and mouse shortcuts to lock, zoom, and pan previews, save files, copy images or links, or require a hold key before zooming.
+- Disable the extension on specific sites, or switch to whitelist mode, directly from the toolbar popup.
 
-Včasih spletna mesta spremenijo zasnovo in ko se to zgodi, je treba razširitev posodobiti. Morebitne težave z nedelovanjem povečave sporočite prek zavihka Podpora ali strani https://github.com/extesy/hoverzoom/issues.
+Hover Zoom+ is free, open source, and does not collect any user data or analytics. Site access is used only to find and load full-size images and videos. Downloading files and adding viewed links to browser history use optional permissions that are only requested if you turn those features on.
+
+Websites sometimes change their layout, which can break zooming until the extension is updated. If something stops working, please report it in the Support tab or on GitHub: https://github.com/extesy/hoverzoom/issues
