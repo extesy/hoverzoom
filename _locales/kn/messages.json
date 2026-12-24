@@ -341,7 +341,7 @@
     },
     "optAmbilightBackgroundOpacity": {
         "message": "ಹಿನ್ನೆಲೆ ಅಪಾರದರ್ಶಕತೆ:",
-        "description": "[options] Background opacity option"
+        "description": "[options] Background CSS opacity option (0% = transparent, 100% = opaque/black). Translate as opacity, not transparency."
     },
     "optAmbilightBackgroundOpacityUnitName": {
         "message": "%",
@@ -589,15 +589,15 @@
     },
     "optPicturesOpacity": {
         "message": "ಜೂಮ್ ಮಾಡಿದ ಚಿತ್ರಗಳ ಅಪಾರದರ್ಶಕತೆ:",
-        "description": "[options] Zoomed pictures opacity option"
+        "description": "[options] Zoomed pictures CSS opacity option (100% = fully opaque, 0% = invisible). Translate as opacity, not transparency."
     },
     "optCaptionOpacity": {
         "message": "ಶೀರ್ಷಿಕೆಯ ಅಪಾರದರ್ಶಕತೆ:",
-        "description": "[options] Caption opacity option"
+        "description": "[options] Caption CSS opacity option (100% = fully opaque, 0% = invisible). Translate as opacity, not transparency."
     },
     "optDetailsOpacity": {
         "message": "ವಿವರಗಳ ಅಪಾರದರ್ಶಕತೆ:",
-        "description": "[options] Details opacity option"
+        "description": "[options] Details CSS opacity option (100% = fully opaque, 0% = invisible). Translate as opacity, not transparency."
     },
     "optOpacityUnitName": {
         "message": "%",

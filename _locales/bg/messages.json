@@ -341,7 +341,7 @@
     },
     "optAmbilightBackgroundOpacity": {
         "message": "Непрозрачност на фона:",
-        "description": "[options] Background opacity option"
+        "description": "[options] Background CSS opacity option (0% = transparent, 100% = opaque/black). Translate as opacity, not transparency."
     },
     "optAmbilightBackgroundOpacityUnitName": {
         "message": "%",
@@ -589,15 +589,15 @@
     },
     "optPicturesOpacity": {
         "message": "Непрозрачност на увеличените изображения:",
-        "description": "[options] Zoomed pictures opacity option"
+        "description": "[options] Zoomed pictures CSS opacity option (100% = fully opaque, 0% = invisible). Translate as opacity, not transparency."
     },
     "optCaptionOpacity": {
         "message": "Непрозрачност на надписа:",
-        "description": "[options] Caption opacity option"
+        "description": "[options] Caption CSS opacity option (100% = fully opaque, 0% = invisible). Translate as opacity, not transparency."
     },
     "optDetailsOpacity": {
         "message": "Непрозрачност на подробностите:",
-        "description": "[options] Details opacity option"
+        "description": "[options] Details CSS opacity option (100% = fully opaque, 0% = invisible). Translate as opacity, not transparency."
     },
     "optOpacityUnitName": {
         "message": "%",
