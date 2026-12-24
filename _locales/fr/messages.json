@@ -867,18 +867,6 @@
         "message": "Activer la journalisation de débogage",
         "description": "[options] Enable debug option"
     },
-    "optMigrateOldSettingsTooltip": {
-        "message": "Manually migrate settings from old save location. THIS WILL OVERWRITE YOUR CURRENT SETTINGS.",
-        "description": "[options] Tooltip for migrate old settings"
-    },
-    "optMigrateOldSettings": {
-        "message": "Migrate old settings (THIS WILL OVERWRITE YOUR CURRENT SETTINGS)",
-        "description": "[options] Migrate old settings"
-    },
-    "optButtonMigrateOldSettings": {
-        "message": "Migrate",
-        "description": "[options] Migrate old settings button"
-    },
     "optSectionSupportedFormats": {
         "message": "Formats supportés",
         "description": "[options] Page section for supported formats"
@@ -932,20 +920,20 @@
         "description": "[options] Page section for Frequently Asked Questions"
     },
     "optFAQ_Q1": {
-        "message": "J'ai édité certaines options, mais je ne vois aucun changement.",
+        "message": "I edited some options, but I see no changes.",
         "description": "[options] FAQ Question 1"
     },
-    "optFAQ_A1_1": {
-        "message": "Après l'édition, cliquer sur le bouton \"Sauvegarder\"",
-        "description": "[options] FAQ Answer 1 part 1"
+    "optFAQ_A1_AutoSave": {
+        "message": "Options are saved automatically as soon as you change them (no Save button needed).",
+        "description": "[options] FAQ Answer 1 part 1 (auto-save)"
     },
-    "optFAQ_A1_2": {
-        "message": "en bas de la page Options",
-        "description": "[options] FAQ Answer 1 part 2"
+    "optFAQ_Reload": {
+        "message": "Reload the page (F5) if a setting doesn't apply immediately.",
+        "description": "[options] FAQ generic reload hint"
     },
-    "optFAQ_A1_3": {
-        "message": "Actualiser la page (F5)",
-        "description": "[options] FAQ Answer 1 part 3"
+    "optFAQ_OpenSetting": {
+        "message": "Open setting",
+        "description": "[options] Link label in FAQ that jumps directly to a setting"
     },
     "optFAQ_Q2": {
         "message": "Je veux cacher le curseur de la souris sur une image ou une vidéo zoomée.",
@@ -954,10 +942,6 @@
     "optFAQ_A2_1": {
         "message": "Dans Options -> Général -> Délais activer \"Masquer le curseur de la souris\"",
         "description": "[options] FAQ Answer 2 part 1"
-    },
-    "optFAQ_SaveAndReload": {
-        "message": "Enregistrer et recharger la page (F5)",
-        "description": "[options] FAQ Save and reload page"
     },
     "optFAQ_Q3": {
         "message": "J'ai besoin que HoverZoom+ soit actif pour certains sites seulement.",
@@ -1002,22 +986,6 @@
     "optFAQ_A5_3": {
         "message": "Dans Options -> Avancé, vous pouvez activer \"Activer le message d'affichage des touches d'action\", ainsi vous recevrez un message d'avertissement lorsque le focus est perdu.",
         "description": "[options] FAQ Answer 5 part 3"
-    },
-    "optFAQ_Q6": {
-        "message": "Certaines vidéos ne sont pas lues lorsqu'elles sont ouvertes à partir de sites autres que les originaux.",
-        "description": "[options] FAQ Question 6"
-    },
-    "optFAQ_A6_1": {
-        "message": "Par exemple, les vidéos de Dailymotion sont lues sur dailymotion.com, mais pas dans les résultats de recherche de Google.",
-        "description": "[options] FAQ Answer 6 part 1"
-    },
-    "optFAQ_A6_2": {
-        "message": "Ceci est dû aux restrictions CORS, pour les lever :",
-        "description": "[options] FAQ Answer 6 part 2"
-    },
-    "optFAQ_A6_3": {
-        "message": "Dans Options -> Avancé, activez \"Autoriser la réécriture des en-têtes HTTP(S) pour la requête ou la réponse\"",
-        "description": "[options] FAQ Answer 6 part 3"
     },
     "optFAQ_Q7": {
         "message": "I hover an image or video but sometimes nothing happens!",
@@ -1182,5 +1150,53 @@
     "msgClickPageToActivateActionKeys": {
         "message": "cliquez n'importe où sur la page pour activer les touches d'action",
         "description": "Action keys are active only if page is focused"
+    },
+    "optTheme": {
+        "message": "Theme:",
+        "description": "[options] Theme selector label"
+    },
+    "optThemeSystem": {
+        "message": "System",
+        "description": "[options] Follow operating system color scheme"
+    },
+    "optThemeLight": {
+        "message": "Light",
+        "description": "[options] Light color scheme"
+    },
+    "optThemeDark": {
+        "message": "Dark",
+        "description": "[options] Dark color scheme"
+    },
+    "optFilterPluginsPlaceholder": {
+        "message": "Filter plugins...",
+        "description": "[options] Search placeholder for filtering plugins list"
+    },
+    "optPluginCount": {
+        "message": "$1 of $2 enabled",
+        "description": "[options] Count of enabled plugins out of total"
+    },
+    "optButtonResetConfirm": {
+        "message": "Click again to confirm",
+        "description": "[options] Confirmation prompt shown on first click of Reset button"
+    },
+    "optResetConfirmMessage": {
+        "message": "Reset all Hover Zoom+ options to factory defaults?",
+        "description": "[options] Confirmation dialog text before resetting all options to factory defaults"
+    },
+    "optResetDone": {
+        "message": "Options reset to factory settings.",
+        "description": "[options] Notification after resetting options to factory settings"
+    },
+    "optButtonCopy": {
+        "message": "Copy",
+        "description": "[options] Copy exported settings button label"
+    },
+    "optCopied": {
+        "message": "Copied to clipboard.",
+        "description": "[options] Notification after copying exported settings"
+    },
+    "popUnavailableSite": {
+        "message": "Not available on this page",
+        "description": "[popup] Shown when per-site toggle cannot be used on browser internal pages"
     }
 }
