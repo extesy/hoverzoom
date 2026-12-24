@@ -1,12 +1,11 @@
-Stop clicking thumbnails and opening extra tabs just to see a picture clearly. Hover Zoom+ lets you hover your mouse over any thumbnail, image, or video link to instantly preview it at full size—automatically scaled to fit your browser window.
+Hover your mouse over any image or video thumbnail to see it at full size, automatically scaled to fit your browser window. No need to click through links or open extra tabs just to view a picture.
 
-What you can do:
-- Works across 350+ sites: Reddit, Instagram, X (Twitter), Amazon, eBay, Google Images, Wikipedia, Flickr, and more, plus direct image, video, and audio links anywhere on the web.
-- Browse galleries & videos: Flip through multi-image albums with your mouse wheel or arrow keys, and preview videos without leaving the page.
-- Quick actions: Press a key to lock, zoom, and pan a preview, save media, copy an image or link, or set an activation key so previews only appear when you want them.
-- Full control: Disable the extension on specific sites—or switch to whitelist mode—in one click from the toolbar popup.
+Features:
+- Works on over 350 websites (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr, and many more), plus direct image, video, and audio links anywhere on the web.
+- Supports multi-image galleries (scroll or use arrow keys to switch images) and inline video/audio playback.
+- Keyboard and mouse shortcuts to lock, zoom, and pan previews, save files, copy images or links, or require a hold key before zooming.
+- Disable the extension on specific sites, or switch to whitelist mode, directly from the toolbar popup.
 
-Open source & private:
-Hover Zoom+ is free, open source, and collects no user data or analytics. Website access is used only to find and load full-resolution media. Saving files and adding previews to browser history are completely optional permissions that you only grant if you turn those features on.
+Hover Zoom+ is free, open source, and does not collect any user data or analytics. Site access is used only to find and load full-size images and videos. Downloading files and adding viewed links to browser history use optional permissions that are only requested if you turn those features on.
 
-Websites occasionally change their layout, which can temporarily break previews on a site. If you run into an issue, please report it via the Support tab or at https://github.com/extesy/hoverzoom/issues.
+Websites sometimes change their layout, which can break zooming until the extension is updated. If something stops working, please report it in the Support tab or on GitHub: https://github.com/extesy/hoverzoom/issues
