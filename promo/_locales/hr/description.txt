@@ -4,7 +4,7 @@ Značajke:
 - Radi na više od 350 web-stranica (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr i mnoge druge), kao i na izravnim poveznicama na slike, videozapise i zvuk bilo gdje na webu.
 - Podržava galerije s više slika (pomicanje kotačićem ili tipkama sa strelicama za promjenu slika) te ugrađenu reprodukciju videozapisa i zvuka.
 - Prečaci tipkovnicom i mišem za zaključavanje, zumiranje i pomicanje pregleda, spremanje datoteka, kopiranje slika ili poveznica ili zahtijevanje držanja tipke prije zumiranja.
-- Onemogućite proširenje na određenim stranicama ili se prebacite na Whitelist način izravno iz skočnog prozora na alatnoj traci.
+- Onemogućite proširenje na određenim stranicama iz skočnog prozora na alatnoj traci ili se prebacite na Whitelist način u Opcijama.
 
 Hover Zoom+ je besplatan, otvorenog koda i ne prikuplja nikakve korisničke podatke ni analitiku. Pristup stranicama koristi se isključivo za pronalaženje i učitavanje slika i videozapisa u punoj veličini. Preuzimanje datoteka i dodavanje pregledanih poveznica u povijest preglednika koriste opcionalna dopuštenja koja se traže samo ako uključite te značajke.
 

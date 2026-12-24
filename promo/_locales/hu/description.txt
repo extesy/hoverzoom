@@ -4,7 +4,7 @@ Funkciók:
 - Több mint 350 weboldalon működik (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr és még sok más), valamint bármely közvetlen kép-, videó- és hanglinken.
 - Támogatja a többképes galériákat (görgess vagy használd a nyílbillentyűket a váltáshoz) és a beágyazott videó-/hanglejátszást.
 - Billentyű- és egérparancsok az előnézet zárolásához, nagyításához és pásztázásához, fájlok mentéséhez, képek vagy linkek másolásához, vagy lenyomva tartott aktiváló billentyű használatához.
-- A bővítmény letiltható adott oldalakon, vagy fehérlista módra kapcsolható közvetlenül az eszköztár előugró ablakából.
+- A bővítmény letiltható adott oldalakon az eszköztár előugró ablakából, vagy fehérlista módra kapcsolható a Beállításokban.
 
 A Hover Zoom+ ingyenes, nyílt forráskódú, és nem gyűjt semmilyen felhasználói adatot vagy elemzést. A webhelyekhez való hozzáférést kizárólag a teljes méretű képek és videók megtalálásához és betöltéséhez használja. A fájlok letöltése és a megtekintett linkek előzményekhez adása opcionális engedélyeket igényel, amelyeket csak akkor kér, ha bekapcsolod ezeket a funkciókat.
 

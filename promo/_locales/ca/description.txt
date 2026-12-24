@@ -4,7 +4,7 @@ Funcions:
 - Funciona en més de 350 llocs web (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr i molts més), a més d'enllaços directes d'imatge, vídeo i àudio a qualsevol lloc del web.
 - Admet galeries de diverses imatges (desplaça la roda o fes servir les tecles de fletxa per canviar d'imatge) i reproducció integrada de vídeo i àudio.
 - Dreceres de teclat i ratolí per bloquejar, ampliar i desplaçar les previsualitzacions, desar fitxers, copiar imatges o enllaços o exigir mantenir premuda una tecla abans de fer zoom.
-- Desactiva l'extensió en llocs concrets, o canvia al mode de llista blanca, directament des de la finestra emergent de la barra d'eines.
+- Desactiva l'extensió en llocs concrets des de la finestra emergent de la barra d'eines, o canvia al mode de llista blanca a Opcions.
 
 Hover Zoom+ és gratuït, de codi obert i no recull cap dada d'usuari ni d'analítica. L'accés als llocs web només s'utilitza per trobar i carregar imatges i vídeos a mida completa. La baixada de fitxers i l'addició d'enllaços vistos a l'historial del navegador fan servir permisos opcionals que només es demanen si actives aquestes funcions.
 

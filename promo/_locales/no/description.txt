@@ -4,7 +4,7 @@ Funksjoner:
 - Fungerer på over 350 nettsteder (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr og mange flere), i tillegg til direkte lenker til bilder, videoer og lyd hvor som helst på nettet.
 - Støtter bildegallerier (rull eller bruk piltastene for å bytte bilde) og innebygd video- og lydavspilling.
 - Tastatur- og mussnarveier for å låse, zoome og panorere forhåndsvisninger, lagre filer, kopiere bilder eller lenker, eller kreve at en tast holdes inne før zooming.
-- Deaktiver utvidelsen på bestemte nettsteder, eller bytt til hvitelistingsmodus, direkte fra verktøylinjeikonet.
+- Deaktiver utvidelsen på bestemte nettsteder fra verktøylinjeikonet, eller bytt til hvitelistingsmodus i Innstillinger.
 
 Hover Zoom+ er gratis, har åpen kildekode og samler ikke inn noen brukerdata eller analyser. Tilgang til nettsteder brukes bare til å finne og laste inn bilder og videoer i full størrelse. Nedlasting av filer og lagring av viste lenker i nettleserloggen bruker valgfrie tillatelser som bare forespørres hvis du slår på disse funksjonene.
 

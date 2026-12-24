@@ -588,15 +588,15 @@
         "description": "[options] Tooltip for enable Action Keys focus overlay message option"
     },
     "optPicturesOpacity": {
-        "message": "شفافیت تصاویر بزرگ‌نمایی‌شده:",
+        "message": "کدری تصاویر بزرگ‌نمایی‌شده:",
         "description": "[options] Zoomed pictures opacity option"
     },
     "optCaptionOpacity": {
-        "message": "شفافیت عنوان:",
+        "message": "کدری عنوان:",
         "description": "[options] Caption opacity option"
     },
     "optDetailsOpacity": {
-        "message": "شفافیت جزئیات:",
+        "message": "کدری جزئیات:",
         "description": "[options] Details opacity option"
     },
     "optOpacityUnitName": {

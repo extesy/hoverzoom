@@ -4,7 +4,7 @@ Funkcie:
 - Funguje na viac ako 350 webových stránkach (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr a mnoho ďalších) aj na priamych odkazoch na obrázky, videá a zvuk kdekoľvek na webe.
 - Podporuje galérie s viacerými obrázkami (prepínajte ich rolovaním alebo šípkami) a priame prehrávanie videa a zvuku.
 - Klávesové skratky a gestá myšou na uzamknutie, priblíženie a posúvanie náhľadov, ukladanie súborov, kopírovanie obrázkov či odkazov alebo vyžadovanie podržania klávesu pred zväčšením.
-- Zakážte rozšírenie na vybraných stránkach alebo prepnite na režim bielej listiny priamo z vyskakovacieho okna na paneli nástrojov.
+- Zakážte rozšírenie na vybraných stránkach z vyskakovacieho okna na paneli nástrojov alebo prepnite na režim bielej listiny v Možnostiach.
 
 Hover Zoom+ je bezplatný, open source a nezhromažďuje žiadne používateľské údaje ani analytiku. Prístup k stránkam sa používa iba na nájdenie a načítanie obrázkov a videí v plnej veľkosti. Sťahovanie súborov a pridávanie zobrazených odkazov do histórie prehliadača využívajú voliteľné povolenia, ktoré sa vyžiadajú iba vtedy, ak tieto funkcie zapnete.
 

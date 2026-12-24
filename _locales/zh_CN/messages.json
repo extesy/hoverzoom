@@ -340,7 +340,7 @@
         "description": "[options] Tooltip for size of halo"
     },
     "optAmbilightBackgroundOpacity": {
-        "message": "背景透明度：",
+        "message": "背景不透明度：",
         "description": "[options] Background opacity option"
     },
     "optAmbilightBackgroundOpacityUnitName": {
@@ -588,15 +588,15 @@
         "description": "[options] Tooltip for enable Action Keys focus overlay message option"
     },
     "optPicturesOpacity": {
-        "message": "放大图片的透明度：",
+        "message": "放大图片的不透明度：",
         "description": "[options] Zoomed pictures opacity option"
     },
     "optCaptionOpacity": {
-        "message": "标题透明度：",
+        "message": "标题不透明度：",
         "description": "[options] Caption opacity option"
     },
     "optDetailsOpacity": {
-        "message": "详情透明度：",
+        "message": "详情不透明度：",
         "description": "[options] Details opacity option"
     },
     "optOpacityUnitName": {

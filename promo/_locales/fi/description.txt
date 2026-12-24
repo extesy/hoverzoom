@@ -4,7 +4,7 @@ Ominaisuudet:
 - Toimii yli 350 sivustolla (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr ja monet muut) sekä suorilla kuva-, video- ja äänilinkeillä kaikkialla verkossa.
 - Tukee usean kuvan gallerioita (selaa rullaamalla tai nuolinäppäimillä) sekä videoiden ja äänen toistoa suoraan esikatselussa.
 - Näppäimistö- ja hiirioikotiet esikatselun lukitsemiseen, zoomaamiseen ja panorointiin, tiedostojen tallentamiseen, kuvien tai linkkien kopioimiseen sekä aktivointinäppäimen vaatimiseen ennen zoomausta.
-- Poista laajennus käytöstä tietyillä sivustoilla tai vaihda sallittujen sivustojen tilaan suoraan työkalupalkin ponnahdusikkunasta.
+- Poista laajennus käytöstä tietyillä sivustoilla työkalupalkin ponnahdusikkunasta tai vaihda sallittujen sivustojen tilaan Asetuksissa.
 
 Hover Zoom+ on ilmainen ja avoimen lähdekoodin laajennus, eikä se kerää käyttäjätietoja tai analytiikkaa. Sivustojen käyttöoikeuksia käytetään vain täysikokoisten kuvien ja videoiden etsimiseen ja lataamiseen. Tiedostojen lataaminen ja katseltujen linkkien lisääminen selaimen historiaan käyttävät valinnaisia käyttöoikeuksia, joita pyydetään vain, jos otat nämä ominaisuudet käyttöön.
 

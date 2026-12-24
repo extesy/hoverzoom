@@ -4,7 +4,7 @@ Functies:
 - Werkt op meer dan 350 websites (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr en nog veel meer), plus directe links naar afbeeldingen, video's en audio op het hele web.
 - Ondersteunt galerijen met meerdere afbeeldingen (scrol of gebruik de pijltjestoetsen om te wisselen) en direct afspelen van video en audio.
 - Toetsenbord- en muissneltoetsen om voorvertoningen te vergrendelen, te zoomen en te verschuiven, bestanden op te slaan, afbeeldingen of links te kopiëren, of een toets in te stellen die u ingedrukt moet houden voordat er wordt ingezoomd.
-- Schakel de extensie uit op specifieke sites, of schakel over naar de whitelistmodus, rechtstreeks vanuit de pop-up in de werkbalk.
+- Schakel de extensie uit op specifieke sites vanuit de pop-up in de werkbalk, of schakel over naar de whitelistmodus in Opties.
 
 Hover Zoom+ is gratis, open source en verzamelt geen gebruikersgegevens of statistieken. Sitetoegang wordt alleen gebruikt om afbeeldingen en video's op ware grootte te vinden en te laden. Het downloaden van bestanden en het toevoegen van bekeken links aan de browsergeschiedenis gebruiken optionele machtigingen die alleen worden gevraagd als u die functies inschakelt.
 

@@ -9,7 +9,7 @@ Hover your mouse over any image or video thumbnail to see it at full size, autom
 - Works on over 350 [supported websites](https://github.com/extesy/hoverzoom/tree/master/plugins) (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr, and many more), plus direct image, video, and audio links anywhere on the web.
 - Supports multi-image galleries (scroll or use arrow keys to switch images) and inline video/audio playback.
 - Keyboard and mouse shortcuts to lock, zoom, and pan previews, save files, copy images or links, or require a hold key before zooming.
-- Disable the extension on specific sites, or switch to whitelist mode, directly from the toolbar popup.
+- Disable the extension on specific sites from the toolbar popup, or switch to whitelist mode in Options.
 
 Hover Zoom+ is a free, open-source continuation of the original HoverZoom extension, which was overrun by malware and removed from the store. All spyware was removed, many bugs were fixed, and new features were added. It does not collect any user data or analytics. Site access is used only to find and load full-size images and videos; downloading files and adding viewed links to browser history use optional permissions that are only requested if you turn those features on.
 

@@ -340,7 +340,7 @@
         "description": "[options] Tooltip for size of halo"
     },
     "optAmbilightBackgroundOpacity": {
-        "message": "Bakgrunnsopasitet:",
+        "message": "Ugjennomsiktighet for bakgrunn:",
         "description": "[options] Background opacity option"
     },
     "optAmbilightBackgroundOpacityUnitName": {

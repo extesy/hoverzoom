@@ -4,7 +4,7 @@ Funkcije:
 - Deluje na več kot 350 spletnih mestih (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr in številna druga), ter na neposrednih povezavah do slik, videoposnetkov in zvoka kjer koli na spletu.
 - Podpira galerije z več slikami (za preklapljanje med slikami uporabite miškino kolešče ali smerne tipke) ter predvajanje videoposnetkov in zvoka neposredno v predogledu.
 - Tipkovne in miškine bližnjice za zaklepanje, povečavo in premikanje predogledov, shranjevanje datotek, kopiranje slik ali povezav ter nastavitev tipke, ki jo je treba držati pred povečavo.
-- Neposredno v pojavnem oknu orodne vrstice lahko razširitev onemogočite za posamezna spletna mesta ali preklopite na način bele liste.
+- V pojavnem oknu orodne vrstice lahko razširitev onemogočite za posamezna spletna mesta, v Možnostih pa preklopite na način bele liste.
 
 Hover Zoom+ je brezplačen, odprtokoden in ne zbira nobenih uporabniških podatkov ali analitike. Dostop do spletnih mest se uporablja samo za iskanje in nalaganje slik in videoposnetkov v polni velikosti. Za prenos datotek in dodajanje ogledanih povezav v zgodovino brskalnika uporablja neobvezna dovoljenja, ki jih zahteva le, če ti funkciji vklopite.
 

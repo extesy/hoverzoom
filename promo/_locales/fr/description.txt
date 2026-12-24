@@ -4,7 +4,7 @@ Fonctionnalités :
 - Fonctionne sur plus de 350 sites Web (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr et bien d'autres), ainsi que sur les liens directs vers des images, vidéos et fichiers audio partout sur le Web.
 - Prend en charge les galeries multi-images (utilisez la molette ou les flèches pour changer d'image) et la lecture vidéo/audio intégrée.
 - Raccourcis clavier et souris pour verrouiller, zoomer et déplacer les aperçus, enregistrer des fichiers, copier des images ou des liens, ou exiger une touche maintenue avant de zoomer.
-- Désactivez l'extension sur certains sites, ou passez en mode liste blanche, directement depuis la fenêtre de la barre d'outils.
+- Désactivez l'extension sur certains sites depuis la fenêtre de la barre d'outils, ou passez en mode liste blanche dans Options.
 
 Hover Zoom+ est gratuit, open source et ne collecte aucune donnée utilisateur ni statistique. L'accès aux sites sert uniquement à trouver et charger les images et vidéos en taille réelle. Le téléchargement de fichiers et l'ajout des liens consultés à l'historique utilisent des autorisations facultatives demandées uniquement si vous activez ces fonctions.
 

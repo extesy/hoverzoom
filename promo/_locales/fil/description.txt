@@ -4,7 +4,7 @@ Mga feature:
 - Gumagana sa mahigit 350 website (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr, at marami pang iba), pati na rin sa mga direktang link ng imahe, video, at audio saanman sa web.
 - Sumusuporta sa mga gallery na may maraming imahe (mag-scroll o gamitin ang mga arrow key para magpalit ng imahe) at inline na pag-play ng video/audio.
 - Mga shortcut sa keyboard at mouse para i-lock, i-zoom, at i-pan ang mga preview, mag-save ng mga file, magkopya ng mga imahe o link, o mangailangan ng hold key bago mag-zoom.
-- I-disable ang extension sa mga partikular na site, o lumipat sa whitelist mode, direkta mula sa popup sa toolbar.
+- I-disable ang extension sa mga partikular na site mula sa popup sa toolbar, o lumipat sa whitelist mode sa Mga Opsyon.
 
 Libre at open source ang Hover Zoom+, at hindi ito nangongolekta ng anumang data ng user o analytics. Ginagamit lang ang access sa site upang hanapin at i-load ang mga buong-laking imahe at video. Ang pag-download ng mga file at pagdagdag ng mga tiningnang link sa kasaysayan ng browser ay gumagamit ng mga opsyonal na pahintulot na hinihiling lamang kung bubuksan mo ang mga feature na iyon.
 

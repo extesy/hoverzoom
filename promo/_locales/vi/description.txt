@@ -4,7 +4,7 @@ Tính năng:
 - Hoạt động trên hơn 350 trang web (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr và nhiều trang khác), cùng các liên kết ảnh, video và âm thanh trực tiếp ở khắp mọi nơi trên web.
 - Hỗ trợ bộ sưu tập nhiều ảnh (cuộn chuột hoặc dùng phím mũi tên để chuyển ảnh) và phát video/âm thanh trực tiếp.
 - Phím tắt bàn phím và chuột để khóa, thu phóng và di chuyển khung xem trước, lưu tệp, sao chép ảnh hoặc liên kết, hoặc yêu cầu giữ phím trước khi phóng to.
-- Vô hiệu hóa tiện ích trên từng trang web cụ thể hoặc chuyển sang chế độ danh sách trắng ngay từ cửa sổ bật lên trên thanh công cụ.
+- Vô hiệu hóa tiện ích trên từng trang web cụ thể từ cửa sổ bật lên trên thanh công cụ, hoặc chuyển sang chế độ danh sách trắng trong Tùy chọn.
 
 Hover Zoom+ miễn phí, mã nguồn mở và không thu thập bất kỳ dữ liệu người dùng hay phân tích nào. Quyền truy cập trang web chỉ được dùng để tìm và tải ảnh, video kích thước đầy đủ. Việc tải tệp và thêm liên kết đã xem vào lịch sử duyệt web sử dụng các quyền tùy chọn, chỉ được yêu cầu khi bạn bật các tính năng đó.
 

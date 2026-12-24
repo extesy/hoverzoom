@@ -340,7 +340,7 @@
         "description": "[options] Tooltip for size of halo"
     },
     "optAmbilightBackgroundOpacity": {
-        "message": "የዳራ ግልጽነት:",
+        "message": "የዳራ ድፍንነት:",
         "description": "[options] Background opacity option"
     },
     "optAmbilightBackgroundOpacityUnitName": {
@@ -588,15 +588,15 @@
         "description": "[options] Tooltip for enable Action Keys focus overlay message option"
     },
     "optPicturesOpacity": {
-        "message": "የጎሉ ምስሎች ግልጽነት:",
+        "message": "የጎሉ ምስሎች ድፍንነት:",
         "description": "[options] Zoomed pictures opacity option"
     },
     "optCaptionOpacity": {
-        "message": "የመግለጫ ጽሑፍ ግልጽነት:",
+        "message": "የመግለጫ ጽሑፍ ድፍንነት:",
         "description": "[options] Caption opacity option"
     },
     "optDetailsOpacity": {
-        "message": "የዝርዝሮች ግልጽነት:",
+        "message": "የዝርዝሮች ድፍንነት:",
         "description": "[options] Details opacity option"
     },
     "optOpacityUnitName": {

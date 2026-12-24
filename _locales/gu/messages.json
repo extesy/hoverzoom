@@ -340,7 +340,7 @@
         "description": "[options] Tooltip for size of halo"
     },
     "optAmbilightBackgroundOpacity": {
-        "message": "બેકગ્રાઉન્ડ અપારદર્શિતા:",
+        "message": "બેકગ્રાઉન્ડ અપારદર્શકતા:",
         "description": "[options] Background opacity option"
     },
     "optAmbilightBackgroundOpacityUnitName": {

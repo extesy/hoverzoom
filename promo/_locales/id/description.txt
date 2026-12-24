@@ -4,7 +4,7 @@ Fitur:
 - Berfungsi di lebih dari 350 situs web (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr, dan banyak lagi), serta tautan langsung gambar, video, dan audio di seluruh web.
 - Mendukung galeri multi-gambar (gulir atau gunakan tombol panah untuk berpindah gambar) serta pemutaran video/audio langsung.
 - Pintasan keyboard dan mouse untuk mengunci, memperbesar, dan menggeser pratinjau, menyimpan file, menyalin gambar atau tautan, atau mewajibkan tombol tahan sebelum memperbesar.
-- Nonaktifkan ekstensi di situs tertentu, atau beralih ke mode daftar putih, langsung dari popup bilah alat.
+- Nonaktifkan ekstensi di situs tertentu dari popup bilah alat, atau beralih ke mode daftar putih di Opsi.
 
 Hover Zoom+ gratis, bersumber terbuka, dan tidak mengumpulkan data pengguna maupun analitik apa pun. Akses situs hanya digunakan untuk mencari dan memuat gambar serta video ukuran penuh. Mengunduh file dan menambahkan tautan yang dilihat ke riwayat browser menggunakan izin opsional yang hanya diminta jika Anda mengaktifkan fitur tersebut.
 
