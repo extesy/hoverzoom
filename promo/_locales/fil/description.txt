@@ -1,11 +1,11 @@
-Hover your mouse over any image or video thumbnail to see it at full size, automatically scaled to fit your browser window. No need to click through links or open extra tabs just to view a picture.
+I-hover ang iyong mouse sa anumang thumbnail ng imahe o video para makita ito sa buong laki, na awtomatikong inaangkop sa window ng iyong browser. Hindi na kailangang mag-click ng mga link o magbukas ng karagdagang tab para lang tumingin ng larawan.
 
-Features:
-- Works on over 350 websites (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr, and many more), plus direct image, video, and audio links anywhere on the web.
-- Supports multi-image galleries (scroll or use arrow keys to switch images) and inline video/audio playback.
-- Keyboard and mouse shortcuts to lock, zoom, and pan previews, save files, copy images or links, or require a hold key before zooming.
-- Disable the extension on specific sites, or switch to whitelist mode, directly from the toolbar popup.
+Mga feature:
+- Gumagana sa mahigit 350 website (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr, at marami pang iba), pati na rin sa mga direktang link ng imahe, video, at audio saanman sa web.
+- Sumusuporta sa mga gallery na may maraming imahe (mag-scroll o gamitin ang mga arrow key para magpalit ng imahe) at inline na pag-play ng video/audio.
+- Mga shortcut sa keyboard at mouse para i-lock, i-zoom, at i-pan ang mga preview, mag-save ng mga file, magkopya ng mga imahe o link, o mangailangan ng hold key bago mag-zoom.
+- I-disable ang extension sa mga partikular na site mula sa popup sa toolbar, o lumipat sa whitelist mode sa Mga Opsyon.
 
-Hover Zoom+ is free, open source, and does not collect any user data or analytics. Site access is used only to find and load full-size images and videos. Downloading files and adding viewed links to browser history use optional permissions that are only requested if you turn those features on.
+Libre at open source ang Hover Zoom+, at hindi ito nangongolekta ng anumang data ng user o analytics. Ginagamit lang ang access sa site upang hanapin at i-load ang mga buong-laking imahe at video. Ang pag-download ng mga file at pagdagdag ng mga tiningnang link sa kasaysayan ng browser ay gumagamit ng mga opsyonal na pahintulot na hinihiling lamang kung bubuksan mo ang mga feature na iyon.
 
-Websites sometimes change their layout, which can break zooming until the extension is updated. If something stops working, please report it in the Support tab or on GitHub: https://github.com/extesy/hoverzoom/issues
+Kung minsan ay binabago ng mga website ang kanilang layout, na maaaring makasira sa pag-zoom hanggang sa ma-update ang extension. Kung may hindi na gumagana, mangyaring i-ulat ito sa tab na Support o sa GitHub: https://github.com/extesy/hoverzoom/issues
