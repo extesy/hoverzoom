@@ -1,11 +1,11 @@
-Hover your mouse over any image or video thumbnail to see it at full size, automatically scaled to fit your browser window. No need to click through links or open extra tabs just to view a picture.
+Vidd az egérmutatót bármelyik kép vagy videó előnézetére, hogy teljes méretben lásd, automatikusan a böngészőablakhoz méretezve. Nem kell linkekre kattintanod vagy új lapokat nyitnod csak azért, hogy megnézz egy képet.
 
-Features:
-- Works on over 350 websites (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr, and many more), plus direct image, video, and audio links anywhere on the web.
-- Supports multi-image galleries (scroll or use arrow keys to switch images) and inline video/audio playback.
-- Keyboard and mouse shortcuts to lock, zoom, and pan previews, save files, copy images or links, or require a hold key before zooming.
-- Disable the extension on specific sites, or switch to whitelist mode, directly from the toolbar popup.
+Funkciók:
+- Több mint 350 weboldalon működik (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr és még sok más), valamint bármely közvetlen kép-, videó- és hanglinken.
+- Támogatja a többképes galériákat (görgess vagy használd a nyílbillentyűket a váltáshoz) és a beágyazott videó-/hanglejátszást.
+- Billentyű- és egérparancsok az előnézet zárolásához, nagyításához és pásztázásához, fájlok mentéséhez, képek vagy linkek másolásához, vagy lenyomva tartott aktiváló billentyű használatához.
+- A bővítmény letiltható adott oldalakon az eszköztár előugró ablakából, vagy fehérlista módra kapcsolható a Beállításokban.
 
-Hover Zoom+ is free, open source, and does not collect any user data or analytics. Site access is used only to find and load full-size images and videos. Downloading files and adding viewed links to browser history use optional permissions that are only requested if you turn those features on.
+A Hover Zoom+ ingyenes, nyílt forráskódú, és nem gyűjt semmilyen felhasználói adatot vagy elemzést. A webhelyekhez való hozzáférést kizárólag a teljes méretű képek és videók megtalálásához és betöltéséhez használja. A fájlok letöltése és a megtekintett linkek előzményekhez adása opcionális engedélyeket igényel, amelyeket csak akkor kér, ha bekapcsolod ezeket a funkciókat.
 
-Websites sometimes change their layout, which can break zooming until the extension is updated. If something stops working, please report it in the Support tab or on GitHub: https://github.com/extesy/hoverzoom/issues
+A weboldalak időnként megváltoztatják a felépítésüket, ami a bővítmény frissítéséig megszakíthatja a nagyítást. Ha valami nem működik, jelezd a Támogatás fülön vagy a GitHubon: https://github.com/extesy/hoverzoom/issues
