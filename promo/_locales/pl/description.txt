@@ -1,11 +1,11 @@
-Hover your mouse over any image or video thumbnail to see it at full size, automatically scaled to fit your browser window. No need to click through links or open extra tabs just to view a picture.
+Najedź kursorem na dowolną miniaturę obrazu lub filmu, aby zobaczyć ją w pełnym rozmiarze, automatycznie dopasowanym do okna przeglądarki. Nie musisz klikać linków ani otwierać dodatkowych kart tylko po to, aby obejrzeć obraz.
 
-Features:
-- Works on over 350 websites (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr, and many more), plus direct image, video, and audio links anywhere on the web.
-- Supports multi-image galleries (scroll or use arrow keys to switch images) and inline video/audio playback.
-- Keyboard and mouse shortcuts to lock, zoom, and pan previews, save files, copy images or links, or require a hold key before zooming.
-- Disable the extension on specific sites, or switch to whitelist mode, directly from the toolbar popup.
+Funkcje:
+- Działa na ponad 350 stronach internetowych (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr i wielu innych), a także na bezpośrednich linkach do obrazów, filmów i plików audio w całym internecie.
+- Obsługuje galerie wieloobrazkowe (przewijaj lub używaj klawiszy strzałek, aby przełączać obrazy) oraz wbudowane odtwarzanie wideo i audio.
+- Skróty klawiaturowe i myszy pozwalają blokować, powiększać i przesuwać podgląd, zapisywać pliki, kopiować obrazy lub linki, a także wymagać przytrzymania klawisza przed powiększeniem.
+- Wyłączaj rozszerzenie na wybranych stronach lub przełącz się w tryb białej listy bezpośrednio z okienka na pasku narzędzi.
 
-Hover Zoom+ is free, open source, and does not collect any user data or analytics. Site access is used only to find and load full-size images and videos. Downloading files and adding viewed links to browser history use optional permissions that are only requested if you turn those features on.
+Hover Zoom+ jest darmowy, ma otwarty kod źródłowy i nie zbiera żadnych danych użytkowników ani statystyk. Dostęp do stron jest używany wyłącznie do znajdowania i ładowania obrazów oraz filmów w pełnym rozmiarze. Pobieranie plików i dodawanie oglądanych linków do historii przeglądarki wymaga opcjonalnych uprawnień, o które rozszerzenie prosi dopiero po włączeniu tych funkcji.
 
-Websites sometimes change their layout, which can break zooming until the extension is updated. If something stops working, please report it in the Support tab or on GitHub: https://github.com/extesy/hoverzoom/issues
+Strony internetowe czasami zmieniają swój układ, co może popsuć powiększanie do czasu aktualizacji rozszerzenia. Jeśli coś przestanie działać, zgłoś to w karcie Wsparcie lub w serwisie GitHub: https://github.com/extesy/hoverzoom/issues
