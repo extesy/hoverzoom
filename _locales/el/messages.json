@@ -1,91 +1,59 @@
 {
     "extName": {
-        "message": "Αιωρούμενο ζουμ+",
-        "description": "Extension name"
+        "message": "Hover Zoom+",
+        "description": "Extension brand name displayed in toolbar, store listings, and headers. Do not translate."
     },
     "extShortName": {
         "message": "HoverZoom",
-        "description": "Short extension name"
+        "description": "Short internal extension name. Do not translate."
     },
     "extDescription": {
-        "message": "Zoom images/videos on all your favorite websites (Facebook, Amazon, etc). Simply hover your mouse over the image to enlarge it.",
-        "description": "Extension description in Chrome webstore (max. 132 characters)"
-    },
-    "popDisableForAllSites": {
-        "message": "Απενεργοποίηση για όλες τις τοποθεσίες",
-        "description": "[popup] Disable the extension"
-    },
-    "popAllowPerSiteToggle": {
-        "message": "Επιτρέψτε τη διαμόρφωση της επέκτασης ανά τοποθεσία",
-        "description": "[popup] Allow per-site extension configuration"
+        "message": "Μεγεθύνετε εικόνες/βίντεο στους αγαπημένους σας ιστότοπους (Facebook, Amazon κ.ά.) περνώντας το ποντίκι πάνω από την εικόνα.",
+        "description": "Short extension description for Chrome Web Store listing (strict max. 132 characters)."
     },
     "popDisableForSite": {
         "message": "Απενεργοποίηση για $1",
-        "description": "[popup] Disables the extension for a specific site"
+        "description": "[popup] Toggle label in blacklist mode. '$1' is replaced with the current site hostname (e.g. reddit.com). Keep '$1' unchanged."
     },
     "popEnableForSite": {
         "message": "Ενεργοποίηση για $1",
-        "description": "[popup] Enables the extension for a specific site"
-    },
-    "popPreloadImages": {
-        "message": "Προφόρτωση εικόνων με μεγέθυνση",
-        "description": "[popup] Preload zoomed images"
-    },
-    "popPreloadingImages": {
-        "message": "Προφόρτωση...",
-        "description": "[popup] Preloading zoomed images"
+        "description": "[popup] Toggle label in whitelist mode. '$1' is replaced with the current site hostname (e.g. reddit.com). Keep '$1' unchanged."
     },
     "popMoreOptions": {
         "message": "Περισσότερες επιλογές",
         "description": "[popup] More options"
     },
     "optTitle": {
-        "message": "Επιλογές ζουμ+ με αιώρηση",
+        "message": "Επιλογές Hover Zoom+",
         "description": "[options] Page title"
     },
     "optButtonDisableAllPlugins": {
         "message": "Απενεργοποίηση όλων",
-        "description": "[options] disable all plugins button label"
+        "description": "[options] Button label on Plugins tab to disable all visible plugins. Use an antonym pair with optButtonEnableAllPlugins (Disable/Enable)."
     },
     "optButtonEnableAllPlugins": {
         "message": "Ενεργοποίηση όλων",
-        "description": "[options] enable all plugins button label"
-    },
-    "optButtonSave": {
-        "message": "Αποθήκευση",
-        "description": "[options] Save button label"
+        "description": "[options] Button label on Plugins tab to enable all visible plugins. Use an antonym pair with optButtonDisableAllPlugins (Enable/Disable)."
     },
     "optButtonCancel": {
         "message": "Ακύρωση",
-        "description": "[options] Cancel button label"
+        "description": "[options] Cancel button label inside the Options reset confirmation dialog."
     },
     "optButtonReset": {
         "message": "Επαναφορά",
-        "description": "[options] Reset button label"
+        "description": "[options] Button label in Options sidebar footer, reset dialog, and Popup footer. Keep identical to optButtonResetAllBannedImages."
     },
     "optSaved": {
-        "message": "Αποθηκευμένες επιλογές. Ορισμένες ρυθμίσεις ενδέχεται να χρειάζονται ανανέωση της σελίδας.",
-        "description": "[options] Notification after saving options"
-    },
-    "optCancel": {
-        "message": "Ακύρωση τροποποίησης(-ών).",
-        "description": "[options] Notification after cancelling modification(s) to options"
-    },
-    "optReset": {
-        "message": "Επιλογές επαναφορά στις εργοστασιακές ρυθμίσεις, αποθήκευση για εφαρμογή.",
-        "description": "[options] Notification after resetting options to factory settings"
+        "message": "Οι επιλογές αποθηκεύτηκαν. Ορισμένες ρυθμίσεις ενδέχεται να χρειάζονται ανανέωση της σελίδας.",
+        "description": "[options] Toast notification shown after options are auto-saved."
     },
     "optPageGeneral": {
         "message": "Γενικά",
         "description": "[options] Page title for general options"
     },
     "optExtensionEnabled": {
-        "message": "Ενεργοποίηση του ζουμ με αιώρηση",
+        "message": "Ενεργοποίηση Hover Zoom",
         "description": "[options] Enable Hover Zoom+ option"
-    },
-    "optDarkMode": {
-        "message": "Σκοτεινή λειτουργία",
-        "description": "[options] Enable dark mode for Options & Popup"
     },
     "optSectionView": {
         "message": "Πρόγραμμα προβολής",
@@ -100,36 +68,36 @@
         "description": "[options] Page section for audio options"
     },
     "optZoomFactor": {
-        "message": "Μεγέθυνση εικόνων με ζουμ κατά αυτόν τον παράγοντα:",
+        "message": "Μεγέθυνση εικόνων κατά αυτόν τον συντελεστή:",
         "description": "[options] Adjust the size of zoomed images option"
     },
     "optZoomFactorUnitName": {
         "message": "φορές",
-        "description": "[options] Unit name (percentage) for zoomed images size option"
+        "description": "[options] Multiplier unit right after the zoom factor number (e.g. '2 times'), NOT clock time or percentage."
     },
     "optZoomFactorTooltip": {
-        "message": "Πολλαπλασιάστε το μέγεθος των μεγεθυμένων εικόνων με αυτό το ποσό",
+        "message": "Πολλαπλασιάστε το μέγεθος των μεγεθυμένων εικόνων με αυτόν τον αριθμό",
         "description": "[options] Tooltip for adjust the size of zoomed images option"
     },
     "optMaxWidth": {
-        "message": "Set max width of zoomed images:",
-        "description": "[options] Adjust the size of zoomed images option"
+        "message": "Ορισμός μέγιστου πλάτους μεγεθυμένων εικόνων:",
+        "description": "[options] Label before pixel input setting max width of zoomed images (0 = no limit)."
     },
     "optMaxWidthTooltip": {
-        "message": "Set max width of zoomed images by this amount (if 0 then no max width)",
-        "description": "[options] Tooltip for adjust the size of zoomed images option"
+        "message": "Ορίστε το μέγιστο πλάτος των μεγεθυμένων εικόνων (0 για χωρίς μέγιστο πλάτος)",
+        "description": "[options] Tooltip for max width of zoomed images option."
     },
     "optMaxHeight": {
-        "message": "Set max height of zoomed images:",
-        "description": "[options] Adjust the size of zoomed images option"
+        "message": "Ορισμός μέγιστου ύψους μεγεθυμένων εικόνων:",
+        "description": "[options] Label before pixel input setting max height of zoomed images (0 = no limit)."
     },
     "optMaxHeightTooltip": {
-        "message": "Set max height of zoomed images by this amount (if 0 then no max height)",
-        "description": "[options] Tooltip for adjust the size of zoomed images option"
+        "message": "Ορίστε το μέγιστο ύψος των μεγεθυμένων εικόνων (0 για χωρίς μέγιστο ύψος)",
+        "description": "[options] Tooltip for max height of zoomed images option."
     },
     "optMaxSizeUnitName": {
         "message": "px",
-        "description": "[options] Unit name (px) for zoomed images size option"
+        "description": "[options] Unit badge ('px') for max width and max height inputs."
     },
     "optCaptionLocation": {
         "message": "Θέση λεζάντας:",
@@ -140,19 +108,19 @@
         "description": "[options] Tooltip for adjusting the position of the caption"
     },
     "optCaptionLocationAbove": {
-        "message": "Πάνω από το",
-        "description": "[options] Caption location option to put captions above the image"
+        "message": "Πάνω",
+        "description": "[options] Caption dropdown option placing captions above the image. Keep identical to optDetailsLocationAbove."
     },
     "optCaptionLocationBelow": {
-        "message": "Κάτω από",
-        "description": "[options] Caption location option to put captions below the image"
+        "message": "Κάτω",
+        "description": "[options] Caption dropdown option placing captions below the image. Keep identical to optDetailsLocationBelow."
     },
     "optCaptionLocationNone": {
-        "message": "Κανένα",
-        "description": "[options] Caption location option to disable captions"
+        "message": "Καμία",
+        "description": "[options] Caption dropdown option hiding captions completely. Keep identical to optDetailsLocationNone."
     },
     "optDetailsLocation": {
-        "message": "Λεπτομέρειες θέση:",
+        "message": "Θέση λεπτομερειών:",
         "description": "[options] Adjust the position of details"
     },
     "optDetailsLocationTooltip": {
@@ -160,64 +128,64 @@
         "description": "[options] Tooltip for adjusting the position of details"
     },
     "optDetailsLocationAbove": {
-        "message": "Πάνω από το",
-        "description": "[options] Details location option to put details above the image"
+        "message": "Πάνω",
+        "description": "[options] Details dropdown option placing metadata above the image. Keep identical to optCaptionLocationAbove."
     },
     "optDetailsLocationBelow": {
-        "message": "Κάτω από",
-        "description": "[options] Details location option to put details below the image"
+        "message": "Κάτω",
+        "description": "[options] Details dropdown option placing metadata below the image. Keep identical to optCaptionLocationBelow."
     },
     "optDetailsLocationNone": {
         "message": "Καμία",
-        "description": "[options] Details location option to disable details"
+        "description": "[options] Details dropdown option hiding metadata completely. Keep identical to optCaptionLocationNone."
     },
     "optFontOutline": {
         "message": "Περίγραμμα γραμματοσειράς",
-        "description": "[options] Outline option"
+        "description": "[options] Checkbox label enabling white text with a thin black outline for caption and details legibility."
     },
     "optFontOutlineTooltip": {
-        "message": "Εάν επιλεγεί: χρήση λευκής γραμματοσειράς + λεπτό μαύρο περίγραμμα για λεζάντα και λεπτομέρειες",
+        "message": "Εάν επιλεγεί: χρήση λευκής γραμματοσειράς + λεπτού μαύρου περιγράμματος για λεζάντα και λεπτομέρειες",
         "description": "[options] Tooltip for outline option"
     },
     "optMouseUnderlap": {
-        "message": "Επέκταση των εικόνων σε μεγέθυνση κάτω από τον κέρσορα του ποντικιού",
-        "description": "[options] Extend zoomed images below the mouse cursor option"
+        "message": "Επέκταση μεγεθυμένων εικόνων κάτω από τον δρομέα του ποντικιού",
+        "description": "[options] Toggle allowing zoomed previews to extend underneath the mouse cursor (when unchecked, previews shrink to avoid covering the cursor)."
     },
     "optMouseUnderlapTooltip": {
-        "message": "Αν δεν είναι επιλεγμένο, οι εικόνες με ζουμ θα αλλάζουν το μέγεθος δυναμικά.",
+        "message": "Αν δεν είναι επιλεγμένο, οι μεγεθυμένες εικόνες θα αλλάζουν μέγεθος δυναμικά",
         "description": "[options] Tooltip for extend zoomed images below the mouse cursor option"
     },
     "optHideMouseCursor": {
-        "message": "Απόκρυψη του δρομέα του ποντικιού μετά:",
+        "message": "Απόκρυψη δρομέα ποντικιού μετά από:",
         "description": "[options] Hide mouse cursor option"
     },
     "optHideMouseCursorTooltip": {
-        "message": "Εάν είναι επιλεγμένο, ο κέρσορας του ποντικιού θα αποκρύπτεται μετά από καθυστέρηση",
+        "message": "Εάν είναι επιλεγμένο, ο δρομέας του ποντικιού θα αποκρύπτεται μετά την καθυστέρηση",
         "description": "[options] Tooltip for hide mouse cursor option"
     },
     "optLockImageZoomFactorEnabled": {
-        "message": "Use zoom factor for lock image",
+        "message": "Χρήση συντελεστή ζουμ για κλείδωμα εικόνας",
         "description": "[options] Use zoom factor for lock image option"
     },
     "optLockImageZoomFactorEnabledTooltip": {
-        "message": "Pressing the 'Lock Image' action key twice will make the image zoom to 100% by default. Enabling this instead will make it zoom by the image factor amount",
-        "description": "[options] Tooltip for use zoom factor for lock image option"
+        "message": "Πατώντας δύο φορές το πλήκτρο ενέργειας 'Κλείδωμα εικόνας στην οθόνη', η εικόνα μεγεθύνεται από προεπιλογή στο 100%. Ενεργοποιώντας αυτή την επιλογή, θα μεγεθύνεται κατά τον συντελεστή ζουμ",
+        "description": "[options] Tooltip for lock zoom factor option. Match the translated label of optLockImageKeyTitle."
     },
     "optLockImageZoomDefaultEnabled": {
-        "message": "Locked images start zoomed in",
+        "message": "Οι κλειδωμένες εικόνες ξεκινούν μεγεθυμένες",
         "description": "[options] Locked images start zoomed in option"
     },
     "optLockImageZoomDefaultEnabledTooltip": {
-        "message": "Pressing the 'Lock Image' action key twice will make the image zoom by default. Enabling this instead will make it zoom by on first press",
-        "description": "[options] Tooltip for locked images start zoomed in option"
+        "message": "Πατώντας δύο φορές το πλήκτρο ενέργειας 'Κλείδωμα εικόνας στην οθόνη', η εικόνα μεγεθύνεται από προεπιλογή. Ενεργοποιώντας αυτή την επιλογή, θα μεγεθύνεται με το πρώτο πάτημα",
+        "description": "[options] Tooltip for locked images start zoomed in option. Match the translated label of optLockImageKeyTitle."
     },
     "optPageActionEnabled": {
-        "message": "Change toolbar icon when images can be zoomed",
+        "message": "Αλλαγή εικονιδίου γραμμής εργαλείων όταν υπάρχουν εικόνες για ζουμ",
         "description": "[options] Change toolbar icon option"
     },
     "optPageActionEnabledTooltip": {
-        "message": "Toolbar icon changes color when images can be zoomed",
-        "description": "[options] Tooltip for change toolbar icons option"
+        "message": "Το εικονίδιο της γραμμής εργαλείων αλλάζει χρώμα όταν υπάρχουν εικόνες για ζουμ",
+        "description": "[options] Tooltip for change toolbar icon option."
     },
     "optShowWhileLoading": {
         "message": "Εμφάνιση μεγεθυμένων εικόνων κατά τη φόρτωση",
@@ -244,63 +212,63 @@
         "description": "[options] Tooltip for use mousewheel to navigate albums option"
     },
     "optGalleriesLoopEnabled": {
-        "message": "Loop albums",
+        "message": "Κυκλική πλοήγηση στα άλμπουμ",
         "description": "[options] Loop albums option"
     },
     "optGalleriesLoopEnabledTooltip": {
-        "message": "When navigating past the end of an album, loop back to the start",
+        "message": "Όταν φτάσετε στο τέλος ενός άλμπουμ, επιστρέψτε αυτόματα στην αρχή",
         "description": "[options] Tooltip for loop albums option"
     },
     "optDisableMouseWheelForVideo": {
-        "message": "Μην χρησιμοποιείτε τον τροχό του ποντικιού για να πλοηγηθείτε μέσα στο βίντεο (τα πλήκτρα ενεργειών εξακολουθούν να λειτουργούν)",
-        "description": "[options] Allows you to scroll through albums with the mousewheel but does not change behavior of GFY/Videos"
+        "message": "Μη χρήση του τροχού του ποντικιού για πλοήγηση μέσα στο βίντεο (τα πλήκτρα ενέργειας εξακολουθούν να λειτουργούν)",
+        "description": "[options] NEGATED checkbox: when checked, scrolling the mouse wheel does NOT seek inside videos (album wheel navigation still works)."
     },
     "optDisableMouseWheelForVideoTooltip": {
         "message": "Μετακινηθείτε σε άλμπουμ αλλά μην κάνετε άλμα προς τα εμπρός/πίσω σε βίντεο",
-        "description": "[options] Allows you to scroll through albums with the mousewheel but does not change behavior of GFY/Videos"
+        "description": "[options] Tooltip clarifying that checking this option disables wheel seeking in videos while keeping album wheel navigation enabled."
     },
     "optZoomVideos": {
-        "message": "Βίντεο ζουμ",
+        "message": "Ζουμ σε βίντεο",
         "description": "[options] Zoom videos option"
     },
     "optZoomVideosTooltip": {
-        "message": "Supported formats: 3gpp m4v mkv mp4 mpeg-dash ogv webm",
+        "message": "Υποστηριζόμενες μορφές: 3gpp m4v mkv mp4 mpeg-dash ogv webm",
         "description": "[options] Tooltip for zoom videos option"
     },
     "optVideoPositionStep": {
-        "message": "Χρησιμοποιήστε τα πλήκτρα ενεργειών prev/next (ή τον τροχό του ποντικιού) για να αλλάξετε τη θέση του βίντεο κατά",
+        "message": "Χρησιμοποιήστε τα πλήκτρα ενέργειας προηγούμενου/επόμενου (ή τον τροχό του ποντικιού) για να αλλάξετε τη θέση του βίντεο κατά",
         "description": "[options] Changing video position amount option"
     },
     "optVideoPositionStepUnitName": {
-        "message": "sec",
-        "description": "[options] Unit name (seconds) for changing video position option"
+        "message": "δευτ.",
+        "description": "[options] Short unit abbreviation for seconds next to video seek step input. Keep identical to optDurationUnitName."
     },
     "optVideoPositionStepTooltip": {
-        "message": "Μετάβαση βίντεο προς τα εμπρός ή προς τα πίσω για αυτό το χρονικό διάστημα δευτερολέπτων",
+        "message": "Μετακίνηση βίντεο προς τα πίσω ή προς τα εμπρός κατά αυτά τα δευτερόλεπτα",
         "description": "[options] Tooltip for changing video position option"
     },
     "optMuteVideos": {
-        "message": "Σίγαση βίντεο με ζουμ",
+        "message": "Σίγαση μεγεθυμένων βίντεο",
         "description": "[options] Mute zoomed videos option"
     },
     "optMuteVideosTooltip": {
-        "message": "Απενεργοποίηση του ήχου σε βίντεο με ζουμ",
+        "message": "Απενεργοποίηση ήχου στα μεγεθυμένα βίντεο",
         "description": "[options] Tooltip for mute zoomed videos option"
     },
     "optVideoTimestamp": {
-        "message": "Εμφάνιση χρονοσφραγίδας σε βίντεο",
+        "message": "Εμφάνιση χρονικής ένδειξης στα βίντεο",
         "description": "[options] Enable timestamp / video length on videos"
     },
     "optVideoTimestampTooltip": {
-        "message": "Ενεργοποίηση χρονοσήμανσης / μήκους βίντεο σε βίντεο",
+        "message": "Ενεργοποίηση χρονικής ένδειξης / διάρκειας στα βίντεο",
         "description": "[options] Tooltip for video length countdown on videos"
     },
     "optVideoPlaybackProgress": {
-        "message": "Show playback progress on videos",
+        "message": "Εμφάνιση προόδου αναπαραγωγής στα βίντεο",
         "description": "[options] Enable playback progress overlay on videos"
     },
     "optVideoPlaybackProgressTooltip": {
-        "message": "Show elapsed time, total duration, and a progress bar on videos",
+        "message": "Εμφάνιση χρόνου που έχει παρέλθει, συνολικής διάρκειας και γραμμής προόδου στα βίντεο",
         "description": "[options] Tooltip for video playback progress overlay"
     },
     "optVideoVolume": {
@@ -312,7 +280,7 @@
         "description": "[options] Unit name (percentage) for video volume option"
     },
     "optVideoVolumeTooltip": {
-        "message": "Εάν το βίντεο δεν είναι εντελώς σίγαση, ρυθμίστε την ένταση του ήχου σε αυτό το ποσοστό (0-100)",
+        "message": "Εάν το βίντεο δεν είναι σε πλήρη σίγαση, ρυθμίστε την ένταση ήχου σε αυτό το ποσοστό (0-100)",
         "description": "[options] Tooltip for audio volume for unmuted videos option"
     },
     "optPlayAudio": {
@@ -320,7 +288,7 @@
         "description": "[options] Play audio option"
     },
     "optPlayAudioTooltip": {
-        "message": "Υποστηριζόμενες μορφές: m4a mp3 oga ogg opus wav",
+        "message": "Υποστηριζόμενες μορφές: flac m4a mp3 oga ogg opus wav",
         "description": "[options] Tooltip for play audio option"
     },
     "optAudioVolume": {
@@ -336,19 +304,19 @@
         "description": "[options] Tooltip for audio volume option"
     },
     "optEnableViewerShadow": {
-        "message": "Enable shadow behind image viewer",
+        "message": "Ενεργοποίηση σκιάς πίσω από το πρόγραμμα προβολής εικόνας",
         "description": "[options] Enable shadow behind image viewer option"
     },
     "optEnableViewerShadowTooltip": {
-        "message": "Adds a small shadow behind the zoomed image viewer, making it more visible from the background",
-        "description": "[options] Tooltip for enable shadow behind caption and details option"
+        "message": "Προσθέτει μια διακριτική σκιά πίσω από το πρόγραμμα προβολής μεγεθυμένης εικόνας, ώστε να ξεχωρίζει από το φόντο",
+        "description": "[options] Tooltip for enable shadow behind image viewer option."
     },
     "optEnableCaptionDetailShadow": {
-        "message": "Enable shadow behind caption and details",
+        "message": "Ενεργοποίηση σκιάς πίσω από λεζάντα και λεπτομέρειες",
         "description": "[options] Enable shadow behind caption and details option"
     },
     "optEnableCaptionDetailShadowTooltip": {
-        "message": "Adds a small shadow any captions or details, making it pop out more from the background",
+        "message": "Προσθέτει μια διακριτική σκιά πίσω από λεζάντες ή λεπτομέρειες, ώστε να ξεχωρίζουν από το φόντο",
         "description": "[options] Tooltip for enable shadow behind caption and details option"
     },
     "optEnableAmbilight": {
@@ -360,7 +328,7 @@
         "description": "[options] Tooltip for enable ambient light behind images option"
     },
     "optAmbilightHaloSize": {
-        "message": "Μέγεθος του φωτοστέφανου :",
+        "message": "Μέγεθος λάμψης:",
         "description": "[options] Size of halo option"
     },
     "optAmbilightHaloSizeUnitName": {
@@ -368,11 +336,11 @@
         "description": "[options] Unit name (percentage) for halo size"
     },
     "optAmbilightHaloSizeTooltip": {
-        "message": "Μέγεθος του φωτοστέφανου γύρω από τη μεγεθυμένη εικόνα (0% : κανένα φωτοστέφανο)",
+        "message": "Μέγεθος λάμψης γύρω από τη μεγεθυμένη εικόνα (0%: χωρίς λάμψη)",
         "description": "[options] Tooltip for size of halo"
     },
     "optAmbilightBackgroundOpacity": {
-        "message": "Αδιαφάνεια φόντου :",
+        "message": "Αδιαφάνεια φόντου:",
         "description": "[options] Background opacity option"
     },
     "optAmbilightBackgroundOpacityUnitName": {
@@ -380,59 +348,59 @@
         "description": "[options] Unit name (percentage) for background opacity"
     },
     "optAmbilightBackgroundOpacityTooltip": {
-        "message": "0% : διαφανές, 100% : μαύρο",
+        "message": "0%: διαφανές, 100%: μαύρο",
         "description": "[options] Tooltip for background opacity"
     },
     "optImagePaddingSize": {
-        "message": "Image padding size:",
+        "message": "Μέγεθος κενού περιθωρίου εικόνας:",
         "description": "[options] Adjust the zoomed image padding size option"
     },
     "optImagePaddingSizeUnitName": {
-        "message": "pixels",
-        "description": "[options] Unit name (pixels) for zoomed images padding option"
+        "message": "πίξελ",
+        "description": "[options] Unit name (pixels) for image padding size. Keep identical to optFrameThicknessUnitName and optFontSizeUnitName."
     },
     "optImagePaddingSizeTooltip": {
-        "message": "Changes the padding size for zoomed images. Padding determines how close the image can get to the edge of the viewing window",
+        "message": "Αλλάζει το εσωτερικό περιθώριο για τις μεγεθυμένες εικόνες. Καθορίζει πόσο κοντά μπορεί να φτάσει η εικόνα στην άκρη του παραθύρου",
         "description": "[options] Tooltip for adjust the zoomed image padding size option"
     },
     "optFullZoomHidesDetailsCaptions": {
-        "message": "Full zoom key hides details and captions",
+        "message": "Το πλήρες ζουμ αποκρύπτει λεπτομέρειες και λεζάντες",
         "description": "[options] Full zoom key hides details and captions option"
     },
     "optFullZoomHidesDetailsCaptionsTooltip": {
-        "message": "When pressing full zoom, details and captions will be hidden, allowing the image able to expand more vertically",
+        "message": "Όταν πατάτε το πλήκτρο πλήρους ζουμ, οι λεπτομέρειες και οι λεζάντες αποκρύπτονται, επιτρέποντας στην εικόνα να επεκταθεί περισσότερο κατακόρυφα",
         "description": "[options] Tooltip for full zoom key hides details and captions option"
     },
     "optStatusBarOverlap": {
-        "message": "Allow zoomed images to overlap the status bar",
+        "message": "Να επιτρέπεται η επικάλυψη της γραμμής κατάστασης από μεγεθυμένες εικόνες",
         "description": "[options] Allow zoomed images to overlap the status bar option"
     },
     "optStatusBarOverlapTooltip": {
-        "message": "Allow zoomed images to overlap the status bar, letting more of the window be used",
+        "message": "Επιτρέπει στις μεγεθυμένες εικόνες να καλύπτουν τη γραμμή κατάστασης, αξιοποιώντας περισσότερο χώρο του παραθύρου",
         "description": "[options] Tooltip for allow zoomed images to overlap the status bar option"
     },
     "optHScrollBarOverlap": {
-        "message": "Allow zoomed images to overlap the horizontal scroll bar",
+        "message": "Να επιτρέπεται η επικάλυψη της οριζόντιας γραμμής κύλισης από μεγεθυμένες εικόνες",
         "description": "[options] Allow zoomed images to overlap the horizontal scroll bar option"
     },
     "optHScrollBarOverlapTooltip": {
-        "message": "Allow zoomed images to overlap the horizontal bar, letting more of the window be used",
+        "message": "Επιτρέπει στις μεγεθυμένες εικόνες να καλύπτουν την οριζόντια γραμμή κύλισης, αξιοποιώντας περισσότερο χώρο του παραθύρου",
         "description": "[options] Tooltip for allow zoomed images to overlap the horizontal scroll bar option"
     },
     "optCenterImages": {
-        "message": "Εικόνες στο κέντρο",
+        "message": "Κεντράρισμα εικόνων",
         "description": "[options] Center images in the middle of the page option"
     },
     "optCenterImagesTooltip": {
-        "message": "Κεντράρετε τις εικόνες σε αντίθεση με το να ακολουθούν τον κέρσορα",
+        "message": "Κεντράρισμα των εικόνων αντί να ακολουθούν τον δρομέα",
         "description": "[options] Tooltip for center images in the middle of the page option"
     },
     "optAutoLockImages": {
-        "message": "Automatically lock images",
+        "message": "Αυτόματο κλείδωμα εικόνων",
         "description": "[options] Automatically lock images option"
     },
     "optAutoLockImagesTooltip": {
-        "message": "Automatically lock images when activating Hover Zoom+",
+        "message": "Αυτόματο κλείδωμα εικόνων κατά την ενεργοποίηση του Hover Zoom+",
         "description": "[options] Tooltip for automatically lock images option"
     },
     "optFrameBackgroundColor": {
@@ -443,25 +411,17 @@
         "message": "Χρώμα φόντου για το πλαίσιο στο οποίο εμφανίζεται η εικόνα",
         "description": "[options] Tooltip for frame background color option"
     },
-    "optFrameBackgroundColorChooseText": {
-        "message": "Επιλέξτε",
-        "description": "[options] Frame background color button - Select"
-    },
-    "optFrameBackgroundColorCancelText": {
-        "message": "Ακύρωση",
-        "description": "[options] Frame background color button - Cancel"
-    },
     "optFrameThickness": {
         "message": "Πάχος πλαισίου:",
         "description": "[options] Frame thickness option"
     },
     "optFrameThicknessTooltip": {
-        "message": "Πάχος πλαισίου για το πλαίσιο στο οποίο εμφανίζεται η εικόνα (0 : χωρίς πλαίσιο)",
+        "message": "Πάχος περιγράμματος για το πλαίσιο στο οποίο εμφανίζεται η εικόνα (0: χωρίς πλαίσιο)",
         "description": "[options] Tooltip for frame thickness option"
     },
     "optFrameThicknessUnitName": {
-        "message": "pixels",
-        "description": "[options] Unit name (pixel) for frame thickness"
+        "message": "πίξελ",
+        "description": "[options] Unit name (pixels) for frame thickness. Keep identical to optImagePaddingSizeUnitName and optFontSizeUnitName."
     },
     "optFontSize": {
         "message": "Μέγεθος γραμματοσειράς:",
@@ -472,8 +432,8 @@
         "description": "[options] Tooltip for font size option"
     },
     "optFontSizeUnitName": {
-        "message": "pixels",
-        "description": "[options] Unit name (pixel) for font size"
+        "message": "πίξελ",
+        "description": "[options] Unit name (pixels) for font size. Keep identical to optImagePaddingSizeUnitName and optFrameThicknessUnitName."
     },
     "optSectionDelays": {
         "message": "Καθυστερήσεις",
@@ -484,68 +444,68 @@
         "description": "[options] Delay before displaying a picture option"
     },
     "optDisplayDelayVideo": {
-        "message": "Καθυστέρηση πριν την προβολή ενός βίντεο:",
+        "message": "Καθυστέρηση πριν από την εμφάνιση ενός βίντεο:",
         "description": "[options] Delay before displaying a video option"
     },
     "optFadeDuration": {
-        "message": "Διάρκεια κίνησης εξασθένισης:",
+        "message": "Διάρκεια εφέ εξασθένισης:",
         "description": "[options] Fading animation duration option"
     },
     "optDurationUnitName": {
-        "message": "sec",
-        "description": "[options] Short form of \"second\" for delay duration"
+        "message": "δευτ.",
+        "description": "[options] Short unit abbreviation for seconds next to delay inputs. Keep identical to optVideoPositionStepUnitName."
     },
     "optMouseClickHoldTime": {
-        "message": "Mouse click hold time:",
+        "message": "Χρόνος παρατεταμένου κλικ:",
         "description": "[options] Mouse click hold time option"
     },
     "optMouseClickHoldTimeTooltip": {
-        "message": "Amount of time required to hold a mouse click action key before the hold action is triggered",
+        "message": "Χρόνος που απαιτείται να κρατάτε πατημένο ένα πλήκτρο ενέργειας κλικ ποντικιού πριν ενεργοποιηθεί η παρατεταμένη ενέργεια",
         "description": "[options] Tooltip for mouse click hold time option"
     },
     "optClickHoldTimeUnit": {
-        "message": "milliseconds",
-        "description": "[options] Unit name (pixel) for hold time amount"
+        "message": "χιλ. δευτ.",
+        "description": "[options] Unit name (milliseconds) for mouse click hold time. Keep identical to optScrollWheelCooldownUnit."
     },
     "optScrollWheelCooldown": {
-        "message": "Scrollwheel cooldown:",
+        "message": "Καθυστέρηση μεταξύ κυλίσεων:",
         "description": "[options] Mouse scroll wheel cooldown"
     },
     "optScrollWheelCooldownTooltip": {
-        "message": "Amount of time required between mouse scroll events before another action is triggered",
+        "message": "Ελάχιστος χρόνος μεταξύ συμβάντων κύλισης ποντικιού πριν ενεργοποιηθεί η επόμενη ενέργεια",
         "description": "[options] Tooltip for mouse scrollwheel delay"
     },
     "optScrollWheelCooldownUnit": {
-        "message": "milliseconds",
-        "description": "[options] Unit name (pixel) for hold time amount"
+        "message": "χιλ. δευτ.",
+        "description": "[options] Unit name (milliseconds) for scroll wheel cooldown. Keep identical to optClickHoldTimeUnit."
     },
     "optSectionZoomSpeed": {
-        "message": "Zoom speed",
+        "message": "Ταχύτητα ζουμ",
         "description": "[options] Page section for zoom speed"
     },
     "optZoomSpeed_P1": {
-        "message": "When an image or video is locked on screen, it can be zoomed in or out using mouse wheel.",
-        "description": "[options] Zoom speed Part 1"
+        "message": "Όταν μια εικόνα ή ένα βίντεο είναι κλειδωμένο στην οθόνη, μπορείτε να το μεγεθύνετε ή να το σμικρύνετε με τον τροχό του ποντικιού.",
+        "description": "[options] Intro sentence under General -> Zoom speed explaining mouse wheel zoom while locked."
     },
     "optZoomSpeed_P2": {
-        "message": "press",
-        "description": "[options] Zoom speed Part 2"
+        "message": "πατήστε",
+        "description": "[options] Inline text before keycap badges: 'press [+] or [Up] while scrolling to zoom faster'."
     },
     "optZoomSpeed_P3": {
-        "message": "or",
-        "description": "[options] Zoom speed Part 3"
+        "message": "ή",
+        "description": "[options] Inline conjunction between two keycap badges: '[+] or [Up]'."
     },
     "optZoomSpeed_P4": {
-        "message": " while scrolling to zoom",
-        "description": "[options] Zoom speed Part 4"
+        "message": " ενώ κάνετε κύλιση για μεγέθυνση",
+        "description": "[options] Inline fragment directly after a keycap badge and before bold 'faster'/'slower'. Keep leading space for space-delimited languages."
     },
     "optZoomSpeed_P41": {
-        "message": "faster",
-        "description": "[options] Zoom speed Part 41"
+        "message": "πιο γρήγορα",
+        "description": "[options] Bold text at end of '+' / 'Up' zoom speed bullet ('faster')."
     },
     "optZoomSpeed_P42": {
-        "message": "slower",
-        "description": "[options] Zoom speed Part 42"
+        "message": "πιο αργά",
+        "description": "[options] Bold text at end of '-' / 'Down' zoom speed bullet ('slower')."
     },
     "optPagePlugins": {
         "message": "Plugins",
@@ -553,26 +513,26 @@
     },
     "optPlugins": {
         "message": "Ενεργοποίηση/απενεργοποίηση συγκεκριμένων plugins",
-        "description": "[options] Section which contains checkboxes for disabling plugins"
+        "description": "[options] Panel heading on Plugins tab for enabling or disabling site plugins."
     },
     "optPageSites": {
-        "message": "Τοποθεσίες",
+        "message": "Ιστότοποι",
         "description": "[options] Page title for site options"
     },
     "optSectionSitesEnabled": {
-        "message": "URLs για τα οποία πρέπει να είναι ενεργοποιημένο το Hover Zoom+",
-        "description": "[options] Page section for enabling extension for specific sites"
+        "message": "URL για τα οποία πρέπει να είναι ενεργοποιημένο το Hover Zoom+",
+        "description": "[options] Page section heading for enabling Hover Zoom+ on specific sites (whitelist mode)."
     },
     "optSectionSitesDisabled": {
         "message": "URL για τα οποία πρέπει να απενεργοποιηθεί το Hover Zoom+",
-        "description": "[options] Page section for enabling extension for specific sites"
+        "description": "[options] Page section heading for disabling Hover Zoom+ on specific sites (blacklist mode)."
     },
     "optWhitelistMode": {
         "message": "Λειτουργία λευκής λίστας",
         "description": "[options] Whitelist mode checkbox"
     },
     "optWhitelistModeTooltip": {
-        "message": "Ενεργοποιήστε το Hover Zoom+ μόνο για τις τοποθεσίες που αναφέρονται παρακάτω",
+        "message": "Ενεργοποιήστε το Hover Zoom+ μόνο για τους ιστότοπους που αναφέρονται παρακάτω",
         "description": "[options] Tooltip for whitelist mode checkbox"
     },
     "optSitePlaceholder": {
@@ -584,15 +544,15 @@
         "description": "[options] Disclaimer on the sites option page"
     },
     "optButtonAddSite": {
-        "message": "Προσθέστε",
+        "message": "Προσθήκη",
         "description": "[options] Button for adding a site on sites option page"
     },
     "optPageActionKeys": {
-        "message": "Πλήκτρα δράσης",
+        "message": "Πλήκτρα ενέργειας",
         "description": "[options] Page title for action key options"
     },
     "optPageAdvanced": {
-        "message": "Προχωρημένο",
+        "message": "Για προχωρημένους",
         "description": "[options] Page title for advanced options"
     },
     "optSectionAdvanced": {
@@ -600,11 +560,11 @@
         "description": "[options] Page section for advanced options"
     },
     "optAddToHistory": {
-        "message": "Προσθέστε τις εικόνες που είδατε στο ιστορικό του προγράμματος περιήγησης",
+        "message": "Προσθήκη προβεβλημένων εικόνων στο ιστορικό του προγράμματος περιήγησης",
         "description": "[options] Add viewed pictures to the browser's history option"
     },
     "optAllowMediaSaving": {
-        "message": "Enable saving media with action key",
+        "message": "Ενεργοποίηση αποθήκευσης πολυμέσων με πλήκτρο ενέργειας",
         "description": "[options] Enable saving media with action key option"
     },
     "optFilterNSFW": {
@@ -612,31 +572,31 @@
         "description": "[options] Exclude NSFW images (Reddit only) option"
     },
     "optAlwaysPreload": {
-        "message": "Αυτόματη προφόρτωση εικόνων με ζουμ",
+        "message": "Αυτόματη προφόρτωση μεγεθυμένων εικόνων",
         "description": "[options] Automatically preload zoomed images option"
     },
     "optEnableGalleries": {
-        "message": "Ενεργοποίηση της υποστήριξης άλμπουμ",
+        "message": "Ενεργοποίηση υποστήριξης άλμπουμ",
         "description": "[options] Enable albums support option"
     },
     "optEnableNoFocusMsg": {
-        "message": "Ενεργοποίηση μηνύματος επικάλυψης εστίασης πλήκτρων δράσης",
+        "message": "Ενεργοποίηση μηνύματος επικάλυψης εστίασης πλήκτρων ενέργειας",
         "description": "[options] Enable Action Keys focus overlay message option"
     },
     "optEnableNoFocusMsgTooltip": {
-        "message": "Μερικές φορές τα πλήκτρα δράσης φαίνεται να είναι σπασμένα, αυτό συμβαίνει συνήθως όταν η σελίδα έχει χάσει την εστίαση. Εάν η επιλογή είναι επιλεγμένη, θα εμφανιστεί ένα προειδοποιητικό μήνυμα (μόνο μία φορά).",
+        "message": "Μερικές φορές τα πλήκτρα ενέργειας φαίνεται να μη λειτουργούν, συνήθως όταν η σελίδα έχει χάσει την εστίαση. Εάν είναι επιλεγμένο, θα εμφανιστεί ένα προειδοποιητικό μήνυμα (μόνο μία φορά).",
         "description": "[options] Tooltip for enable Action Keys focus overlay message option"
     },
     "optPicturesOpacity": {
-        "message": "Αδιαφάνεια εικόνων σε μεγέθυνση:",
+        "message": "Αδιαφάνεια μεγεθυμένων εικόνων:",
         "description": "[options] Zoomed pictures opacity option"
     },
     "optCaptionOpacity": {
-        "message": "Caption opacity:",
+        "message": "Αδιαφάνεια λεζάντας:",
         "description": "[options] Caption opacity option"
     },
     "optDetailsOpacity": {
-        "message": "Details opacity:",
+        "message": "Αδιαφάνεια λεπτομερειών:",
         "description": "[options] Details opacity option"
     },
     "optOpacityUnitName": {
@@ -644,115 +604,107 @@
         "description": "[options] Unit name (percentage) for opacity option"
     },
     "optDetailsSelectorTooltip": {
-        "message": "Select which detail(s) should show, if details are displayed",
+        "message": "Επιλέξτε ποιες λεπτομέρειες θα εμφανίζονται, εάν προβάλλονται",
         "description": "[options] Tooltip for details selector"
     },
     "optTitleBoxDetails": {
-        "message": "Detail(s) shown:",
+        "message": "Εμφανιζόμενες λεπτομέρειες:",
         "description": "[options] Title for details selector"
     },
     "optShowDetailHost": {
-        "message": "Host",
-        "description": "[options] Show Host Detail"
+        "message": "Διακομιστής",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays media domain/hostname."
     },
     "optShowDetailFilename": {
-        "message": "File Name",
-        "description": "[options] Show File Name Detail"
+        "message": "Όνομα αρχείου",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays media file name."
     },
     "optShowDetailLastModified": {
-        "message": "Last Modified",
-        "description": "[options] Show Last Modified Detail"
+        "message": "Τελευταία τροποποίηση",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays server Last-Modified timestamp."
     },
     "optShowDetailExtension": {
-        "message": "Extension",
-        "description": "[options] Show Extension Detail"
+        "message": "Επέκταση αρχείου",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays FILE extension (e.g. .jpg, .mp4), NOT browser extension."
     },
     "optShowDetailContentLength": {
-        "message": "Content Length",
-        "description": "[options] Show Content Length Detail"
+        "message": "Μέγεθος περιεχομένου",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays file size (Content-Length)."
     },
     "optShowDetailDuration": {
-        "message": "Duration",
-        "description": "[options] Show Duration Detail"
+        "message": "Διάρκεια",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays video or audio duration."
     },
     "optShowDetailScale": {
-        "message": "Scale",
-        "description": "[options] Show Scale Detail"
+        "message": "Κλίμακα",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays display scale percentage relative to natural size."
     },
     "optShowDetailRatio": {
-        "message": "Ratio",
-        "description": "[options] Show Ratio Detail"
+        "message": "Αναλογία",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays width-to-height aspect ratio."
     },
     "optShowDetailDimensions": {
-        "message": "Dimensions",
-        "description": "[options] Show Dimensions Detail"
+        "message": "Διαστάσεις",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays pixel dimensions (width x height)."
     },
     "optBelowPositionOffset": {
-        "message": "Below position offset:",
+        "message": "Μετατόπιση κάτω θέσης:",
         "description": "[options] Below offset option"
     },
     "optBelowPositionOffsetTooltip": {
-        "message": "Amount to vertically offset the text in the below position (positive values move text down, negative values move text up)",
+        "message": "Κατακόρυφη μετατόπιση του κειμένου στην κάτω θέση (θετικές τιμές μετακινούν προς τα κάτω, αρνητικές προς τα πάνω)",
         "description": "[options] Tooltip for below position offset"
     },
     "optAbovePositionOffset": {
-        "message": "Above position offset:",
+        "message": "Μετατόπιση πάνω θέσης:",
         "description": "[options] Above offset option"
     },
     "optAbovePositionOffsetTooltip": {
-        "message": "Amount to vertically offset the text in the above position (positive values move text up, negative values move text down)",
+        "message": "Κατακόρυφη μετατόπιση του κειμένου στην πάνω θέση (θετικές τιμές μετακινούν προς τα πάνω, αρνητικές προς τα κάτω)",
         "description": "[options] Tooltip for above position offset"
     },
     "optOffsetUnitName": {
         "message": "px/%",
-        "description": "[options] Unit name (pixel) for offset amount"
-    },
-    "optBelowPositionOffsetUnit": {
-        "message": "Unit Type:",
-        "description": "[options] Set unit type for below offset"
+        "description": "[options] Unit badge showing pixels or percent ('px/%') for text offset input."
     },
     "optBelowPositionOffsetUnitTooltip": {
-        "message": "Choose between pixel or percentage based offset",
+        "message": "Επιλέξτε μετατόπιση σε pixel ή ποσοστό",
         "description": "[options] Tooltip for setting unit for below position offset"
     },
     "optBelowPositionOffsetUnitPixel": {
         "message": "px",
-        "description": "[options] unit type pixel"
+        "description": "[options] Unit dropdown option: pixel ('px'). Keep identical to optAbovePositionOffsetUnitPixel."
     },
     "optBelowPositionOffsetUnitPercent": {
         "message": "%",
-        "description": "[options] Unit type percent"
-    },
-    "optAbovePositionOffsetUnit": {
-        "message": "Unit Type:",
-        "description": "[options] Set unit type for above offset"
+        "description": "[options] Unit dropdown option: percent ('%'). Keep identical to optAbovePositionOffsetUnitPercent."
     },
     "optAbovePositionOffsetUnitTooltip": {
-        "message": "Choose between pixel or percentage based offset",
+        "message": "Επιλέξτε μετατόπιση σε pixel ή ποσοστό",
         "description": "[options] Tooltip for setting unit for above position offset"
     },
     "optAbovePositionOffsetUnitPixel": {
         "message": "px",
-        "description": "[options] unit type pixel"
+        "description": "[options] Unit dropdown option: pixel ('px'). Keep identical to optBelowPositionOffsetUnitPixel."
     },
     "optAbovePositionOffsetUnitPercent": {
         "message": "%",
-        "description": "[options] Unit type percent"
+        "description": "[options] Unit dropdown option: percent ('%'). Keep identical to optBelowPositionOffsetUnitPercent."
     },
     "optUseClipboardNameWhenSavingTooltip": {
-        "message": "Use the text in the clipboard as the file name when saving an image",
+        "message": "Χρήση του κειμένου στο πρόχειρο ως ονόματος αρχείου κατά την αποθήκευση εικόνας",
         "description": "[options] Tooltip for use clipboard text as file name option"
     },
     "optUseClipboardNameWhenSaving": {
-        "message": "Use clipboard text as file name",
+        "message": "Χρήση κειμένου προχείρου ως ονόματος αρχείου",
         "description": "[options] Use clipboard text as file name option"
     },
     "optDisplayImageLoaderTooltip": {
-        "message": "Εμφάνιση ενός μικρού περιστρεφόμενου μηχανισμού καθώς η εικόνα φορτώνεται (πράσινο: φόρτωση, κόκκινο: σφάλμα). Το κόκκινο φτερό είναι προαιρετικό.",
+        "message": "Εμφάνιση ενός μικρού δείκτη φόρτωσης καθώς φορτώνει η εικόνα (πράσινος: φόρτωση, κόκκινος: σφάλμα). Ο κόκκινος δείκτης είναι προαιρετικός.",
         "description": "[options] Tooltip for display image loader option"
     },
     "optDisplayImageLoader": {
-        "message": "Εμφάνιση ενός κόκκινου σβούρας όταν η φόρτωση εικόνας απέτυχε",
+        "message": "Εμφάνιση κόκκινου δείκτη φόρτωσης όταν αποτυγχάνει η φόρτωση εικόνας",
         "description": "[options] Display image loader option"
     },
     "optUseSeparateTabOrWindowForUnloadableUrlsTooltip": {
@@ -760,7 +712,7 @@
         "description": "[options] Tooltip for using separate tab or window for unloadable urls option"
     },
     "optUseSeparateTabOrWindowForUnloadableUrls": {
-        "message": "Προσπαθήστε να ανοίγετε μη φορτώσιμα urls σε ξεχωριστά:",
+        "message": "Προσπάθεια ανοίγματος μη φορτώσιμων URL σε ξεχωριστό:",
         "description": "[options] Use separate tab or window for unloadable urls option"
     },
     "optUseSeparateTabForUnloadableUrls": {
@@ -776,20 +728,20 @@
         "description": "[options] Tooltip for download folder option"
     },
     "optDownloadFolderPlaceholder": {
-        "message": "Παράδειγμα: ζώα/γάτες",
+        "message": "Παράδειγμα: animals/cats",
         "description": "[options] Placeholder for download folder option"
     },
     "optDownloadFolder": {
-        "message": "Save images, videos & audios to folder: Downloads/",
-        "description": "[options] Download folder option"
+        "message": "Αποθήκευση εικόνων, βίντεο & ήχου στον φάκελο: Downloads/",
+        "description": "[options] Label directly before subfolder input. Keep the literal 'Downloads/' prefix."
     },
     "optRenameDownloadsTooltip": {
-        "message": "Prefix original names of downloads with origin, size, duration and so on for easier management",
+        "message": "Προσθέστε πρόθεμα με προέλευση, μέγεθος, διάρκεια κ.λπ. στα αρχικά ονόματα λήψεων για ευκολότερη διαχείριση",
         "description": "[options] Tooltip for rename downloads option"
     },
     "optRenameDownloads": {
-        "message": "Rename saved files by adding:",
-        "description": "[options] Rename downloads option"
+        "message": "Μετονομασία αποθηκευμένων αρχείων με προσθήκη:",
+        "description": "[options] Label preceding five compact checkbox chips (origin, size, duration, index, caption) that prefix saved filenames."
     },
     "optAddDownloadOriginTooltip": {
         "message": "Προσθήκη προέλευσης (π.χ. www.deviantart.com)",
@@ -797,63 +749,63 @@
     },
     "optAddDownloadOrigin": {
         "message": "προέλευση",
-        "description": "[options] Add download origin option"
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends source hostname to saved filenames."
     },
     "optAddDownloadSizeTooltip": {
-        "message": "Προσθέστε το μέγεθος (ΠxΥ) σε pixels (π.χ. 1024x750)",
+        "message": "Προσθήκη μεγέθους (ΠxΥ) σε pixels (π.χ. 1024x750)",
         "description": "[options] Tooltip for add download size option"
     },
     "optAddDownloadSize": {
         "message": "μέγεθος",
-        "description": "[options] Add download size option"
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends pixel dimensions (WxH) to saved filenames."
     },
     "optAddDownloadDurationTooltip": {
-        "message": "Προσθέστε τη διάρκεια (hh mm ss) του βίντεο (π.χ. 00 16 35)",
+        "message": "Προσθήκη διάρκειας βίντεο (hh mm ss, π.χ. 00 16 35)",
         "description": "[options] Tooltip for add download duration option"
     },
     "optAddDownloadDuration": {
         "message": "διάρκεια",
-        "description": "[options] Add download duration option"
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends video duration to saved filenames."
     },
     "optAddDownloadIndexTooltip": {
-        "message": "Add index of image in gallery (e.g: third image out of ten: 03-10)",
+        "message": "Προσθήκη αύξοντος αριθμού εικόνας στη συλλογή (π.χ. τρίτη εικόνα από τις δέκα: 03-10)",
         "description": "[options] Tooltip for add download index option"
     },
     "optAddDownloadIndex": {
-        "message": "index",
-        "description": "[options] Add download index option"
+        "message": "δείκτης",
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends gallery index (e.g. 03-10) to saved filenames."
     },
     "optAddDownloadCaptionTooltip": {
-        "message": "Add caption (e.g: Mona Lisa by Leonardo da Vinci)",
+        "message": "Προσθήκη λεζάντας (π.χ. Μόνα Λίζα του Λεονάρντο ντα Βίντσι)",
         "description": "[options] Tooltip for add download caption option"
     },
     "optAddDownloadCaption": {
-        "message": "caption",
-        "description": "[options] Add download caption option"
+        "message": "λεζάντα",
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends caption to saved filenames."
     },
     "optDownloadReplaceOriginalFilenameTooltip": {
-        "message": "Replace original filename or remove it if no value supplied (extension is preserved)",
+        "message": "Αντικαταστήστε το αρχικό όνομα αρχείου ή αφαιρέστε το αν δεν δοθεί τιμή (η επέκταση διατηρείται)",
         "description": "[options] Tooltip for replace original filename when downloading option"
     },
     "optDownloadReplaceOriginalFilenamePlaceholder": {
-        "message": "Example: fullsize_image",
-        "description": "[options] Placeholder for download folder option"
+        "message": "Παράδειγμα: fullsize_image",
+        "description": "[options] Placeholder example for replacement filename (without extension)."
     },
     "optDownloadReplaceOriginalFilename": {
-        "message": "On save, replace original filename by:",
+        "message": "Κατά την αποθήκευση, αντικατάσταση αρχικού ονόματος αρχείου με:",
         "description": "[options] Replace original filename when downloading option"
     },
     "optResetAllBannedImagesTooltip": {
-        "message": "After reset, all banned images, videos & audio tracks can be zoomed again",
+        "message": "Μετά την επαναφορά, όλες οι αποκλεισμένες εικόνες, βίντεο και ηχητικά κομμάτια θα μπορούν να μεγεθύνονται ξανά",
         "description": "[options] Tooltip for reset all banned images option"
     },
     "optResetAllBannedImages": {
-        "message": "Reset all banned images, videos & audio tracks",
+        "message": "Επαναφορά όλων των αποκλεισμένων εικόνων, βίντεο και ηχητικών κομματιών",
         "description": "[options] Reset all banned images option"
     },
     "optButtonResetAllBannedImages": {
-        "message": "Reset",
-        "description": "[options] Reset all banned images button"
+        "message": "Επαναφορά",
+        "description": "[options] Reset button label on Advanced tab next to banned media reset. Keep identical to optButtonReset."
     },
     "optSectionTroubleshooting": {
         "message": "Αντιμετώπιση προβλημάτων",
@@ -864,7 +816,7 @@
         "description": "[options] Tooltip for enable debug option"
     },
     "optEnableDebug": {
-        "message": "Ενεργοποίηση της καταγραφής εντοπισμού σφαλμάτων",
+        "message": "Ενεργοποίηση καταγραφής εντοπισμού σφαλμάτων",
         "description": "[options] Enable debug option"
     },
     "optSectionSupportedFormats": {
@@ -872,47 +824,47 @@
         "description": "[options] Page section for supported formats"
     },
     "optSupportedImageFormats": {
-        "message": "Εικόνες :",
-        "description": "[options] Page section for supported image formats"
+        "message": "Εικόνες:",
+        "description": "[options] Inline group label before supported image format chips on Advanced tab."
     },
     "optSupportedVideoFormats": {
-        "message": "Βίντεο :",
-        "description": "[options] Page section for supported video formats"
+        "message": "Βίντεο:",
+        "description": "[options] Inline group label before supported video format chips on Advanced tab."
     },
     "optSupportedAudioFormats": {
-        "message": "Ήχος :",
-        "description": "[options] Page section for supported audio formats"
+        "message": "Ήχος:",
+        "description": "[options] Inline group label before supported audio format chips on Advanced tab."
     },
     "optSectionImportExportSettings": {
-        "message": "Import/Export",
+        "message": "Εισαγωγή/Εξαγωγή",
         "description": "[options] Page section for import/export"
     },
     "optSectionImportExportSettingsTooltip": {
-        "message": "Press export to get a string of your current settings. Press import to load your pasted settings",
-        "description": "[options] Tooltip for input and export options"
+        "message": "Πατήστε εξαγωγή για να λάβετε ένα κείμενο με τις τρέχουσες ρυθμίσεις σας. Πατήστε εισαγωγή για να φορτώσετε τις ρυθμίσεις που επικολλήσατε",
+        "description": "[options] Tooltip for import and export settings controls."
     },
     "optImportExportTextArea": {
-        "message": "Paste your saved settings here",
+        "message": "Επικολλήστε εδώ τις αποθηκευμένες ρυθμίσεις σας",
         "description": "[options] Placeholder for import and export text area"
     },
     "optButtonImportSettings": {
-        "message": "Import",
+        "message": "Εισαγωγή",
         "description": "[options] Import a save string from the textarea"
     },
     "optButtonExportSettings": {
-        "message": "Export",
+        "message": "Εξαγωγή",
         "description": "[options] Export a save string into the textarea"
     },
     "optImport": {
-        "message": "Import Success!",
+        "message": "Η εισαγωγή ολοκληρώθηκε!",
         "description": "[options] Notification after successful import to options"
     },
     "optImportFailed": {
-        "message": "Import Failed",
+        "message": "Η εισαγωγή απέτυχε",
         "description": "[options] Notification after failed import to options"
     },
     "optPageFAQ": {
-        "message": "ΣΥΧΝΈΣ ΕΡΩΤΉΣΕΙΣ",
+        "message": "Συχνές ερωτήσεις",
         "description": "[options] Page title for FAQ"
     },
     "optSectionFAQ": {
@@ -920,44 +872,44 @@
         "description": "[options] Page section for Frequently Asked Questions"
     },
     "optFAQ_Q1": {
-        "message": "I edited some options, but I see no changes.",
+        "message": "Άλλαξα ορισμένες επιλογές, αλλά δεν βλέπω αλλαγές.",
         "description": "[options] FAQ Question 1"
     },
     "optFAQ_A1_AutoSave": {
-        "message": "Options are saved automatically as soon as you change them (no Save button needed).",
+        "message": "Οι επιλογές αποθηκεύονται αυτόματα μόλις τις αλλάξετε (δεν χρειάζεται κουμπί Αποθήκευσης).",
         "description": "[options] FAQ Answer 1 part 1 (auto-save)"
     },
     "optFAQ_Reload": {
-        "message": "Reload the page (F5) if a setting doesn't apply immediately.",
+        "message": "Ανανεώστε τη σελίδα (F5) αν μια ρύθμιση δεν εφαρμοστεί αμέσως.",
         "description": "[options] FAQ generic reload hint"
     },
     "optFAQ_OpenSetting": {
-        "message": "Open setting",
+        "message": "Άνοιγμα ρύθμισης",
         "description": "[options] Link label in FAQ that jumps directly to a setting"
     },
     "optFAQ_Q2": {
-        "message": "Θέλω να αποκρύψω τον κέρσορα του ποντικιού σε μεγεθυμένη εικόνα ή βίντεο.",
+        "message": "Θέλω να αποκρύψω τον δρομέα του ποντικιού σε μεγεθυμένη εικόνα ή βίντεο.",
         "description": "[options] FAQ Question 2"
     },
     "optFAQ_A2_1": {
-        "message": "Στις Επιλογές -> Γενικά -> Καθυστερήσεις, ενεργοποιήστε την επιλογή \"Απόκρυψη του δρομέα του ποντικιού\".",
-        "description": "[options] FAQ Answer 2 part 1"
+        "message": "Στις Επιλογές -> Γενικά -> Καθυστερήσεις, ενεργοποιήστε την επιλογή \"Απόκρυψη δρομέα ποντικιού\"",
+        "description": "[options] FAQ instruction referencing UI path. Match translated labels for optPageGeneral, optSectionDelays, and optHideMouseCursor (without the trailing 'after:')."
     },
     "optFAQ_Q3": {
-        "message": "Χρειάζομαι το HoverZoom+ να είναι ενεργό μόνο για ορισμένες τοποθεσίες.",
+        "message": "Θέλω το HoverZoom+ να είναι ενεργό μόνο για ορισμένους ιστότοπους.",
         "description": "[options] FAQ Question 3"
     },
     "optFAQ_A3_1": {
         "message": "Π.χ. για να ενεργοποιήσετε το HoverZoom+ στο DeviantArt.com & 1X.com:",
-        "description": "[options] FAQ Answer 3 part 1"
+        "description": "[options] FAQ Answer 3 intro. Keep literal domain examples 'DeviantArt.com' and '1X.com'."
     },
     "optFAQ_A3_2": {
-        "message": "Στις Επιλογές -> Τοποθεσίες, ενεργοποιήστε τη \"Λειτουργία λευκής λίστας\".",
-        "description": "[options] FAQ Answer 3 part 2"
+        "message": "Στις Επιλογές -> Ιστότοποι, ενεργοποιήστε τη \"Λειτουργία λευκής λίστας\"",
+        "description": "[options] FAQ instruction referencing UI path. Match translated labels for optPageSites and optWhitelistMode."
     },
     "optFAQ_A3_3": {
-        "message": "Προσθέστε τα DeviantArt.com & 1X.com στη λίστα URL (δεν λαμβάνεται υπόψη η πεζότητα)",
-        "description": "[options] FAQ Answer 3 part 3"
+        "message": "Προσθέστε τα DeviantArt.com & 1X.com στη λίστα URL (χωρίς διάκριση πεζών/κεφαλαίων)",
+        "description": "[options] FAQ Answer 3 step. Keep literal domain examples 'DeviantArt.com' and '1X.com'."
     },
     "optFAQ_Q4": {
         "message": "Θέλω να κάνω ζουμ σε μια εικόνα ή ένα βίντεο στο αρχικό του μέγεθος, ακόμη και αν είναι μεγαλύτερο από την οθόνη.",
@@ -965,39 +917,35 @@
     },
     "optFAQ_A4_1": {
         "message": "Περάστε με το ποντίκι πάνω από μια εικόνα ή ένα βίντεο και, στη συνέχεια, κλειδώστε το στην οθόνη (προεπιλεγμένο πλήκτρο ενέργειας: \"L\")",
-        "description": "[options] FAQ Answer 4 part 1"
+        "description": "[options] FAQ Answer 4 step 1. Keep literal default lock key \"L\" unchanged."
     },
     "optFAQ_A4_2": {
         "message": "Η εικόνα ή το βίντεο εμφανίζεται τώρα σε πλήρες μέγεθος. Μπορείτε να μεγεθύνετε ή να σμικρύνετε χρησιμοποιώντας τον τροχό του ποντικιού.",
         "description": "[options] FAQ Answer 4 part 2"
     },
     "optFAQ_Q5": {
-        "message": "Τα πλήκτρα δράσης δεν λειτουργούν!",
+        "message": "Τα πλήκτρα ενέργειας δεν λειτουργούν!",
         "description": "[options] FAQ Question 5"
     },
     "optFAQ_A5_1": {
-        "message": "Μερικές φορές τα πλήκτρα δράσης φαίνεται να είναι σπασμένα, αυτό συμβαίνει συνήθως όταν η σελίδα έχει χάσει την εστίαση.",
+        "message": "Μερικές φορές τα πλήκτρα ενέργειας φαίνεται να μη λειτουργούν, συνήθως όταν η σελίδα έχει χάσει την εστίαση.",
         "description": "[options] FAQ Answer 5 part 1"
     },
     "optFAQ_A5_2": {
-        "message": "Απλά κάντε κλικ οπουδήποτε στη σελίδα για να επανακτήσετε την εστίαση.",
+        "message": "Απλώς κάντε κλικ οπουδήποτε στη σελίδα για να επανακτήσετε την εστίαση.",
         "description": "[options] FAQ Answer 5 part 2"
     },
     "optFAQ_A5_3": {
-        "message": "Στις Επιλογές -> Για προχωρημένους, μπορείτε να ενεργοποιήσετε την επιλογή \"Ενεργοποίηση μηνύματος επικάλυψης εστίασης στα πλήκτρα ενεργειών\", ώστε να λαμβάνετε ένα προειδοποιητικό μήνυμα όταν χάνεται η εστίαση.",
-        "description": "[options] FAQ Answer 5 part 3"
+        "message": "Στις Επιλογές -> Για προχωρημένους, μπορείτε να ενεργοποιήσετε την επιλογή \"Ενεργοποίηση μηνύματος επικάλυψης εστίασης πλήκτρων ενέργειας\", ώστε να λαμβάνετε ένα προειδοποιητικό μήνυμα όταν χάνεται η εστίαση.",
+        "description": "[options] FAQ instruction referencing UI path. Match translated labels for optPageAdvanced and optEnableNoFocusMsg."
     },
     "optFAQ_Q7": {
-        "message": "I hover an image or video but sometimes nothing happens!",
+        "message": "Περνάω το ποντίκι πάνω από μια εικόνα ή βίντεο, αλλά μερικές φορές δεν συμβαίνει τίποτα!",
         "description": "[options] FAQ Question 7"
     },
     "optFAQ_A7": {
-        "message": "Scroll down or click anywhere on page to wake up HoverZoom+!",
+        "message": "Κάντε κύλιση προς τα κάτω ή κλικ οπουδήποτε στη σελίδα για να αφυπνίσετε το HoverZoom+!",
         "description": "[options] FAQ Answer 7"
-    },
-    "optPixelsUnitName": {
-        "message": "pixels",
-        "description": "[options] Unit name (pixels)"
     },
     "optActionKeyTitle": {
         "message": "Ενεργοποίηση του HoverZoom+",
@@ -1020,7 +968,7 @@
         "description": "[options] Action key title"
     },
     "optCloseKeyDescription": {
-        "message": "Πατήστε αυτό το πλήκτρο για να κλείσετε την εικόνα ή το βίντεο με μεγέθυνση.",
+        "message": "Πατήστε αυτό το πλήκτρο για να κλείσετε τη μεγεθυμένη εικόνα ή βίντεο.",
         "description": "[options] Action key description"
     },
     "optHideKeyTitle": {
@@ -1028,15 +976,15 @@
         "description": "[options] Action key title"
     },
     "optHideKeyDescription": {
-        "message": "Κρατώντας πατημένο αυτό το πλήκτρο αποκρύπτεται η εικόνα ή το βίντεο με μεγέθυνση. Χρησιμοποιήστε το όταν η εικόνα αποκρύπτει στοιχεία που εμφανίζονται επίσης κατά το mouseover.",
+        "message": "Κρατώντας πατημένο αυτό το πλήκτρο, αποκρύπτεται η μεγεθυμένη εικόνα ή βίντεο. Χρησιμοποιήστε το όταν η εικόνα κρύβει στοιχεία που εμφανίζονται όταν περνάτε το ποντίκι από πάνω.",
         "description": "[options] Action key description"
     },
     "optBanKeyTitle": {
-        "message": "Ban image",
+        "message": "Αποκλεισμός εικόνας",
         "description": "[options] Action key title"
     },
     "optBanKeyDescription": {
-        "message": "Holding this key down adds the zoomed image or video to ban list. Use it when you do not want an image or video to be zoomed again on this page.",
+        "message": "Κρατώντας πατημένο αυτό το πλήκτρο, προστίθεται η μεγεθυμένη εικόνα ή βίντεο στη λίστα αποκλεισμού. Χρησιμοποιήστε το όταν δεν θέλετε μια εικόνα ή βίντεο να μεγεθύνεται ξανά σε αυτή τη σελίδα.",
         "description": "[options] Action key description"
     },
     "optOpenImageInWindowKeyTitle": {
@@ -1052,7 +1000,7 @@
         "description": "[options] Action key title"
     },
     "optOpenImageInTabKeyDescription": {
-        "message": "Πατήστε αυτό το πλήκτρο για να ανοίξετε την εικόνα ή το βίντεο που βλέπετε αυτή τη στιγμή σε μια νέα καρτέλα. Πατήστε ξανά αυτό το πλήκτρο για να κλείσετε την καρτέλα. Shift+πλήκτρο ανοίγει την εικόνα σε μια καρτέλα φόντου.",
+        "message": "Πατήστε αυτό το πλήκτρο για να ανοίξετε την εικόνα ή το βίντεο που βλέπετε αυτή τη στιγμή σε μια νέα καρτέλα. Πατήστε ξανά αυτό το πλήκτρο για να κλείσετε την καρτέλα. Το Shift+πλήκτρο ανοίγει την εικόνα σε καρτέλα στο παρασκήνιο.",
         "description": "[options] Action key description"
     },
     "optLockImageKeyTitle": {
@@ -1060,7 +1008,7 @@
         "description": "[options] Action key title"
     },
     "optLockImageKeyDescription": {
-        "message": "Πατήστε αυτό το πλήκτρο για να κλειδώσετε την εικόνα ή το βίντεο στο κέντρο της σελίδας, επιτρέποντάς σας να κάνετε ζουμ και να μετακινηθείτε. Πατήστε το πλήκτρο close ή κάντε κλικ έξω από την εικόνα για να ξεκλειδώσετε.",
+        "message": "Πατήστε αυτό το πλήκτρο για να κλειδώσετε την εικόνα ή το βίντεο στο κέντρο της σελίδας, επιτρέποντάς σας να κάνετε ζουμ και να μετακινηθείτε. Πατήστε το πλήκτρο κλεισίματος ή κάντε κλικ έξω από την εικόνα για να ξεκλειδώσετε.",
         "description": "[options] Action key description"
     },
     "optSaveImageKeyTitle": {
@@ -1068,15 +1016,15 @@
         "description": "[options] Action key title"
     },
     "optSaveImageKeyDescription": {
-        "message": "Press this key to save the image or video you are currently viewing. (Requires 'Enable saving media with action key' to be checked)",
-        "description": "[options] Action key description"
+        "message": "Πατήστε αυτό το πλήκτρο για να αποθηκεύσετε την εικόνα ή το βίντεο που βλέπετε αυτή τη στιγμή. (Απαιτεί να είναι επιλεγμένο το 'Ενεργοποίηση αποθήκευσης πολυμέσων με πλήκτρο ενέργειας')",
+        "description": "[options] Action key description. Match the translated label for optAllowMediaSaving."
     },
     "optFullZoomKeyTitle": {
         "message": "Ενεργοποίηση πλήρους ζουμ",
         "description": "[options] Action key title"
     },
     "optFullZoomKeyDescription": {
-        "message": "Όταν κρατάτε πατημένο αυτό το πλήκτρο, η εικόνα εμφανίζεται χρησιμοποιώντας όλο το διαθέσιμο χώρο. Χρήσιμο μόνο για εικόνες υψηλής ανάλυσης.",
+        "message": "Όταν κρατάτε πατημένο αυτό το πλήκτρο, η εικόνα εμφανίζεται χρησιμοποιώντας όλον τον διαθέσιμο χώρο. Χρήσιμο μόνο για εικόνες υψηλής ανάλυσης.",
         "description": "[options] Action key description"
     },
     "optCopyImageKeyTitle": {
@@ -1104,7 +1052,7 @@
         "description": "[options] Action key description"
     },
     "optNextImgKeyTitle": {
-        "message": "Δείτε την επόμενη εικόνα σε μια γκαλερί",
+        "message": "Προβολή επόμενης εικόνας σε γκαλερί",
         "description": "[options] Action key title"
     },
     "optNextImgKeyDescription": {
@@ -1116,87 +1064,87 @@
         "description": "[options] Action key title"
     },
     "optFlipImageKeyDescription": {
-        "message": "Πατήστε αυτό το πλήκτρο για να γυρίσετε την εικόνα εναλλάξ κάθετα και οριζόντια. Χρήσιμο για την ανάγνωση κειμένων και λογότυπων σε εικόνες ή βίντεο με καθρέφτη.",
+        "message": "Πατήστε αυτό το πλήκτρο για να αναστρέψετε την εικόνα εναλλάξ κάθετα και οριζόντια. Χρήσιμο για την ανάγνωση κειμένων και λογότυπων σε κατοπτρισμένες εικόνες ή βίντεο.",
         "description": "[options] Action key description"
     },
-    "optrotateImageKeyTitle": {
-        "message": "Rotate image",
-        "description": "[options] Action key title"
+    "optRotateImageKeyTitle": {
+        "message": "Περιστροφή εικόνας",
+        "description": "[options] Action key title. Rotates the image or video."
     },
-    "optrotateImageKeyDescription": {
-        "message": "Press this key to rotate image.",
-        "description": "[options] Action key description"
+    "optRotateImageKeyDescription": {
+        "message": "Πατήστε αυτό το πλήκτρο για να περιστρέψετε την εικόνα.",
+        "description": "[options] Action key description. Rotates the image or video."
     },
     "optFooterSourceCode": {
         "message": "Πηγαίος κώδικας",
         "description": "[options] Source code link in page footer"
     },
     "optFooterChangelog": {
-        "message": "Changelog",
+        "message": "Αρχείο αλλαγών",
         "description": "[options] Changelog link in page footer"
     },
     "optFooterReportIssue": {
-        "message": "Αναφέρετε ένα σφάλμα",
+        "message": "Αναφορά σφάλματος",
         "description": "[options] Report a bug link in page footer"
     },
     "optFooterVersionCopyright": {
-        "message": "Version $1 - © 2014-$2 Oleg Anashkin",
-        "description": "[options] Copyright and version number in page footer"
+        "message": "Έκδοση $1 - © 2014-$2 Oleg Anashkin",
+        "description": "[options] Copyright and version line in sidebar footer. '$1' is version, '$2' is current year. Keep '$1', '$2', '2014-$2', and 'Oleg Anashkin' unchanged."
     },
     "msgClickPageToPlayVideo": {
-        "message": "κάντε κλικ οπουδήποτε στη σελίδα και μετά ξανακάνετε hover",
-        "description": "User must interact with the document first to play video: https://goo.gl/xX8pDD"
+        "message": "κάντε κλικ οπουδήποτε στη σελίδα και περάστε ξανά το ποντίκι από πάνω",
+        "description": "[viewer] Overlay message shown when browser autoplay policy requires a click on the page before playing zoomed video."
     },
     "msgClickPageToActivateActionKeys": {
-        "message": "κάντε κλικ οπουδήποτε στη σελίδα για να ενεργοποιήσετε τα Action Keys",
-        "description": "Action keys are active only if page is focused"
+        "message": "κάντε κλικ οπουδήποτε στη σελίδα για να ενεργοποιήσετε τα πλήκτρα ενέργειας",
+        "description": "[viewer] One-time overlay warning shown when the page lacks focus and action keys cannot fire."
     },
     "optTheme": {
-        "message": "Theme:",
+        "message": "Θέμα:",
         "description": "[options] Theme selector label"
     },
     "optThemeSystem": {
-        "message": "System",
+        "message": "Σύστημα",
         "description": "[options] Follow operating system color scheme"
     },
     "optThemeLight": {
-        "message": "Light",
+        "message": "Φωτεινό",
         "description": "[options] Light color scheme"
     },
     "optThemeDark": {
-        "message": "Dark",
+        "message": "Σκοτεινό",
         "description": "[options] Dark color scheme"
     },
     "optFilterPluginsPlaceholder": {
-        "message": "Filter plugins...",
+        "message": "Φιλτράρισμα plugins...",
         "description": "[options] Search placeholder for filtering plugins list"
     },
     "optPluginCount": {
-        "message": "$1 of $2 enabled",
-        "description": "[options] Count of enabled plugins out of total"
+        "message": "$1 από $2 ενεργοποιημένα",
+        "description": "[options] Counter in Plugins toolbar. '$1' is enabled count, '$2' is total count. Keep '$1' and '$2' unchanged."
     },
     "optButtonResetConfirm": {
-        "message": "Click again to confirm",
-        "description": "[options] Confirmation prompt shown on first click of Reset button"
+        "message": "Κάντε κλικ ξανά για επιβεβαίωση",
+        "description": "[popup] Inline confirmation label shown on Reset button after first click (2-click confirm)."
     },
     "optResetConfirmMessage": {
-        "message": "Reset all Hover Zoom+ options to factory defaults?",
-        "description": "[options] Confirmation dialog text before resetting all options to factory defaults"
+        "message": "Επαναφορά όλων των επιλογών του Hover Zoom+ στις εργοστασιακές ρυθμίσεις;",
+        "description": "[options] Confirmation dialog body text before resetting all options to factory defaults."
     },
     "optResetDone": {
-        "message": "Options reset to factory settings.",
+        "message": "Οι επιλογές επανήλθαν στις εργοστασιακές ρυθμίσεις.",
         "description": "[options] Notification after resetting options to factory settings"
     },
     "optButtonCopy": {
-        "message": "Copy",
+        "message": "Αντιγραφή",
         "description": "[options] Copy exported settings button label"
     },
     "optCopied": {
-        "message": "Copied to clipboard.",
+        "message": "Αντιγράφηκε στο πρόχειρο.",
         "description": "[options] Notification after copying exported settings"
     },
     "popUnavailableSite": {
-        "message": "Not available on this page",
-        "description": "[popup] Shown when per-site toggle cannot be used on browser internal pages"
+        "message": "Μη διαθέσιμο σε αυτή τη σελίδα",
+        "description": "[popup] Status text shown on browser internal pages (chrome://, about:, store pages) where the per-site toggle cannot be used."
     }
 }
