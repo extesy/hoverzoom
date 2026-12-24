@@ -1,5 +1,11 @@
-在你喜愛的所有網站（如 Facebook、Amazon 等）上放大圖片或影片。 只要將滑鼠懸停在支援網站上的任何圖片，擴充功能就會自動將圖片放大到完整尺寸，並確保圖片仍適合瀏覽器視窗。
+Hover your mouse over any image or video thumbnail to see it at full size, automatically scaled to fit your browser window. No need to click through links or open extra tabs just to view a picture.
 
-這是原始 HoverZoom 擴充功能的開源版本，原始版本如今被惡意軟體攻擊並已從商店刪除。 在此版本中，所有惡意軟體均已移除，修復了許多錯誤並新增了多項功能。 本擴充功能完全不會收集任何統計資料。 唯一需要的權限是存取所有網站資料（以擷取完整圖片），以及選用權限：存取瀏覽器歷史記錄、下載/儲存圖片，或取得分頁網址以供特定網站設定。
+Features:
+- Works on over 350 websites (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr, and many more), plus direct image, video, and audio links anywhere on the web.
+- Supports multi-image galleries (scroll or use arrow keys to switch images) and inline video/audio playback.
+- Keyboard and mouse shortcuts to lock, zoom, and pan previews, save files, copy images or links, or require a hold key before zooming.
+- Disable the extension on specific sites, or switch to whitelist mode, directly from the toolbar popup.
 
-有時候網站會改版，這時擴充功能也需要進行更新。 若放大功能無法運作，請透過「支援」標籤或 https://github.com/extesy/hoverzoom/issues 頁面回報問題。
+Hover Zoom+ is free, open source, and does not collect any user data or analytics. Site access is used only to find and load full-size images and videos. Downloading files and adding viewed links to browser history use optional permissions that are only requested if you turn those features on.
+
+Websites sometimes change their layout, which can break zooming until the extension is updated. If something stops working, please report it in the Support tab or on GitHub: https://github.com/extesy/hoverzoom/issues
