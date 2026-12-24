@@ -1,94 +1,62 @@
 {
     "extName": {
-        "message": "हॉवर ज़ूम +",
-        "description": "Extension name"
+        "message": "Hover Zoom+",
+        "description": "Extension brand name displayed in toolbar, store listings, and headers. Do not translate."
     },
     "extShortName": {
         "message": "HoverZoom",
-        "description": "Short extension name"
+        "description": "Short internal extension name. Do not translate."
     },
     "extDescription": {
-        "message": "ज़ूम छवियों/वीडियो पर सभी अपने पसंदीदा वेबसाइटों के साथ (Facebook, अमेज़न, आदि). बस अपने माउस मंडराना पर छवि विस्तार करने के लिए ।",
-        "description": "Extension description in Chrome webstore (max. 132 characters)"
-    },
-    "popDisableForAllSites": {
-        "message": "सभी साइट्स के लिए अक्षम करें",
-        "description": "[popup] Disable the extension"
-    },
-    "popAllowPerSiteToggle": {
-        "message": "की अनुमति प्रति-साइट एक्सटेंशन कॉन्फ़िगरेशन",
-        "description": "[popup] Allow per-site extension configuration"
+        "message": "पसंदीदा वेबसाइटों (Facebook, Amazon आदि) पर छवियाँ/वीडियो ज़ूम करें। बड़ा देखने के लिए बस माउस छवि पर ले जाएँ।",
+        "description": "Short extension description for Chrome Web Store listing (strict max. 132 characters)."
     },
     "popDisableForSite": {
-        "message": "के लिए अक्षम $1",
-        "description": "[popup] Disables the extension for a specific site"
+        "message": "$1 के लिए अक्षम करें",
+        "description": "[popup] Toggle label in blacklist mode. '$1' is replaced with the current site hostname (e.g. reddit.com). Keep '$1' unchanged."
     },
     "popEnableForSite": {
-        "message": "सक्षम के लिए $1",
-        "description": "[popup] Enables the extension for a specific site"
-    },
-    "popPreloadImages": {
-        "message": "प्रीलोड ज़ूम छवियों",
-        "description": "[popup] Preload zoomed images"
-    },
-    "popPreloadingImages": {
-        "message": "एिं...",
-        "description": "[popup] Preloading zoomed images"
+        "message": "$1 के लिए सक्षम करें",
+        "description": "[popup] Toggle label in whitelist mode. '$1' is replaced with the current site hostname (e.g. reddit.com). Keep '$1' unchanged."
     },
     "popMoreOptions": {
-        "message": "और अधिक विकल्प",
+        "message": "अधिक विकल्प",
         "description": "[popup] More options"
     },
     "optTitle": {
-        "message": "होवर ज़ूम + विकल्प",
+        "message": "Hover Zoom+ विकल्प",
         "description": "[options] Page title"
     },
     "optButtonDisableAllPlugins": {
-        "message": "Disable all",
-        "description": "[options] disable all plugins button label"
+        "message": "सभी अक्षम करें",
+        "description": "[options] Button label on Plugins tab to disable all visible plugins. Use an antonym pair with optButtonEnableAllPlugins (Disable/Enable)."
     },
     "optButtonEnableAllPlugins": {
-        "message": "Enable all",
-        "description": "[options] enable all plugins button label"
-    },
-    "optButtonSave": {
-        "message": "सेव",
-        "description": "[options] Save button label"
+        "message": "सभी सक्षम करें",
+        "description": "[options] Button label on Plugins tab to enable all visible plugins. Use an antonym pair with optButtonDisableAllPlugins (Enable/Disable)."
     },
     "optButtonCancel": {
         "message": "रद्द करें",
-        "description": "[options] Cancel button label"
+        "description": "[options] Cancel button label inside the Options reset confirmation dialog."
     },
     "optButtonReset": {
-        "message": "रीसेट",
-        "description": "[options] Reset button label"
+        "message": "रीसेट करें",
+        "description": "[options] Button label in Options sidebar footer, reset dialog, and Popup footer. Keep identical to optButtonResetAllBannedImages."
     },
     "optSaved": {
-        "message": "विकल्प सेव किये गए। कुछ सेटिंग्स को पेज रीफ्रेश करने की आवश्यकता हो सकती है।",
-        "description": "[options] Notification after saving options"
-    },
-    "optCancel": {
-        "message": "Modification(s) cancelled.",
-        "description": "[options] Notification after cancelling modification(s) to options"
-    },
-    "optReset": {
-        "message": "Options reset to factory settings, save to apply.",
-        "description": "[options] Notification after resetting options to factory settings"
+        "message": "विकल्प सहेजे गए। कुछ सेटिंग्स के लिए पेज रीफ़्रेश करना पड़ सकता है।",
+        "description": "[options] Toast notification shown after options are auto-saved."
     },
     "optPageGeneral": {
         "message": "सामान्य",
         "description": "[options] Page title for general options"
     },
     "optExtensionEnabled": {
-        "message": "होवर ज़ूम शुरू करें",
+        "message": "Hover Zoom सक्षम करें",
         "description": "[options] Enable Hover Zoom+ option"
     },
-    "optDarkMode": {
-        "message": "Dark mode",
-        "description": "[options] Enable dark mode for Options & Popup"
-    },
     "optSectionView": {
-        "message": "Viewer",
+        "message": "व्यूअर",
         "description": "[options] Page section for viewer options"
     },
     "optSectionVideo": {
@@ -96,215 +64,215 @@
         "description": "[options] Page section for video options"
     },
     "optSectionAudio": {
-        "message": "Audio",
+        "message": "ऑडियो",
         "description": "[options] Page section for audio options"
     },
     "optZoomFactor": {
-        "message": "इस कारक द्वारा ज़ूम की गई छवियों को बड़ा करें:",
+        "message": "ज़ूम की गई छवियों को इस गुणक से बड़ा करें:",
         "description": "[options] Adjust the size of zoomed images option"
     },
     "optZoomFactorUnitName": {
-        "message": "इतने बार",
-        "description": "[options] Unit name (percentage) for zoomed images size option"
+        "message": "गुना",
+        "description": "[options] Multiplier unit right after the zoom factor number (e.g. '2 times'), NOT clock time or percentage."
     },
     "optZoomFactorTooltip": {
-        "message": "ज़ूम की गई छवियों के आकार को इस राशि से गुणा करें",
+        "message": "ज़ूम की गई छवियों के आकार को इस संख्या से गुणा करें",
         "description": "[options] Tooltip for adjust the size of zoomed images option"
     },
     "optMaxWidth": {
-        "message": "Set max width of zoomed images:",
-        "description": "[options] Adjust the size of zoomed images option"
+        "message": "ज़ूम की गई छवियों की अधिकतम चौड़ाई:",
+        "description": "[options] Label before pixel input setting max width of zoomed images (0 = no limit)."
     },
     "optMaxWidthTooltip": {
-        "message": "Set max width of zoomed images by this amount (if 0 then no max width)",
-        "description": "[options] Tooltip for adjust the size of zoomed images option"
+        "message": "ज़ूम की गई छवियों की अधिकतम चौड़ाई तय करें (0 का अर्थ कोई सीमा नहीं)",
+        "description": "[options] Tooltip for max width of zoomed images option."
     },
     "optMaxHeight": {
-        "message": "Set max height of zoomed images:",
-        "description": "[options] Adjust the size of zoomed images option"
+        "message": "ज़ूम की गई छवियों की अधिकतम ऊँचाई:",
+        "description": "[options] Label before pixel input setting max height of zoomed images (0 = no limit)."
     },
     "optMaxHeightTooltip": {
-        "message": "Set max height of zoomed images by this amount (if 0 then no max height)",
-        "description": "[options] Tooltip for adjust the size of zoomed images option"
+        "message": "ज़ूम की गई छवियों की अधिकतम ऊँचाई तय करें (0 का अर्थ कोई सीमा नहीं)",
+        "description": "[options] Tooltip for max height of zoomed images option."
     },
     "optMaxSizeUnitName": {
         "message": "px",
-        "description": "[options] Unit name (px) for zoomed images size option"
+        "description": "[options] Unit badge ('px') for max width and max height inputs."
     },
     "optCaptionLocation": {
         "message": "कैप्शन की स्थिति:",
         "description": "[options] Adjust the position of the caption"
     },
     "optCaptionLocationTooltip": {
-        "message": "इमेज के ऊपर या नीचे कैप्शन देखें, या बिल्कुल नहीं",
+        "message": "छवि के ऊपर/नीचे कैप्शन देखें, या बिल्कुल नहीं",
         "description": "[options] Tooltip for adjusting the position of the caption"
     },
     "optCaptionLocationAbove": {
         "message": "ऊपर",
-        "description": "[options] Caption location option to put captions above the image"
+        "description": "[options] Caption dropdown option placing captions above the image. Keep identical to optDetailsLocationAbove."
     },
     "optCaptionLocationBelow": {
         "message": "नीचे",
-        "description": "[options] Caption location option to put captions below the image"
+        "description": "[options] Caption dropdown option placing captions below the image. Keep identical to optDetailsLocationBelow."
     },
     "optCaptionLocationNone": {
         "message": "कोई नहीं",
-        "description": "[options] Caption location option to disable captions"
+        "description": "[options] Caption dropdown option hiding captions completely. Keep identical to optDetailsLocationNone."
     },
     "optDetailsLocation": {
-        "message": "विवरण स्थिति:",
+        "message": "विवरण की स्थिति:",
         "description": "[options] Adjust the position of details"
     },
     "optDetailsLocationTooltip": {
-        "message": "चित्र के ऊपर या नीचे विवरण (आकार, प्रारूप...) देखें, या बिल्कुल नहीं",
+        "message": "छवि के ऊपर/नीचे विवरण (आकार, फ़ॉर्मैट...) देखें, या बिल्कुल नहीं",
         "description": "[options] Tooltip for adjusting the position of details"
     },
     "optDetailsLocationAbove": {
         "message": "ऊपर",
-        "description": "[options] Details location option to put details above the image"
+        "description": "[options] Details dropdown option placing metadata above the image. Keep identical to optCaptionLocationAbove."
     },
     "optDetailsLocationBelow": {
         "message": "नीचे",
-        "description": "[options] Details location option to put details below the image"
+        "description": "[options] Details dropdown option placing metadata below the image. Keep identical to optCaptionLocationBelow."
     },
     "optDetailsLocationNone": {
         "message": "कोई नहीं",
-        "description": "[options] Details location option to disable details"
+        "description": "[options] Details dropdown option hiding metadata completely. Keep identical to optCaptionLocationNone."
     },
     "optFontOutline": {
-        "message": "फ़ॉन्ट रूपरेखा",
-        "description": "[options] Outline option"
+        "message": "फ़ॉन्ट आउटलाइन",
+        "description": "[options] Checkbox label enabling white text with a thin black outline for caption and details legibility."
     },
     "optFontOutlineTooltip": {
-        "message": "यदि चेक किया गया है: कैप्शन और विवरण के लिए सफेद फ़ॉन्ट + पतली काली सीमा का उपयोग करें",
+        "message": "यदि चुना गया हो: कैप्शन और विवरण के लिए सफ़ेद फ़ॉन्ट और पतले काले बॉर्डर का उपयोग करें",
         "description": "[options] Tooltip for outline option"
     },
     "optMouseUnderlap": {
-        "message": "माउस कर्सर के नीचे ज़ूम की गई छवियों को बढ़ाएँ",
-        "description": "[options] Extend zoomed images below the mouse cursor option"
+        "message": "ज़ूम की गई छवियों को माउस कर्सर के नीचे फैलने दें",
+        "description": "[options] Toggle allowing zoomed previews to extend underneath the mouse cursor (when unchecked, previews shrink to avoid covering the cursor)."
     },
     "optMouseUnderlapTooltip": {
-        "message": "यदि अनचेक किया गया है, तो ज़ूम की गई छवियों को गतिशील रूप से आकार दिया जाएगा",
+        "message": "यदि न चुना गया हो, तो ज़ूम की गई छवियों का आकार अपने-आप बदल दिया जाएगा",
         "description": "[options] Tooltip for extend zoomed images below the mouse cursor option"
     },
     "optHideMouseCursor": {
-        "message": "सेकंड के बाद माउस कर्सर छुपाएं",
+        "message": "इतने समय बाद माउस कर्सर छिपाएँ:",
         "description": "[options] Hide mouse cursor option"
     },
     "optHideMouseCursorTooltip": {
-        "message": "यदि चेक किया गया है, तो देरी के बाद माउस कर्सर छुपाया जाएगा",
+        "message": "यदि चुना गया हो, तो तय देरी के बाद माउस कर्सर छिप जाएगा",
         "description": "[options] Tooltip for hide mouse cursor option"
     },
     "optLockImageZoomFactorEnabled": {
-        "message": "Use zoom factor for lock image",
+        "message": "छवि लॉक करने के लिए ज़ूम गुणक का उपयोग करें",
         "description": "[options] Use zoom factor for lock image option"
     },
     "optLockImageZoomFactorEnabledTooltip": {
-        "message": "Pressing the 'Lock Image' action key twice will make the image zoom to 100% by default. Enabling this instead will make it zoom by the image factor amount",
-        "description": "[options] Tooltip for use zoom factor for lock image option"
+        "message": "'छवि लॉक करें' एक्शन की को दो बार दबाने पर छवि डिफ़ॉल्ट रूप से 100% तक ज़ूम होती है। इसे सक्षम करने पर वह छवि गुणक के अनुसार ज़ूम होगी",
+        "description": "[options] Tooltip for lock zoom factor option. Match the translated label of optLockImageKeyTitle."
     },
     "optLockImageZoomDefaultEnabled": {
-        "message": "Locked images start zoomed in",
+        "message": "लॉक की गई छवियाँ ज़ूम होकर खुलें",
         "description": "[options] Locked images start zoomed in option"
     },
     "optLockImageZoomDefaultEnabledTooltip": {
-        "message": "Pressing the 'Lock Image' action key twice will make the image zoom by default. Enabling this instead will make it zoom by on first press",
-        "description": "[options] Tooltip for locked images start zoomed in option"
+        "message": "'छवि लॉक करें' एक्शन की को दो बार दबाने पर छवि डिफ़ॉल्ट रूप से ज़ूम होती है। इसे सक्षम करने पर वह पहली बार दबाने पर ही ज़ूम हो जाएगी",
+        "description": "[options] Tooltip for locked images start zoomed in option. Match the translated label of optLockImageKeyTitle."
     },
     "optPageActionEnabled": {
-        "message": "Change toolbar icon when images can be zoomed",
+        "message": "छवियाँ ज़ूम योग्य होने पर टूलबार आइकन बदलें",
         "description": "[options] Change toolbar icon option"
     },
     "optPageActionEnabledTooltip": {
-        "message": "Toolbar icon changes color when images can be zoomed",
-        "description": "[options] Tooltip for change toolbar icons option"
+        "message": "पेज पर छवियाँ ज़ूम योग्य होने पर टूलबार आइकन का रंग बदल जाता है",
+        "description": "[options] Tooltip for change toolbar icon option."
     },
     "optShowWhileLoading": {
-        "message": "Show zoomed pictures while loading",
+        "message": "लोड होते समय ज़ूम की गई छवियाँ दिखाएँ",
         "description": "[options] Show zoomed pictures while loading option"
     },
     "optShowWhileLoadingTooltip": {
-        "message": "Zoomed image will be displayed before it is fully loaded",
+        "message": "ज़ूम की गई छवि पूरी तरह लोड होने से पहले ही दिखाई जाएगी",
         "description": "[options] Tooltip for show zoomed pictures while loading option"
     },
     "optShowHighRes": {
-        "message": "Show high resolution pictures when available",
+        "message": "उपलब्ध होने पर उच्च रिज़ॉल्यूशन छवियाँ दिखाएँ",
         "description": "[options] Show high resolution pictures when available option"
     },
     "optShowHighResTooltip": {
-        "message": "Pictures may take more time to load",
+        "message": "छवियों को लोड होने में अधिक समय लग सकता है",
         "description": "[options] Tooltip for show high resolution pictures when available option"
     },
     "optGalleriesMouseWheel": {
-        "message": "Use mousewheel to navigate albums",
+        "message": "एल्बम नेविगेट करने के लिए माउस व्हील का उपयोग करें",
         "description": "[options] Use mousewheel to navigate albums option"
     },
     "optGalleriesMouseWheelTooltip": {
-        "message": "Navigate album with the mouse wheel",
+        "message": "माउस व्हील से एल्बम में आगे-पीछे जाएँ",
         "description": "[options] Tooltip for use mousewheel to navigate albums option"
     },
     "optGalleriesLoopEnabled": {
-        "message": "Loop albums",
+        "message": "एल्बम लूप करें",
         "description": "[options] Loop albums option"
     },
     "optGalleriesLoopEnabledTooltip": {
-        "message": "When navigating past the end of an album, loop back to the start",
+        "message": "एल्बम के अंत के बाद नेविगेट करने पर वापस शुरुआत पर लौटें",
         "description": "[options] Tooltip for loop albums option"
     },
     "optDisableMouseWheelForVideo": {
-        "message": "Don't use mousewheel to navigate within video (action keys will still work)",
-        "description": "[options] Allows you to scroll through albums with the mousewheel but does not change behavior of GFY/Videos"
+        "message": "वीडियो में आगे-पीछे जाने के लिए माउस व्हील का उपयोग न करें (एक्शन की काम करती रहेंगी)",
+        "description": "[options] NEGATED checkbox: when checked, scrolling the mouse wheel does NOT seek inside videos (album wheel navigation still works)."
     },
     "optDisableMouseWheelForVideoTooltip": {
-        "message": "Scroll through albums but don't jump forward/backward in videos",
-        "description": "[options] Allows you to scroll through albums with the mousewheel but does not change behavior of GFY/Videos"
+        "message": "एल्बम में स्क्रॉल करें, लेकिन वीडियो में आगे/पीछे न कूदें",
+        "description": "[options] Tooltip clarifying that checking this option disables wheel seeking in videos while keeping album wheel navigation enabled."
     },
     "optZoomVideos": {
-        "message": "Zoom videos",
+        "message": "वीडियो ज़ूम करें",
         "description": "[options] Zoom videos option"
     },
     "optZoomVideosTooltip": {
-        "message": "Supported formats: 3gpp m4v mkv mp4 mpeg-dash ogv webm",
+        "message": "समर्थित फ़ॉर्मैट: 3gpp m4v mkv mp4 mpeg-dash ogv webm",
         "description": "[options] Tooltip for zoom videos option"
     },
     "optVideoPositionStep": {
-        "message": "Use prev/next action keys (or mousewheel) to change video position by",
+        "message": "पिछला/अगला एक्शन की (या माउस व्हील) से वीडियो की स्थिति इतने से बदलें",
         "description": "[options] Changing video position amount option"
     },
     "optVideoPositionStepUnitName": {
-        "message": "sec",
-        "description": "[options] Unit name (seconds) for changing video position option"
+        "message": "सेकंड",
+        "description": "[options] Short unit abbreviation for seconds next to video seek step input. Keep identical to optDurationUnitName."
     },
     "optVideoPositionStepTooltip": {
-        "message": "Skip video back or forth for this amount of seconds",
+        "message": "वीडियो को इतने सेकंड आगे या पीछे बढ़ाएँ",
         "description": "[options] Tooltip for changing video position option"
     },
     "optMuteVideos": {
-        "message": "Mute zoomed videos",
+        "message": "ज़ूम किए गए वीडियो म्यूट करें",
         "description": "[options] Mute zoomed videos option"
     },
     "optMuteVideosTooltip": {
-        "message": "Disable sound in zoomed videos",
+        "message": "ज़ूम किए गए वीडियो की आवाज़ बंद रखें",
         "description": "[options] Tooltip for mute zoomed videos option"
     },
     "optVideoTimestamp": {
-        "message": "Show timestamp on videos",
+        "message": "वीडियो पर समय दिखाएँ",
         "description": "[options] Enable timestamp / video length on videos"
     },
     "optVideoTimestampTooltip": {
-        "message": "Enable timestamp / video length on videos",
+        "message": "वीडियो पर बीता समय / कुल अवधि दिखाएँ",
         "description": "[options] Tooltip for video length countdown on videos"
     },
     "optVideoPlaybackProgress": {
-        "message": "Show playback progress on videos",
+        "message": "वीडियो पर प्लेबैक प्रगति दिखाएँ",
         "description": "[options] Enable playback progress overlay on videos"
     },
     "optVideoPlaybackProgressTooltip": {
-        "message": "Show elapsed time, total duration, and a progress bar on videos",
+        "message": "वीडियो पर बीता समय, कुल अवधि और प्रगति बार दिखाएँ",
         "description": "[options] Tooltip for video playback progress overlay"
     },
     "optVideoVolume": {
-        "message": "Audio volume for unmuted videos:",
+        "message": "अनम्यूट वीडियो के लिए ऑडियो वॉल्यूम:",
         "description": "[options] Audio volume for unmuted videos option"
     },
     "optVideoVolumeUnitName": {
@@ -312,19 +280,19 @@
         "description": "[options] Unit name (percentage) for video volume option"
     },
     "optVideoVolumeTooltip": {
-        "message": "If the video is not completely muted, set the volume to this percentage (0-100)",
+        "message": "यदि वीडियो पूरी तरह म्यूट नहीं है, तो वॉल्यूम इस प्रतिशत (0-100) पर सेट करें",
         "description": "[options] Tooltip for audio volume for unmuted videos option"
     },
     "optPlayAudio": {
-        "message": "Play audio sources such as MP3",
+        "message": "MP3 जैसे ऑडियो स्रोत चलाएँ",
         "description": "[options] Play audio option"
     },
     "optPlayAudioTooltip": {
-        "message": "Supported formats: flac m4a mp3 oga ogg opus wav",
+        "message": "समर्थित फ़ॉर्मैट: flac m4a mp3 oga ogg opus wav",
         "description": "[options] Tooltip for play audio option"
     },
     "optAudioVolume": {
-        "message": "Audio volume:",
+        "message": "ऑडियो वॉल्यूम:",
         "description": "[options] Audio volume option"
     },
     "optAudioVolumeUnitName": {
@@ -332,35 +300,35 @@
         "description": "[options] Unit name (percentage) for audio volume option"
     },
     "optAudioVolumeTooltip": {
-        "message": "Set the volume to this percentage (0-100)",
+        "message": "वॉल्यूम इस प्रतिशत (0-100) पर सेट करें",
         "description": "[options] Tooltip for audio volume option"
     },
     "optEnableViewerShadow": {
-        "message": "Enable shadow behind image viewer",
+        "message": "छवि व्यूअर के पीछे छाया सक्षम करें",
         "description": "[options] Enable shadow behind image viewer option"
     },
     "optEnableViewerShadowTooltip": {
-        "message": "Adds a small shadow behind the zoomed image viewer, making it more visible from the background",
-        "description": "[options] Tooltip for enable shadow behind caption and details option"
+        "message": "ज़ूम किए गए छवि व्यूअर के पीछे हल्की छाया जोड़ता है, जिससे वह बैकग्राउंड से साफ़ दिखे",
+        "description": "[options] Tooltip for enable shadow behind image viewer option."
     },
     "optEnableCaptionDetailShadow": {
-        "message": "Enable shadow behind caption and details",
+        "message": "कैप्शन और विवरण के पीछे छाया सक्षम करें",
         "description": "[options] Enable shadow behind caption and details option"
     },
     "optEnableCaptionDetailShadowTooltip": {
-        "message": "Adds a small shadow any captions or details, making it pop out more from the background",
+        "message": "कैप्शन या विवरण के पीछे हल्की छाया जोड़ता है, जिससे वे बैकग्राउंड पर साफ़ उभरें",
         "description": "[options] Tooltip for enable shadow behind caption and details option"
     },
     "optEnableAmbilight": {
-        "message": "Enable ambient light behind images",
+        "message": "छवियों के पीछे परिवेशी रोशनी सक्षम करें",
         "description": "[options] Enable ambient light behind images option"
     },
     "optEnableAmbilightTooltip": {
-        "message": "Create a subtle glow effect similar to Philips Ambilight technology",
+        "message": "Philips Ambilight तकनीक जैसा हल्का चमकदार प्रभाव बनाता है",
         "description": "[options] Tooltip for enable ambient light behind images option"
     },
     "optAmbilightHaloSize": {
-        "message": "Size of halo :",
+        "message": "आभा का आकार:",
         "description": "[options] Size of halo option"
     },
     "optAmbilightHaloSizeUnitName": {
@@ -368,11 +336,11 @@
         "description": "[options] Unit name (percentage) for halo size"
     },
     "optAmbilightHaloSizeTooltip": {
-        "message": "Size of halo around zoomed image (0% : no halo)",
+        "message": "ज़ूम की गई छवि के चारों ओर आभा का आकार (0%: कोई आभा नहीं)",
         "description": "[options] Tooltip for size of halo"
     },
     "optAmbilightBackgroundOpacity": {
-        "message": "Background opacity :",
+        "message": "बैकग्राउंड अपारदर्शिता:",
         "description": "[options] Background opacity option"
     },
     "optAmbilightBackgroundOpacityUnitName": {
@@ -380,263 +348,255 @@
         "description": "[options] Unit name (percentage) for background opacity"
     },
     "optAmbilightBackgroundOpacityTooltip": {
-        "message": "0% : transparent, 100% : black",
+        "message": "0%: पारदर्शी, 100%: काला",
         "description": "[options] Tooltip for background opacity"
     },
     "optImagePaddingSize": {
-        "message": "Image padding size:",
+        "message": "छवि पैडिंग आकार:",
         "description": "[options] Adjust the zoomed image padding size option"
     },
     "optImagePaddingSizeUnitName": {
-        "message": "pixels",
-        "description": "[options] Unit name (pixels) for zoomed images padding option"
+        "message": "पिक्सेल",
+        "description": "[options] Unit name (pixels) for image padding size. Keep identical to optFrameThicknessUnitName and optFontSizeUnitName."
     },
     "optImagePaddingSizeTooltip": {
-        "message": "Changes the padding size for zoomed images. Padding determines how close the image can get to the edge of the viewing window",
+        "message": "ज़ूम की गई छवियों के लिए पैडिंग का आकार बदलता है। पैडिंग तय करती है कि छवि विंडो के किनारे के कितने पास आ सकती है",
         "description": "[options] Tooltip for adjust the zoomed image padding size option"
     },
     "optFullZoomHidesDetailsCaptions": {
-        "message": "Full zoom key hides details and captions",
+        "message": "फ़ुल ज़ूम कुंजी विवरण और कैप्शन छिपाती है",
         "description": "[options] Full zoom key hides details and captions option"
     },
     "optFullZoomHidesDetailsCaptionsTooltip": {
-        "message": "When pressing full zoom, details and captions will be hidden, allowing the image able to expand more vertically",
+        "message": "फ़ुल ज़ूम दबाने पर विवरण और कैप्शन छिप जाएँगे, जिससे छवि लंबवत रूप से अधिक फैल सकेगी",
         "description": "[options] Tooltip for full zoom key hides details and captions option"
     },
     "optStatusBarOverlap": {
-        "message": "Allow zoomed images to overlap the status bar",
+        "message": "ज़ूम की गई छवियों को स्टेटस बार के ऊपर आने दें",
         "description": "[options] Allow zoomed images to overlap the status bar option"
     },
     "optStatusBarOverlapTooltip": {
-        "message": "Allow zoomed images to overlap the status bar, letting more of the window be used",
+        "message": "ज़ूम की गई छवियों को स्टेटस बार के ऊपर आने दें, ताकि विंडो की अधिक जगह उपयोग हो सके",
         "description": "[options] Tooltip for allow zoomed images to overlap the status bar option"
     },
     "optHScrollBarOverlap": {
-        "message": "Allow zoomed images to overlap the horizontal scroll bar",
+        "message": "ज़ूम की गई छवियों को क्षैतिज स्क्रॉल बार के ऊपर आने दें",
         "description": "[options] Allow zoomed images to overlap the horizontal scroll bar option"
     },
     "optHScrollBarOverlapTooltip": {
-        "message": "Allow zoomed images to overlap the horizontal bar, letting more of the window be used",
+        "message": "ज़ूम की गई छवियों को क्षैतिज स्क्रॉल बार के ऊपर आने दें, ताकि विंडो की अधिक जगह उपयोग हो सके",
         "description": "[options] Tooltip for allow zoomed images to overlap the horizontal scroll bar option"
     },
     "optCenterImages": {
-        "message": "Center images",
+        "message": "छवियाँ केंद्र में रखें",
         "description": "[options] Center images in the middle of the page option"
     },
     "optCenterImagesTooltip": {
-        "message": "Center images as opposed to having them follow the cursor",
+        "message": "कर्सर का अनुसरण करने के बजाय छवियों को केंद्र में दिखाएँ",
         "description": "[options] Tooltip for center images in the middle of the page option"
     },
     "optAutoLockImages": {
-        "message": "Automatically lock images",
+        "message": "छवियाँ अपने-आप लॉक करें",
         "description": "[options] Automatically lock images option"
     },
     "optAutoLockImagesTooltip": {
-        "message": "Automatically lock images when activating Hover Zoom+",
+        "message": "Hover Zoom+ सक्रिय करने पर छवियाँ अपने-आप लॉक करें",
         "description": "[options] Tooltip for automatically lock images option"
     },
     "optFrameBackgroundColor": {
-        "message": "Frame background color:",
+        "message": "फ़्रेम का बैकग्राउंड रंग:",
         "description": "[options] Frame background color option"
     },
     "optFrameBackgroundColorTooltip": {
-        "message": "Background color for the frame the image appears in",
+        "message": "जिस फ़्रेम में छवि दिखती है उसका बैकग्राउंड रंग",
         "description": "[options] Tooltip for frame background color option"
     },
-    "optFrameBackgroundColorChooseText": {
-        "message": "Select",
-        "description": "[options] Frame background color button - Select"
-    },
-    "optFrameBackgroundColorCancelText": {
-        "message": "रद्द करें",
-        "description": "[options] Frame background color button - Cancel"
-    },
     "optFrameThickness": {
-        "message": "Frame thickness:",
+        "message": "फ़्रेम की मोटाई:",
         "description": "[options] Frame thickness option"
     },
     "optFrameThicknessTooltip": {
-        "message": "Thickness of border for the frame the image appears in (0 : no frame)",
+        "message": "जिस फ़्रेम में छवि दिखती है उसके बॉर्डर की मोटाई (0: कोई फ़्रेम नहीं)",
         "description": "[options] Tooltip for frame thickness option"
     },
     "optFrameThicknessUnitName": {
-        "message": "pixels",
-        "description": "[options] Unit name (pixel) for frame thickness"
+        "message": "पिक्सेल",
+        "description": "[options] Unit name (pixels) for frame thickness. Keep identical to optImagePaddingSizeUnitName and optFontSizeUnitName."
     },
     "optFontSize": {
-        "message": "Font size:",
+        "message": "फ़ॉन्ट आकार:",
         "description": "[options] Font size option"
     },
     "optFontSizeTooltip": {
-        "message": "Size of font used for captions & details",
+        "message": "कैप्शन और विवरण के लिए उपयोग किए जाने वाले फ़ॉन्ट का आकार",
         "description": "[options] Tooltip for font size option"
     },
     "optFontSizeUnitName": {
-        "message": "pixels",
-        "description": "[options] Unit name (pixel) for font size"
+        "message": "पिक्सेल",
+        "description": "[options] Unit name (pixels) for font size. Keep identical to optImagePaddingSizeUnitName and optFrameThicknessUnitName."
     },
     "optSectionDelays": {
-        "message": "Delays",
+        "message": "देरी",
         "description": "[options] Page section for delay options"
     },
     "optDisplayDelay": {
-        "message": "Delay before displaying a picture:",
+        "message": "छवि दिखाने से पहले देरी:",
         "description": "[options] Delay before displaying a picture option"
     },
     "optDisplayDelayVideo": {
-        "message": "Delay before displaying a video:",
+        "message": "वीडियो दिखाने से पहले देरी:",
         "description": "[options] Delay before displaying a video option"
     },
     "optFadeDuration": {
-        "message": "Fading animation duration:",
+        "message": "फ़ेड एनीमेशन अवधि:",
         "description": "[options] Fading animation duration option"
     },
     "optDurationUnitName": {
-        "message": "sec",
-        "description": "[options] Short form of \"second\" for delay duration"
+        "message": "सेकंड",
+        "description": "[options] Short unit abbreviation for seconds next to delay inputs. Keep identical to optVideoPositionStepUnitName."
     },
     "optMouseClickHoldTime": {
-        "message": "Mouse click hold time:",
+        "message": "माउस क्लिक दबाए रखने का समय:",
         "description": "[options] Mouse click hold time option"
     },
     "optMouseClickHoldTimeTooltip": {
-        "message": "Amount of time required to hold a mouse click action key before the hold action is triggered",
+        "message": "होल्ड एक्शन शुरू होने से पहले माउस क्लिक एक्शन की को दबाए रखने का समय",
         "description": "[options] Tooltip for mouse click hold time option"
     },
     "optClickHoldTimeUnit": {
-        "message": "milliseconds",
-        "description": "[options] Unit name (pixel) for hold time amount"
+        "message": "मिलीसेकंड",
+        "description": "[options] Unit name (milliseconds) for mouse click hold time. Keep identical to optScrollWheelCooldownUnit."
     },
     "optScrollWheelCooldown": {
-        "message": "Scrollwheel cooldown:",
+        "message": "स्क्रॉल व्हील कूलडाउन:",
         "description": "[options] Mouse scroll wheel cooldown"
     },
     "optScrollWheelCooldownTooltip": {
-        "message": "Amount of time required between mouse scroll events before another action is triggered",
+        "message": "अगला एक्शन शुरू होने से पहले दो माउस स्क्रॉल के बीच आवश्यक समय",
         "description": "[options] Tooltip for mouse scrollwheel delay"
     },
     "optScrollWheelCooldownUnit": {
-        "message": "milliseconds",
-        "description": "[options] Unit name (pixel) for hold time amount"
+        "message": "मिलीसेकंड",
+        "description": "[options] Unit name (milliseconds) for scroll wheel cooldown. Keep identical to optClickHoldTimeUnit."
     },
     "optSectionZoomSpeed": {
-        "message": "Zoom speed",
+        "message": "ज़ूम गति",
         "description": "[options] Page section for zoom speed"
     },
     "optZoomSpeed_P1": {
-        "message": "When an image or video is locked on screen, it can be zoomed in or out using mouse wheel.",
-        "description": "[options] Zoom speed Part 1"
+        "message": "जब कोई छवि या वीडियो स्क्रीन पर लॉक हो, तो उसे माउस व्हील से ज़ूम इन या ज़ूम आउट किया जा सकता है।",
+        "description": "[options] Intro sentence under General -> Zoom speed explaining mouse wheel zoom while locked."
     },
     "optZoomSpeed_P2": {
-        "message": "press",
-        "description": "[options] Zoom speed Part 2"
+        "message": "दबाएँ",
+        "description": "[options] Inline text before keycap badges: 'press [+] or [Up] while scrolling to zoom faster'."
     },
     "optZoomSpeed_P3": {
-        "message": "or",
-        "description": "[options] Zoom speed Part 3"
+        "message": "या",
+        "description": "[options] Inline conjunction between two keycap badges: '[+] or [Up]'."
     },
     "optZoomSpeed_P4": {
-        "message": " while scrolling to zoom",
-        "description": "[options] Zoom speed Part 4"
+        "message": " स्क्रॉल करते समय ज़ूम",
+        "description": "[options] Inline fragment directly after a keycap badge and before bold 'faster'/'slower'. Keep leading space for space-delimited languages."
     },
     "optZoomSpeed_P41": {
-        "message": "faster",
-        "description": "[options] Zoom speed Part 41"
+        "message": "तेज़",
+        "description": "[options] Bold text at end of '+' / 'Up' zoom speed bullet ('faster')."
     },
     "optZoomSpeed_P42": {
-        "message": "slower",
-        "description": "[options] Zoom speed Part 42"
+        "message": "धीमा",
+        "description": "[options] Bold text at end of '-' / 'Down' zoom speed bullet ('slower')."
     },
     "optPagePlugins": {
-        "message": "Plugins",
+        "message": "प्लगइन",
         "description": "[options] Page title for plugin options"
     },
     "optPlugins": {
-        "message": "Enable/disable specific plugins",
-        "description": "[options] Section which contains checkboxes for disabling plugins"
+        "message": "विशिष्ट प्लगइन सक्षम/अक्षम करें",
+        "description": "[options] Panel heading on Plugins tab for enabling or disabling site plugins."
     },
     "optPageSites": {
-        "message": "Sites",
+        "message": "साइटें",
         "description": "[options] Page title for site options"
     },
     "optSectionSitesEnabled": {
-        "message": "URLs for which Hover Zoom+ must be enabled",
-        "description": "[options] Page section for enabling extension for specific sites"
+        "message": "वे URL जिनके लिए Hover Zoom+ सक्षम होना चाहिए",
+        "description": "[options] Page section heading for enabling Hover Zoom+ on specific sites (whitelist mode)."
     },
     "optSectionSitesDisabled": {
-        "message": "URLs for which Hover Zoom+ must be disabled",
-        "description": "[options] Page section for enabling extension for specific sites"
+        "message": "वे URL जिनके लिए Hover Zoom+ अक्षम होना चाहिए",
+        "description": "[options] Page section heading for disabling Hover Zoom+ on specific sites (blacklist mode)."
     },
     "optWhitelistMode": {
-        "message": "Whitelist mode",
+        "message": "वाइटलिस्ट मोड",
         "description": "[options] Whitelist mode checkbox"
     },
     "optWhitelistModeTooltip": {
-        "message": "Only enable Hover Zoom+ for the sites listed below",
+        "message": "केवल नीचे सूचीबद्ध साइटों के लिए Hover Zoom+ सक्षम करें",
         "description": "[options] Tooltip for whitelist mode checkbox"
     },
     "optSitePlaceholder": {
-        "message": "Examples: facebook.com, google.com/reader",
+        "message": "उदाहरण: facebook.com, google.com/reader",
         "description": "[options] Placeholder for a site url input box"
     },
     "optSiteDisclaimer": {
-        "message": "Be aware that domain filters can overlap. Example: if you have filtered \"picasaweb.google.com\" and \"google.com\", removing \"picasaweb.google.com\" will not reactivate Picasa Web Albums, as it will still be excluded by the \"google.com\" filter.",
+        "message": "ध्यान रखें कि डोमेन फ़िल्टर आपस में ओवरलैप हो सकते हैं। उदाहरण: यदि आपने \"picasaweb.google.com\" और \"google.com\" फ़िल्टर किए हैं, तो \"picasaweb.google.com\" हटाने से Picasa Web Albums फिर से सक्रिय नहीं होगा, क्योंकि यह अभी भी \"google.com\" फ़िल्टर से बाहर रहेगा।",
         "description": "[options] Disclaimer on the sites option page"
     },
     "optButtonAddSite": {
-        "message": "Add",
+        "message": "जोड़ें",
         "description": "[options] Button for adding a site on sites option page"
     },
     "optPageActionKeys": {
-        "message": "Action keys",
+        "message": "एक्शन की",
         "description": "[options] Page title for action key options"
     },
     "optPageAdvanced": {
-        "message": "Advanced",
+        "message": "उन्नत",
         "description": "[options] Page title for advanced options"
     },
     "optSectionAdvanced": {
-        "message": "Advanced options",
+        "message": "उन्नत विकल्प",
         "description": "[options] Page section for advanced options"
     },
     "optAddToHistory": {
-        "message": "Add viewed pictures to the browser's history",
+        "message": "देखी गई छवियों को ब्राउज़र के इतिहास में जोड़ें",
         "description": "[options] Add viewed pictures to the browser's history option"
     },
     "optAllowMediaSaving": {
-        "message": "Enable saving media with action key",
+        "message": "मीडिया सहेजने की अनुमति दें",
         "description": "[options] Enable saving media with action key option"
     },
     "optFilterNSFW": {
-        "message": "Exclude NSFW images (Reddit only)",
+        "message": "NSFW छवियों को बाहर रखें (केवल Reddit)",
         "description": "[options] Exclude NSFW images (Reddit only) option"
     },
     "optAlwaysPreload": {
-        "message": "Automatically preload zoomed images",
+        "message": "ज़ूम की गई छवियों को अपने आप प्रीलोड करें",
         "description": "[options] Automatically preload zoomed images option"
     },
     "optEnableGalleries": {
-        "message": "Enable albums support",
+        "message": "एल्बम समर्थन सक्षम करें",
         "description": "[options] Enable albums support option"
     },
     "optEnableNoFocusMsg": {
-        "message": "Enable Action Keys focus overlay message",
+        "message": "फ़ोकस न होने पर संदेश दिखाएँ",
         "description": "[options] Enable Action Keys focus overlay message option"
     },
     "optEnableNoFocusMsgTooltip": {
-        "message": "Sometimes Action Keys seem to be broken, this usually happens when page has lost focus. If option is checked, a warning message will be displayed (only once).",
+        "message": "कभी-कभी एक्शन की काम नहीं करती लगती हैं, ऐसा आमतौर पर तब होता है जब पेज का फ़ोकस हट जाता है। यह विकल्प चुना होने पर एक चेतावनी संदेश दिखाया जाएगा (केवल एक बार)।",
         "description": "[options] Tooltip for enable Action Keys focus overlay message option"
     },
     "optPicturesOpacity": {
-        "message": "Zoomed pictures opacity:",
+        "message": "ज़ूम की गई छवियों की अपारदर्शिता:",
         "description": "[options] Zoomed pictures opacity option"
     },
     "optCaptionOpacity": {
-        "message": "Caption opacity:",
+        "message": "कैप्शन की अपारदर्शिता:",
         "description": "[options] Caption opacity option"
     },
     "optDetailsOpacity": {
-        "message": "Details opacity:",
+        "message": "विवरण की अपारदर्शिता:",
         "description": "[options] Details opacity option"
     },
     "optOpacityUnitName": {
@@ -644,271 +604,263 @@
         "description": "[options] Unit name (percentage) for opacity option"
     },
     "optDetailsSelectorTooltip": {
-        "message": "Select which detail(s) should show, if details are displayed",
+        "message": "चुनें कि विवरण दिखाए जाने पर कौन-से विवरण दिखाई दें।",
         "description": "[options] Tooltip for details selector"
     },
     "optTitleBoxDetails": {
-        "message": "Detail(s) shown:",
+        "message": "दिखाए जाने वाले विवरण:",
         "description": "[options] Title for details selector"
     },
     "optShowDetailHost": {
-        "message": "Host",
-        "description": "[options] Show Host Detail"
+        "message": "होस्ट",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays media domain/hostname."
     },
     "optShowDetailFilename": {
-        "message": "File Name",
-        "description": "[options] Show File Name Detail"
+        "message": "फ़ाइल नाम",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays media file name."
     },
     "optShowDetailLastModified": {
-        "message": "Last Modified",
-        "description": "[options] Show Last Modified Detail"
+        "message": "अंतिम संशोधन",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays server Last-Modified timestamp."
     },
     "optShowDetailExtension": {
-        "message": "Extension",
-        "description": "[options] Show Extension Detail"
+        "message": "फ़ाइल एक्सटेंशन",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays FILE extension (e.g. .jpg, .mp4), NOT browser extension."
     },
     "optShowDetailContentLength": {
-        "message": "Content Length",
-        "description": "[options] Show Content Length Detail"
+        "message": "सामग्री आकार",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays file size (Content-Length)."
     },
     "optShowDetailDuration": {
-        "message": "Duration",
-        "description": "[options] Show Duration Detail"
+        "message": "अवधि",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays video or audio duration."
     },
     "optShowDetailScale": {
-        "message": "Scale",
-        "description": "[options] Show Scale Detail"
+        "message": "स्केल",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays display scale percentage relative to natural size."
     },
     "optShowDetailRatio": {
-        "message": "Ratio",
-        "description": "[options] Show Ratio Detail"
+        "message": "अनुपात",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays width-to-height aspect ratio."
     },
     "optShowDetailDimensions": {
-        "message": "Dimensions",
-        "description": "[options] Show Dimensions Detail"
+        "message": "आयाम",
+        "description": "[options] Compact metadata checkbox in viewer details bar: displays pixel dimensions (width x height)."
     },
     "optBelowPositionOffset": {
-        "message": "Below position offset:",
+        "message": "नीचे की स्थिति का ऑफ़सेट:",
         "description": "[options] Below offset option"
     },
     "optBelowPositionOffsetTooltip": {
-        "message": "Amount to vertically offset the text in the below position (positive values move text down, negative values move text up)",
+        "message": "नीचे की स्थिति में टेक्स्ट को लंबवत खिसकाने की मात्रा (धनात्मक मान टेक्स्ट को नीचे और ऋणात्मक मान ऊपर ले जाते हैं)।",
         "description": "[options] Tooltip for below position offset"
     },
     "optAbovePositionOffset": {
-        "message": "Above position offset:",
+        "message": "ऊपर की स्थिति का ऑफ़सेट:",
         "description": "[options] Above offset option"
     },
     "optAbovePositionOffsetTooltip": {
-        "message": "Amount to vertically offset the text in the above position (positive values move text up, negative values move text down)",
+        "message": "ऊपर की स्थिति में टेक्स्ट को लंबवत खिसकाने की मात्रा (धनात्मक मान टेक्स्ट को ऊपर और ऋणात्मक मान नीचे ले जाते हैं)।",
         "description": "[options] Tooltip for above position offset"
     },
     "optOffsetUnitName": {
         "message": "px/%",
-        "description": "[options] Unit name (pixel) for offset amount"
-    },
-    "optBelowPositionOffsetUnit": {
-        "message": "Unit Type:",
-        "description": "[options] Set unit type for below offset"
+        "description": "[options] Unit badge showing pixels or percent ('px/%') for text offset input."
     },
     "optBelowPositionOffsetUnitTooltip": {
-        "message": "Choose between pixel or percentage based offset",
+        "message": "पिक्सेल या प्रतिशत आधारित ऑफ़सेट में से चुनें।",
         "description": "[options] Tooltip for setting unit for below position offset"
     },
     "optBelowPositionOffsetUnitPixel": {
         "message": "px",
-        "description": "[options] unit type pixel"
+        "description": "[options] Unit dropdown option: pixel ('px'). Keep identical to optAbovePositionOffsetUnitPixel."
     },
     "optBelowPositionOffsetUnitPercent": {
         "message": "%",
-        "description": "[options] Unit type percent"
-    },
-    "optAbovePositionOffsetUnit": {
-        "message": "Unit Type:",
-        "description": "[options] Set unit type for above offset"
+        "description": "[options] Unit dropdown option: percent ('%'). Keep identical to optAbovePositionOffsetUnitPercent."
     },
     "optAbovePositionOffsetUnitTooltip": {
-        "message": "Choose between pixel or percentage based offset",
+        "message": "पिक्सेल या प्रतिशत आधारित ऑफ़सेट में से चुनें।",
         "description": "[options] Tooltip for setting unit for above position offset"
     },
     "optAbovePositionOffsetUnitPixel": {
         "message": "px",
-        "description": "[options] unit type pixel"
+        "description": "[options] Unit dropdown option: pixel ('px'). Keep identical to optBelowPositionOffsetUnitPixel."
     },
     "optAbovePositionOffsetUnitPercent": {
         "message": "%",
-        "description": "[options] Unit type percent"
+        "description": "[options] Unit dropdown option: percent ('%'). Keep identical to optBelowPositionOffsetUnitPercent."
     },
     "optUseClipboardNameWhenSavingTooltip": {
-        "message": "Use the text in the clipboard as the file name when saving an image",
+        "message": "छवि सहेजते समय क्लिपबोर्ड के टेक्स्ट का उपयोग फ़ाइल नाम के रूप में करें।",
         "description": "[options] Tooltip for use clipboard text as file name option"
     },
     "optUseClipboardNameWhenSaving": {
-        "message": "Use clipboard text as file name",
+        "message": "क्लिपबोर्ड टेक्स्ट को फ़ाइल नाम के रूप में उपयोग करें",
         "description": "[options] Use clipboard text as file name option"
     },
     "optDisplayImageLoaderTooltip": {
-        "message": "Display a little spinner as image is loading (green:loading, red:error). Red spinner is optional.",
+        "message": "छवि लोड होते समय छोटा स्पिनर दिखाएँ (हरा: लोडिंग, लाल: त्रुटि)। लाल स्पिनर वैकल्पिक है।",
         "description": "[options] Tooltip for display image loader option"
     },
     "optDisplayImageLoader": {
-        "message": "Display a red spinner when image loading failed",
+        "message": "छवि लोड न होने पर लाल स्पिनर दिखाएँ",
         "description": "[options] Display image loader option"
     },
     "optUseSeparateTabOrWindowForUnloadableUrlsTooltip": {
-        "message": "Useful for HTTPS sites such as Google Images that prevent loading of HTTP images",
+        "message": "Google Images जैसी HTTPS साइटों के लिए उपयोगी, जो HTTP छवियों को लोड होने से रोकती हैं।",
         "description": "[options] Tooltip for using separate tab or window for unloadable urls option"
     },
     "optUseSeparateTabOrWindowForUnloadableUrls": {
-        "message": "Try to open unloadable urls in separate:",
+        "message": "लोड न होने वाले URL अलग इसमें खोलने का प्रयास करें:",
         "description": "[options] Use separate tab or window for unloadable urls option"
     },
     "optUseSeparateTabForUnloadableUrls": {
-        "message": "Tab",
+        "message": "टैब",
         "description": "[options] Use separate tab for unloadable urls option"
     },
     "optUseSeparateWindowForUnloadableUrls": {
-        "message": "Window",
+        "message": "विंडो",
         "description": "[options] Use separate window for unloadable urls option"
     },
     "optDownloadFolderTooltip": {
-        "message": "Subfolder(s) will be created if needed",
+        "message": "आवश्यक होने पर सबफ़ोल्डर अपने आप बना दिए जाएँगे।",
         "description": "[options] Tooltip for download folder option"
     },
     "optDownloadFolderPlaceholder": {
-        "message": "Example: animals/cats",
+        "message": "उदाहरण: animals/cats",
         "description": "[options] Placeholder for download folder option"
     },
     "optDownloadFolder": {
-        "message": "Save images, videos & audios to folder: Downloads/",
-        "description": "[options] Download folder option"
+        "message": "छवियाँ, वीडियो और ऑडियो इस फ़ोल्डर में सहेजें: Downloads/",
+        "description": "[options] Label directly before subfolder input. Keep the literal 'Downloads/' prefix."
     },
     "optRenameDownloadsTooltip": {
-        "message": "Prefix original names of downloads with origin, size, duration and so on for easier management",
+        "message": "आसान प्रबंधन के लिए डाउनलोड की गई फ़ाइलों के मूल नाम से पहले स्रोत, आकार, अवधि आदि जोड़ें।",
         "description": "[options] Tooltip for rename downloads option"
     },
     "optRenameDownloads": {
-        "message": "Rename saved files by adding:",
-        "description": "[options] Rename downloads option"
+        "message": "यह जोड़कर सहेजी गई फ़ाइलों का नाम बदलें:",
+        "description": "[options] Label preceding five compact checkbox chips (origin, size, duration, index, caption) that prefix saved filenames."
     },
     "optAddDownloadOriginTooltip": {
-        "message": "Add origin (e.g. www.deviantart.com)",
+        "message": "स्रोत जोड़ें (जैसे www.deviantart.com)",
         "description": "[options] Tooltip for add download origin option"
     },
     "optAddDownloadOrigin": {
-        "message": "origin",
-        "description": "[options] Add download origin option"
+        "message": "स्रोत",
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends source hostname to saved filenames."
     },
     "optAddDownloadSizeTooltip": {
-        "message": "Add size (WxH) in pixels (e.g. 1024x750)",
+        "message": "पिक्सेल में आकार (चौड़ाईxऊँचाई) जोड़ें (जैसे 1024x750)",
         "description": "[options] Tooltip for add download size option"
     },
     "optAddDownloadSize": {
-        "message": "size",
-        "description": "[options] Add download size option"
+        "message": "आकार",
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends pixel dimensions (WxH) to saved filenames."
     },
     "optAddDownloadDurationTooltip": {
-        "message": "Add duration (hh mm ss) of video (e.g. 00 16 35)",
+        "message": "वीडियो की अवधि (घं मि से) जोड़ें (जैसे 00 16 35)",
         "description": "[options] Tooltip for add download duration option"
     },
     "optAddDownloadDuration": {
-        "message": "duration",
-        "description": "[options] Add download duration option"
+        "message": "अवधि",
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends video duration to saved filenames."
     },
     "optAddDownloadIndexTooltip": {
-        "message": "Add index of image in gallery (e.g: third image out of ten: 03-10)",
+        "message": "गैलरी में छवि का क्रम जोड़ें (जैसे दस में से तीसरी छवि: 03-10)",
         "description": "[options] Tooltip for add download index option"
     },
     "optAddDownloadIndex": {
-        "message": "index",
-        "description": "[options] Add download index option"
+        "message": "क्रम",
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends gallery index (e.g. 03-10) to saved filenames."
     },
     "optAddDownloadCaptionTooltip": {
-        "message": "Add caption (e.g: Mona Lisa by Leonardo da Vinci)",
+        "message": "कैप्शन जोड़ें (जैसे Mona Lisa by Leonardo da Vinci)",
         "description": "[options] Tooltip for add download caption option"
     },
     "optAddDownloadCaption": {
-        "message": "caption",
-        "description": "[options] Add download caption option"
+        "message": "कैप्शन",
+        "description": "[options] Compact checkbox chip following optRenameDownloads: prepends caption to saved filenames."
     },
     "optDownloadReplaceOriginalFilenameTooltip": {
-        "message": "Replace original filename or remove it if no value supplied (extension is preserved)",
+        "message": "मूल फ़ाइल नाम बदलें या कोई मान न देने पर हटा दें (एक्सटेंशन बना रहेगा)।",
         "description": "[options] Tooltip for replace original filename when downloading option"
     },
     "optDownloadReplaceOriginalFilenamePlaceholder": {
-        "message": "Example: fullsize_image",
-        "description": "[options] Placeholder for download folder option"
+        "message": "उदाहरण: fullsize_image",
+        "description": "[options] Placeholder example for replacement filename (without extension)."
     },
     "optDownloadReplaceOriginalFilename": {
-        "message": "On save, replace original filename by:",
+        "message": "सहेजते समय मूल फ़ाइल नाम इससे बदलें:",
         "description": "[options] Replace original filename when downloading option"
     },
     "optResetAllBannedImagesTooltip": {
-        "message": "After reset, all banned images, videos & audio tracks can be zoomed again",
+        "message": "रीसेट के बाद सभी प्रतिबंधित छवियों, वीडियो और ऑडियो ट्रैक को फिर से ज़ूम किया जा सकेगा।",
         "description": "[options] Tooltip for reset all banned images option"
     },
     "optResetAllBannedImages": {
-        "message": "Reset all banned images, videos & audio tracks",
+        "message": "सभी प्रतिबंधित छवियाँ, वीडियो और ऑडियो ट्रैक रीसेट करें",
         "description": "[options] Reset all banned images option"
     },
     "optButtonResetAllBannedImages": {
-        "message": "रीसेट",
-        "description": "[options] Reset all banned images button"
+        "message": "रीसेट करें",
+        "description": "[options] Reset button label on Advanced tab next to banned media reset. Keep identical to optButtonReset."
     },
     "optSectionTroubleshooting": {
-        "message": "Troubleshooting",
+        "message": "समस्या निवारण",
         "description": "[options] Page section for troubleshooting"
     },
     "optEnableDebugTooltip": {
-        "message": "Display debug messages in browser's console (to open console: press F12)",
+        "message": "ब्राउज़र के कंसोल में डीबग संदेश दिखाएँ (कंसोल खोलने के लिए: F12 दबाएँ)।",
         "description": "[options] Tooltip for enable debug option"
     },
     "optEnableDebug": {
-        "message": "Enable debug logging",
+        "message": "डीबग लॉगिंग सक्षम करें",
         "description": "[options] Enable debug option"
     },
     "optSectionSupportedFormats": {
-        "message": "Supported formats",
+        "message": "समर्थित फ़ॉर्मेट",
         "description": "[options] Page section for supported formats"
     },
     "optSupportedImageFormats": {
-        "message": "Images :",
-        "description": "[options] Page section for supported image formats"
+        "message": "छवियाँ:",
+        "description": "[options] Inline group label before supported image format chips on Advanced tab."
     },
     "optSupportedVideoFormats": {
-        "message": "Video :",
-        "description": "[options] Page section for supported video formats"
+        "message": "वीडियो:",
+        "description": "[options] Inline group label before supported video format chips on Advanced tab."
     },
     "optSupportedAudioFormats": {
-        "message": "Audio :",
-        "description": "[options] Page section for supported audio formats"
+        "message": "ऑडियो:",
+        "description": "[options] Inline group label before supported audio format chips on Advanced tab."
     },
     "optSectionImportExportSettings": {
-        "message": "Import/Export",
+        "message": "आयात/निर्यात",
         "description": "[options] Page section for import/export"
     },
     "optSectionImportExportSettingsTooltip": {
-        "message": "Press export to get a string of your current settings. Press import to load your pasted settings",
-        "description": "[options] Tooltip for input and export options"
+        "message": "अपनी मौजूदा सेटिंग्स का स्ट्रिंग पाने के लिए निर्यात दबाएँ। पेस्ट की गई सेटिंग्स लोड करने के लिए आयात दबाएँ।",
+        "description": "[options] Tooltip for import and export settings controls."
     },
     "optImportExportTextArea": {
-        "message": "Paste your saved settings here",
+        "message": "अपनी सहेजी गई सेटिंग्स यहाँ पेस्ट करें",
         "description": "[options] Placeholder for import and export text area"
     },
     "optButtonImportSettings": {
-        "message": "Import",
+        "message": "आयात करें",
         "description": "[options] Import a save string from the textarea"
     },
     "optButtonExportSettings": {
-        "message": "Export",
+        "message": "निर्यात करें",
         "description": "[options] Export a save string into the textarea"
     },
     "optImport": {
-        "message": "Import Success!",
+        "message": "आयात सफल!",
         "description": "[options] Notification after successful import to options"
     },
     "optImportFailed": {
-        "message": "Import Failed",
+        "message": "आयात विफल",
         "description": "[options] Notification after failed import to options"
     },
     "optPageFAQ": {
@@ -916,287 +868,283 @@
         "description": "[options] Page title for FAQ"
     },
     "optSectionFAQ": {
-        "message": "Frequently Asked Questions",
+        "message": "अक्सर पूछे जाने वाले प्रश्न",
         "description": "[options] Page section for Frequently Asked Questions"
     },
     "optFAQ_Q1": {
-        "message": "I edited some options, but I see no changes.",
+        "message": "मैंने कुछ विकल्प बदले, लेकिन कोई बदलाव नहीं दिखा।",
         "description": "[options] FAQ Question 1"
     },
     "optFAQ_A1_AutoSave": {
-        "message": "Options are saved automatically as soon as you change them (no Save button needed).",
+        "message": "विकल्प बदलते ही अपने आप सहेजे जाते हैं (सहेजें बटन की आवश्यकता नहीं है)।",
         "description": "[options] FAQ Answer 1 part 1 (auto-save)"
     },
     "optFAQ_Reload": {
-        "message": "Reload the page (F5) if a setting doesn't apply immediately.",
+        "message": "यदि कोई सेटिंग तुरंत लागू न हो तो पेज रीलोड करें (F5)।",
         "description": "[options] FAQ generic reload hint"
     },
     "optFAQ_OpenSetting": {
-        "message": "Open setting",
+        "message": "सेटिंग खोलें",
         "description": "[options] Link label in FAQ that jumps directly to a setting"
     },
     "optFAQ_Q2": {
-        "message": "I want to hide the mouse cursor on zoomed image or video.",
+        "message": "मुझे ज़ूम की गई छवि या वीडियो पर माउस कर्सर छिपाना है।",
         "description": "[options] FAQ Question 2"
     },
     "optFAQ_A2_1": {
-        "message": "In Options -> General -> Delays, activate \"Hide mouse cursor\"",
-        "description": "[options] FAQ Answer 2 part 1"
+        "message": "विकल्प -> सामान्य -> देरी में \"इतने समय बाद माउस कर्सर छिपाएँ\" सक्रिय करें",
+        "description": "[options] FAQ instruction referencing UI path. Match translated labels for optPageGeneral, optSectionDelays, and optHideMouseCursor (without the trailing 'after:')."
     },
     "optFAQ_Q3": {
-        "message": "I need HoverZoom+ to be active for some sites only.",
+        "message": "मुझे HoverZoom+ को केवल कुछ साइटों पर सक्रिय करना है।",
         "description": "[options] FAQ Question 3"
     },
     "optFAQ_A3_1": {
-        "message": "E.g. to activate HoverZoom+ on DeviantArt.com & 1X.com:",
-        "description": "[options] FAQ Answer 3 part 1"
+        "message": "उदाहरण के लिए, DeviantArt.com और 1X.com पर HoverZoom+ सक्रिय करने के लिए:",
+        "description": "[options] FAQ Answer 3 intro. Keep literal domain examples 'DeviantArt.com' and '1X.com'."
     },
     "optFAQ_A3_2": {
-        "message": "In Options -> Sites, activate \"Whitelist mode\"",
-        "description": "[options] FAQ Answer 3 part 2"
+        "message": "विकल्प -> साइटें में \"वाइटलिस्ट मोड\" सक्रिय करें",
+        "description": "[options] FAQ instruction referencing UI path. Match translated labels for optPageSites and optWhitelistMode."
     },
     "optFAQ_A3_3": {
-        "message": "Add DeviantArt.com & 1X.com to list of URLs (not case-sensitive)",
-        "description": "[options] FAQ Answer 3 part 3"
+        "message": "URL की सूची में DeviantArt.com और 1X.com जोड़ें (केस-सेंसिटिव नहीं)",
+        "description": "[options] FAQ Answer 3 step. Keep literal domain examples 'DeviantArt.com' and '1X.com'."
     },
     "optFAQ_Q4": {
-        "message": "I want to zoom an image or video to its original size even if larger than screen.",
+        "message": "मुझे किसी छवि या वीडियो को स्क्रीन से बड़ा होने पर भी उसके मूल आकार में ज़ूम करना है।",
         "description": "[options] FAQ Question 4"
     },
     "optFAQ_A4_1": {
-        "message": "Hover over an image or video then lock it on screen (default action key: \"L\")",
-        "description": "[options] FAQ Answer 4 part 1"
+        "message": "किसी छवि या वीडियो पर माउस ले जाएँ और उसे स्क्रीन पर लॉक करें (डिफ़ॉल्ट एक्शन की: \"L\")",
+        "description": "[options] FAQ Answer 4 step 1. Keep literal default lock key \"L\" unchanged."
     },
     "optFAQ_A4_2": {
-        "message": "Image or video is now displayed fullsize. You can zoom in or out using mousewheel.",
+        "message": "अब छवि या वीडियो पूरे आकार में दिखाई दे रहा है। आप माउस व्हील से ज़ूम इन या ज़ूम आउट कर सकते हैं।",
         "description": "[options] FAQ Answer 4 part 2"
     },
     "optFAQ_Q5": {
-        "message": "Action keys do not work!",
+        "message": "एक्शन की काम नहीं कर रही हैं!",
         "description": "[options] FAQ Question 5"
     },
     "optFAQ_A5_1": {
-        "message": "Sometimes action keys seem to be broken, this usually happens when page has lost focus.",
+        "message": "कभी-कभी एक्शन की काम नहीं करती लगती हैं, ऐसा आमतौर पर तब होता है जब पेज का फ़ोकस हट जाता है।",
         "description": "[options] FAQ Answer 5 part 1"
     },
     "optFAQ_A5_2": {
-        "message": "Just click anywhere on page to regain focus.",
+        "message": "फ़ोकस वापस पाने के लिए बस पेज पर कहीं भी क्लिक करें।",
         "description": "[options] FAQ Answer 5 part 2"
     },
     "optFAQ_A5_3": {
-        "message": "In Options -> Advanced, you can activate \"Enable Action Keys focus overlay message\", so you'll get a warning message when focus is lost.",
-        "description": "[options] FAQ Answer 5 part 3"
+        "message": "विकल्प -> उन्नत में आप \"फ़ोकस न होने पर संदेश दिखाएँ\" सक्रिय कर सकते हैं, ताकि फ़ोकस हटने पर आपको चेतावनी संदेश मिले।",
+        "description": "[options] FAQ instruction referencing UI path. Match translated labels for optPageAdvanced and optEnableNoFocusMsg."
     },
     "optFAQ_Q7": {
-        "message": "I hover an image or video but sometimes nothing happens!",
+        "message": "छवि या वीडियो पर माउस ले जाने पर कभी-कभी कुछ नहीं होता!",
         "description": "[options] FAQ Question 7"
     },
     "optFAQ_A7": {
-        "message": "Scroll down or click anywhere on page to wake up HoverZoom+!",
+        "message": "HoverZoom+ को फिर से सक्रिय करने के लिए नीचे स्क्रॉल करें या पेज पर कहीं भी क्लिक करें!",
         "description": "[options] FAQ Answer 7"
     },
-    "optPixelsUnitName": {
-        "message": "pixels",
-        "description": "[options] Unit name (pixels)"
-    },
     "optActionKeyTitle": {
-        "message": "Activate HoverZoom+",
+        "message": "HoverZoom+ सक्रिय करें",
         "description": "[options] Action key title"
     },
     "optActionKeyDescription": {
-        "message": "If a key is set, HoverZoom+ will be active only when this key is held down.",
+        "message": "यदि कोई की सेट है, तो HoverZoom+ केवल तभी सक्रिय होगा जब यह की दबाकर रखी जाए।",
         "description": "[options] Action key description"
     },
     "optToggleKeyTitle": {
-        "message": "Toggle HoverZoom+",
+        "message": "HoverZoom+ चालू/बंद करें",
         "description": "[options] Action key title"
     },
     "optToggleKeyDescription": {
-        "message": "Enable/disable HoverZoom+",
+        "message": "HoverZoom+ सक्षम/अक्षम करें",
         "description": "[options] Action key description"
     },
     "optCloseKeyTitle": {
-        "message": "Close image",
+        "message": "छवि बंद करें",
         "description": "[options] Action key title"
     },
     "optCloseKeyDescription": {
-        "message": "Press this key to close zoomed image or video.",
+        "message": "ज़ूम की गई छवि या वीडियो बंद करने के लिए यह की दबाएँ।",
         "description": "[options] Action key description"
     },
     "optHideKeyTitle": {
-        "message": "Hide image",
+        "message": "छवि छिपाएँ",
         "description": "[options] Action key title"
     },
     "optHideKeyDescription": {
-        "message": "Holding this key down hides the zoomed image or video. Use it when the picture hides elements that are also displayed on mouseover.",
+        "message": "इस की को दबाकर रखने से ज़ूम की गई छवि या वीडियो छिप जाता है। इसका उपयोग तब करें जब छवि माउसओवर पर दिखने वाले अन्य तत्वों को ढक दे।",
         "description": "[options] Action key description"
     },
     "optBanKeyTitle": {
-        "message": "Ban image",
+        "message": "छवि प्रतिबंधित करें",
         "description": "[options] Action key title"
     },
     "optBanKeyDescription": {
-        "message": "Holding this key down adds the zoomed image or video to ban list. Use it when you do not want an image or video to be zoomed again on this page.",
+        "message": "इस की को दबाकर रखने से ज़ूम की गई छवि या वीडियो प्रतिबंधित सूची में जुड़ जाता है। इसका उपयोग तब करें जब आप इस पेज पर उस छवि या वीडियो को दोबारा ज़ूम नहीं करना चाहते।",
         "description": "[options] Action key description"
     },
     "optOpenImageInWindowKeyTitle": {
-        "message": "Open image in a new window",
+        "message": "छवि नई विंडो में खोलें",
         "description": "[options] Action key title"
     },
     "optOpenImageInWindowKeyDescription": {
-        "message": "Press this key to open the image or video you are currently viewing in a new window. Press this key again to close the window.",
+        "message": "इस समय दिखाई जा रही छवि या वीडियो को नई विंडो में खोलने के लिए यह की दबाएँ। विंडो बंद करने के लिए यही की फिर से दबाएँ।",
         "description": "[options] Action key description"
     },
     "optOpenImageInTabKeyTitle": {
-        "message": "Open image in a new tab",
+        "message": "छवि नए टैब में खोलें",
         "description": "[options] Action key title"
     },
     "optOpenImageInTabKeyDescription": {
-        "message": "Press this key to open the image or video you are currently viewing in a new tab. Press this key again to close the tab. Shift+key opens the image in a background tab.",
+        "message": "इस समय दिखाई जा रही छवि या वीडियो को नए टैब में खोलने के लिए यह की दबाएँ। टैब बंद करने के लिए यही की फिर से दबाएँ। Shift+की दबाने पर छवि बैकग्राउंड टैब में खुलती है।",
         "description": "[options] Action key description"
     },
     "optLockImageKeyTitle": {
-        "message": "Lock image on screen",
+        "message": "छवि लॉक करें",
         "description": "[options] Action key title"
     },
     "optLockImageKeyDescription": {
-        "message": "Press this key to lock the image or video in the center of the page, allowing you to zoom and pan around. Press close key or click outside the image to unlock.",
+        "message": "छवि या वीडियो को पेज के बीच में लॉक करने के लिए यह की दबाएँ, जिससे आप ज़ूम और पैन कर सकते हैं। अनलॉक करने के लिए बंद करने वाली की दबाएँ या छवि के बाहर क्लिक करें।",
         "description": "[options] Action key description"
     },
     "optSaveImageKeyTitle": {
-        "message": "Save image",
+        "message": "छवि सहेजें",
         "description": "[options] Action key title"
     },
     "optSaveImageKeyDescription": {
-        "message": "Press this key to save the image or video you are currently viewing. (Requires 'Enable saving media with action key' to be checked)",
-        "description": "[options] Action key description"
+        "message": "इस समय दिखाई जा रही छवि या वीडियो को सहेजने के लिए यह की दबाएँ। (इसके लिए 'मीडिया सहेजने की अनुमति दें' का चुना होना आवश्यक है)",
+        "description": "[options] Action key description. Match the translated label for optAllowMediaSaving."
     },
     "optFullZoomKeyTitle": {
-        "message": "Activate full zoom",
+        "message": "पूर्ण ज़ूम सक्रिय करें",
         "description": "[options] Action key title"
     },
     "optFullZoomKeyDescription": {
-        "message": "When this key is held down, the picture is displayed using all available space. Useful for high resolution pictures only.",
+        "message": "इस की को दबाकर रखने पर छवि पूरे उपलब्ध स्थान में दिखाई जाती है। यह केवल उच्च रिज़ॉल्यूशन वाली छवियों के लिए उपयोगी है।",
         "description": "[options] Action key description"
     },
     "optCopyImageKeyTitle": {
-        "message": "Copy image to clipboard",
+        "message": "छवि क्लिपबोर्ड पर कॉपी करें",
         "description": "[options] Action key title"
     },
     "optCopyImageKeyDescription": {
-        "message": "When this key is pressed, the image is copied into the clipboard.",
+        "message": "यह की दबाने पर छवि क्लिपबोर्ड पर कॉपी हो जाती है।",
         "description": "[options] Action key description"
     },
     "optCopyImageUrlKeyTitle": {
-        "message": "Copy image URL to clipboard",
+        "message": "छवि URL क्लिपबोर्ड पर कॉपी करें",
         "description": "[options] Action key title"
     },
     "optCopyImageUrlKeyDescription": {
-        "message": "When this key is pressed, the image's or video's URL is copied into the clipboard.",
+        "message": "यह की दबाने पर छवि या वीडियो का URL क्लिपबोर्ड पर कॉपी हो जाता है।",
         "description": "[options] Action key description"
     },
     "optPrevImgKeyTitle": {
-        "message": "View previous image in a gallery",
+        "message": "गैलरी में पिछली छवि देखें",
         "description": "[options] Action key title"
     },
     "optPrevImgKeyDescription": {
-        "message": "Press this key to view the previous image in a gallery.",
+        "message": "गैलरी में पिछली छवि देखने के लिए यह की दबाएँ।",
         "description": "[options] Action key description"
     },
     "optNextImgKeyTitle": {
-        "message": "View next image in a gallery",
+        "message": "गैलरी में अगली छवि देखें",
         "description": "[options] Action key title"
     },
     "optNextImgKeyDescription": {
-        "message": "Press this key to view the next image in a gallery.",
+        "message": "गैलरी में अगली छवि देखने के लिए यह की दबाएँ।",
         "description": "[options] Action key description"
     },
     "optFlipImageKeyTitle": {
-        "message": "Flip image",
+        "message": "छवि पलटें",
         "description": "[options] Action key title"
     },
     "optFlipImageKeyDescription": {
-        "message": "Press this key to alternately flip image vertically and horizontally. Handy for reading texts & logos in mirrored images or videos.",
+        "message": "छवि को बारी-बारी से लंबवत और क्षैतिज रूप से पलटने के लिए यह की दबाएँ। उलटी (मिरर की गई) छवियों या वीडियो में टेक्स्ट और लोगो पढ़ने के लिए उपयोगी।",
         "description": "[options] Action key description"
     },
-    "optrotateImageKeyTitle": {
-        "message": "Rotate image",
-        "description": "[options] Action key title"
+    "optRotateImageKeyTitle": {
+        "message": "छवि घुमाएँ",
+        "description": "[options] Action key title. Rotates the image or video."
     },
-    "optrotateImageKeyDescription": {
-        "message": "Press this key to rotate image.",
-        "description": "[options] Action key description"
+    "optRotateImageKeyDescription": {
+        "message": "छवि घुमाने के लिए यह की दबाएँ।",
+        "description": "[options] Action key description. Rotates the image or video."
     },
     "optFooterSourceCode": {
-        "message": "Source code",
+        "message": "सोर्स कोड",
         "description": "[options] Source code link in page footer"
     },
     "optFooterChangelog": {
-        "message": "Changelog",
+        "message": "चेंजलॉग",
         "description": "[options] Changelog link in page footer"
     },
     "optFooterReportIssue": {
-        "message": "Report a bug",
+        "message": "बग की रिपोर्ट करें",
         "description": "[options] Report a bug link in page footer"
     },
     "optFooterVersionCopyright": {
-        "message": "Version $1 - © 2014-$2 Oleg Anashkin",
-        "description": "[options] Copyright and version number in page footer"
+        "message": "संस्करण $1 - © 2014-$2 Oleg Anashkin",
+        "description": "[options] Copyright and version line in sidebar footer. '$1' is version, '$2' is current year. Keep '$1', '$2', '2014-$2', and 'Oleg Anashkin' unchanged."
     },
     "msgClickPageToPlayVideo": {
-        "message": "click anywhere on the page then hover again",
-        "description": "User must interact with the document first to play video: https://goo.gl/xX8pDD"
+        "message": "पेज पर कहीं भी क्लिक करें और फिर से माउस ले जाएँ",
+        "description": "[viewer] Overlay message shown when browser autoplay policy requires a click on the page before playing zoomed video."
     },
     "msgClickPageToActivateActionKeys": {
-        "message": "click anywhere on the page to activate Action Keys",
-        "description": "Action keys are active only if page is focused"
+        "message": "एक्शन की सक्रिय करने के लिए पेज पर कहीं भी क्लिक करें",
+        "description": "[viewer] One-time overlay warning shown when the page lacks focus and action keys cannot fire."
     },
     "optTheme": {
-        "message": "Theme:",
+        "message": "थीम:",
         "description": "[options] Theme selector label"
     },
     "optThemeSystem": {
-        "message": "System",
+        "message": "सिस्टम",
         "description": "[options] Follow operating system color scheme"
     },
     "optThemeLight": {
-        "message": "Light",
+        "message": "लाइट",
         "description": "[options] Light color scheme"
     },
     "optThemeDark": {
-        "message": "Dark",
+        "message": "डार्क",
         "description": "[options] Dark color scheme"
     },
     "optFilterPluginsPlaceholder": {
-        "message": "Filter plugins...",
+        "message": "प्लगइन फ़िल्टर करें...",
         "description": "[options] Search placeholder for filtering plugins list"
     },
     "optPluginCount": {
-        "message": "$1 of $2 enabled",
-        "description": "[options] Count of enabled plugins out of total"
+        "message": "$2 में से $1 सक्षम",
+        "description": "[options] Counter in Plugins toolbar. '$1' is enabled count, '$2' is total count. Keep '$1' and '$2' unchanged."
     },
     "optButtonResetConfirm": {
-        "message": "Click again to confirm",
-        "description": "[options] Confirmation prompt shown on first click of Reset button"
+        "message": "पुष्टि के लिए फिर से क्लिक करें",
+        "description": "[popup] Inline confirmation label shown on Reset button after first click (2-click confirm)."
     },
     "optResetConfirmMessage": {
-        "message": "Reset all Hover Zoom+ options to factory defaults?",
-        "description": "[options] Confirmation dialog text before resetting all options to factory defaults"
+        "message": "क्या Hover Zoom+ के सभी विकल्प फ़ैक्टरी डिफ़ॉल्ट पर रीसेट करें?",
+        "description": "[options] Confirmation dialog body text before resetting all options to factory defaults."
     },
     "optResetDone": {
-        "message": "Options reset to factory settings.",
+        "message": "विकल्प फ़ैक्टरी सेटिंग्स पर रीसेट हो गए।",
         "description": "[options] Notification after resetting options to factory settings"
     },
     "optButtonCopy": {
-        "message": "Copy",
+        "message": "कॉपी करें",
         "description": "[options] Copy exported settings button label"
     },
     "optCopied": {
-        "message": "Copied to clipboard.",
+        "message": "क्लिपबोर्ड पर कॉपी हो गया।",
         "description": "[options] Notification after copying exported settings"
     },
     "popUnavailableSite": {
-        "message": "Not available on this page",
-        "description": "[popup] Shown when per-site toggle cannot be used on browser internal pages"
+        "message": "इस पेज पर उपलब्ध नहीं",
+        "description": "[popup] Status text shown on browser internal pages (chrome://, about:, store pages) where the per-site toggle cannot be used."
     }
 }
