@@ -1,7 +1,7 @@
 Arahkan kursor mouse ke thumbnail gambar atau video mana pun untuk melihatnya dalam ukuran penuh, disesuaikan secara otomatis agar pas dengan jendela browser Anda. Tidak perlu mengeklik tautan atau membuka tab tambahan hanya untuk melihat gambar.
 
 Fitur:
-- Berfungsi di lebih dari 350 situs web (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr, dan banyak lagi), serta tautan langsung gambar, video, dan audio di seluruh web.
+- Berfungsi di lebih dari 350 situs web populer, serta tautan langsung gambar, video, dan audio di seluruh web.
 - Mendukung galeri multi-gambar (gulir atau gunakan tombol panah untuk berpindah gambar) serta pemutaran video/audio langsung.
 - Pintasan keyboard dan mouse untuk mengunci, memperbesar, dan menggeser pratinjau, menyimpan file, menyalin gambar atau tautan, atau mewajibkan tombol tahan sebelum memperbesar.
 - Nonaktifkan ekstensi di situs tertentu dari popup bilah alat, atau beralih ke mode daftar putih di Opsi.

@@ -1,7 +1,7 @@
 Passa el ratolí per sobre de qualsevol miniatura d'imatge o de vídeo per veure-la a mida completa, escalada automàticament per ajustar-se a la finestra del navegador. No cal fer clic als enllaços ni obrir pestanyes addicionals només per veure una imatge.
 
 Funcions:
-- Funciona en més de 350 llocs web (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr i molts més), a més d'enllaços directes d'imatge, vídeo i àudio a qualsevol lloc del web.
+- Funciona en més de 350 llocs web populars, a més d'enllaços directes d'imatge, vídeo i àudio a qualsevol lloc del web.
 - Admet galeries de diverses imatges (desplaça la roda o fes servir les tecles de fletxa per canviar d'imatge) i reproducció integrada de vídeo i àudio.
 - Dreceres de teclat i ratolí per bloquejar, ampliar i desplaçar les previsualitzacions, desar fitxers, copiar imatges o enllaços o exigir mantenir premuda una tecla abans de fer zoom.
 - Desactiva l'extensió en llocs concrets des de la finestra emergent de la barra d'eines, o canvia al mode de llista blanca a Opcions.

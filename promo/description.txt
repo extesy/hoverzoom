@@ -1,7 +1,7 @@
 Hover your mouse over any image or video thumbnail to see it at full size, automatically scaled to fit your browser window. No need to click through links or open extra tabs just to view a picture.
 
 Features:
-- Works on over 350 websites (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr, and many more), plus direct image, video, and audio links anywhere on the web.
+- Works on over 350 popular websites, plus direct image, video, and audio links anywhere on the web.
 - Supports multi-image galleries (scroll or use arrow keys to switch images) and inline video/audio playback.
 - Keyboard and mouse shortcuts to lock, zoom, and pan previews, save files, copy images or links, or require a hold key before zooming.
 - Disable the extension on specific sites from the toolbar popup, or switch to whitelist mode in Options.

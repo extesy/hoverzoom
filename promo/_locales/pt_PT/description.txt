@@ -1,7 +1,7 @@
 Passe o rato por cima de qualquer miniatura de imagem ou vídeo para a ver em tamanho real, ajustada automaticamente à janela do navegador. Não precisa de clicar em links nem abrir separadores extra só para ver uma imagem.
 
 Funcionalidades:
-- Funciona em mais de 350 sites (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr e muitos mais), além de links diretos de imagem, vídeo e áudio em qualquer parte da web.
+- Funciona em mais de 350 sites populares, além de links diretos de imagem, vídeo e áudio em qualquer parte da web.
 - Suporta galerias de várias imagens (use a roda do rato ou as teclas de seta para mudar de imagem) e reprodução direta de vídeo e áudio.
 - Atalhos de teclado e rato para bloquear, ampliar e mover pré-visualizações, guardar ficheiros, copiar imagens ou links, ou exigir uma tecla premida antes de ampliar.
 - Desative a extensão em sites específicos a partir do popup da barra de ferramentas ou mude para o modo de lista branca em Opções.

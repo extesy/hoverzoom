@@ -1,7 +1,7 @@
 Hold musen over et miniaturebillede eller en videominiature for at se indholdet i fuld størrelse, automatisk tilpasset til dit browservindue. Du behøver ikke klikke gennem links eller åbne ekstra faner bare for at se et billede.
 
 Funktioner:
-- Virker på over 350 websteder (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr og mange flere) samt direkte billed-, video- og lydlinks overalt på nettet.
+- Virker på over 350 populære websteder samt direkte billed-, video- og lydlinks overalt på nettet.
 - Understøtter gallerier med flere billeder (rul eller brug piletasterne til at skifte billeder) og integreret video- og lydafspilning.
 - Tastatur- og musegenveje til at låse, zoome og panorere forhåndsvisninger, gemme filer, kopiere billeder eller links eller kræve en holdetast før zoom.
 - Deaktiver udvidelsen på bestemte sider fra pop op-vinduet i værktøjslinjen, eller skift til whitelist-tilstand i Indstillinger.

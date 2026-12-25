@@ -1,7 +1,7 @@
 Vie hiiri minkä tahansa kuvan tai videon pikkukuvan päälle nähdäksesi sen täysikokoisena, automaattisesti selainikkunaasi sovitettuna. Sinun ei tarvitse napsauttaa linkkejä tai avata ylimääräisiä välilehtiä vain nähdäksesi kuvan.
 
 Ominaisuudet:
-- Toimii yli 350 sivustolla (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr ja monet muut) sekä suorilla kuva-, video- ja äänilinkeillä kaikkialla verkossa.
+- Toimii yli 350 suositulla sivustolla sekä suorilla kuva-, video- ja äänilinkeillä kaikkialla verkossa.
 - Tukee usean kuvan gallerioita (selaa rullaamalla tai nuolinäppäimillä) sekä videoiden ja äänen toistoa suoraan esikatselussa.
 - Näppäimistö- ja hiirioikotiet esikatselun lukitsemiseen, zoomaamiseen ja panorointiin, tiedostojen tallentamiseen, kuvien tai linkkien kopioimiseen sekä aktivointinäppäimen vaatimiseen ennen zoomausta.
 - Poista laajennus käytöstä tietyillä sivustoilla työkalupalkin ponnahdusikkunasta tai vaihda sallittujen sivustojen tilaan Asetuksissa.

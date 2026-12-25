@@ -1,7 +1,7 @@
 Bewegen Sie die Maus über ein beliebiges Bild- oder Videovorschaubild, um es in voller Größe zu sehen, automatisch skaliert für Ihr Browserfenster. Sie müssen keine Links anklicken oder zusätzliche Tabs öffnen, nur um ein Bild anzusehen.
 
 Funktionen:
-- Funktioniert auf über 350 Websites (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr und viele mehr) sowie mit direkten Bild-, Video- und Audiolinks überall im Web.
+- Funktioniert auf über 350 beliebten Websites sowie mit direkten Bild-, Video- und Audiolinks überall im Web.
 - Unterstützt Galerien mit mehreren Bildern (zum Wechseln scrollen oder Pfeiltasten verwenden) sowie direkte Video- und Audiowiedergabe.
 - Tastatur- und Mauskürzel zum Sperren, Zoomen und Schwenken von Vorschauen, Speichern von Dateien, Kopieren von Bildern oder Links sowie für eine optionale Haltetaste vor dem Zoomen.
 - Erweiterung für bestimmte Websites über das Symbolleisten-Popup deaktivieren oder in den Optionen in den Whitelist-Modus wechseln.

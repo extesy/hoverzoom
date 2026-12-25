@@ -1,7 +1,7 @@
 Prejdite myšou na miniatúru ľubovoľného obrázka alebo videa a zobrazí sa v plnej veľkosti, automaticky prispôsobenej oknu prehliadača. Na zobrazenie obrázka už nemusíte klikať na odkazy ani otvárať ďalšie karty.
 
 Funkcie:
-- Funguje na viac ako 350 webových stránkach (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr a mnoho ďalších) aj na priamych odkazoch na obrázky, videá a zvuk kdekoľvek na webe.
+- Funguje na viac ako 350 obľúbených webových stránkach aj na priamych odkazoch na obrázky, videá a zvuk kdekoľvek na webe.
 - Podporuje galérie s viacerými obrázkami (prepínajte ich rolovaním alebo šípkami) a priame prehrávanie videa a zvuku.
 - Klávesové skratky a gestá myšou na uzamknutie, priblíženie a posúvanie náhľadov, ukladanie súborov, kopírovanie obrázkov či odkazov alebo vyžadovanie podržania klávesu pred zväčšením.
 - Zakážte rozšírenie na vybraných stránkach z vyskakovacieho okna na paneli nástrojov alebo prepnite na režim bielej listiny v Možnostiach.

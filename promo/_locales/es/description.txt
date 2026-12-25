@@ -1,7 +1,7 @@
 Pase el cursor sobre cualquier miniatura de imagen o vídeo para verla a tamaño completo, escalada automáticamente para ajustarse a la ventana del navegador. No necesita hacer clic en enlaces ni abrir pestañas adicionales solo para ver una imagen.
 
 Características:
-- Funciona en más de 350 sitios web (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr y muchos más), además de enlaces directos a imágenes, vídeos y audio en cualquier lugar de la web.
+- Funciona en más de 350 sitios web populares, además de enlaces directos a imágenes, vídeos y audio en cualquier lugar de la web.
 - Compatible con galerías de varias imágenes (desplace la rueda o use las teclas de flecha para cambiar de imagen) y reproducción integrada de vídeo y audio.
 - Atajos de teclado y ratón para bloquear, hacer zoom y desplazar vistas previas, guardar archivos, copiar imágenes o enlaces, o exigir una tecla mantenida antes de ampliar.
 - Desactive la extensión en sitios específicos desde la ventana emergente de la barra de herramientas o cambie al modo de lista blanca en Opciones.

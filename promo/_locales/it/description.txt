@@ -1,7 +1,7 @@
 Passa il mouse su qualsiasi miniatura di immagine o video per vederla a dimensione intera, adattata automaticamente alla finestra del browser. Non serve cliccare sui link o aprire nuove schede solo per guardare un'immagine.
 
 Funzionalità:
-- Funziona su oltre 350 siti web (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr e molti altri), oltre che su link diretti a immagini, video e audio ovunque sul web.
+- Funziona su oltre 350 siti web popolari, oltre che su link diretti a immagini, video e audio ovunque sul web.
 - Supporta gallerie con più immagini (scorri o usa i tasti freccia per cambiare immagine) e riproduzione integrata di video e audio.
 - Scorciatoie da tastiera e mouse per bloccare, ingrandire e spostare l'anteprima, salvare file, copiare immagini o link oppure richiedere la pressione di un tasto per attivare lo zoom.
 - Disabilita l'estensione su siti specifici dal popup nella barra degli strumenti, o attiva la modalità whitelist in Opzioni.

@@ -1,7 +1,7 @@
 Survolez n'importe quelle miniature d'image ou de vidéo avec la souris pour l'afficher en taille réelle, automatiquement ajustée à la fenêtre de votre navigateur. Inutile de cliquer sur les liens ou d'ouvrir des onglets supplémentaires juste pour voir une image.
 
 Fonctionnalités :
-- Fonctionne sur plus de 350 sites Web (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr et bien d'autres), ainsi que sur les liens directs vers des images, vidéos et fichiers audio partout sur le Web.
+- Fonctionne sur plus de 350 sites Web populaires, ainsi que sur les liens directs vers des images, vidéos et fichiers audio partout sur le Web.
 - Prend en charge les galeries multi-images (utilisez la molette ou les flèches pour changer d'image) et la lecture vidéo/audio intégrée.
 - Raccourcis clavier et souris pour verrouiller, zoomer et déplacer les aperçus, enregistrer des fichiers, copier des images ou des liens, ou exiger une touche maintenue avant de zoomer.
 - Désactivez l'extension sur certains sites depuis la fenêtre de la barre d'outils, ou passez en mode liste blanche dans Options.

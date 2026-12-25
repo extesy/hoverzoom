@@ -1,7 +1,7 @@
 Postavite pokazivač miša iznad bilo koje sličice slike ili videozapisa za prikaz u punoj veličini, automatski prilagođen prozoru preglednika. Nema potrebe za klikanjem poveznica ili otvaranjem dodatnih kartica samo da biste pogledali sliku.
 
 Značajke:
-- Radi na više od 350 web-stranica (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr i mnoge druge), kao i na izravnim poveznicama na slike, videozapise i zvuk bilo gdje na webu.
+- Radi na više od 350 popularnih web-stranica, kao i na izravnim poveznicama na slike, videozapise i zvuk bilo gdje na webu.
 - Podržava galerije s više slika (pomicanje kotačićem ili tipkama sa strelicama za promjenu slika) te ugrađenu reprodukciju videozapisa i zvuka.
 - Prečaci tipkovnicom i mišem za zaključavanje, zumiranje i pomicanje pregleda, spremanje datoteka, kopiranje slika ili poveznica ili zahtijevanje držanja tipke prije zumiranja.
 - Onemogućite proširenje na određenim stranicama iz skočnog prozora na alatnoj traci ili se prebacite na Whitelist način u Opcijama.

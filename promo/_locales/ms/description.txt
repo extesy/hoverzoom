@@ -1,7 +1,7 @@
 Halakan tetikus anda pada mana-mana imej atau lakaran kecil video untuk melihatnya pada saiz penuh, diskalakan secara automatik agar muat dalam tetingkap pelayar anda. Tidak perlu mengklik pautan atau membuka tab tambahan hanya untuk melihat gambar.
 
 Ciri:
-- Berfungsi pada lebih 350 laman web (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr, dan banyak lagi), serta pautan imej, video dan audio terus di mana-mana sahaja di web.
+- Berfungsi pada lebih 350 laman web popular, serta pautan imej, video dan audio terus di mana-mana sahaja di web.
 - Menyokong galeri berbilang imej (tatal atau gunakan kekunci anak panah untuk menukar imej) serta main balik video/audio secara terus.
 - Pintasan papan kekunci dan tetikus untuk mengunci, menzum dan menyorot pratonton, menyimpan fail, menyalin imej atau pautan, atau memerlukan kekunci tahan sebelum menzum.
 - Lumpuhkan sambungan pada laman tertentu daripada tetingkap timbul bar alat, atau tukar ke mod senarai putih dalam Tetapan.

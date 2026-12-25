@@ -1,7 +1,7 @@
 Najedź kursorem na dowolną miniaturę obrazu lub filmu, aby zobaczyć ją w pełnym rozmiarze, automatycznie dopasowanym do okna przeglądarki. Nie musisz klikać linków ani otwierać dodatkowych kart tylko po to, aby obejrzeć obraz.
 
 Funkcje:
-- Działa na ponad 350 stronach internetowych (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr i wielu innych), a także na bezpośrednich linkach do obrazów, filmów i plików audio w całym internecie.
+- Działa na ponad 350 popularnych stronach internetowych, a także na bezpośrednich linkach do obrazów, filmów i plików audio w całym internecie.
 - Obsługuje galerie wieloobrazkowe (przewijaj lub używaj klawiszy strzałek, aby przełączać obrazy) oraz wbudowane odtwarzanie wideo i audio.
 - Skróty klawiaturowe i myszy pozwalają blokować, powiększać i przesuwać podgląd, zapisywać pliki, kopiować obrazy lub linki, a także wymagać przytrzymania klawisza przed powiększeniem.
 - Wyłączaj rozszerzenie na wybranych stronach z okienka na pasku narzędzi lub przełącz się w tryb białej listy w Opcjach.

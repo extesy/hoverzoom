@@ -1,7 +1,7 @@
 Novietojiet peles kursoru virs jebkura attēla vai video sīktēla, lai redzētu to pilnā izmērā, automātiski pielāgotu pārlūkprogrammas loga izmēram. Nav jāklikšķina uz saitēm vai jāatver papildu cilnes, lai apskatītu attēlu.
 
 Funkcijas:
-- Darbojas vairāk nekā 350 vietnēs (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr un daudzās citās), kā arī ar tiešām attēlu, video un audio saitēm jebkur tīmeklī.
+- Darbojas vairāk nekā 350 populārās vietnēs, kā arī ar tiešām attēlu, video un audio saitēm jebkur tīmeklī.
 - Atbalsta vairāku attēlu galerijas (ritiniet vai izmantojiet bulttaustiņus, lai pārslēgtu attēlus) un iebūvētu video/audio atskaņošanu.
 - Tastatūras un peles saīsnes priekšskatījumu bloķēšanai, tālummaiņai un panoramēšanai, failu saglabāšanai, attēlu vai saišu kopēšanai vai turēšanas taustiņa pieprasīšanai pirms palielināšanas.
 - Izslēdziet paplašinājumu konkrētās vietnēs no rīkjoslas uznirstošā loga vai pārslēdzieties uz baltā saraksta režīmu sadaļā Opcijas.

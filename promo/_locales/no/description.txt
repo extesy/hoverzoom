@@ -1,7 +1,7 @@
 Hold musen over et hvilket som helst miniatyrbilde av et bilde eller en video for å se det i full størrelse, automatisk skalert for å passe til nettleservinduet ditt. Du trenger ikke å klikke deg gjennom lenker eller åpne ekstra faner bare for å se et bilde.
 
 Funksjoner:
-- Fungerer på over 350 nettsteder (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr og mange flere), i tillegg til direkte lenker til bilder, videoer og lyd hvor som helst på nettet.
+- Fungerer på over 350 populære nettsteder, i tillegg til direkte lenker til bilder, videoer og lyd hvor som helst på nettet.
 - Støtter bildegallerier (rull eller bruk piltastene for å bytte bilde) og innebygd video- og lydavspilling.
 - Tastatur- og mussnarveier for å låse, zoome og panorere forhåndsvisninger, lagre filer, kopiere bilder eller lenker, eller kreve at en tast holdes inne før zooming.
 - Deaktiver utvidelsen på bestemte nettsteder fra verktøylinjeikonet, eller bytt til hvitelistingsmodus i Innstillinger.

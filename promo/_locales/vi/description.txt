@@ -1,7 +1,7 @@
 Di chuột lên bất kỳ ảnh thu nhỏ hoặc video nào để xem ở kích thước đầy đủ, tự động vừa với cửa sổ trình duyệt. Không cần nhấp vào liên kết hay mở thêm thẻ mới chỉ để xem ảnh.
 
 Tính năng:
-- Hoạt động trên hơn 350 trang web (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr và nhiều trang khác), cùng các liên kết ảnh, video và âm thanh trực tiếp ở khắp mọi nơi trên web.
+- Hoạt động trên hơn 350 trang web phổ biến, cùng các liên kết ảnh, video và âm thanh trực tiếp ở khắp mọi nơi trên web.
 - Hỗ trợ bộ sưu tập nhiều ảnh (cuộn chuột hoặc dùng phím mũi tên để chuyển ảnh) và phát video/âm thanh trực tiếp.
 - Phím tắt bàn phím và chuột để khóa, thu phóng và di chuyển khung xem trước, lưu tệp, sao chép ảnh hoặc liên kết, hoặc yêu cầu giữ phím trước khi phóng to.
 - Vô hiệu hóa tiện ích trên từng trang web cụ thể từ cửa sổ bật lên trên thanh công cụ, hoặc chuyển sang chế độ danh sách trắng trong Tùy chọn.

@@ -1,7 +1,7 @@
 Beweeg uw muis over een miniatuur van een afbeelding of video om deze op ware grootte te bekijken, automatisch geschaald naar uw browservenster. U hoeft geen links meer aan te klikken of extra tabbladen te openen om een foto te zien.
 
 Functies:
-- Werkt op meer dan 350 websites (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr en nog veel meer), plus directe links naar afbeeldingen, video's en audio op het hele web.
+- Werkt op meer dan 350 populaire websites, plus directe links naar afbeeldingen, video's en audio op het hele web.
 - Ondersteunt galerijen met meerdere afbeeldingen (scrol of gebruik de pijltjestoetsen om te wisselen) en direct afspelen van video en audio.
 - Toetsenbord- en muissneltoetsen om voorvertoningen te vergrendelen, te zoomen en te verschuiven, bestanden op te slaan, afbeeldingen of links te kopiëren, of een toets in te stellen die u ingedrukt moet houden voordat er wordt ingezoomd.
 - Schakel de extensie uit op specifieke sites vanuit de pop-up in de werkbalk, of schakel over naar de whitelistmodus in Opties.

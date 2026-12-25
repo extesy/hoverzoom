@@ -1,7 +1,7 @@
 Užveskite pelės žymeklį ant bet kurios vaizdo ar vaizdo įrašo miniatiūros ir peržiūrėkite ją visu dydžiu, automatiškai pritaikytu prie naršyklės lango. Nebereikės spaudinėti nuorodų ar atidaryti papildomų skirtukų vien tam, kad pamatytumėte paveikslėlį.
 
 Galimybės:
-- Veikia daugiau nei 350 svetainių (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr ir daugelyje kitų), taip pat palaiko tiesiogines vaizdų, vaizdo ir garso įrašų nuorodas bet kur internete.
+- Veikia daugiau nei 350 populiarių svetainių, taip pat palaiko tiesiogines vaizdų, vaizdo ir garso įrašų nuorodas bet kur internete.
 - Palaiko kelių vaizdų galerijas (slinkite arba naudokite rodyklių klavišus vaizdams perjungti) ir tiesioginį vaizdo bei garso įrašų atkūrimą.
 - Klaviatūros ir pelės spartieji klavišai peržiūrai užrakinti, priartinti, slinkti, failams išsaugoti, vaizdams ar nuorodoms kopijuoti arba nustatyti klavišą, kurį reikia laikyti norint padidinti.
 - Išjunkite plėtinį konkrečiose svetainėse per įrankių juostos iššokantįjį langą arba įjunkite baltojo sąrašo režimą skiltyje Parinktys.

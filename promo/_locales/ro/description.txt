@@ -1,7 +1,7 @@
 Treci cu mouse-ul peste orice miniatură de imagine sau videoclip pentru a o vedea la dimensiune completă, redimensionată automat pentru fereastra browser-ului. Nu mai trebuie să dai clic pe linkuri sau să deschizi file suplimentare doar ca să vezi o poză.
 
 Funcționalități:
-- Funcționează pe peste 350 de site-uri (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr și multe altele), plus linkuri directe către imagini, videoclipuri și fișiere audio oriunde pe web.
+- Funcționează pe peste 350 de site-uri populare, plus linkuri directe către imagini, videoclipuri și fișiere audio oriunde pe web.
 - Suportă galerii cu mai multe imagini (derulează sau folosește tastele săgeți pentru a schimba imaginile) și redare integrată video/audio.
 - Comenzi rapide de tastatură și mouse pentru a bloca, mări și deplasa previzualizările, a salva fișiere, a copia imagini sau linkuri ori a solicita menținerea unei taste înainte de mărire.
 - Dezactivează extensia pe anumite site-uri din fereastra pop-up a barei de instrumente sau treci la modul listă albă în Opțiuni.

@@ -1,7 +1,7 @@
 Liiguta hiir mis tahes pildi või video pisipildi kohale, et näha seda täissuuruses ja automaatselt brauseriaknasse sobitatuna. Pildi vaatamiseks ei pea enam linkidel klõpsama ega uusi vahekaarte avama.
 
 Omadused:
-- Töötab enam kui 350 veebisaidil (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr ja paljud teised) ning otseste pildi-, video- ja helilinkidega kogu veebis.
+- Töötab enam kui 350 populaarsel veebisaidil ning otseste pildi-, video- ja helilinkidega kogu veebis.
 - Toetab mitme pildiga galeriisid (piltide vahetamiseks keri hiireratta abil või kasuta nooleklahve) ning video ja heli esitamist otse eelvaates.
 - Klaviatuuri- ja hiireotseteed eelvaate lukustamiseks, suumimiseks ja nihutamiseks, failide salvestamiseks, piltide või linkide kopeerimiseks ning hoidmisklahvi nõudmiseks enne suumimist.
 - Keela laiendus kindlatel saitidel tööriistariba hüpikaknast või lülitu valge nimekirja režiimile jaotises Valikud.

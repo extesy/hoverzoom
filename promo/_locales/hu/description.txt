@@ -1,7 +1,7 @@
 Vidd az egérmutatót bármelyik kép vagy videó előnézetére, hogy teljes méretben lásd, automatikusan a böngészőablakhoz méretezve. Nem kell linkekre kattintanod vagy új lapokat nyitnod csak azért, hogy megnézz egy képet.
 
 Funkciók:
-- Több mint 350 weboldalon működik (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr és még sok más), valamint bármely közvetlen kép-, videó- és hanglinken.
+- Több mint 350 népszerű weboldalon működik, valamint bármely közvetlen kép-, videó- és hanglinken.
 - Támogatja a többképes galériákat (görgess vagy használd a nyílbillentyűket a váltáshoz) és a beágyazott videó-/hanglejátszást.
 - Billentyű- és egérparancsok az előnézet zárolásához, nagyításához és pásztázásához, fájlok mentéséhez, képek vagy linkek másolásához, vagy lenyomva tartott aktiváló billentyű használatához.
 - A bővítmény letiltható adott oldalakon az eszköztár előugró ablakából, vagy fehérlista módra kapcsolható a Beállításokban.

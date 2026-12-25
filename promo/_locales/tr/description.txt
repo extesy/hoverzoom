@@ -1,7 +1,7 @@
 Fare imlecinizi herhangi bir resim veya video küçük resminin üzerine getirerek tarayıcı pencerenize otomatik olarak sığdırılmış tam boyutunu görün. Bir resmi görüntülemek için bağlantılara tıklamanıza veya fazladan sekme açmanıza gerek yok.
 
 Özellikler:
-- 350'den fazla web sitesinde (Reddit, Instagram, X/Twitter, Amazon, eBay, Google Images, Wikipedia, Flickr ve daha fazlası) ve web'in her yerindeki doğrudan resim, video ve ses bağlantılarında çalışır.
+- 350'den fazla popüler web sitesinde ve web'in her yerindeki doğrudan resim, video ve ses bağlantılarında çalışır.
 - Çoklu resim galerilerini (resimler arasında geçiş yapmak için kaydırın veya ok tuşlarını kullanın) ve satır içi video/ses oynatmayı destekler.
 - Önizlemeleri kilitlemek, yakınlaştırmak ve kaydırmak, dosya kaydetmek, resim veya bağlantı kopyalamak ya da yakınlaştırmadan önce basılı tutma tuşu zorunlu kılmak için klavye ve fare kısayolları.
 - Araç çubuğu açılır penceresinden uzantıyı belirli sitelerde devre dışı bırakın veya Seçenekler bölümünden beyaz liste moduna geçin.
