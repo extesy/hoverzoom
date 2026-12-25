@@ -12,7 +12,7 @@ Operational guide for fixing bugs and updating plugins in **Hover Zoom+** (Chrom
 - **Browser etiquette**: Never navigate or reload the user's browser tabs without asking first (reloading can trigger autoplay media or lose state).
 - **Keep this file a living document**: Update `AGENTS.md` in the same change as code that alters architecture or reveals a durable gotcha:
   - **Update immediately** when files, symbols, DOM IDs, options, or workflows change — correct or delete stale facts instead of appending contradictions.
-  - **Only add** non-obvious, reusable facts/invariants/recipes (use stable symbol names, never line numbers). Put site-specific discoveries in [.agents/references/site-notes.md](.agents/references/site-notes.md).
+  - **Only add** non-obvious, reusable facts/invariants/recipes (use stable symbol names, never line numbers). Put site-specific discoveries in `.agents/references/site-notes.md`.
   - **Never add** task-specific narratives, dead-end experiment logs, or things obvious from reading the code.
   - **Stay under 22 KB (UTF-8)**: Auto-injected context truncates around ~24 KB. Check `AGENTS.md` byte size when editing; put deep site notes in `.agents/references/site-notes.md`, live debugging recipes in `.agents/references/debugging.md`, and detailed localization/Crowdin steps in `.agents/references/localization.md` (keep the task router updated).
 
@@ -26,11 +26,11 @@ Operational guide for fixing bugs and updating plugins in **Hover Zoom+** (Chrom
 | Cross-origin fetch, downloads, history, permissions, new tab/window, banlist | `js/background.js` |
 | Option defaults, Options UI, toolbar popup | `js/common.js` (`factorySettings`), `html/options.html` + `js/options.js`, `html/popup.html` + `js/popup.js` |
 | Option names & real semantics (many are negated!) | `_locales/en/messages.json` (`opt*` keys) |
-| Localization, store descriptions, Crowdin sync | `_locales/*/messages.json`, `promo/description.txt`, `promo/_locales/*/description.txt`, `crowdin.yml`, [.agents/references/localization.md](.agents/references/localization.md) |
+| Localization, store descriptions, Crowdin sync | `_locales/*/messages.json`, `promo/description.txt`, `promo/_locales/*/description.txt`, `crowdin.yml`, `.agents/references/localization.md` |
 | Domain matching, plugin registration, page-world shims | `manifest.json` |
 | Packaging Chrome / Firefox / Edge release zips & `.crx`/`.xpi` | `release.py` (`release.cmd`), `.github/workflows/release.yml`, `.github/scripts/package_release.py` |
-| Live browser debugging (CDP / OMP Relay), hover reproduction | [.agents/references/debugging.md](.agents/references/debugging.md) |
-| Site-specific notes (`instagram.js`, `ebay.js`, `twitter.js`, `chatgpt.js`, `gemini.js`) | [.agents/references/site-notes.md](.agents/references/site-notes.md) |
+| Live browser debugging (CDP / OMP Relay), hover reproduction | `.agents/references/debugging.md` |
+| Site-specific notes (`instagram.js`, `ebay.js`, `twitter.js`, `chatgpt.js`, `gemini.js`) | `.agents/references/site-notes.md` |
 
 ## Invariants and gotchas
 
@@ -67,9 +67,9 @@ Operational guide for fixing bugs and updating plugins in **Hover Zoom+** (Chrom
   5. Clamp height → `adjustCaptionMiscellaneousDetails()` → clamp position (or `position:fixed` center when `centerImages || viewerLocked`).
 - **Display modes**: `mouseUnderlap` (default on) allows preview under cursor; `viewerLocked` (`lockImageKey` or `autoLockImages`, both must stamp `zoomFactorSrc`) fixes/centers `#hzViewer`, enables wheel zoom and panning via `panLockedViewer()` (`transform: translate(...)`); `fullZoomKeyDown` fills window width and freezes `documentMouseMove()`.
 
-### Localization & store copy (full guide: [.agents/references/localization.md](.agents/references/localization.md))
+### Localization & store copy (full guide: `.agents/references/localization.md`)
 - **Core guardrails**: Keep `_locales/en/messages.json` (both `message` and `description`), `promo/description.txt`, and `README.md` truthful to actual UI/behavior (delete obsolete keys). Preserve `$N` placeholders and dynamic key casing (e.g., `optRotateImageKeyTitle`), keep `extDescription` ≤ 132 chars, never list third-party website/brand names in `promo/description.txt` (*Yellow Argon* / Keyword Spam), translate CSS opacity controls as *opacity* (never *transparency*), and avoid em/en dashes (`—`, `–`).
-- **Crowdin & PRs**: Read [.agents/references/localization.md](.agents/references/localization.md) before Crowdin syncs (`-b master`, API v2 for `promo/description.txt`, per-language `/translations`) or `l10n_master` PR conflicts.
+- **Crowdin & PRs**: Read `.agents/references/localization.md` before Crowdin syncs (`-b master`, API v2 for `promo/description.txt`, per-language `/translations`) or `l10n_master` PR conflicts.
 
 ## Core architecture (`js/hoverzoom.js`)
 
@@ -139,4 +139,4 @@ hoverZoom.prepareLink($el, [['https://a.jpg'], ['https://b.jpg']]); // Gallery -
 
 1. **Syntax & localization checks**: Run `node --check <file>` on every modified `.js` file and validate JSON syntax when editing `manifest.json`, `ruleset.json`, or `_locales/*/messages.json`. When modifying UI strings or localization files, also verify zero missing/orphan i18n keys, `extDescription` ≤ 132 chars, intact `$N` placeholders, no `—`/`–` dashes, and 100% translated/approved status on Crowdin (`crowdin status -b master`).
 2. **Reload extension**: The extension is loaded unpacked from this repo. Ask the user to reload it in `chrome://extensions`, then **ask before reloading/re-navigating** the target tab (content scripts only re-inject on navigation).
-3. **Live debugging & hover reproduction**: See [.agents/references/debugging.md](.agents/references/debugging.md) for OMP Browser Relay / Chrome Remote Debugging (`127.0.0.1:9222`), isolated-world DOM probing, auth-gated UI testing, and the uninterrupted hover reproduction checklist.
+3. **Live debugging & hover reproduction**: See `.agents/references/debugging.md` for OMP Browser Relay / Chrome Remote Debugging (`127.0.0.1:9222`), isolated-world DOM probing, auth-gated UI testing, and the uninterrupted hover reproduction checklist.
