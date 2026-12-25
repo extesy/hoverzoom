@@ -950,6 +950,7 @@ var hoverZoom = {
                 imgFullSize.remove();
                 imgFullSize = null;
                 viewerLocked = false;
+                unbindWheelListener();
             }
 
             if (audioControls) {
@@ -1058,6 +1059,7 @@ var hoverZoom = {
                     imgFullSize.remove();
                     imgFullSize = null;
                     viewerLocked = false;
+                    unbindWheelListener();
                 }
                 if (audioControls) {
                     audioControls.remove();
@@ -1280,6 +1282,7 @@ var hoverZoom = {
                     if (!options.extensionEnabled) {
                         // close zoomed image or video
                         viewerLocked = false;
+                        unbindWheelListener();
                         if (hz.hzViewer) {
                             stopMedias();
                             hz.hzViewer.hide();
@@ -2044,6 +2047,7 @@ var hoverZoom = {
                 getAdditionalInfosFromServer(urlDetails);
 
                 skipFadeIn = false;
+                bindWheelListener();
                 imgFullSize.css(progressCss);
                 if (options.showWhileLoading && !srcDetails.video) {
                     posWhileLoading();
@@ -2947,11 +2951,24 @@ var hoverZoom = {
 
         var lastScrollTop = 0;
         var deltaMin = 1000;
+        let wheelListenerBound = false;
+        function bindWheelListener() {
+            if (!wheelListenerBound) {
+                window.addEventListener('wheel', documentOnMouseWheel, {passive: false});
+                wheelListenerBound = true;
+            }
+        }
+        function unbindWheelListener() {
+            if (wheelListenerBound) {
+                window.removeEventListener('wheel', documentOnMouseWheel);
+                wheelListenerBound = false;
+            }
+        }
         function unbindEvents() {
             unbindObserver();
             wnd.off('.hzCore');
             $(document).off('.hzCore');
-            window.removeEventListener('wheel', documentOnMouseWheel);
+            unbindWheelListener();
         }
 
         function bindEvents() {
@@ -2962,7 +2979,7 @@ var hoverZoom = {
             // to deal with lazy loading : prepare imgs links when user scrolls down more than deltaMin pixels, even if no node inserted
             // for instance, on TripAdvisor:
             // img's src placeholder is replaced by real img url stored in data-lazyurl as user scrolls down
-            $(document).on('scroll.hzCore mousewheel.hzCore', function() {
+            $(document).on('scroll.hzCore', function() {
                 let scrollTop = window.scrollY || document.documentElement.scrollTop; // Credits: "https://github.com/qeremy/so/blob/master/so.dom.js#L426"
                 if (scrollTop < lastScrollTop) {
                     lastScrollTop = scrollTop < 0 ? 0 : scrollTop; // For Mobile or negative scrolling
@@ -2980,7 +2997,6 @@ var hoverZoom = {
             $(document).on('mousemove.hzCore', documentMouseMove).on('mousedown.hzCore', documentMouseDown).on('mouseleave.hzCore', cancelSourceLoading);
             $(document).on('mouseup.hzCore', function(event) { documentMouseUp(event); });
             $(document).on('keydown.hzCore', documentOnKeyDown).on('keyup.hzCore', documentOnKeyUp);
-            window.addEventListener('wheel', documentOnMouseWheel, {passive: false});
             if (options.zoomVideos) {
                 // don't pass the event as 'now': a tab switch must not force-close a locked viewer
                 $(document).on('visibilitychange.hzCore', () => closeHoverZoomViewer());
@@ -3113,6 +3129,7 @@ var hoverZoom = {
                 if (!options.extensionEnabled) {
                     // close zoomed image or video
                     viewerLocked = false;
+                    unbindWheelListener();
                     if (hz.hzViewer) {
                         stopMedias();
                         hz.hzViewer.hide();
