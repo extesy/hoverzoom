@@ -957,6 +957,8 @@ var hoverZoom = {
                 audioControls = null;
                 viewerLocked = false;
             }
+
+            syncWheelListener();
         }
 
         function stopMedias() {
@@ -1065,6 +1067,7 @@ var hoverZoom = {
                     viewerLocked = false;
                 }
                 srcDetails.url = null;
+                syncWheelListener();
             }
 
             if (now) {
@@ -1279,12 +1282,14 @@ var hoverZoom = {
                     options.extensionEnabled = !options.extensionEnabled;
                     if (!options.extensionEnabled) {
                         // close zoomed image or video
-                        viewerLocked = false;
-                        if (hz.hzViewer) {
-                            stopMedias();
-                            hz.hzViewer.hide();
-                        }
-                        if (imgFullSize) {
+                        const hadMedia = Boolean(imgFullSize);
+                        fullZoomKeyDown = false;
+                        loading = false;
+                        hz.currentLink = null;
+                        clearTimeout(loadFullSizeImageTimeout);
+                        closeHoverZoomViewer(true);
+                        syncWheelListener();
+                        if (hadMedia) {
                             return false;
                         }
                     }
@@ -1318,6 +1323,7 @@ var hoverZoom = {
                             pauseMedias();
                             hz.hzViewer.hide();
                         }
+                        syncWheelListener();
                         if (imgFullSize) {
                             return false;
                         }
@@ -1522,6 +1528,7 @@ var hoverZoom = {
                         hz.hzViewer.show();
                         playMedias();
                     }
+                    syncWheelListener();
                     $(document).trigger('mousemove');
                     break;
                 default:
@@ -2310,6 +2317,7 @@ var hoverZoom = {
             if (!skipFadeIn && !hideKeyDown) {
                 hz.hzViewer.hide().fadeTo(options.fadeDuration, options.picturesOpacity);
             }
+            syncWheelListener();
 
             // The image size is not yet available in the onload so I have to delay the positioning
             setTimeout(() => {
@@ -2334,6 +2342,7 @@ var hoverZoom = {
 
                     // Recheck image size to fix image zoom and position
                     posViewer();
+                    syncWheelListener();
                 }
             }, options.showWhileLoading ? 0 : 10)
 
@@ -2947,11 +2956,51 @@ var hoverZoom = {
 
         var lastScrollTop = 0;
         var deltaMin = 1000;
+        let wheelListenerBound = false;
+
+        function needsWheelListener() {
+            if (!options.extensionEnabled || !imgFullSize || !hz.hzViewer || hideKeyDown) {
+                return false;
+            }
+            const el = hz.hzViewer[0];
+            if (!el || el.style.display === 'none' || el.style.visibility === 'hidden') {
+                return false;
+            }
+            if (viewerLocked) {
+                return true;
+            }
+            const data = hz.currentLink ? hz.currentLink.data() : null;
+            if (options.galleriesMouseWheel && data && data.hoverZoomGallerySrc && data.hoverZoomGallerySrc.length > 1) {
+                return true;
+            }
+            if (!options.disableMouseWheelForVideo && imgFullSize.is('video')) {
+                return true;
+            }
+            return false;
+        }
+
+        function unbindWheelListener() {
+            if (wheelListenerBound) {
+                window.removeEventListener('wheel', documentOnMouseWheel);
+                wheelListenerBound = false;
+            }
+        }
+
+        function syncWheelListener() {
+            const needed = needsWheelListener();
+            if (needed && !wheelListenerBound) {
+                window.addEventListener('wheel', documentOnMouseWheel, {passive: false});
+                wheelListenerBound = true;
+            } else if (!needed && wheelListenerBound) {
+                unbindWheelListener();
+            }
+        }
+
         function unbindEvents() {
             unbindObserver();
             wnd.off('.hzCore');
             $(document).off('.hzCore');
-            window.removeEventListener('wheel', documentOnMouseWheel);
+            unbindWheelListener();
         }
 
         function bindEvents() {
@@ -2962,7 +3011,7 @@ var hoverZoom = {
             // to deal with lazy loading : prepare imgs links when user scrolls down more than deltaMin pixels, even if no node inserted
             // for instance, on TripAdvisor:
             // img's src placeholder is replaced by real img url stored in data-lazyurl as user scrolls down
-            $(document).on('scroll.hzCore mousewheel.hzCore', function() {
+            $(document).on('scroll.hzCore', function() {
                 let scrollTop = window.scrollY || document.documentElement.scrollTop; // Credits: "https://github.com/qeremy/so/blob/master/so.dom.js#L426"
                 if (scrollTop < lastScrollTop) {
                     lastScrollTop = scrollTop < 0 ? 0 : scrollTop; // For Mobile or negative scrolling
@@ -2980,12 +3029,12 @@ var hoverZoom = {
             $(document).on('mousemove.hzCore', documentMouseMove).on('mousedown.hzCore', documentMouseDown).on('mouseleave.hzCore', cancelSourceLoading);
             $(document).on('mouseup.hzCore', function(event) { documentMouseUp(event); });
             $(document).on('keydown.hzCore', documentOnKeyDown).on('keyup.hzCore', documentOnKeyUp);
-            window.addEventListener('wheel', documentOnMouseWheel, {passive: false});
             if (options.zoomVideos) {
                 // don't pass the event as 'now': a tab switch must not force-close a locked viewer
                 $(document).on('visibilitychange.hzCore', () => closeHoverZoomViewer());
             }
 
+            syncWheelListener();
             bindJsaction();
         }
 
@@ -3010,7 +3059,10 @@ var hoverZoom = {
         }
 
         function documentOnMouseWheel(event) {
-            if (!imgFullSize) { return; }
+            if (!needsWheelListener()) {
+                unbindWheelListener();
+                return;
+            }
 
             var now = Date.now();
             var link = hz.currentLink, data = link ? link.data() : null;
@@ -3112,12 +3164,14 @@ var hoverZoom = {
                 options.extensionEnabled = !options.extensionEnabled;
                 if (!options.extensionEnabled) {
                     // close zoomed image or video
-                    viewerLocked = false;
-                    if (hz.hzViewer) {
-                        stopMedias();
-                        hz.hzViewer.hide();
-                    }
-                    if (imgFullSize) {
+                    const hadMedia = Boolean(imgFullSize);
+                    fullZoomKeyDown = false;
+                    loading = false;
+                    hz.currentLink = null;
+                    clearTimeout(loadFullSizeImageTimeout);
+                    closeHoverZoomViewer(true);
+                    syncWheelListener();
+                    if (hadMedia) {
                         return false;
                     }
                 }
@@ -3163,6 +3217,7 @@ var hoverZoom = {
                     pauseMedias();
                     hz.hzViewer.hide();
                 }
+                syncWheelListener();
                 if (imgFullSize) {
                     return false;
                 }
@@ -3172,13 +3227,18 @@ var hoverZoom = {
             // => zoomed image is closed immediately
             // => zoomed image url is added to page's ban list
             if (event.which === options.banKey) {
-                hz.hzViewerLocked = viewerLocked = false;
+                const hadMedia = Boolean(imgFullSize);
                 if (hz.hzViewer) {
-                    stopMedias();
-                    hz.hzViewer.hide();
                     banImage();
                 }
-                if (imgFullSize) {
+                hz.hzViewerLocked = false;
+                fullZoomKeyDown = false;
+                loading = false;
+                hz.currentLink = null;
+                clearTimeout(loadFullSizeImageTimeout);
+                closeHoverZoomViewer(true);
+                syncWheelListener();
+                if (hadMedia) {
                     return false;
                 }
             }
@@ -3296,6 +3356,7 @@ var hoverZoom = {
                     hz.hzViewer.show();
                     playMedias();
                 }
+                syncWheelListener();
                 $(this).trigger('mousemove');
             }
             // the following keys are processed only if an image is displayed, or released in a text field
