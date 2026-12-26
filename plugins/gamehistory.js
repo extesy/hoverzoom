@@ -17,6 +17,27 @@ hoverZoomPlugins.push({
 
         if (!plugin._cache) plugin._cache = new Map();
         if (!plugin._pending) plugin._pending = new Map();
+        if (!plugin._gen) plugin._gen = 0;
+
+        function findJsonObjectEnd(str, start) {
+            let depth = 0, inString = false, escaped = false;
+            for (let i = start; i < str.length; i++) {
+                const ch = str[i];
+                if (inString) {
+                    if (escaped) escaped = false;
+                    else if (ch === '\\') escaped = true;
+                    else if (ch === '"') inString = false;
+                } else if (ch === '"') {
+                    inString = true;
+                } else if (ch === '{') {
+                    depth++;
+                } else if (ch === '}') {
+                    depth--;
+                    if (depth === 0) return i;
+                }
+            }
+            return -1;
+        }
 
         // Next.js App Router serializes item metadata (including the short-lived viewer token)
         // inside self.__next_f.push([1, "..."]) flight payloads on /item/<uuid>.
@@ -31,7 +52,7 @@ hoverZoomPlugins.push({
                 const pos = chunk.indexOf(marker);
                 if (pos === -1) continue;
                 const objStart = pos + '"item":'.length;
-                const objEnd = hoverZoom.matchBracket(chunk, objStart);
+                const objEnd = findJsonObjectEnd(chunk, objStart);
                 if (objEnd <= objStart) continue;
                 try { return JSON.parse(chunk.slice(objStart, objEnd + 1)); } catch (e) { continue; }
             }
@@ -64,7 +85,7 @@ hoverZoomPlugins.push({
         function resolveItem(itemId) {
             const cached = plugin._cache.get(itemId);
             if (cached && cached.expires > Date.now()) {
-                return Promise.resolve(cached.result);
+                return Promise.resolve(cached);
             }
             if (plugin._pending.has(itemId)) {
                 return plugin._pending.get(itemId);
@@ -101,8 +122,9 @@ hoverZoomPlugins.push({
                     if (plugin._cache.size >= 200) {
                         plugin._cache.delete(plugin._cache.keys().next().value);
                     }
-                    plugin._cache.set(itemId, { expires: Date.now() + TOKEN_TTL_MS, result: result });
-                    return result;
+                    const entry = { gen: ++plugin._gen, expires: Date.now() + TOKEN_TTL_MS, result: result };
+                    plugin._cache.set(itemId, entry);
+                    return entry;
                 })
                 .catch(function() {
                     return null;
@@ -122,17 +144,21 @@ hoverZoomPlugins.push({
             delete data.hoverZoomGalleryCaption;
             delete data.hoverZoomGalleryIndex;
             delete data.hoverZoomCaption;
+            delete data.hoverZoomGameHistoryGen;
             target.removeClass('hoverZoomLink hoverZoomLinkFromPlugIn');
         }
 
-        function applyResult(target, itemId, result) {
+        function applyResult(target, itemId, entry) {
             if (!target[0] || !target[0].isConnected) return;
             if (target.data('hoverZoomGameHistoryId') !== itemId) return;
+            const result = entry && entry.result;
             if (!result || !result.src) {
                 clearTarget(target);
+                if (entry) target.data('hoverZoomGameHistoryGen', entry.gen);
                 return;
             }
             const data = target.data();
+            data.hoverZoomGameHistoryGen = entry.gen;
             if (Array.isArray(result.src)) {
                 data.hoverZoomGalleryCaption = result.captions || [];
                 delete data.hoverZoomCaption;
@@ -166,15 +192,15 @@ hoverZoomPlugins.push({
             const cached = plugin._cache.get(itemId);
             const validCache = Boolean(cached && cached.expires > Date.now());
 
-            if (data.hoverZoomGameHistoryId === itemId && validCache) {
+            if (data.hoverZoomGameHistoryId === itemId && validCache && data.hoverZoomGameHistoryGen === cached.gen) {
                 if (target.hasClass('hoverZoomLink') || cached.result === null) return;
             } else {
                 data.hoverZoomGameHistoryId = itemId;
                 clearTarget(target);
             }
 
-            resolveItem(itemId).then(function(result) {
-                applyResult(target, itemId, result);
+            resolveItem(itemId).then(function(entry) {
+                applyResult(target, itemId, entry);
             });
         });
     }
