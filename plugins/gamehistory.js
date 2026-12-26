@@ -18,6 +18,30 @@ hoverZoomPlugins.push({
         if (!plugin._cache) plugin._cache = new Map();
         if (!plugin._pending) plugin._pending = new Map();
         if (!plugin._gen) plugin._gen = 0;
+        if (plugin._hoverTimer === undefined) plugin._hoverTimer = null;
+
+        function clearTarget(target, dropId) {
+            const data = target.data();
+            delete data.hoverZoomSrc;
+            delete data.hoverZoomGallerySrc;
+            delete data.hoverZoomGalleryCaption;
+            delete data.hoverZoomGalleryIndex;
+            delete data.hoverZoomCaption;
+            delete data.hoverZoomGameHistoryGen;
+            if (dropId) delete data.hoverZoomGameHistoryId;
+            target.removeClass('hoverZoomLink hoverZoomLinkFromPlugIn');
+        }
+
+        // Clear previews on reused SPA elements when navigating between routes/folders.
+        if (plugin._lastHref !== location.href) {
+            plugin._lastHref = location.href;
+            clearTimeout(plugin._hoverTimer);
+            plugin._hoverTimer = null;
+            $('.hoverZoomLinkFromPlugIn').each(function() {
+                const el = $(this);
+                if (el.data('hoverZoomGameHistoryId')) clearTarget(el, true);
+            });
+        }
 
         function findJsonObjectEnd(str, start) {
             let depth = 0, inString = false, escaped = false;
@@ -40,46 +64,68 @@ hoverZoomPlugins.push({
         }
 
         // Next.js App Router serializes item metadata (including the short-lived viewer token)
-        // inside self.__next_f.push([1, "..."]) flight payloads on /item/<uuid>.
+        // across one or more self.__next_f.push([1, "..."]) flight payload chunks on /item/<uuid>.
         function extractItemFromHtml(html, itemId) {
             const re = /self\.__next_f\.push\(\[1,("(?:\\.|[^"\\])*")\]\)/g;
+            const chunks = [];
             let match;
             while ((match = re.exec(html)) !== null) {
-                if (!match[1].includes(itemId)) continue;
-                let chunk;
-                try { chunk = JSON.parse(match[1]); } catch (e) { continue; }
-                const marker = '"item":{"id":"' + itemId + '"';
-                const pos = chunk.indexOf(marker);
-                if (pos === -1) continue;
-                const objStart = pos + '"item":'.length;
-                const objEnd = findJsonObjectEnd(chunk, objStart);
-                if (objEnd <= objStart) continue;
-                try { return JSON.parse(chunk.slice(objStart, objEnd + 1)); } catch (e) { continue; }
+                try { chunks.push(JSON.parse(match[1])); } catch (e) { continue; }
             }
-            return null;
+            if (!chunks.length) return null;
+            const stream = chunks.join('');
+            const marker = '"item":{"id":"' + itemId + '"';
+            let from = 0;
+            while (true) {
+                const pos = stream.indexOf(marker, from);
+                if (pos === -1) return null;
+                const objStart = pos + '"item":'.length;
+                const objEnd = findJsonObjectEnd(stream, objStart);
+                if (objEnd > objStart) {
+                    try { return JSON.parse(stream.slice(objStart, objEnd + 1)); } catch (e) { /* try next match */ }
+                }
+                from = pos + marker.length;
+            }
         }
 
         function fetchGallery(itemId, token, title) {
             const url = GALLERY_API + '/' + encodeURIComponent(itemId) + '?token=' + encodeURIComponent(token);
-            return fetch(url, { cache: 'no-store' })
-                .then(function(resp) {
-                    if (!resp.ok) throw new Error('HTTP ' + resp.status);
-                    return resp.json();
-                })
-                .then(function(data) {
-                    if (!data || !Array.isArray(data.items)) return null;
-                    const items = data.items.filter(function(it) { return it && it.imageUrl; });
-                    if (!items.length) return null;
-                    if (items.length === 1) {
-                        return { src: items[0].imageUrl, caption: items[0].title || title || '' };
+            return new Promise(function(resolve, reject) {
+                chrome.runtime.sendMessage({ action: 'ajaxGet', url: url }, function(text) {
+                    if (chrome.runtime.lastError) {
+                        reject(new Error(chrome.runtime.lastError.message));
+                        return;
                     }
-                    return {
+                    if (!text) {
+                        reject(new Error('Empty gallery response'));
+                        return;
+                    }
+                    let data;
+                    try { data = JSON.parse(text); } catch (e) {
+                        reject(e);
+                        return;
+                    }
+                    if (!data || !Array.isArray(data.items)) {
+                        resolve(null);
+                        return;
+                    }
+                    const items = data.items.filter(function(it) { return it && it.imageUrl; });
+                    if (!items.length) {
+                        resolve(null);
+                        return;
+                    }
+                    if (items.length === 1) {
+                        resolve({ src: items[0].imageUrl, caption: items[0].title || title || '' });
+                        return;
+                    }
+                    resolve({
                         src: items.map(function(it) { return [it.imageUrl]; }),
                         captions: items.map(function(it) {
                             return it.title ? (title ? title + ' - ' + it.title : it.title) : (title || '');
                         })
-                    };
+                    });
                 });
+            });
         }
 
         function resolveItem(itemId) {
@@ -119,6 +165,7 @@ hoverZoomPlugins.push({
                     };
                 })
                 .then(function(result) {
+                    plugin._cache.delete(itemId);
                     if (plugin._cache.size >= 200) {
                         plugin._cache.delete(plugin._cache.keys().next().value);
                     }
@@ -137,23 +184,26 @@ hoverZoomPlugins.push({
             return promise;
         }
 
-        function clearTarget(target) {
-            const data = target.data();
-            delete data.hoverZoomSrc;
-            delete data.hoverZoomGallerySrc;
-            delete data.hoverZoomGalleryCaption;
-            delete data.hoverZoomGalleryIndex;
-            delete data.hoverZoomCaption;
-            delete data.hoverZoomGameHistoryGen;
-            target.removeClass('hoverZoomLink hoverZoomLinkFromPlugIn');
+        function getItemId(el) {
+            if (!el) return null;
+            if (el.tagName === 'IMG') {
+                if (el.closest('a[href*="/item/"]')) return null;
+                const m = (el.currentSrc || el.src || '').match(RE_ITEM_THUMB);
+                return m ? m[1].toLowerCase() : null;
+            }
+            if (el.origin !== location.origin) return null;
+            const m = (el.href || '').match(RE_ITEM_LINK);
+            if (!m || (m[2] && m[2].toLowerCase() === 'pdf')) return null;
+            return m[1].toLowerCase();
         }
 
         function applyResult(target, itemId, entry) {
             if (!target[0] || !target[0].isConnected) return;
-            if (target.data('hoverZoomGameHistoryId') !== itemId) return;
+            if (target.data('hoverZoomGameHistoryId') !== itemId || getItemId(target[0]) !== itemId) return;
             const result = entry && entry.result;
             if (!result || !result.src) {
-                clearTarget(target);
+                if (!entry && hoverZoom.currentLink && hoverZoom.currentLink.is(target)) return;
+                clearTarget(target, false);
                 if (entry) target.data('hoverZoomGameHistoryGen', entry.gen);
                 return;
             }
@@ -173,35 +223,45 @@ hoverZoomPlugins.push({
         }
 
         const selector = 'a[href*="/item/"], img[src*="image.gamehistory.workers.dev/item/"]';
-        $(document).off('mouseover.hzGameHistory').on('mouseover.hzGameHistory', selector, function() {
-            const target = $(this);
-            let itemId;
+        $(document).off('mouseenter.hzGameHistory mouseleave.hzGameHistory', selector)
+            .on('mouseenter.hzGameHistory', selector, function() {
+                if (typeof options !== 'undefined' && !options.extensionEnabled) return;
+                const el = this;
+                const target = $(el);
+                const data = target.data();
+                const itemId = getItemId(el);
+                if (!itemId) {
+                    if (data.hoverZoomGameHistoryId) clearTarget(target, true);
+                    return;
+                }
 
-            if (this.tagName === 'IMG') {
-                if (target.closest('a[href*="/item/"]').length) return;
-                const m = (this.currentSrc || this.src || '').match(RE_ITEM_THUMB);
-                if (!m) return;
-                itemId = m[1].toLowerCase();
-            } else {
-                const m = (this.href || '').match(RE_ITEM_LINK);
-                if (!m || (m[2] && m[2].toLowerCase() === 'pdf')) return;
-                itemId = m[1].toLowerCase();
-            }
+                const cached = plugin._cache.get(itemId);
+                const validCache = Boolean(cached && cached.expires > Date.now());
 
-            const data = target.data();
-            const cached = plugin._cache.get(itemId);
-            const validCache = Boolean(cached && cached.expires > Date.now());
+                if (data.hoverZoomGameHistoryId === itemId && validCache && data.hoverZoomGameHistoryGen === cached.gen) {
+                    if (target.hasClass('hoverZoomLink') || cached.result === null) return;
+                }
+                if (validCache) {
+                    data.hoverZoomGameHistoryId = itemId;
+                    applyResult(target, itemId, cached);
+                    return;
+                }
 
-            if (data.hoverZoomGameHistoryId === itemId && validCache && data.hoverZoomGameHistoryGen === cached.gen) {
-                if (target.hasClass('hoverZoomLink') || cached.result === null) return;
-            } else {
-                data.hoverZoomGameHistoryId = itemId;
-                clearTarget(target);
-            }
-
-            resolveItem(itemId).then(function(entry) {
-                applyResult(target, itemId, entry);
+                if (!(hoverZoom.currentLink && hoverZoom.currentLink.is(target))) {
+                    data.hoverZoomGameHistoryId = itemId;
+                    clearTarget(target, false);
+                }
+                clearTimeout(plugin._hoverTimer);
+                plugin._hoverTimer = setTimeout(function() {
+                    if (!el.isConnected || !el.matches(':hover') || getItemId(el) !== itemId) return;
+                    data.hoverZoomGameHistoryId = itemId;
+                    resolveItem(itemId).then(function(entry) {
+                        applyResult(target, itemId, entry);
+                    });
+                }, 100);
+            })
+            .on('mouseleave.hzGameHistory', selector, function() {
+                clearTimeout(plugin._hoverTimer);
             });
-        });
     }
 });
