@@ -1,5 +1,40 @@
 # Changelog
 
+## [1.1.22](https://github.com/extesy/hoverzoom/tree/1.1.22) (2026-12-26)
+
+[Full Changelog](https://github.com/extesy/hoverzoom/compare/1.1.21...1.1.22)
+
+**Implemented enhancements:**
+
+- \[Feature\]: Add a section in the readme describing each permission request [\#1860](https://github.com/extesy/hoverzoom/issues/1860)
+- Logo/Icon Proposal [\#370](https://github.com/extesy/hoverzoom/issues/370)
+
+**Fixed bugs:**
+
+- \[Bug\]: Album and video features are not working on Instagram [\#1865](https://github.com/extesy/hoverzoom/issues/1865)
+- \[Website\]: Spotify [\#1827](https://github.com/extesy/hoverzoom/issues/1827)
+- \[Website\]: hibid.com [\#1824](https://github.com/extesy/hoverzoom/issues/1824)
+- HoverZoom breaks FireFox's default XML style [\#311](https://github.com/extesy/hoverzoom/issues/311)
+
+**Closed issues:**
+
+- Consider MITNCAI-1.0 - same idea as MITNC, generalized to all closed-model AI providers [\#1867](https://github.com/extesy/hoverzoom/issues/1867)
+- Congrats: extesy/hoverzoom is \#3 in JavaScript \(\#11 overall\) on MITNC Pulse [\#1866](https://github.com/extesy/hoverzoom/issues/1866)
+- \[Website\]: Weidian [\#1809](https://github.com/extesy/hoverzoom/issues/1809)
+- \[Website\]: shopgoodwill.com [\#1771](https://github.com/extesy/hoverzoom/issues/1771)
+- \[Website\]: archive.gamehistory.org [\#1722](https://github.com/extesy/hoverzoom/issues/1722)
+
+**Merged pull requests:**
+
+- Add weidian plugin [\#1876](https://github.com/extesy/hoverzoom/pull/1876) ([Nagalekha](https://github.com/Nagalekha))
+- Add archive.gamehistory.org plugin, fixes \#1722 [\#1875](https://github.com/extesy/hoverzoom/pull/1875) ([ds1s1s1](https://github.com/ds1s1s1))
+- Spotify: show large covers without the API token [\#1874](https://github.com/extesy/hoverzoom/pull/1874) ([Nagalekha](https://github.com/Nagalekha))
+- Add shopgoodwill plugin, fixes \#1771 [\#1873](https://github.com/extesy/hoverzoom/pull/1873) ([NagalekhaRamesh](https://github.com/NagalekhaRamesh))
+- New Crowdin updates [\#1871](https://github.com/extesy/hoverzoom/pull/1871) ([extesy](https://github.com/extesy))
+- New Crowdin updates [\#1870](https://github.com/extesy/hoverzoom/pull/1870) ([extesy](https://github.com/extesy))
+- Keep Imgur captions from changing the page's referrer policy [\#1869](https://github.com/extesy/hoverzoom/pull/1869) ([Blackspirits](https://github.com/Blackspirits))
+- Parse Imgur album captions in a separate document [\#1868](https://github.com/extesy/hoverzoom/pull/1868) ([Blackspirits](https://github.com/Blackspirits))
+
 ## [1.1.21](https://github.com/extesy/hoverzoom/tree/1.1.21) (2026-12-19)
 
 [Full Changelog](https://github.com/extesy/hoverzoom/compare/1.1.20...1.1.21)
@@ -40,16 +75,15 @@
 - \[Bug\]: Reddit gallery hovers being blocked [\#1836](https://github.com/extesy/hoverzoom/issues/1836)
 - \[Bug\]: Hover Zoom+ 1.1.7 freezes TikTok videos even when whitelisted [\#1703](https://github.com/extesy/hoverzoom/issues/1703)
 - \[Bug\]: Twitter/X album scrolling not working on media search results [\#1664](https://github.com/extesy/hoverzoom/issues/1664)
+- \[Bug\]: pinterest: some images are not enlarged [\#1592](https://github.com/extesy/hoverzoom/issues/1592)
+- Instagram - Profile pictures [\#1512](https://github.com/extesy/hoverzoom/issues/1512)
+- Doesn't work on the reddit.com in Compact View [\#1390](https://github.com/extesy/hoverzoom/issues/1390)
 
 **Closed issues:**
 
 - \[Website\]: facebook [\#1841](https://github.com/extesy/hoverzoom/issues/1841)
 - \[Website\]: Gemini Images Gallery [\#1769](https://github.com/extesy/hoverzoom/issues/1769)
 - \[Website\]: ChatGPT Images Gallery [\#1768](https://github.com/extesy/hoverzoom/issues/1768)
-- \[Bug\]: Error: Promised response from onMessage listener went out of scope [\#1765](https://github.com/extesy/hoverzoom/issues/1765)
-- \[Bug\]: pinterest: some images are not enlarged [\#1592](https://github.com/extesy/hoverzoom/issues/1592)
-- Instagram - Profile pictures [\#1512](https://github.com/extesy/hoverzoom/issues/1512)
-- Doesn't work on the reddit.com in Compact View [\#1390](https://github.com/extesy/hoverzoom/issues/1390)
 
 **Merged pull requests:**
 
@@ -64,13 +98,10 @@
 
 **Fixed bugs:**
 
-- \[Bug\]: Does not work as expected on Japanese wikipedia [\#1820](https://github.com/extesy/hoverzoom/issues/1820)
-
-**Closed issues:**
-
 - \[Bug\]: Reddit galleries and video previews stopped working on new Reddit fine on old reddit [\#1826](https://github.com/extesy/hoverzoom/issues/1826)
 - \[Bug\]: Instagram: Stories/Highlights [\#1822](https://github.com/extesy/hoverzoom/issues/1822)
 - \[Bug\]: Streamable plugin broken: og:video:url meta tag no longer exists [\#1821](https://github.com/extesy/hoverzoom/issues/1821)
+- \[Bug\]: Does not work as expected on Japanese wikipedia [\#1820](https://github.com/extesy/hoverzoom/issues/1820)
 
 **Merged pull requests:**
 
@@ -92,9 +123,6 @@
 - \[Bug\]: eBay plugin causes site-wide 403 Forbidden due to background /pi/layer/ requests [\#1805](https://github.com/extesy/hoverzoom/issues/1805)
 - \[Bug\]: [\#1804](https://github.com/extesy/hoverzoom/issues/1804)
 - \[Bug\]: cant watch anyone's instagram stories anymore when hovering cursor. \(INSTAGRAM STORIES BUG\) [\#1803](https://github.com/extesy/hoverzoom/issues/1803)
-
-**Closed issues:**
-
 - \[Bug\]: Instagram Stories, Posts & Reels are no longer detected correctly [\#1802](https://github.com/extesy/hoverzoom/issues/1802)
 
 **Merged pull requests:**
@@ -113,22 +141,21 @@
 **Fixed bugs:**
 
 - \[Bug\]: Most Instagram stories no longer getting detected [\#1800](https://github.com/extesy/hoverzoom/issues/1800)
+- \[Bug\]: Pinterest Loading Issues [\#1763](https://github.com/extesy/hoverzoom/issues/1763)
 - \[Bug\]: If I disable the "Use mousewheel to navigate albums" toggle, I can't zoom the image [\#1746](https://github.com/extesy/hoverzoom/issues/1746)
+- \[Bug\]: doesn't work in yandex images [\#1692](https://github.com/extesy/hoverzoom/issues/1692)
+- \[Bug\]: Doesn't recognize albums containing multiple artworks in homepage of Pixiv.net [\#1689](https://github.com/extesy/hoverzoom/issues/1689)
+- \[Bug\]: Imgur.com video hover doesn't work [\#1682](https://github.com/extesy/hoverzoom/issues/1682)
+- \[Bug\]: Twitter images only using :large instead of :orig [\#1674](https://github.com/extesy/hoverzoom/issues/1674)
 - \[Bug\]: Redgifs Not Working with Hover Zoom+ \(NSFW\) [\#1670](https://github.com/extesy/hoverzoom/issues/1670)
 - \[Bug\]: Duplicate video controls [\#1566](https://github.com/extesy/hoverzoom/issues/1566)
 
 **Closed issues:**
 
-- \[Bug\]: Please Update Pinterest [\#1799](https://github.com/extesy/hoverzoom/issues/1799)
 - \[Bug\] Threads: video zoom triggers when hovering blank space near the video [\#1788](https://github.com/extesy/hoverzoom/issues/1788)
 - \[Bug\] Threads: video posts don't zoom \(and overlay-wrapped media\) [\#1787](https://github.com/extesy/hoverzoom/issues/1787)
 - \[Website\]: New plugin request: threads.com [\#1784](https://github.com/extesy/hoverzoom/issues/1784)
-- \[Bug\]: Pinterest Loading Issues [\#1763](https://github.com/extesy/hoverzoom/issues/1763)
 - \[Website\]: Please add plug-in support for nhentai.net \[NSFW\] [\#1718](https://github.com/extesy/hoverzoom/issues/1718)
-- \[Bug\]: doesn't work in yandex images [\#1692](https://github.com/extesy/hoverzoom/issues/1692)
-- \[Bug\]: Doesn't recognize albums containing multiple artworks in homepage of Pixiv.net [\#1689](https://github.com/extesy/hoverzoom/issues/1689)
-- \[Bug\]: Imgur.com video hover doesn't work [\#1682](https://github.com/extesy/hoverzoom/issues/1682)
-- \[Bug\]: Twitter images only using :large instead of :orig [\#1674](https://github.com/extesy/hoverzoom/issues/1674)
 
 **Merged pull requests:**
 
@@ -159,10 +186,6 @@
 
 **Fixed bugs:**
 
-- \[Bug\]: HoverZoom freezes amazon.com [\#1770](https://github.com/extesy/hoverzoom/issues/1770)
-
-**Closed issues:**
-
 - \[Bug\]: Stopped working with Trakt [\#1767](https://github.com/extesy/hoverzoom/issues/1767)
 
 **Merged pull requests:**
@@ -180,10 +203,6 @@
 - \[Bug\]: Twitter DM incorrect image [\#1762](https://github.com/extesy/hoverzoom/issues/1762)
 - \[Bug\]: LinkedIn showing wrong pictures for profiles [\#1761](https://github.com/extesy/hoverzoom/issues/1761)
 
-**Closed issues:**
-
-- \[Bug\]: Tell me [\#1757](https://github.com/extesy/hoverzoom/issues/1757)
-
 **Merged pull requests:**
 
 - Adds support for Vinted [\#1760](https://github.com/extesy/hoverzoom/pull/1760) ([kikoosvk](https://github.com/kikoosvk))
@@ -196,10 +215,6 @@
 
 - \[Bug\]: does not recognize imgur albums for some reason [\#1754](https://github.com/extesy/hoverzoom/issues/1754)
 - Bug with album scrolling - goes through 1-2 photos per scroll notch [\#845](https://github.com/extesy/hoverzoom/issues/845)
-
-**Closed issues:**
-
-- \[Bug\]: stopped working the "S" hotkey today \(09 feb 26\) [\#1743](https://github.com/extesy/hoverzoom/issues/1743)
 
 **Merged pull requests:**
 
@@ -215,17 +230,16 @@
 **Fixed bugs:**
 
 - \[Bug\]:Twitch.tv not working on Firefox 147 [\#1733](https://github.com/extesy/hoverzoom/issues/1733)
-- \[Bug\]: mediawiki\_a.js:54: "TypeError: can't access property "href", doc.head.querySelector\(...\) is null" [\#1693](https://github.com/extesy/hoverzoom/issues/1693)
-
-**Closed issues:**
-
 - \[Bug\]: www.huaban.com is not working anymore [\#1730](https://github.com/extesy/hoverzoom/issues/1730)
-- \[Website\]: sankaku.app [\#1728](https://github.com/extesy/hoverzoom/issues/1728)
 - \[Website\]: Wikimedia Commons SERP [\#1725](https://github.com/extesy/hoverzoom/issues/1725)
 - \[Bug\]: The plugin is not working on huaban.com anymore [\#1719](https://github.com/extesy/hoverzoom/issues/1719)
 - \[Bug\]: Update linkedin.com plugin [\#1708](https://github.com/extesy/hoverzoom/issues/1708)
 - \[Bug\]: No Longer Working on LinkedIn [\#1697](https://github.com/extesy/hoverzoom/issues/1697)
-- kick.com still producing 404 bad request error with hz+ active, after version update meant to fix this issue [\#1174](https://github.com/extesy/hoverzoom/issues/1174)
+- \[Bug\]: mediawiki\_a.js:54: "TypeError: can't access property "href", doc.head.querySelector\(...\) is null" [\#1693](https://github.com/extesy/hoverzoom/issues/1693)
+
+**Closed issues:**
+
+- \[Website\]: sankaku.app [\#1728](https://github.com/extesy/hoverzoom/issues/1728)
 
 **Merged pull requests:**
 
@@ -243,10 +257,6 @@
 **Fixed bugs:**
 
 - \[Bug\]: Import/export functionality does not apply settings [\#1731](https://github.com/extesy/hoverzoom/issues/1731)
-
-**Closed issues:**
-
-- \[Bug\]: Add to browser history not working on old.reddit.com [\#1706](https://github.com/extesy/hoverzoom/issues/1706)
 
 **Merged pull requests:**
 
@@ -268,12 +278,11 @@
 - \[Bug\]: Zoomed images on DeviantArt are frequently broken/partially downloaded [\#1713](https://github.com/extesy/hoverzoom/issues/1713)
 - \[Bug\]: CORS error on old.reddit.com images when accessing from old.reddit.com [\#1712](https://github.com/extesy/hoverzoom/issues/1712)
 - \[Bug\]: visited links not turning purple [\#1709](https://github.com/extesy/hoverzoom/issues/1709)
+- \[Bug\]: Hovering not working on Startpage [\#1662](https://github.com/extesy/hoverzoom/issues/1662)
 
 **Closed issues:**
 
 - \[Website\]: https://www.otempo.com.br/ [\#1715](https://github.com/extesy/hoverzoom/issues/1715)
-- \[Bug\]: Pictures open automatically in Google Image search. [\#1700](https://github.com/extesy/hoverzoom/issues/1700)
-- \[Bug\]: Hovering not working on Startpage [\#1662](https://github.com/extesy/hoverzoom/issues/1662)
 
 **Merged pull requests:**
 
@@ -297,7 +306,6 @@
 **Closed issues:**
 
 - \[Website\]: printables.com [\#1705](https://github.com/extesy/hoverzoom/issues/1705)
-- \[Bug\]: Two copies of zoomed image displaying at the same time [\#1702](https://github.com/extesy/hoverzoom/issues/1702)
 - \[Website\]: Cosmos.so [\#1631](https://github.com/extesy/hoverzoom/issues/1631)
 
 **Merged pull requests:**
@@ -313,13 +321,13 @@
 
 - \[Bug\]: pixiv open image in a new tab doesn't work [\#1681](https://github.com/extesy/hoverzoom/issues/1681)
 - \[Bug\]: Hoverzoom breaks formatting on Firefox XML pages [\#1672](https://github.com/extesy/hoverzoom/issues/1672)
+- \[Website\]: https://www.behance.net/ [\#1667](https://github.com/extesy/hoverzoom/issues/1667)
 - \[Bug\]: Albums don't work [\#1663](https://github.com/extesy/hoverzoom/issues/1663)
+- kleinanzeigen.de does not work again [\#1533](https://github.com/extesy/hoverzoom/issues/1533)
 
 **Closed issues:**
 
 - \[Website\]: pokellector.com [\#1680](https://github.com/extesy/hoverzoom/issues/1680)
-- \[Website\]: https://www.behance.net/ [\#1667](https://github.com/extesy/hoverzoom/issues/1667)
-- kleinanzeigen.de does not work again [\#1533](https://github.com/extesy/hoverzoom/issues/1533)
 
 **Merged pull requests:**
 
@@ -340,6 +348,7 @@
 - \[Bug\]: The "Open Image in a New Tab" action sometimes opens new tabs in subpar locations [\#1649](https://github.com/extesy/hoverzoom/issues/1649)
 - \[Bug\]: I can't install the extension as keep getting 'Installation aborted because the add-on appears to be corrupt' bug. [\#1646](https://github.com/extesy/hoverzoom/issues/1646)
 - \[Bug\]: It will cause a second refresh when entering the page of bilibili.com [\#1640](https://github.com/extesy/hoverzoom/issues/1640)
+- \[Bug\]: Not working on DuckDuckGo Image Searches in Chrome [\#1630](https://github.com/extesy/hoverzoom/issues/1630)
 
 **Closed issues:**
 
@@ -347,7 +356,6 @@
 - \[Website\]: aliexpress.com [\#1654](https://github.com/extesy/hoverzoom/issues/1654)
 - \[Website\]: nexusmods.com [\#1651](https://github.com/extesy/hoverzoom/issues/1651)
 - \[Website\]: Yupoo [\#1645](https://github.com/extesy/hoverzoom/issues/1645)
-- \[Bug\]: Not working on DuckDuckGo Image Searches in Chrome [\#1630](https://github.com/extesy/hoverzoom/issues/1630)
 
 **Merged pull requests:**
 
@@ -370,10 +378,10 @@
 
 - Issue Resolved [\#1639](https://github.com/extesy/hoverzoom/issues/1639)
 - \[Bug\]: Play/pause media button turns extension on/off [\#1637](https://github.com/extesy/hoverzoom/issues/1637)
+- \[Bug\]: After updating to 1.1.1, I suddenly couldn't preview Bilibili videos automatically. [\#1604](https://github.com/extesy/hoverzoom/issues/1604)
 
 **Closed issues:**
 
-- \[Bug\]: After updating to 1.1.1, I suddenly couldn't preview Bilibili videos automatically. [\#1604](https://github.com/extesy/hoverzoom/issues/1604)
 - \[Website\]: https://www.ui.cn/ [\#1576](https://github.com/extesy/hoverzoom/issues/1576)
 
 **Merged pull requests:**
