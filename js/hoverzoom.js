@@ -2465,27 +2465,32 @@ var hoverZoom = {
         }
 
         function srcFullSizeOnError(e) {
-
             if (srcDetails.url === $(this).prop('src') || srcDetails.url === unescape($(this).prop('src'))) {
-                let hoverZoomSrcIndex = hz.currentLink ? (hz.currentLink.data().hoverZoomSrcIndex || 0) : 0;
+                const currentData = hz.currentLink ? hz.currentLink.data() : null;
+                let hoverZoomSrcIndex = currentData ? (currentData.hoverZoomSrcIndex || 0) : 0;
 
                 removeMedias();
+
+                if (!currentData || !Array.isArray(currentData.hoverZoomSrc)) {
+                    loading = false;
+                    return;
+                }
 
                 // if "abortOnFirstError" flag is set to true then:
                 // - do not try to load next possible source(s)
                 // - in case of gallery, do not try to display next images & remove them from list
-                if (hz.currentLink.data().abortOnFirstError) {
+                if (currentData.abortOnFirstError) {
                     console.info('[HoverZoom] Failed to load source: ' + srcDetails.url + '\nAborting.');
-                    if (hz.currentLink.data().hoverZoomGallerySrc && hz.currentLink.data().hoverZoomGallerySrc.length) {
-                        hz.currentLink.data().hoverZoomGallerySrc = hz.currentLink.data().hoverZoomGallerySrc.slice(0, hz.currentLink.data().hoverZoomGalleryIndex);
-                        hz.currentLink.data().hoverZoomGalleryIndex = 0;
-                        hz.currentLink.data().hoverZoomSrc = hz.currentLink.data().hoverZoomGallerySrc[0];
+                    if (currentData.hoverZoomGallerySrc && currentData.hoverZoomGallerySrc.length) {
+                        currentData.hoverZoomGallerySrc = currentData.hoverZoomGallerySrc.slice(0, currentData.hoverZoomGalleryIndex);
+                        currentData.hoverZoomGalleryIndex = 0;
+                        currentData.hoverZoomSrc = currentData.hoverZoomGallerySrc[0];
                     }
-                } else if (hz.currentLink && hoverZoomSrcIndex < hz.currentLink.data().hoverZoomSrc.length - 1) {
+                } else if (hoverZoomSrcIndex < currentData.hoverZoomSrc.length - 1) {
                     // if the link has several possible sources, try to load the next one
                     hoverZoomSrcIndex++;
-                    hz.currentLink.data().hoverZoomSrcIndex = hoverZoomSrcIndex;
-                    let nextSrc = hz.currentLink.data().hoverZoomSrc[hoverZoomSrcIndex];
+                    currentData.hoverZoomSrcIndex = hoverZoomSrcIndex;
+                    let nextSrc = currentData.hoverZoomSrc[hoverZoomSrcIndex];
                     console.info('[HoverZoom] Failed to load source: ' + srcDetails.url + '\nTrying next one: ' + nextSrc);
                     srcDetails.url = nextSrc;
                     clearTimeout(loadFullSizeImageTimeout);
