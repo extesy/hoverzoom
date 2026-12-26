@@ -24,7 +24,7 @@ jobs:
 
     steps:
       - name: Checkout release tag
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: ${{ inputs.release_tag || github.event.release.tag_name }}
           fetch-depth: 1
@@ -32,7 +32,7 @@ jobs:
 
       - name: Checkout packaging scripts for manual backfill
         if: github.event_name == 'workflow_dispatch'
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: ${{ github.sha }}
           path: _packager
