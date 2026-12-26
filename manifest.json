@@ -3489,6 +3489,14 @@
             "matches": [
                 "*://*.filmtwist.pt/*"
             ]
+        },
+        {
+            "js": [
+                "plugins/gamehistory.js"
+            ],
+            "matches": [
+                "*://archive.gamehistory.org/*"
+            ]
         }
     ]
 }
