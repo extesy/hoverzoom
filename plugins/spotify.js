@@ -41,11 +41,15 @@ hoverZoomPlugins.push({
             const src = this.src;
             var urls = [];
             const mosaic = src.match(/^(https:\/\/mosaic\.scdn\.co\/)\d+(\/.*)$/);
-            const image = src.match(/^(https:\/\/[^\/]+\/image\/)([0-9a-f]{8})[0-9a-f]{8}([0-9a-f]{24})$/);
+            const image = src.match(/^(https:\/\/[^\/]+\/image\/)([0-9a-f]{8})([0-9a-f]{8})([0-9a-f]{24})$/);
             if (mosaic) {
                 urls = [mosaic[1] + '640' + mosaic[2]];
             } else if (image && largestSizes[image[2]]) {
-                urls = largestSizes[image[2]].map(size => image[1] + image[2] + size + image[3]);
+                // only sizes larger than the one shown, largest first
+                var sizes = largestSizes[image[2]];
+                const shown = sizes.indexOf(image[3]);
+                if (shown != -1) sizes = sizes.slice(0, shown);
+                urls = sizes.map(size => image[1] + image[2] + size + image[4]);
             }
             urls = urls.filter(url => url != src);
             if (urls.length == 0) return;
