@@ -21,6 +21,39 @@ hoverZoomPlugins.push({
             HZspotify = JSON.parse(HZspotify);
         }
 
+        // Covers and pictures shown on the page: swap the size code in the image id for the largest one.
+        // The first 8 hex digits name the kind of image, the next 8 its size:
+        // https://i.scdn.co/image/ab67616d00001e02860fcf9ac61b1f5871ee9bd5 (album, 300px)
+        // https://i.scdn.co/image/ab67616d000082c1860fcf9ac61b1f5871ee9bd5 (album, as uploaded)
+        // Images are served by i.scdn.co and image-cdn-ak/fa.spotifycdn.com.
+        const largestSizes = {
+            'ab67616d': ['000082c1', '0000b273'], // album: as uploaded (1500-2000px), 640px
+            'ab676161': ['0000e5eb'], // artist: 640px
+            'ab67706c': ['0000bebb'], // user playlist: 640px
+            'ab67706f': ['00000003'], // Spotify playlist: 640px
+            'ab676563': ['0000ba8a'], // podcast show and episode: 640px
+            'ab6772ab': ['00001692'] // video podcast thumbnail: 1280x720
+        };
+        const res = [];
+        $('img[src*="i.scdn.co/image/"], img[src*=".spotifycdn.com/image/"], img[src*="mosaic.scdn.co/"]').each(function() {
+            const img = $(this);
+            if (img.data().hoverZoomSrc) return;
+            const src = this.src;
+            var urls = [];
+            const mosaic = src.match(/^(https:\/\/mosaic\.scdn\.co\/)\d+(\/.*)$/);
+            const image = src.match(/^(https:\/\/[^\/]+\/image\/)([0-9a-f]{8})[0-9a-f]{8}([0-9a-f]{24})$/);
+            if (mosaic) {
+                urls = [mosaic[1] + '640' + mosaic[2]];
+            } else if (image && largestSizes[image[2]]) {
+                urls = largestSizes[image[2]].map(size => image[1] + image[2] + size + image[3]);
+            }
+            urls = urls.filter(url => url != src);
+            if (urls.length == 0) return;
+            img.data().hoverZoomSrc = urls;
+            res.push(img);
+        });
+        callback($(res), this.name);
+
         // tracks images
         // https://i.scdn.co/image/ab67616d00004851cac54fe481facfdaf078c323
         $('img[src*="i.scdn.co/image/"]').one('mouseover', function() {
