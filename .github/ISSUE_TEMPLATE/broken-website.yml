@@ -1,0 +1,56 @@
+name: Website not working
+description: Hover Zoom+ stopped working or shows the wrong image/video on a specific website
+title: '[Site Bug]: '
+labels:
+  - update existing plugin
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for a website that used to work or zooms the wrong image or video.
+        - If Hover Zoom+ never worked on this site, use **Request a new website**.
+        - For general Hover Zoom+ issues (shortcuts, settings, popup, downloads), use **Extension bug**.
+        - Private or paywalled pages cannot be tested without public links.
+  - type: input
+    attributes:
+      label: Example page URL
+      description: Direct link to a page where zooming is broken
+      placeholder: https://example.com/...
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: What is not working?
+      description: e.g. nothing pops up, blurry thumbnail instead of full size, missing gallery images, video has no sound
+    validations:
+      required: true
+  - type: dropdown
+    attributes:
+      label: Can anyone view this page without logging in?
+      options:
+        - Yes (public page)
+        - No, requires a free account
+        - No, paywalled / invite-only / private
+    validations:
+      required: true
+  - type: dropdown
+    attributes:
+      label: Browser
+      options:
+        - Chrome
+        - Firefox
+        - Edge
+        - Other (not supported)
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Hover Zoom+ version
+      description: Shown at the bottom-left of Hover Zoom+ Options (e.g. 1.1.21)
+      placeholder: e.g. 1.1.21
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Screenshots or extra details
+      description: 'Optional: attach screenshots, or for advanced users, paste browser console errors with Debug enabled in Options -> Advanced'

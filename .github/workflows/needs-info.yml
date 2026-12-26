@@ -1,0 +1,59 @@
+name: Needs More Info
+
+on:
+  schedule:
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+  issue_comment:
+    types: [created]
+
+jobs:
+  close-needs-info:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-slim
+    permissions:
+      issues: write
+    steps:
+      - uses: actions/stale@v9
+        with:
+          only-issue-labels: 'needs more info'
+          days-before-issue-stale: 14
+          days-before-issue-close: 7
+          days-before-pr-stale: -1
+          days-before-pr-close: -1
+          stale-issue-label: 'stale'
+          close-issue-reason: 'not_planned'
+          labels-to-remove-when-unstale: 'needs more info'
+          operations-per-run: 30
+          stale-issue-message: >-
+            This issue is waiting for additional details (such as reproduction steps,
+            an example URL, or debug logs). If there is no reply within 7 days, it will
+            be closed automatically to keep the backlog clean.
+          close-issue-message: >-
+            Closing due to no response after requesting more information. Feel free to
+            reopen or file a new issue with the requested details if this still occurs
+            in the latest release.
+
+  clear-needs-info-on-reply:
+    if: >-
+      github.event_name == 'issue_comment' &&
+      !github.event.issue.pull_request &&
+      github.event.comment.user.login == github.event.issue.user.login &&
+      (contains(github.event.issue.labels.*.name, 'needs more info') ||
+       contains(github.event.issue.labels.*.name, 'stale'))
+    runs-on: ubuntu-slim
+    permissions:
+      issues: write
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const issue_number = context.payload.issue.number;
+            for (const name of ['needs more info', 'stale']) {
+              try {
+                await github.rest.issues.removeLabel({ owner, repo, issue_number, name });
+              } catch (err) {
+                if (err.status !== 404) throw err;
+              }
+            }

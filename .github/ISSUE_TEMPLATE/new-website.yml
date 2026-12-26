@@ -1,18 +1,31 @@
-name: Support a new website
-description: Template for new plugin requests
+name: Request a new website
+description: Ask to add support for a website where Hover Zoom+ does not zoom yet
 title: '[Website]: '
 labels:
   - new plugin request
 body:
-  - type: input
+  - type: markdown
     attributes:
-      label: Website
-      description: What is the URL of the website that you want supported
+      value: |
+        Use this form for websites Hover Zoom+ does not support yet.
+        If it used to work or is already listed in `Options -> Plugins`, use **Website not working** instead.
+  - type: textarea
+    attributes:
+      label: Example page URL(s)
+      description: Paste 1 or 2 direct links to pages with images, galleries, or videos you want to zoom
+      placeholder: https://example.com/...
+    validations:
+      required: true
+  - type: dropdown
+    attributes:
+      label: Can anyone view these pages without logging in?
+      options:
+        - Yes (public page)
+        - No, requires a free account
+        - No, paywalled / invite-only / private
     validations:
       required: true
   - type: textarea
     attributes:
-      label: Explanation
-      description: Describe why you need support for that particular website
-    validations:
-      required: true
+      label: What should zoom? (optional)
+      description: e.g. gallery thumbnails, product photos, profile pictures, videos

@@ -1,48 +1,53 @@
-name: Bug report
-description: Template for bug reports
+name: Extension bug
+description: Something in Hover Zoom+ itself is broken (zooming, shortcuts, settings, popup, downloads, history, or video player)
 title: '[Bug]: '
 labels:
   - bug
 body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for issues with Hover Zoom+ itself.
+        - For a single broken website, use **Website not working** instead.
+        - Only desktop Chrome, Firefox, and Edge are supported.
   - type: textarea
     attributes:
-      label: Description
-      description: A clear and concise description of the problem
+      label: What happened and how to reproduce it
+      placeholder: |
+        1. What you did
+        2. What happened
+        3. What you expected to happen
     validations:
       required: true
-  - type: input
-    attributes:
-      label: Location
-      description: URL of the specific page where the problem occurs
-    validations:
-      required: true
-  - type: textarea
-    attributes:
-      label: Reproduction steps
-      description: provide steps to reproduce the problem
-      placeholder: If the problem can't be reproduced, it can't be fixed.
-    validations:
-      required: true
-  - type: textarea
-    attributes:
-      label: Expected behavior
-      description: A clear and concise description of what you expected to happen
-  - type: textarea
-    attributes:
-      label: Screenshots
-      description: If applicable, add screenshots to help explain your problem
   - type: dropdown
     attributes:
       label: Browser
-      description: Which browser are you using
       options:
         - Chrome
         - Firefox
         - Edge
-        - Other (unsupported)
+        - Other (not supported)
     validations:
       required: true
   - type: input
     attributes:
-      label: Extension version
-      description: Which extension version you are using
+      label: Hover Zoom+ version
+      description: Shown at the bottom-left of Hover Zoom+ Options (e.g. 1.1.21)
+      placeholder: e.g. 1.1.21
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Example page URL (optional)
+      description: Link to a page where this happens, if applicable
+      placeholder: https://example.com/...
+  - type: textarea
+    attributes:
+      label: Screenshots or extra details (optional)
+      description: 'Attach screenshots if helpful. Advanced users: paste browser console errors with Debug enabled in Options -> Advanced.'
+  - type: checkboxes
+    attributes:
+      label: Quick checks
+      options:
+        - label: I am on the latest version of Hover Zoom+
+        - label: I checked whether it still happens in a private/incognito window or with other extensions disabled
