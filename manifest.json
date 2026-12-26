@@ -2049,6 +2049,14 @@
         },
         {
             "js": [
+                "plugins/weidian.js"
+            ],
+            "matches": [
+                "*://*.weidian.com/*"
+            ]
+        },
+        {
+            "js": [
                 "plugins/maxsold.js"
             ],
             "matches": [
