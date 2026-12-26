@@ -2041,6 +2041,14 @@
         },
         {
             "js": [
+                "plugins/shopgoodwill.js"
+            ],
+            "matches": [
+                "*://*.shopgoodwill.com/*"
+            ]
+        },
+        {
+            "js": [
                 "plugins/maxsold.js"
             ],
             "matches": [
