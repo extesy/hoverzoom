@@ -14,7 +14,7 @@ Operational guide for fixing bugs and updating plugins in **Hover Zoom+** (Chrom
   - **Update immediately** when files, symbols, DOM IDs, options, or workflows change — correct or delete stale facts instead of appending contradictions.
   - **Only add** non-obvious, reusable facts/invariants/recipes (use stable symbol names, never line numbers). Put site-specific discoveries in `.agents/references/site-notes.md`.
   - **Never add** task-specific narratives, dead-end experiment logs, or things obvious from reading the code.
-  - **Stay under 22 KB (UTF-8)**: Auto-injected context truncates around ~24 KB. Check `AGENTS.md` byte size when editing; put deep site notes in `.agents/references/site-notes.md`, live debugging recipes in `.agents/references/debugging.md`, and detailed localization/Crowdin steps in `.agents/references/localization.md` (keep the task router updated).
+  - **Stay under 22 KB (UTF-8)**: Context truncates ~24 KB. Put deep notes in `.agents/references/` (`site-notes.md`, `debugging.md`, `localization.md`, `release.md`) and update the task router.
 
 ## Where to look (task router)
 
@@ -28,7 +28,7 @@ Operational guide for fixing bugs and updating plugins in **Hover Zoom+** (Chrom
 | Option names & real semantics (many are negated!) | `_locales/en/messages.json` (`opt*` keys) |
 | Localization, store descriptions, Crowdin sync | `_locales/*/messages.json`, `promo/description.txt`, `promo/_locales/*/description.txt`, `crowdin.yml`, `.agents/references/localization.md` |
 | Domain matching, plugin registration, page-world shims | `manifest.json` |
-| Packaging Chrome / Firefox / Edge release zips & `.crx`/`.xpi` | `release.py` (`release.cmd`), `.github/workflows/release.yml`, `.github/scripts/package_release.py` |
+| Packaging & publishing releases (GitHub + 3 stores) | `release.py`, `.github/workflows/ship-release.yml`, `.github/scripts/publish_stores.py`, `.github/workflows/release.yml`, `.github/scripts/package_release.py`, `.agents/references/release.md` |
 | Issue templates, triage labels, changelog exclusions | `.github/ISSUE_TEMPLATE/`, `.github/workflows/needs-info.yml`, `.github_changelog_generator`, `/triage` skill |
 | Live browser debugging (CDP / OMP Relay), hover reproduction | `.agents/references/debugging.md` |
 | Site-specific notes (`instagram.js`, `ebay.js`, `twitter.js`, `chatgpt.js`, `gemini.js`) | `.agents/references/site-notes.md` |
@@ -36,7 +36,7 @@ Operational guide for fixing bugs and updating plugins in **Hover Zoom+** (Chrom
 ## Invariants and gotchas
 
 ### Plugins and Options UI
-- **Outermost `.hoverZoomLink` wins**: `documentMouseMove()` builds `target.parents('.hoverZoomLink').add(target)`. jQuery `.add()` returns document order, so `.data()` reads the **outermost** ancestor. Never tag an outer wrapper with a generic source if inner elements need distinct previews.
+- **Outermost `.hoverZoomLink` wins**: `documentMouseMove()` reads `.data()` on `target.parents('.hoverZoomLink').add(target)` (document order, so outermost wins). Never tag an outer wrapper generically if inner elements need distinct previews.
 - **Plugin boilerplate, state, and delegated listeners**: Always register at top level with `var hoverZoomPlugins = hoverZoomPlugins || []; hoverZoomPlugins.push({ ... });` — never wrap a plugin in an IIFE with `globalThis`/`window.hoverZoomPlugins`. Store caches that must survive repeated scans directly on the plugin object (accessed via `this` inside `prepareImgLinks`). Because `prepareImgLinks()` runs repeatedly on clicks, scrolls, and DOM mutations (`prepareImgLinksAsync()`), bind delegated `document` handlers with a namespaced jQuery event (e.g., `$(document).off('mouseover.hzSite').on('mouseover.hzSite', ...)`) instead of adding an `initialized` flag or stacking listeners.
 - **No top-level DOM/site side effects in `plugins/*.js`**: `js/options.js` (`loadPlugins()`) injects every plugin listed in `manifest.json` into `html/options.html` to build the Plugins tab. Keep all site/DOM logic inside `prepareImgLinks`.
 - **Cookies vs. CORS in plugin fetches**: Use `chrome.runtime.sendMessage({action: 'ajaxGet' | 'ajaxRequest', ...})` for cross-origin requests. Use direct same-origin `fetch(url, {credentials: 'include'})` from the content script when the endpoint requires `SameSite=Lax` session cookies (background fetches have a foreign origin and omit them). Prefer direct same-origin `fetch()` over adding a `MAIN`-world fetch/XHR hook — reserve page-world hooks for APIs that genuinely cannot be replayed from the isolated content script, and always declare them in `manifest.json` `content_scripts` with `"world": "MAIN"` and `"run_at": "document_start"` (activated lazily via `injectPageHook()` in `js/tools.js` / `hzActivatePageHook` event) rather than injecting `<script>` elements.

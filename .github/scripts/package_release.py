@@ -11,6 +11,7 @@ import argparse
 import base64
 import hashlib
 import hmac
+import http.client
 import json
 import os
 import secrets
@@ -243,6 +244,8 @@ def _amo_request(
         return error.code, error.read()
     except urllib.error.URLError as error:
         raise ReleaseError(f"AMO request failed ({url}): {error.reason}") from error
+    except (http.client.HTTPException, TimeoutError, OSError) as error:
+        raise ReleaseError(f"AMO request failed ({url}): {error}") from error
 
 
 def _amo_json(

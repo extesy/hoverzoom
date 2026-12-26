@@ -1,0 +1,442 @@
+name: Ship Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Next version (e.g. 1.1.22). Leave blank to auto-increment patch.'
+        required: false
+        type: string
+        default: ''
+      store_publish_mode:
+        description: 'publish = release + submit; draft = store draft upload (requires existing_tag); check = read-only check'
+        required: true
+        type: choice
+        options:
+          - publish
+          - draft
+          - check
+        default: publish
+      stores:
+        description: 'Which web stores to publish to'
+        required: true
+        type: choice
+        options:
+          - all
+          - chrome
+          - firefox
+          - edge
+          - none
+        default: all
+      existing_tag:
+        description: 'Optional: existing release tag (skips prepare/tag/GitHub assets, only runs store publishing)'
+        required: false
+        type: string
+        default: ''
+
+concurrency:
+  group: ship-release
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    name: Prepare release & changelog
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      issues: read
+      pull-requests: read
+    outputs:
+      release_tag: ${{ steps.resolve.outputs.release_tag }}
+      prepared: ${{ steps.resolve.outputs.prepared }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: master
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Resolve and validate version
+        id: resolve
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+          INPUT_EXISTING_TAG: ${{ inputs.existing_tag }}
+          INPUT_MODE: ${{ inputs.store_publish_mode }}
+        run: |
+          set -euo pipefail
+          if [ -n "$INPUT_EXISTING_TAG" ]; then
+            echo "Using existing tag: $INPUT_EXISTING_TAG"
+            git fetch --tags --force origin
+            if ! git rev-parse --verify -- "refs/tags/$INPUT_EXISTING_TAG" >/dev/null 2>&1; then
+              echo "::error::Tag '$INPUT_EXISTING_TAG' does not exist in this repository."
+              exit 1
+            fi
+            echo "release_tag=$INPUT_EXISTING_TAG" >> "$GITHUB_OUTPUT"
+            echo "prepared=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          if [ "$INPUT_MODE" = "check" ]; then
+            echo "Mode is 'check' with no existing_tag; running read-only check against master (no commit/tag/release)."
+            echo "release_tag=master" >> "$GITHUB_OUTPUT"
+            echo "prepared=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          if [ "$INPUT_MODE" = "draft" ]; then
+            echo "::error::store_publish_mode='draft' requires existing_tag so it cannot accidentally bump master or publish a live GitHub Release. To cut a release first without submitting to stores, run with stores=none, then re-run with existing_tag=<tag> and store_publish_mode=draft."
+            exit 1
+          fi
+
+          python3 - <<'PY'
+          import json, os, re, subprocess, sys
+          from pathlib import Path
+
+          manifest = json.loads(Path("manifest.json").read_text(encoding="utf-8"))
+          current = manifest["version"]
+          requested = os.environ.get("INPUT_VERSION", "").strip().lstrip("vV")
+
+          def parse_ver(v: str) -> tuple[int, ...]:
+              if not re.fullmatch(r"(?:0|[1-9]\d*)(?:\.(?:0|[1-9]\d*)){2,3}", v):
+                  raise SystemExit(f"::error::Invalid version format: {v!r} (expected e.g. 1.1.22)")
+              parts = tuple(int(p) for p in v.split("."))
+              if any(p < 0 or p > 65535 for p in parts):
+                  raise SystemExit(f"::error::Version segment out of range (0-65535): {v!r}")
+              return parts
+
+          def cmp_ver(t: tuple[int, ...]) -> tuple[int, ...]:
+              return t + (0,) * (4 - len(t))
+
+          cur_tuple = parse_ver(current)
+          if requested:
+              target = requested
+              tgt_tuple = parse_ver(target)
+              if cmp_ver(tgt_tuple) <= cmp_ver(cur_tuple):
+                  raise SystemExit(f"::error::Requested version {target} must be newer than current manifest version {current}.")
+          else:
+              parts = list(cur_tuple)
+              parts[-1] += 1
+              if parts[-1] > 65535:
+                  raise SystemExit(f"::error::Auto-incremented version segment exceeds 65535 from {current}.")
+              target = ".".join(str(p) for p in parts)
+
+          tag_check = subprocess.run(["git", "rev-parse", f"refs/tags/{target}"], capture_output=True)
+          if tag_check.returncode == 0:
+              raise SystemExit(f"::error::Tag '{target}' already exists.")
+
+          print(f"Resolved version: {current} -> {target}", flush=True)
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write(f"release_tag={target}\n")
+              out.write("prepared=true\n")
+          PY
+
+      - name: Update manifest.json version
+        if: steps.resolve.outputs.prepared == 'true'
+        env:
+          VERSION: ${{ steps.resolve.outputs.release_tag }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re
+          from pathlib import Path
+
+          version = os.environ["VERSION"]
+          path = Path("manifest.json")
+          with path.open("r", encoding="utf-8", newline="") as handle:
+              raw = handle.read()
+          updated, count = re.subn(
+              r'("version"\s*:\s*")([^"]+)(")',
+              rf'\g<1>{version}\g<3>',
+              raw,
+              count=1,
+          )
+          if count != 1:
+              raise SystemExit("::error::Failed to update version field in manifest.json")
+          parsed = json.loads(updated)
+          if parsed.get("version") != version:
+              raise SystemExit(f"::error::manifest.json version mismatch after edit: {parsed.get('version')!r}")
+          with path.open("w", encoding="utf-8", newline="") as handle:
+              handle.write(updated)
+          print(f"Updated manifest.json version to {version}", flush=True)
+          PY
+
+      - name: Set up Ruby for changelog generator
+        if: steps.resolve.outputs.prepared == 'true'
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+
+      - name: Generate CHANGELOG.md
+        if: steps.resolve.outputs.prepared == 'true'
+        env:
+          VERSION: ${{ steps.resolve.outputs.release_tag }}
+          CHANGELOG_GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gem install --no-document github_changelog_generator
+          github_changelog_generator --future-release "$VERSION"
+          if ! grep -Fq "## [$VERSION]" CHANGELOG.md; then
+            echo "::warning::CHANGELOG.md has no '## [$VERSION]' heading (no closed issues or merged PRs since last tag?)."
+          fi
+          if git diff --quiet CHANGELOG.md; then
+            echo "::warning::CHANGELOG.md did not change; proceeding with manifest.json version bump only."
+          fi
+          git diff --stat
+
+      - name: Commit, tag, push, and create GitHub Release
+        if: steps.resolve.outputs.prepared == 'true'
+        env:
+          VERSION: ${{ steps.resolve.outputs.release_tag }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add manifest.json
+          if ! git diff --quiet CHANGELOG.md; then
+            git add CHANGELOG.md
+          fi
+          git commit -m "Release $VERSION"
+          git tag -a "$VERSION" -m "Release $VERSION"
+          git push --atomic origin master "refs/tags/$VERSION"
+          if ! gh release view "$VERSION" >/dev/null 2>&1; then
+            created=0
+            for attempt in 1 2 3; do
+              if gh release create "$VERSION" --title "$VERSION" --generate-notes; then
+                created=1
+                break
+              fi
+              echo "::warning::gh release create attempt $attempt/3 failed; retrying in 5s..."
+              sleep 5
+            done
+            if [ "$created" -ne 1 ]; then
+              echo "::error::Failed to create GitHub Release for tag '$VERSION' after 3 attempts."
+              exit 1
+            fi
+          else
+            echo "GitHub Release for '$VERSION' already exists; skipping create."
+          fi
+          COMMIT_SHA="$(git rev-parse HEAD)"
+          {
+            echo "### Prepared Release v$VERSION"
+            echo ""
+            echo "- Commit: \`$COMMIT_SHA\`"
+            echo "- Tag: \`$VERSION\`"
+            echo "- Release: https://github.com/${{ github.repository }}/releases/tag/$VERSION"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  github-assets:
+    name: Build & attach GitHub release assets
+    needs: prepare
+    if: success() && needs.prepare.outputs.prepared == 'true'
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout release tag
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.prepare.outputs.release_tag }}
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Checkout packaging scripts from workflow commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: _packager
+          sparse-checkout: |
+            release.py
+            .github/scripts/package_release.py
+          sparse-checkout-cone-mode: false
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Build and sign Chrome CRX, Edge CRX, and Firefox XPI
+        env:
+          RELEASE_TAG: ${{ needs.prepare.outputs.release_tag }}
+          CRX_PRIVATE_KEY: ${{ secrets.CRX_PRIVATE_KEY }}
+          EDGE_CRX_PRIVATE_KEY: ${{ secrets.EDGE_CRX_PRIVATE_KEY }}
+          AMO_JWT_ISSUER: ${{ secrets.AMO_JWT_ISSUER }}
+          AMO_JWT_SECRET: ${{ secrets.AMO_JWT_SECRET }}
+          AMO_GECKO_ID: ${{ vars.AMO_GECKO_ID || secrets.AMO_GECKO_ID }}
+          AMO_CHANNEL: ${{ vars.AMO_CHANNEL }}
+          AMO_APPROVAL_TIMEOUT: ${{ vars.AMO_APPROVAL_TIMEOUT }}
+        run: |
+          python3 -u _packager/.github/scripts/package_release.py --source-dir . --output-dir dist --summary-file "$GITHUB_STEP_SUMMARY"
+
+      - name: Attach assets to GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ needs.prepare.outputs.release_tag }}
+        run: |
+          ASSETS=(
+            dist/hoverzoom_chrome.crx
+            dist/hoverzoom_edge.crx
+            dist/hoverzoom_firefox.xpi
+            dist/chrome-updates.xml
+            dist/edge-updates.xml
+          )
+          if [ -f dist/firefox-updates.json ]; then
+            ASSETS+=(dist/firefox-updates.json)
+          fi
+          gh release upload "$RELEASE_TAG" "${ASSETS[@]}" --clobber
+
+  publish-chrome:
+    name: Publish to Chrome Web Store
+    needs: prepare
+    if: success() && (inputs.stores == 'all' || inputs.stores == 'chrome')
+    runs-on: ubuntu-slim
+    timeout-minutes: 10
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout release tag
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.prepare.outputs.release_tag }}
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Checkout publisher scripts from workflow commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: _publisher
+          sparse-checkout: |
+            release.py
+            .github/scripts/package_release.py
+            .github/scripts/publish_stores.py
+          sparse-checkout-cone-mode: false
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Build and publish Chrome store bundle
+        env:
+          CWS_SERVICE_ACCOUNT_JSON: ${{ secrets.CWS_SERVICE_ACCOUNT_JSON }}
+          CWS_PUBLISHER_ID: ${{ vars.CWS_PUBLISHER_ID || secrets.CWS_PUBLISHER_ID }}
+          CWS_EXTENSION_ID: ${{ vars.CWS_EXTENSION_ID || secrets.CWS_EXTENSION_ID }}
+        run: |
+          python3 -u _publisher/.github/scripts/publish_stores.py chrome \
+            --source-dir . \
+            --mode "${{ inputs.store_publish_mode }}" \
+            --artifact-dir store-zips \
+            --summary-file "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload Chrome store ZIP artifact
+        if: always() && inputs.store_publish_mode != 'check'
+        uses: actions/upload-artifact@v4
+        with:
+          name: hoverzoom-chrome-store-${{ needs.prepare.outputs.release_tag }}
+          path: store-zips/hoverzoom_chrome.zip
+          overwrite: true
+          retention-days: 14
+          if-no-files-found: warn
+
+  publish-firefox:
+    name: Publish to Firefox Add-ons (AMO)
+    needs: prepare
+    if: success() && (inputs.stores == 'all' || inputs.stores == 'firefox')
+    runs-on: ubuntu-slim
+    timeout-minutes: 10
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout release tag
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.prepare.outputs.release_tag }}
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Checkout publisher scripts from workflow commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: _publisher
+          sparse-checkout: |
+            release.py
+            .github/scripts/package_release.py
+            .github/scripts/publish_stores.py
+          sparse-checkout-cone-mode: false
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Build and publish Firefox store bundle
+        env:
+          AMO_JWT_ISSUER: ${{ secrets.AMO_JWT_ISSUER }}
+          AMO_JWT_SECRET: ${{ secrets.AMO_JWT_SECRET }}
+        run: |
+          python3 -u _publisher/.github/scripts/publish_stores.py firefox \
+            --source-dir . \
+            --mode "${{ inputs.store_publish_mode }}" \
+            --artifact-dir store-zips \
+            --summary-file "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload Firefox store ZIP artifact
+        if: always() && inputs.store_publish_mode != 'check'
+        uses: actions/upload-artifact@v4
+        with:
+          name: hoverzoom-firefox-store-${{ needs.prepare.outputs.release_tag }}
+          path: store-zips/hoverzoom_firefox.zip
+          overwrite: true
+          retention-days: 14
+          if-no-files-found: warn
+
+  publish-edge:
+    name: Publish to Microsoft Edge Add-ons
+    needs: prepare
+    if: success() && (inputs.stores == 'all' || inputs.stores == 'edge')
+    runs-on: ubuntu-slim
+    timeout-minutes: 10
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout release tag
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.prepare.outputs.release_tag }}
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Checkout publisher scripts from workflow commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: _publisher
+          sparse-checkout: |
+            release.py
+            .github/scripts/package_release.py
+            .github/scripts/publish_stores.py
+          sparse-checkout-cone-mode: false
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Build and publish Edge store bundle
+        env:
+          EDGE_PRODUCT_ID: ${{ vars.EDGE_PRODUCT_ID || secrets.EDGE_PRODUCT_ID }}
+          EDGE_CLIENT_ID: ${{ secrets.EDGE_CLIENT_ID || vars.EDGE_CLIENT_ID }}
+          EDGE_API_KEY: ${{ secrets.EDGE_API_KEY }}
+        run: |
+          python3 -u _publisher/.github/scripts/publish_stores.py edge \
+            --source-dir . \
+            --mode "${{ inputs.store_publish_mode }}" \
+            --artifact-dir store-zips \
+            --summary-file "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload Edge store ZIP artifact
+        if: always() && inputs.store_publish_mode != 'check'
+        uses: actions/upload-artifact@v4
+        with:
+          name: hoverzoom-edge-store-${{ needs.prepare.outputs.release_tag }}
+          path: store-zips/hoverzoom_edge.zip
+          overwrite: true
+          retention-days: 14
+          if-no-files-found: warn
