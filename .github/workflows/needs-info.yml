@@ -30,15 +30,17 @@ jobs:
             an example URL, or debug logs). If there is no reply within 7 days, it will
             be closed automatically to keep the backlog clean.
           close-issue-message: >-
-            Closing due to no response after requesting more information. Feel free to
-            reopen or file a new issue with the requested details if this still occurs
-            in the latest release.
+            Closing due to no response after requesting more information. Please
+            comment here so we can reopen it, or open a new issue with the requested
+            details if this still occurs in the latest release.
 
   clear-needs-info-on-reply:
     if: >-
       github.event_name == 'issue_comment' &&
+      github.event.issue.state == 'open' &&
       !github.event.issue.pull_request &&
-      github.event.comment.user.login == github.event.issue.user.login &&
+      github.event.comment.user.type != 'Bot' &&
+      !contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association) &&
       (contains(github.event.issue.labels.*.name, 'needs more info') ||
        contains(github.event.issue.labels.*.name, 'stale'))
     runs-on: ubuntu-slim
@@ -50,7 +52,7 @@ jobs:
           script: |
             const { owner, repo } = context.repo;
             const issue_number = context.payload.issue.number;
-            for (const name of ['needs more info', 'stale']) {
+            for (const name of ['needs more info', 'stale', 'triaged']) {
               try {
                 await github.rest.issues.removeLabel({ owner, repo, issue_number, name });
               } catch (err) {

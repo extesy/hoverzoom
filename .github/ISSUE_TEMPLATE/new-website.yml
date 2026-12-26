@@ -8,8 +8,9 @@ body:
     attributes:
       value: |
         Use this form for websites Hover Zoom+ does not support yet.
-        If it used to work or is already listed in `Options -> Plugins`, use **Website not working** instead.
+        If it used to work or is already listed in `Options -> Plugins`, use [Website not working](https://github.com/extesy/hoverzoom/issues/new?template=broken-website.yml) instead.
   - type: textarea
+    id: urls
     attributes:
       label: Example page URL(s)
       description: Paste 1 or 2 direct links to pages with images, galleries, or videos you want to zoom
@@ -17,6 +18,7 @@ body:
     validations:
       required: true
   - type: dropdown
+    id: access
     attributes:
       label: Can anyone view these pages without logging in?
       options:
@@ -26,6 +28,7 @@ body:
     validations:
       required: true
   - type: textarea
+    id: details
     attributes:
       label: What should zoom? (optional)
       description: e.g. gallery thumbnails, product photos, profile pictures, videos

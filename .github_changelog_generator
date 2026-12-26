@@ -2,4 +2,5 @@ user=extesy
 project=hoverzoom
 unreleased=true
 since-tag=1.1.0
+bug-labels=bug,update existing plugin
 exclude-labels=duplicate,question,invalid,wontfix,cannot reproduce,stale

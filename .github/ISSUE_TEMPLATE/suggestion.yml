@@ -9,10 +9,12 @@ body:
       value: |
         Please check Hover Zoom+ Options first to confirm the feature does not already exist.
   - type: textarea
+    id: description
     attributes:
       label: What would you like Hover Zoom+ to do?
     validations:
       required: true
   - type: textarea
+    id: context
     attributes:
       label: Additional context or screenshots (optional)

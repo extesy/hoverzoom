@@ -1,1 +1,5 @@
 blank_issues_enabled: false
+contact_links:
+  - name: Questions & usage help
+    url: https://github.com/extesy/hoverzoom/discussions
+    about: Ask how to use or configure Hover Zoom+ (not a bug or new website request)

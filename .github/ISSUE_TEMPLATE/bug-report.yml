@@ -8,9 +8,11 @@ body:
     attributes:
       value: |
         Use this form for issues with Hover Zoom+ itself.
-        - For a single broken website, use **Website not working** instead.
+        - For a single broken website, use [Website not working](https://github.com/extesy/hoverzoom/issues/new?template=broken-website.yml) instead.
+        - Looking for feature requests, new websites, or usage questions? See [other issue templates and Discussions](https://github.com/extesy/hoverzoom/issues/new/choose).
         - Only desktop Chrome, Firefox, and Edge are supported.
   - type: textarea
+    id: description
     attributes:
       label: What happened and how to reproduce it
       placeholder: |
@@ -19,17 +21,16 @@ body:
         3. What you expected to happen
     validations:
       required: true
-  - type: dropdown
+  - type: input
+    id: browser
     attributes:
       label: Browser
-      options:
-        - Chrome
-        - Firefox
-        - Edge
-        - Other (not supported)
+      description: Desktop Chrome, Firefox, or Edge (include version if known)
+      placeholder: e.g. Chrome 156, Firefox 153, Edge 156
     validations:
       required: true
   - type: input
+    id: version
     attributes:
       label: Hover Zoom+ version
       description: Shown at the bottom-left of Hover Zoom+ Options (e.g. 1.1.21)
@@ -37,15 +38,18 @@ body:
     validations:
       required: true
   - type: input
+    id: url
     attributes:
       label: Example page URL (optional)
       description: Link to a page where this happens, if applicable
       placeholder: https://example.com/...
   - type: textarea
+    id: details
     attributes:
       label: Screenshots or extra details (optional)
       description: 'Attach screenshots if helpful. Advanced users: paste browser console errors with Debug enabled in Options -> Advanced.'
   - type: checkboxes
+    id: checks
     attributes:
       label: Quick checks
       options:

@@ -686,6 +686,28 @@ function onMessage(message) {
     }
 }
 
+function detectBrowserInfo() {
+    const brands = navigator.userAgentData?.brands;
+    if (brands) {
+        for (const [brandName, label] of [
+            ['Microsoft Edge', 'Edge'],
+            ['Google Chrome', 'Chrome'],
+            ['Chromium', 'Chromium']
+        ]) {
+            const match = brands.find(item => item.brand === brandName);
+            if (match?.version) return `${label} ${match.version}`;
+        }
+    }
+    const ua = navigator.userAgent || '';
+    const ff = ua.match(/Firefox\/(\d+)/);
+    if (ff) return `Firefox ${ff[1]}`;
+    const edge = ua.match(/Edg\/(\d+)/);
+    if (edge) return `Edge ${edge[1]}`;
+    const chrome = ua.match(/Chrome\/(\d+)/);
+    if (chrome) return `Chrome ${chrome[1]}`;
+    return '';
+}
+
 document.addEventListener('DOMContentLoaded', async () => {
     options = await loadOptions();
     applyTheme(options);
@@ -694,11 +716,20 @@ document.addEventListener('DOMContentLoaded', async () => {
     initActionKeys();
     i18n();
 
+    const version = chrome.runtime.getManifest().version;
     const versionEl = document.getElementById('version');
     versionEl.textContent = chrome.i18n.getMessage('optFooterVersionCopyright', [
-        chrome.runtime.getManifest().version,
+        version,
         new Date().getFullYear()
     ]);
+
+    const reportLink = document.getElementById('lnkReportIssue');
+    if (reportLink) {
+        const params = new URLSearchParams({ template: 'bug-report.yml', version });
+        const browser = detectBrowserInfo();
+        if (browser) params.set('browser', browser);
+        reportLink.href = `https://github.com/extesy/hoverzoom/issues/new?${params.toString()}`;
+    }
 
     await initPermission('history', 'chkAddToHistory');
     await initPermission('downloads', 'chkAllowMediaSaving');

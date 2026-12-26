@@ -29,6 +29,7 @@ Operational guide for fixing bugs and updating plugins in **Hover Zoom+** (Chrom
 | Localization, store descriptions, Crowdin sync | `_locales/*/messages.json`, `promo/description.txt`, `promo/_locales/*/description.txt`, `crowdin.yml`, `.agents/references/localization.md` |
 | Domain matching, plugin registration, page-world shims | `manifest.json` |
 | Packaging Chrome / Firefox / Edge release zips & `.crx`/`.xpi` | `release.py` (`release.cmd`), `.github/workflows/release.yml`, `.github/scripts/package_release.py` |
+| Issue templates, triage labels, changelog exclusions | `.github/ISSUE_TEMPLATE/`, `.github/workflows/needs-info.yml`, `.github_changelog_generator`, `/triage` skill |
 | Live browser debugging (CDP / OMP Relay), hover reproduction | `.agents/references/debugging.md` |
 | Site-specific notes (`instagram.js`, `ebay.js`, `twitter.js`, `chatgpt.js`, `gemini.js`) | `.agents/references/site-notes.md` |
 
@@ -42,6 +43,7 @@ Operational guide for fixing bugs and updating plugins in **Hover Zoom+** (Chrom
 - **Hover-resolved SPA plugins**: Clear any `resolved` `WeakSet`/cache whenever `location.href` changes, or elements reused across SPA routes leak stale media. Do not pre-tag thumbnails that require async full-res resolution with the thumbnail URL on scan, because `documentMouseMove()` checks `if (!imgFullSize)` and locks onto the thumbnail preview before the async upgrade finishes.
 - **`*_a.js` vs. `<site>.js` separation**: Keep all-sites `*_a.js` plugins separate from domain-specific `<site>.js` plugins, and make `*_a.js` exit early on domains handled by `<site>.js` so it cannot tag inner `<img>` elements under a site plugin's wrapper or hover-resolved target.
 - **Adding, changing, or removing an option**: Update (1) `factorySettings` in `js/common.js`, (2) control with `data-option="<key>"` in `html/options.html` (Options & Popup are plain vanilla HTML/CSS/JS with no jQuery or Gumby; changes auto-save via `scheduleSave()` in `js/options.js`, and optional `data-scale="100"`, `data-unit="ms"`, `data-type`, `data-min`/`data-max`, or `data-range-pair` attributes handle conversion and clamping), (3) any custom dependent logic in `js/options.js`, and (4) `opt*` keys and `description` metadata in `_locales/en/messages.json` (plus FAQ entries / `promo/description.txt` if user-facing behavior changed; delete obsolete keys once unreferenced).
+- **Issue templates & Options sync**: Keep `js/options.js` (`#lnkReportIssue` -> `?template=bug-report.yml&version=...&browser=...`), cross-template `?template=` links in `.github/ISSUE_TEMPLATE/*.yml`, and exact label names in `.github/workflows/needs-info.yml` + `.github_changelog_generator` in sync. Keep `version` and `browser` as `input` fields (GitHub ignores URL prefill on `dropdown`).
 - **Debug logging gotcha**: `init()` overwrites the top-level `debug` flag with `options.debug` (Options → Advanced → Enable debug) once storage loads. Editing `debug = true` at the top of `js/hoverzoom.js` only keeps `Logger()` active (bound at parse time), while `cLog`/`cTime*` and `new Hls({debug})` revert to `options.debug`.
 
 ### Input, wheel, click-through, and closing
@@ -92,7 +94,7 @@ hoverZoom.prepareLink($el, [['https://a.jpg'], ['https://b.jpg']]); // Gallery -
 - Special case: `v.redd.it/<id>` URLs are rewritten to `HLSPlaylist.m3u8` via `hls.js` (muxed video+audio so native controls work).
 
 ### Lifecycle (5 steps)
-1. **Scan**: `prepareImgLinks()` / `prepareImgLinksAsync()` runs enabled plugins (also triggered by `MutationObserver`, scroll, and clicks). Plugins call `imgLinksPrepared(links, name)` (adds `.hoverZoomLink`, skips links whose `hoverZoomSrc[0]` equals the thumbnail `src`, unescapes URLs, prepares captions) or call `hoverZoom.prepareLink(link, src)` lazily on hover.
+1. **Scan**: `prepareImgLinks()` / `prepareImgLinksAsync()` runs enabled plugins (also triggered by `MutationObserver`, scroll, and clicks). Plugins call `imgLinksPrepared(links, name)` (adds `.hoverZoomLink`, unescapes URLs, prepares captions) or call `hoverZoom.prepareLink(link, src)` lazily on hover.
 2. **Hover**: `documentMouseMove()` finds `.hoverZoomLink` in target ancestry. If `!imgFullSize`, schedules `loadFullSizeImage()` after `displayDelay` / `displayDelayVideo` (0 ms with `actionKey`). If `imgFullSize` is already set, it only calls `posViewer()`.
 3. **Load**: `loadFullSizeImage()` creates one of:
    - `<video>` (plus a hidden synced `<audio>` if `srcDetails.audioUrl` is set),
@@ -133,10 +135,9 @@ hoverZoom.prepareLink($el, [['https://a.jpg'], ['https://b.jpg']]); // Gallery -
 - `html/options.html` + `js/options.js`, `html/popup.html` + `js/popup.js` — Extension UI. Control IDs mirror option names (`chk*`, `txt*`, `sel*`, `rng*`).
 - `_locales/*/messages.json`, `promo/description.txt`, `promo/_locales/*/description.txt`, `crowdin.yml` — Extension UI strings and store listings across English + 51 target locales (50 Chrome-supported + `si` for Firefox). **Always read `opt*` in `_locales/en/messages.json` before changing option logic**: several options are negated (e.g., `disableMouseWheelForVideo` = checked disables wheel seeking).
 - `manifest.json` — Execution order for core `<all_urls>` content script: `jquery-4.1.0.js` → `tools.js` → `common.js` → `plugins/default.js` → `hoverzoom.js` → `hls.js` → `findMatchingBracket.js`. Also registers page-world shims declaratively as `"world": "MAIN"` content scripts at `"document_start"` (`js/hoverZoomXHROpen.js`, `js/duckduckgoInjected.js`, `js/hoverZoomVintedFetch.js`, `js/hoverZoomPageHook.js`).
-- **Vendored (do not edit)**: `js/hls.js` (HLS/DASH playback), `js/jszip.js` (pixiv), `js/jquery-4.1.0.js`.
 
 ## Development and verification workflow
 
-1. **Syntax & localization checks**: Run `node --check <file>` on every modified `.js` file and validate JSON syntax when editing `manifest.json`, `ruleset.json`, or `_locales/*/messages.json`. When modifying UI strings or localization files, also verify zero missing/orphan i18n keys, `extDescription` ≤ 132 chars, intact `$N` placeholders, no `—`/`–` dashes, and 100% translated/approved status on Crowdin (`crowdin status -b master`).
+1. **Syntax & localization checks**: Run `node --check <file>` on every modified `.js` file and validate JSON syntax when editing `manifest.json`, `ruleset.json`, or `_locales/*/messages.json`. For localization edits, follow `.agents/references/localization.md` checks.
 2. **Reload extension**: The extension is loaded unpacked from this repo. Ask the user to reload it in `chrome://extensions`, then **ask before reloading/re-navigating** the target tab (content scripts only re-inject on navigation).
 3. **Live debugging & hover reproduction**: See `.agents/references/debugging.md` for OMP Browser Relay / Chrome Remote Debugging (`127.0.0.1:9222`), isolated-world DOM probing, auth-gated UI testing, and the uninterrupted hover reproduction checklist.
