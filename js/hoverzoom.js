@@ -2690,18 +2690,39 @@ var hoverZoom = {
             }
         }
 
+        let pluginsToRun = [];
+
         function prepareImgLinks() {
-            cTime('prepareImgLinks');
+            if (pluginsToRun.length) {
+                // previous scan is still running, start again later
+                prepareImgLinksAsync();
+                return;
+            }
             pageActionShown = false;
 
             // Commented this out in version 2.9 for better performances. Keep an eye on it for potential side effects.
             //$('.hoverZoomLink').removeClass('hoverZoomLink').removeData('hoverZoomSrc');
 
-            for (var i = 0; i < hoverZoomPlugins.length; i++) {
-                if (!options.disabledPlugins.includes(hoverZoomPlugins[i].name.replace(/[^\w\-_]/g, '').toLowerCase()))
-                    hoverZoomPlugins[i].prepareImgLinks(imgLinksPrepared);
+            pluginsToRun = hoverZoomPlugins.filter(plugin => !options.disabledPlugins.includes(plugin.name.replace(/[^\w\-_]/g, '').toLowerCase()));
+            runPlugins();
+        }
+
+        // Each plugin searches the whole page, which adds up on huge pages (e.g. endless scrolling):
+        // pause every 10 ms so the page doesn't freeze
+        function runPlugins() {
+            const start = performance.now();
+            while (pluginsToRun.length && performance.now() - start < 10) {
+                const plugin = pluginsToRun.shift();
+                try {
+                    plugin.prepareImgLinks(imgLinksPrepared);
+                } catch (e) {
+                    console.error(plugin.name, e);
+                }
             }
-            prepareImgLinksTimeout = null;
+            if (pluginsToRun.length) {
+                setTimeout(runPlugins);
+                return;
+            }
 
             if (options.alwaysPreload) {
                 clearTimeout(preloadTimeout);
@@ -2711,7 +2732,6 @@ var hoverZoom = {
             }
 
             prepareDownscaledImagesAsync();
-            cTimeEnd('prepareImgLinks');
         }
 
         var prepareDownscaledImagesDelay = 500, prepareDownscaledImagesTimeout;
@@ -2931,28 +2951,29 @@ var hoverZoom = {
             for (const mutation of mutations) {
                 if (mutation.type === 'childList' && mutation.addedNodes.length > 0) {
                     for (const insertedNode of mutation.addedNodes) {
-                        if (insertedNode.nodeType === 1) // ELEMENT_NODE
-                            onNodeInserted(insertedNode);
+                        if (insertedNode.nodeType === 1 && needsScan(insertedNode)) { // ELEMENT_NODE
+                            // both process the whole page, so once per batch of mutations is enough
+                            prepareImgLinksAsync();
+                            bindJsaction();
+                            return;
+                        }
                     }
                 }
             }
         }
 
-        function onNodeInserted(insertedNode) {
-            if (insertedNode.nodeName === 'A' ||
-                insertedNode.nodeName === 'IMG' ||
-                insertedNode.getElementsByTagName('A').length > 0 ||
-                insertedNode.getElementsByTagName('IMG').length > 0) {
-                if (insertedNode.id !== 'hzViewer' &&
-                    insertedNode.id !== 'hzDownscaled' &&
-                    insertedNode.id !== 'hzLoader' &&
-                    (insertedNode.parentNode === null ||
-                       (insertedNode.parentNode.id !== 'hzViewer' &&
-                        insertedNode.parentNode.id !== 'hzContainer'))) {
-                    prepareImgLinksAsync();
-                }
-                bindJsaction();
-            }
+        // true if a link or an image has been added to the page, HZ+ own elements excepted
+        function needsScan(insertedNode) {
+            return (insertedNode.nodeName === 'A' ||
+                    insertedNode.nodeName === 'IMG' ||
+                    insertedNode.getElementsByTagName('A').length > 0 ||
+                    insertedNode.getElementsByTagName('IMG').length > 0) &&
+                insertedNode.id !== 'hzViewer' &&
+                insertedNode.id !== 'hzDownscaled' &&
+                insertedNode.id !== 'hzLoader' &&
+                (insertedNode.parentNode === null ||
+                   (insertedNode.parentNode.id !== 'hzViewer' &&
+                    insertedNode.parentNode.id !== 'hzContainer'));
         }
 
         function windowOnLoad(event) {
@@ -4554,10 +4575,12 @@ var hoverZoom = {
     // an image or a element with a background image.
     // If image and backgroundImage are both present: choose image
     getThumbUrl:function (el) {
+        // most common case, avoids a costly call to getComputedStyle
+        if (el.src && !hoverZoom.isEmbeddedImg(el.src)) return el.src;
+
         var compStyle = (el && el.nodeType == 1) ? getComputedStyle(el) : false,
             backgroundImage = compStyle ? compStyle.backgroundImage : 'none';
 
-        var imageSrc = '';
         var backgroundImageSrc = '';
 
         if (backgroundImage.indexOf("url") !== -1) {
@@ -4565,10 +4588,7 @@ var hoverZoom = {
             else backgroundImageSrc = backgroundImage.replace(/.*url\s*\(\s*(.*)\s*\).*/i, '$1').replace(/"/g,'');
         }
 
-        if (hoverZoom.isEmbeddedImg(el.src)) imageSrc = ''; // discard embedded images
-        else imageSrc = el.src;
-
-        return imageSrc || el.getAttribute('data-src') || backgroundImageSrc || el.href;
+        return el.getAttribute('data-src') || backgroundImageSrc || el.href;
     },
 
     // Embedded image url look like:  "data:image/png;base64,Base64 encoded string of the image"

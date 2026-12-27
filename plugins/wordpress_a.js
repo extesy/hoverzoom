@@ -1,7 +1,7 @@
 ﻿var hoverZoomPlugins = hoverZoomPlugins || [];
 hoverZoomPlugins.push({
     name:'Wordpress',
-    version:'2.7',
+    version:'2.8',
     prepareImgLinks:function (callback) {
 
         var res = [];
@@ -39,7 +39,7 @@ hoverZoomPlugins.push({
         });
 
         // background images
-        $('[style]').each(function() {
+        $('[style*="/wp-content/"]').each(function() {
             // extract url from style
             // e.g: style="background-image: url(https://globalvoices.org/wp-content/uploads/2019/01/20160507_KAR5877-400x300.jpg)"
             var backgroundImage = this.style.backgroundImage;

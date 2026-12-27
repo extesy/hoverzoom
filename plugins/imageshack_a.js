@@ -1,7 +1,7 @@
 var hoverZoomPlugins = hoverZoomPlugins || [];
 hoverZoomPlugins.push({
     name:'ImageShack',
-    version:'0.2',
+    version:'0.3',
     prepareImgLinks:function (callback) {
         var res = [];
         hoverZoom.urlReplace(res,
@@ -27,7 +27,7 @@ hoverZoomPlugins.push({
             '/q100/'
         );
 
-        $('[style*=background]').each(function() {
+        $('[style*="imageshack"]').each(function() {
             var link = $(this);
             // extract url from style
             var backgroundImage = this.style.backgroundImage;

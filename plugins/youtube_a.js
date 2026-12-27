@@ -1,42 +1,22 @@
 ﻿var hoverZoomPlugins = hoverZoomPlugins || [];
 hoverZoomPlugins.push({
     name: 'youtube_a',
-    version: '2.3',
+    version: '2.4',
 
     prepareImgLinks:function (callback) {
         const name = this.name;
         var res = [];
 
-        let INNERTUBE_API_URL = "https://www.youtube.com/youtubei/v1/player?key=";
-        let INNERTUBE_CLIENT_VERSION = "2.20211221.00.00";
-        let INNERTUBE_CLIENT_NAME = "WEB";
-        let INNERTUBE_API_KEY = "AIzaSyAO_FJ2SlqU8Q4STEHLGCilw_Y9_11qcW8";
+        const INNERTUBE_API_URL = "https://www.youtube.com/youtubei/v1/player?key=";
 
-        const tok_INNERTUBE_CLIENT_VERSION = "INNERTUBE_CLIENT_VERSION";
-        const tok_INNERTUBE_CLIENT_NAME = "INNERTUBE_CLIENT_NAME";
-        const tok_INNERTUBE_API_KEY = "INNERTUBE_API_KEY";
-
-        let innerHtml = document.documentElement.innerHTML;
-        let pos_INNERTUBE_CLIENT_VERSION = innerHtml.indexOf(tok_INNERTUBE_CLIENT_VERSION);
-        if (pos_INNERTUBE_CLIENT_VERSION > -1) {
-            let firstquoteIndex = pos_INNERTUBE_CLIENT_VERSION + tok_INNERTUBE_CLIENT_VERSION.length + 2;
-            let lastquoteIndex = innerHtml.indexOf('"', firstquoteIndex + 1);
-            INNERTUBE_CLIENT_VERSION = innerHtml.substring(firstquoteIndex + 1, lastquoteIndex);
-        }
-        let pos_INNERTUBE_CLIENT_NAME = innerHtml.indexOf(tok_INNERTUBE_CLIENT_NAME);
-        if (pos_INNERTUBE_CLIENT_NAME > -1) {
-            let firstquoteIndex = pos_INNERTUBE_CLIENT_NAME + tok_INNERTUBE_CLIENT_NAME.length + 2;
-            let lastquoteIndex = innerHtml.indexOf('"', firstquoteIndex + 1);
-            INNERTUBE_CLIENT_NAME = innerHtml.substring(firstquoteIndex + 1, lastquoteIndex);
-        }
-        let pos_INNERTUBE_API_KEY = innerHtml.indexOf(tok_INNERTUBE_API_KEY);
-        if (pos_INNERTUBE_API_KEY > -1) {
-            let firstquoteIndex = pos_INNERTUBE_API_KEY + tok_INNERTUBE_API_KEY.length + 2;
-            let lastquoteIndex = innerHtml.indexOf('"', firstquoteIndex + 1);
-            INNERTUBE_API_KEY = innerHtml.substring(firstquoteIndex + 1, lastquoteIndex);
+        // get a value of YouTube's config from the page, if any
+        const plugin = this;
+        function getConfig(key, defaultValue) {
+            plugin[key] ??= $('script').text().match(new RegExp('"' + key + '":"([^"]+)"'))?.[1] || defaultValue;
+            return plugin[key];
         }
 
-        $('a[href*="/watch?v="], a[href*="/shorts/"], a[href*="youtu.be"], div[ourl*="/watch?v="], div[ourl*="/shorts/"], div[ourl*="youtu.be"]').on('mouseover', function() {
+        $(document).off('mouseover.hzYouTube').on('mouseover.hzYouTube', 'a[href*="/watch?v="], a[href*="/shorts/"], a[href*="youtu.be"], div[ourl*="/watch?v="], div[ourl*="/shorts/"], div[ourl*="youtu.be"]', function() {
             let link = $(this), href;
 
             if (link.is('a')) {
@@ -88,13 +68,17 @@ hoverZoomPlugins.push({
 
             cLog(`videoId: ${videoId} proceed with API call`);
 
+            const clientName = getConfig('INNERTUBE_CLIENT_NAME', 'WEB');
+            const clientVersion = getConfig('INNERTUBE_CLIENT_VERSION', '2.20211221.00.00');
+            const apiKey = getConfig('INNERTUBE_API_KEY', 'AIzaSyAO_FJ2SlqU8Q4STEHLGCilw_Y9_11qcW8');
+
             // proceed with API call from background page
             chrome.runtime.sendMessage({
                     action: 'ajaxRequest',
                     method: 'POST',
-                    url: INNERTUBE_API_URL + INNERTUBE_API_KEY,
+                    url: INNERTUBE_API_URL + apiKey,
                     headers: [{"header": "Content-Type", "value": "application/json"}],
-                    data: `{"videoId":"${videoId}","context":{"client":{"clientName":"${INNERTUBE_CLIENT_NAME}","clientVersion":"${INNERTUBE_CLIENT_VERSION}"}}}`
+                    data: `{"videoId":"${videoId}","context":{"client":{"clientName":"${clientName}","clientVersion":"${clientVersion}"}}}`
                 },
                 function (response) {
                     if (response == null) return;

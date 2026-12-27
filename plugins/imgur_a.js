@@ -169,7 +169,7 @@ hoverZoomPlugins.push({
             $('a[href*="/gallery/"]').each(prepareImgLink);
         }
 
-        $('[style]').each(function() {
+        $('[style*="imgur"]').each(function() {
 
             // extract url from style
             // ex: backgroundImage = url("http://site.net/image.png")
