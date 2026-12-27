@@ -2,7 +2,6 @@
 hoverZoomPlugins.push( {
     name: 'shein',
     version: '1.1',
-    favicon:'shein.ico',
     prepareImgLinks: function(callback) {
 
         $('img[data-src], img[src*="_thumbnail"]').one('mouseover', function() {

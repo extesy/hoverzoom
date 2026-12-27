@@ -2,7 +2,6 @@
 hoverZoomPlugins.push({
     name:'Flickr',
     version:'1.4',
-    favicon:'flickr.svg',
     prepareImgLinks:function (callback) {
         cLog('Plug-In: ' + this.name);
 

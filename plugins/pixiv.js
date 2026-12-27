@@ -2,7 +2,6 @@ var hoverZoomPlugins = hoverZoomPlugins || [];
 hoverZoomPlugins.push({
     name: 'Pixiv',
     version:'3.3',
-    favicon:'pixiv.svg',
     prepareImgLinks: function (callback) {
         var name = this.name;
 

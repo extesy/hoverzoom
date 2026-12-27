@@ -2,7 +2,6 @@ var hoverZoomPlugins = hoverZoomPlugins || [];
 hoverZoomPlugins.push({
     name:'pexels.com',
     version:'0.2',
-    favicon:'pexels.png',
     prepareImgLinks:function (callback) {
         var res = [];
 

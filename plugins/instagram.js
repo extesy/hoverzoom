@@ -2,7 +2,6 @@ var hoverZoomPlugins = hoverZoomPlugins || [];
 hoverZoomPlugins.push({
     name: 'Instagram',
     version: '1.2',
-    favicon: 'instagram.svg',
     api: new Map(),          // url -> promise of the picked api payload (bounded, failures dropped)
     pausedVideos: [],        // [video, container] pairs paused behind a preview
     viewerObserver: null,

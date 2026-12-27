@@ -2,7 +2,6 @@
 hoverZoomPlugins.push({
     name:'Wordpress',
     version:'2.7',
-    favicon:'worldpress.svg',
     prepareImgLinks:function (callback) {
 
         var res = [];

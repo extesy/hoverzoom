@@ -2,7 +2,6 @@
 hoverZoomPlugins.push({
     name:'behance.net',
     version:'1.2',
-    favicon:'behance.svg',
     prepareImgLinks:function (callback) {
         const pluginName = this.name;
         const searchRe = /\/(projects|project_modules|user|team)\/.*?\//

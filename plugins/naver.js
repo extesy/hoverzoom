@@ -2,7 +2,6 @@ var hoverZoomPlugins = hoverZoomPlugins || [];
 hoverZoomPlugins.push({
     name:'naver',
     version:'0.2',
-    favicon:'naver.ico',
     prepareImgLinks:function (callback) {
         const name = this.name;
         var res = [];

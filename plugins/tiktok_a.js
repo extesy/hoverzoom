@@ -2,7 +2,6 @@
 hoverZoomPlugins.push({
     name: 'tiktok_a',
     version: '1.8',
-    favicon: 'tiktok.svg',
     prepareImgLinks: function () {
         const self = this;
         const cache = self.cache || (self.cache = new Map());

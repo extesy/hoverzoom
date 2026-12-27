@@ -2,7 +2,6 @@
 hoverZoomPlugins.push({
     name:'MediaWiki_a',
     version:'1.2',
-    favicon:'mediawiki.svg',
     prepareImgLinks:function (callback) {
         var res = [];
 

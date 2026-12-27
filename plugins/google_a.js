@@ -2,7 +2,6 @@ var hoverZoomPlugins = hoverZoomPlugins || [];
 hoverZoomPlugins.push({
     name:'GoogleUserContent',
     version:'1.5',
-    favicon:'google.svg',
 
     prepareImgLinks:function (callback) {
         var res = [];

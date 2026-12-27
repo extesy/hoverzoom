@@ -2,7 +2,6 @@ var hoverZoomPlugins = hoverZoomPlugins || [];
 hoverZoomPlugins.push({
     name:'Badoo',
     version:'0.3',
-    favicon:'badoo.svg',
     prepareImgLinks:function (callback) {
         var res = [];
 

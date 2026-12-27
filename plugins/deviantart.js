@@ -2,7 +2,6 @@ var hoverZoomPlugins = hoverZoomPlugins || [];
 hoverZoomPlugins.push({
     name:'deviantART',
     version:'1.0',
-    favicon:'deviantart.svg',
     prepareImgLinks:function (callback) {
 
         var name = this.name;

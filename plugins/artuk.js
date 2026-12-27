@@ -2,7 +2,6 @@ var hoverZoomPlugins = hoverZoomPlugins || [];
 hoverZoomPlugins.push({
     name:'Art UK',
     version:'2.0',
-    favicon:'artuk.png',
     prepareImgLinks:function (callback) {
 
         var res = [];

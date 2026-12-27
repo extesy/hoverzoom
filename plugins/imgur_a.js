@@ -2,7 +2,6 @@
 hoverZoomPlugins.push({
     name:'Imgur_a',
     version:'1.5',
-    favicon:'imgur.png',
     prepareImgLinks:function (callback) {
 
         var name = this.name;

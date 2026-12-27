@@ -2,7 +2,6 @@ var hoverZoomPlugins = hoverZoomPlugins || [];
 hoverZoomPlugins.push({
     name: 'Gemini',
     version: '1.0',
-    favicon: 'google.svg',
 
     prepareImgLinks: function () {
         const skipSelector = [

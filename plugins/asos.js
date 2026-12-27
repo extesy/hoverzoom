@@ -2,7 +2,6 @@ var hoverZoomPlugins = hoverZoomPlugins || [];
 hoverZoomPlugins.push({
     name:'Asos.com',
     version:'0.2',
-    favicon:'asos.svg',
     prepareImgLinks:function (callback) {
         var res = [];
         hoverZoom.urlReplace(res,

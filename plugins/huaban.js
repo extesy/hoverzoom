@@ -2,7 +2,6 @@
 hoverZoomPlugins.push( {
     name: 'huaban',
     version: '1.2',
-    favicon:'huaban.ico',
     prepareImgLinks: function(callback) {
         var res = [];
 

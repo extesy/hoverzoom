@@ -2,7 +2,6 @@ var hoverZoomPlugins = hoverZoomPlugins || [];
 hoverZoomPlugins.push({
     name:'duckduckgo',
     version:'1.3',
-    favicon:'duckduckgo.ico',
     prepareImgLinks:function (callback) {
         const pluginName = this.name;
         const res = [];

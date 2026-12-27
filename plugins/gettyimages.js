@@ -2,7 +2,6 @@ var hoverZoomPlugins = hoverZoomPlugins || [];
 hoverZoomPlugins.push({
     name:'gettyimages.com',
     version:'0.3',
-    favicon:'gettyimages.ico',
     prepareImgLinks:function (callback) {
         var res = [];
 

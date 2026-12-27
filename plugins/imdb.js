@@ -2,7 +2,6 @@ var hoverZoomPlugins = hoverZoomPlugins || [];
 hoverZoomPlugins.push({
     name:'IMDb',
     version:'0.7',
-    favicon:'imdb.svg',
     prepareImgLinks:function (callback) {
         var name = this.name;
         var res = [];

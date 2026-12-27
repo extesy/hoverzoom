@@ -24,8 +24,9 @@
 - **GIFs and albums**: GIFs link to `/photo/1` with `tweet_video_thumb/` `<img>`s; album tiles render a single `/photo/1` (or `/video/1`) `<a>` with a corner `<svg>` stacked-cards icon. Both must resolve via `hoverZoomTweetMedia` (`cdn.syndication.twimg.com/tweet-result`) rather than being treated as complete single photos from the DOM.
 
 ## Facebook (`plugins/facebook.js`)
-- **Testing without an account**: Public pages (e.g. `/NASA/photos_albums`) work logged out, including `/api/graphql`: `findFbDtsg()` then picks up the `LSD` token, which is accepted as `fb_dtsg`. Remove the login dialog from the DOM before hovering.
+- **Testing without an account**: Public pages (e.g. `/NASA/photos_albums`) work logged out, including `/api/graphql`: `query()` then picks up the `LSD` token, which is accepted as `fb_dtsg`. Remove the login dialog from the DOM before hovering.
 - **Albums (`/media/set/?set=a.<id>`)**: `ProfileCometLegacyAlbumGridViewPaginationQuery` with `{count, cursor, scale, id}` returns `data.node.grid_media`, at most 14 photos per request whatever `count` is. `scale: 8` makes `image.uri` full size; CDN URLs are signed and can't be enlarged afterwards. Match a cover to its photo by the `<n>_<n>_<n>` file ID.
+- **Requests**: A response with "missing_required_variable_value" warnings usually still has the data, but the query then fails about 2% of the time. Count the warnings to find which variables are required; the rest can be left out. Keep both `__a=1` and `__comet_req=15`: without them recent photos come back as another file with a different file ID. `CometTahoeRootQuery` serves reels too. Stories (`/stories/<bucket>/<card>`) need a login and a query of their own.
 - **Persisted query IDs**: Old `doc_id`s keep working for years. To find a new one, search the page's JS bundles for `<QueryName>_facebookRelayOperation`.
 
 ## ChatGPT (`plugins/chatgpt.js`)

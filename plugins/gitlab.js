@@ -2,7 +2,6 @@ var hoverZoomPlugins = hoverZoomPlugins || [];
 hoverZoomPlugins.push({
     name:'gitlab',
     version:'0.2',
-    favicon:'gitlab.png',
     prepareImgLinks:function (callback) {
         var res = [];
 

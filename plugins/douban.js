@@ -2,7 +2,6 @@ var hoverZoomPlugins = hoverZoomPlugins || [];
 hoverZoomPlugins.push( {
     name: 'Douban',
     version:'0.3',
-    favicon:'douban.ico',
     prepareImgLinks: function(callback) {
         var res = [];
 // http://img1.douban.com/view/photo/albumicon/public/p1236054384.jpg

@@ -2,7 +2,6 @@
 hoverZoomPlugins.push( {
     name: 'xhamster_a',
     version: '1.2',
-    favicon:'xhamster.svg',
     prepareImgLinks: function(callback) {
         var name = this.name;
 
