@@ -1,7 +1,7 @@
 ﻿var hoverZoomPlugins = hoverZoomPlugins || [];
 hoverZoomPlugins.push({
     name: 'tiktok_a',
-    version: '1.8',
+    version: '1.9',
     prepareImgLinks: function () {
         const self = this;
         const cache = self.cache || (self.cache = new Map());
@@ -241,7 +241,8 @@ hoverZoomPlugins.push({
             if (!(video instanceof HTMLVideoElement)) return;
             const heroCard = video.closest('[data-e2e^="explore-hero-card-"]');
             const container = video.closest('.hoverZoomLink') || (heroCard && heroCard.querySelector('[data-hero-cover].hoverZoomLink'));
-            if (!container || !$(container).data().hoverZoomMouseOver) return;
+            // links on other sites are tagged by other plugins
+            if (!container || !$(container).data().hoverZoomMouseOver || !$(container).data().hoverZoomTikTokKey) return;
             pauseCardVideo(video, container);
         };
         document.addEventListener('play', self.onVideoPlay, true);

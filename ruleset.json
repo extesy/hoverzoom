@@ -222,29 +222,12 @@
         "action": {
             "type": "modifyHeaders",
             "requestHeaders": [
-                {"header": "origin", "operation": "set", "value": "https://music.youtube.com/"}
-            ],
-            "responseHeaders": [
-                {"header": "Access-Control-Allow-Origin", "operation": "set", "value": "*"}
+                {"header": "referer", "operation": "set", "value": "https://www.youtube-nocookie.com/"}
             ]
         },
         "condition": {
-            "urlFilter": "||youtube.com/youtubei/v1/player",
-            "resourceTypes": ["image", "media"]
-        }
-    },
-    {
-        "id": 121,
-        "priority": 1,
-        "action": {
-            "type": "modifyHeaders",
-            "responseHeaders": [
-                {"header": "Access-Control-Allow-Origin", "operation": "set", "value": "*"}
-            ]
-        },
-        "condition": {
-            "urlFilter": "||googlevideo.com/videoplayback/id/",
-            "resourceTypes": ["image", "media"]
+            "urlFilter": "||youtube-nocookie.com/embed/*?autoplay=1&mute=1&loop=1&playlist=*&rel=0&enablejsapi=1&start=",
+            "resourceTypes": ["main_frame", "sub_frame"]
         }
     },
     {

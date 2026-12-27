@@ -138,6 +138,7 @@ var hoverZoom = {
             noFocusMsgAlreadyDisplayed = false,
             lastScrollTime = 0,
             currentSrcToken = 0,
+            embedTime = 0,
             pendingKeyUpAction = null;
             /*panning = true,
             panningThumb = null;*/
@@ -695,7 +696,7 @@ var hoverZoom = {
             if (isPlaylistLink(url))
                 return false;
 
-            if (url.indexOf('.video') !== -1)
+            if (url.indexOf('.video') !== -1 || isEmbedLink(url))
                 return true;
 
             url = url.replace(/.gif(\?width=\d*&|\?)format=mp4/, '.mp4?'); // Fixes reddit preview links, these are mp4 masquerading as gif
@@ -706,6 +707,11 @@ var hoverZoom = {
             return (includeGifs ? videoExtensionsWithGif.has(ext) : videoExtensions.has(ext))
                 || url.indexOf('googlevideo.com/videoplayback') > 0
                 || url.indexOf('v.redd.it') > 0;
+        }
+
+        // player page to display in an iframe, sample: https://www.youtube-nocookie.com/embed/<id>#1280x720
+        function isEmbedLink(url) {
+            return /\/embed\/.*#\d+x\d+$/.test(url);
         }
 
         function isPlaylistLink(url) {
@@ -798,7 +804,7 @@ var hoverZoom = {
         function updateAmbilight() {
             if (!hz.hzViewer) return;
             var canvas = hz.hzViewer.find('canvas')[0];
-            if (!canvas || !imgFullSize) return;
+            if (!canvas || !imgFullSize || imgFullSize.is('iframe')) return;
 
             var isVideo = isVideoLink(srcDetails.url, true);
 
@@ -985,7 +991,32 @@ var hoverZoom = {
             }
         }
 
+        // sends a command to an embedded player: https://developers.google.com/youtube/iframe_api_reference
+        function sendToEmbed(func, ...args) {
+            if (imgFullSize && imgFullSize.is('iframe')) {
+                imgFullSize[0].contentWindow?.postMessage(JSON.stringify({event:'command', func, args}), '*');
+            }
+        }
+
+        function onEmbedMessage(event) {
+            if (!imgFullSize || !imgFullSize.is('iframe') || event.source !== imgFullSize[0].contentWindow) return;
+            let message;
+            try { message = JSON.parse(event.data); } catch { return; }
+            if (message.event === 'onReady') {
+                sendToEmbed('setVolume', options.videoVolume * 100);
+                // browsers pause a video that gets unmuted before the user interacted with the page
+                if (!options.muteVideos && navigator.userActivation.hasBeenActive) sendToEmbed('unMute');
+                // locking the viewer reloads the player
+                if (embedTime) sendToEmbed('seekTo', embedTime, true);
+            } else if (message.event === 'onError') {
+                srcFullSizeOnError.call(imgFullSize[0]);
+            } else if (message.event === 'infoDelivery' && message.info?.currentTime) {
+                embedTime = message.info.currentTime;
+            }
+        }
+
         function pauseMedias() {
+            sendToEmbed('pauseVideo');
             pauseMedia('video');
             pauseMedia('audio');
         }
@@ -1007,6 +1038,7 @@ var hoverZoom = {
         }
 
         function playMedias() {
+            sendToEmbed('playVideo');
             playMedia('video');
             playMedia('audio');
         }
@@ -1589,7 +1621,24 @@ var hoverZoom = {
                         cancelSourceLoading();
                         return;
                     }
+                }
 
+                if (isEmbedLink(srcDetails.url)) {
+                    const [, width, height] = srcDetails.url.match(/#(\d+)x(\d+)$/);
+                    const iframe = document.createElement('iframe');
+                    iframe.naturalWidth = +width;
+                    iframe.naturalHeight = +height;
+                    iframe.style.aspectRatio = `${width} / ${height}`;
+                    iframe.style.pointerEvents = 'none';
+                    iframe.allow = 'autoplay; encrypted-media; fullscreen';
+                    iframe.referrerPolicy = 'no-referrer'; // don't tell the player which page is visited
+                    iframe.src = srcDetails.url;
+                    iframe.addEventListener('load', () => iframe.contentWindow?.postMessage('{"event":"listening"}', '*'));
+                    embedTime = 0;
+                    // not attached before it's displayed: moving an iframe reloads it
+                    imgFullSize = $(iframe);
+                    setTimeout(srcFullSizeOnLoad);
+                } else if (srcDetails.video) {
                     const video = document.createElement('video');
                     video.style.width = 0;
                     video.style.height = 0;
@@ -2048,7 +2097,7 @@ var hoverZoom = {
                 // if video comes with distinct url for audio then get additonal infos for video url only
                 const urlDetails = (srcDetails.audio && !srcDetails.video ? srcDetails.audioUrl : srcDetails.url);
                 srcDetails.host = getHostFromUrl(urlDetails);
-                getAdditionalInfosFromServer(urlDetails);
+                if (!isEmbedLink(urlDetails)) getAdditionalInfosFromServer(urlDetails);
 
                 skipFadeIn = false;
                 imgFullSize.css(progressCss);
@@ -2999,7 +3048,7 @@ var hoverZoom = {
             if (options.galleriesMouseWheel && data && data.hoverZoomGallerySrc && data.hoverZoomGallerySrc.length > 1) {
                 return true;
             }
-            if (!options.disableMouseWheelForVideo && imgFullSize.is('video')) {
+            if (!options.disableMouseWheelForVideo && imgFullSize.is('video, iframe')) {
                 return true;
             }
             return false;
@@ -3027,6 +3076,7 @@ var hoverZoom = {
             wnd.off('.hzCore');
             $(document).off('.hzCore');
             hzKeyListener = null;
+            window.removeEventListener('message', onEmbedMessage);
             unbindWheelListener();
         }
 
@@ -3056,6 +3106,7 @@ var hoverZoom = {
             $(document).on('mousemove.hzCore', documentMouseMove).on('mousedown.hzCore', documentMouseDown).on('mouseleave.hzCore', cancelSourceLoading);
             $(document).on('mouseup.hzCore', function(event) { documentMouseUp(event); });
             hzKeyListener = windowOnKey;
+            window.addEventListener('message', onEmbedMessage);
             if (options.zoomVideos) {
                 // don't pass the event as 'now': a tab switch must not force-close a locked viewer
                 $(document).on('visibilitychange.hzCore', () => closeHoverZoomViewer());
@@ -3113,7 +3164,7 @@ var hoverZoom = {
                 posViewer();
                 panLockedViewer(event);
             } else if (!options.disableMouseWheelForVideo) {
-                var video = hz.hzViewer ? hz.hzViewer.find('video').get(0) : null;
+                var video = hz.hzViewer ? hz.hzViewer.find('video, iframe').get(0) : null;
                 if (video) {
                     event.preventDefault();
                     if (now - lastScrollTime < options.scrollWheelCooldown) {
@@ -3330,7 +3381,7 @@ var hoverZoom = {
                         rotateGalleryImg(direction);
                         return false;
                     }
-                    if (imgFullSize.is('video')) {
+                    if (imgFullSize.is('video, iframe')) {
                         changeVideoPosition(direction * parseInt(options.videoPositionStep));
                         return false;
                     }
@@ -3378,6 +3429,7 @@ var hoverZoom = {
         }
 
         function changeVideoPosition(amount) {
+            sendToEmbed('seekTo', Math.max(embedTime + amount, 0), true);
             const video = hz.hzViewer.find('video').get(0);
             if (video && video.currentTime) {
                 video.currentTime = Math.max(video.currentTime + amount, 0);
@@ -3603,6 +3655,7 @@ var hoverZoom = {
         }
 
         function openVideoInWindow() {
+            if (isEmbedLink(srcDetails.url)) return openImageInWindow();
             chrome.runtime.sendMessage({action:'getItem', id:'popupBorder'}, function (data) {
                 var popupBorder = {width:16, height:39};
 
@@ -3715,6 +3768,7 @@ var hoverZoom = {
         }
 
         function openVideoInTab(background) {
+            if (isEmbedLink(srcDetails.url)) return openImageInTab(background);
             let body = '<body/>';
             body = $(body);
             body[0].style.backgroundColor = 'rgb(0,0,0)';
