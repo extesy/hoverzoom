@@ -3,6 +3,10 @@
 const optionsStorageGet = async (keys) => {
   return new Promise((resolve, reject) => {
     chrome.storage.sync.get(keys, function (result) {
+      // older versions saved null for action keys missing from the options page
+      for (const key in result) {
+        if (result[key] === null) result[key] = keys[key];
+      }
       resolve(result);
     });
   });

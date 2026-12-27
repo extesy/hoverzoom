@@ -9,9 +9,9 @@ Operational guide for fixing bugs and updating plugins in **Hover Zoom+** (Chrom
 - **Never hand-edit**: `CHANGELOG.md` (auto-generated) or vendored files (`js/hls.js`, `js/jszip.js`, `js/jquery-4.1.0.js`).
 - **Follow existing patterns; never add core workarounds for plugins**: Before inventing a new mechanism or adding APIs/hooks to `js/hoverzoom.js` for a single plugin, check how existing plugins (e.g., `plugins/twitter.js`, `plugins/instagram.js`) solve the same problem and match that pattern. For async galleries/media, wait for resolution on hover before calling `hoverZoom.displayPicFromElement()` (with thumbnail fallback on failure) instead of pre-tagging thumbnails and adding core plumbing to mutate an already-open viewer.
 - **Always syntax-check** every edited `.js` file with `node --check <path>`.
-- **Browser etiquette**: Never navigate or reload the user's browser tabs without asking first (reloading can trigger autoplay media or lose state).
+- **Browser etiquette**: Never navigate or reload the user's browser tabs without asking first.
 - **Keep this file a living document**: Update `AGENTS.md` in the same change as code that alters architecture or reveals a durable gotcha:
-  - **Update immediately** when files, symbols, DOM IDs, options, or workflows change — correct or delete stale facts instead of appending contradictions.
+  - **Update immediately** when files, symbols, DOM IDs, options, or workflows change; correct or delete stale facts.
   - **Only add** non-obvious, reusable facts/invariants/recipes (use stable symbol names, never line numbers). Put site-specific discoveries in `.agents/references/site-notes.md`.
   - **Never add** task-specific narratives, dead-end experiment logs, or things obvious from reading the code.
   - **Stay under 22 KB (UTF-8)**: Context truncates ~24 KB. Put deep notes in `.agents/references/` (`site-notes.md`, `debugging.md`, `localization.md`, `release.md`) and update the task router.
@@ -48,12 +48,13 @@ Operational guide for fixing bugs and updating plugins in **Hover Zoom+** (Chrom
 
 ### Input, wheel, click-through, and closing
 - **Action key codes**: Positive integers = `event.which` key codes; negative integers = mouse buttons (`-1` right-hold, `-2` middle-hold, `-3` right short, `-4` middle short). Dispatch flows through `mouseAction()`, `options.mouseClickHoldTime`, and `preventDefaultMouseAction()` (`contextmenu`/`auxclick`).
+- **Keyboard goes through `js/keyCapture.js`**: Its `window` capture listeners load at `document_start` so HZ+ gets keys before the page and other extensions (e.g. RES); `bindEvents()` sets `hzKeyListener = windowOnKey`. `documentOnKeyDown()` must return `false` exactly when the key was used (it's then hidden from everyone, including plugins); unused keys and Ctrl/Alt/Cmd shortcuts must pass through.
 - **Wheel precedence (`documentOnMouseWheel`, dynamic non-passive `window` listener)**: Never attach an always-on non-passive `wheel` (or deprecated `mousewheel`) listener in `bindEvents()` — it disables compositor scrolling on every page. `syncWheelListener()` / `needsWheelListener()` attaches `wheel` (`{passive: false}`) only while `#hzViewer` is visible and one of the 3 consumers below applies; call `syncWheelListener()` on any visibility/lock/media transition (and update `needsWheelListener()` when adding a new wheel action). Calls `preventDefault()` whenever handled; exact branch order:
   1. Gallery navigation (`options.galleriesMouseWheel`, **skipped while `viewerLocked`**).
   2. Zoom (`viewerLocked`).
   3. Video seek by `options.videoPositionStep` seconds (skipped if `options.disableMouseWheelForVideo` is true).
-  Note: `prevImgKey`/`nextImgKey` also rotate galleries (`rotateGalleryImg`) or seek videos (`changeVideoPosition`).
-- **Click-through**: `#hzViewer`'s click handler forwards clicks to `hz.currentLink` (viewer only sets `pointer-events: auto` while locked or cursor-hidden). **Exception**: clicks whose `event.target.tagName === 'VIDEO'` are NOT forwarded so native pause/play controls don't open the underlying post.
+  Note: `prevImgKey`/`nextImgKey` also rotate galleries or seek videos.
+- **Click-through**: `#hzViewer`'s click handler forwards clicks to `hz.currentLink` (`pointer-events: auto` only while locked or cursor-hidden). **Exception**: clicks whose `event.target.tagName === 'VIDEO'` are NOT forwarded so native pause/play controls don't open the underlying post.
 - **Closing & `currentSrcToken`**: Always increment `currentSrcToken` when scheduling/loading a new source so an in-flight fade-out doesn't wipe it. Gallery image→image swaps reuse `imgFullSize` (change `src`); media-type changes recreate it (`removeMedias()` + `loadFullSizeImage()`).
 - **Never pass `closeHoverZoomViewer` bare to jQuery `.on()`**: jQuery passes `event` as the first arg (`now`), making it truthy and bypassing `!now && viewerLocked` (e.g., killing locked previews on tab switch). Always wrap: `() => closeHoverZoomViewer()`.
 - **Diagnostic — hover silently does nothing** (no loader, no network request, viewer hidden): Suspect a stuck non-null `imgFullSize` (a close/cancel path hid/emptied the viewer without running `removeMedias()`/`cleanupViewerState()`), which traps `documentMouseMove()` in its `else { posViewer(); }` branch until navigation.
@@ -110,7 +111,7 @@ hoverZoom.prepareLink($el, [['https://a.jpg'], ['https://b.jpg']]); // Gallery -
 - `srcDetails` — Current source metadata: `url`, `audioUrl`, `audioMuted`, `subtitlesUrl`, `video`/`playlist`/`audio` flags, `naturalWidth`/`naturalHeight`, `naturalSrc` (URL the natural dims belong to).
 - `hls` (module scope) — Active `Hls` instance for playlist playback.
 - `viewerLocked`, `zoomFactor`, `zoomFactorSrc` — Lock mode state (`zoomFactorSrc` tracks which `naturalSrc` the current `zoomFactor` belongs to).
-- `loading`, `lastScrollTime`, `options` (loaded from `factorySettings`), key-state flags (`actionKeyDown`, `fullZoomKeyDown`, `hideKeyDown`, `plusKeyDown`, `minusKeyDown`, `arrowUpKeyDown`, `arrowDownKeyDown`, `zoomSpeedFactor`).
+- `loading`, `lastScrollTime`, `options` (loaded from `factorySettings`), key-state flags (`*KeyDown`), `zoomSpeedFactor`.
 - `currentSrcToken` — Monotonic counter incremented whenever a new source is scheduled/loaded so an older fade-out's `cleanupViewerState()` cannot wipe the new source.
 
 ### Viewer DOM (rebuilt fresh by `displayFullSizeImage()`)
@@ -122,10 +123,11 @@ hoverZoom.prepareLink($el, [['https://a.jpg'], ['https://b.jpg']]); // Gallery -
 
 ## Repo layout
 
-- `js/hoverzoom.js` — All core preview behavior (~5k lines, single `loadHoverZoom()` closure). Most core bugs live here.
+- `js/hoverzoom.js` — All core preview behavior (~5k lines, single `loadHoverZoom()` closure).
 - `js/common.js` — `factorySettings` (single source of truth for option names/defaults), `loadOptions()`, `isExcludedSite()`, `i18n()`, `loadKeys()`.
 - `js/background.js` — MV3 service worker (Firefox background script): `ajaxGet`, `ajaxRequest`, `ajaxGetHeaders`, `downloadFile`, `downloadFileBlob`, `getPermissionsContains`, `addUrlToHistory`, `showPageAction`, `openViewTab`, `openViewWindow`, session/ban storage.
 - `js/tools.js` — Loaded before `hoverzoom.js`: `isChromiumBased`, async `chrome.storage` wrappers (`optionsStorage*`, `sessionStorage*`, `localStorage*`), and `injectPageHook()`.
+- `js/keyCapture.js` — `document_start` key listener for `hoverzoom.js`.
 - `js/findMatchingBracket.js` — Loaded **after** `hoverzoom.js`; provides `matchBracket()` wrapped by `hoverZoom.matchBracket()`/`matchBrackets()`.
 - `plugins/` — Three tiers of plugins (each pushes onto global `hoverZoomPlugins`):
   1. `plugins/default.js` — Always loaded in core content script (direct image/video/playlist/audio links and `<video>`/`<audio>` tags).
@@ -138,6 +140,6 @@ hoverZoom.prepareLink($el, [['https://a.jpg'], ['https://b.jpg']]); // Gallery -
 
 ## Development and verification workflow
 
-1. **Syntax & localization checks**: Run `node --check <file>` on every modified `.js` file and validate JSON syntax when editing `manifest.json`, `ruleset.json`, or `_locales/*/messages.json`. For localization edits, follow `.agents/references/localization.md` checks.
+1. **Syntax & localization checks**: Run `node --check <file>` on every modified `.js` file and validate JSON syntax when editing `manifest.json`, `ruleset.json`, or `_locales/*/messages.json`.
 2. **Reload extension**: The extension is loaded unpacked from this repo. Ask the user to reload it in `chrome://extensions`, then **ask before reloading/re-navigating** the target tab (content scripts only re-inject on navigation).
 3. **Live debugging & hover reproduction**: See `.agents/references/debugging.md` for OMP Browser Relay / Chrome Remote Debugging (`127.0.0.1:9222`), isolated-world DOM probing, auth-gated UI testing, and the uninterrupted hover reproduction checklist.

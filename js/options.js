@@ -642,7 +642,8 @@ async function importSettings() {
     const box = document.getElementById('txtBoxImportExportSettings');
     let jsonImport;
     try {
-        jsonImport = await Promise.try(() => JSON.parse(box.value));
+        // drop null values, so that defaults are used instead (see optionsStorageGet)
+        jsonImport = await Promise.try(() => JSON.parse(box.value, (key, value) => value ?? undefined));
         const required = [jsonImport.centerImages, jsonImport.fullZoomKey, jsonImport.hideMouseCursor];
         if (required.some(v => typeof v === 'undefined')) {
             throw new Error('Not a valid HZ+ import JSON');

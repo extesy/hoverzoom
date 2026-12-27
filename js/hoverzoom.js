@@ -3005,6 +3005,7 @@ var hoverZoom = {
             unbindObserver();
             wnd.off('.hzCore');
             $(document).off('.hzCore');
+            hzKeyListener = null;
             unbindWheelListener();
         }
 
@@ -3033,7 +3034,7 @@ var hoverZoom = {
             $(document).on('contextmenu.hzCore', documentContextMenu);
             $(document).on('mousemove.hzCore', documentMouseMove).on('mousedown.hzCore', documentMouseDown).on('mouseleave.hzCore', cancelSourceLoading);
             $(document).on('mouseup.hzCore', function(event) { documentMouseUp(event); });
-            $(document).on('keydown.hzCore', documentOnKeyDown).on('keyup.hzCore', documentOnKeyUp);
+            hzKeyListener = windowOnKey;
             if (options.zoomVideos) {
                 // don't pass the event as 'now': a tab switch must not force-close a locked viewer
                 $(document).on('visibilitychange.hzCore', () => closeHoverZoomViewer());
@@ -3046,19 +3047,11 @@ var hoverZoom = {
         // jsaction hides binding performed at document level by HZ+ in bindEvents() function, so some extra bindings are needed
         // note: jsaction is used by Google Maps (at least)
         const jsactionMousemoveBound = new WeakSet();
-        const jsactionKeyupBound = new WeakSet();
         function bindJsaction() {
             $('[jsaction*=mousemove]').each(function() {
                 if (!jsactionMousemoveBound.has(this)) {
                     jsactionMousemoveBound.add(this);
                     $(this).on('mousemove', documentMouseMove);
-                }
-            });
-
-            $('[jsaction*=keyup]').each(function() {
-                if (!jsactionKeyupBound.has(this)) {
-                    jsactionKeyupBound.add(this);
-                    $(this).on('keyup', documentOnKeyUp);
                 }
             });
         }
@@ -3153,9 +3146,46 @@ var hoverZoom = {
             return !!target && (['INPUT','TEXTAREA','SELECT'].indexOf(target.tagName) > -1 || target.isContentEditable === true);
         }
 
+        // Returns true for browser or page shortcuts like Ctrl+F. A modifier used as an action key doesn't count:
+        // it's held down while the other action keys are pressed.
+        function isShortcut(event) {
+            const heldKeys = [event.which, options.actionKey, options.fullZoomKey, options.hideKey];
+            return (event.ctrlKey && !heldKeys.includes(17)) ||
+                (event.altKey && !heldKeys.includes(18)) ||
+                (event.metaKey && !heldKeys.includes(91));
+        }
+
+        const consumedKeys = new Set();
+
+        // Called by js/keyCapture.js. Keys used by Hover Zoom+ are hidden from the page and other extensions,
+        // all other keys are left untouched.
+        function windowOnKey(event) {
+            let consumed;
+            if (event.type === 'keydown') {
+                consumed = documentOnKeyDown(event) === false;
+                if (!event.repeat) {
+                    consumedKeys[consumed ? 'add' : 'delete'](event.which);
+                }
+            } else {
+                documentOnKeyUp(event);
+                // a page that got the key press must also get its release
+                consumed = consumedKeys.delete(event.which);
+            }
+            if (consumed) {
+                event.preventDefault();
+                event.stopImmediatePropagation();
+            }
+        }
+
+        // Returns false if the key was used
         function documentOnKeyDown(event) {
             // Skips if an input controlled is focused
             if (isTypingInField(event)) {
+                return;
+            }
+
+            if (isShortcut(event)) {
+                pendingKeyUpAction = null;
                 return;
             }
 
@@ -3185,7 +3215,7 @@ var hoverZoom = {
             // Action key (zoom image) is pressed down
             if (keyCode === options.actionKey && !actionKeyDown) {
                 actionKeyDown = true;
-                $(this).trigger('mousemove');
+                $(document).trigger('mousemove');
                 if (loading || imgFullSize) {
                     return false;
                 }
@@ -3271,19 +3301,18 @@ var hoverZoom = {
                     copyLink();
                     return false;
                 }
-                // "Previous image" key
-                if (keyCode === options.prevImgKey) {
-                    var linkData = hz.currentLink ? hz.currentLink.data() : null;
-                    if (linkData && linkData.hoverZoomGallerySrc && linkData.hoverZoomGallerySrc.length > 1) rotateGalleryImg(-1);
-                    else changeVideoPosition(-parseInt(options.videoPositionStep));
-                    return false;
-                }
-                // "Next image" key
-                if (keyCode === options.nextImgKey) {
-                    var linkData = hz.currentLink ? hz.currentLink.data() : null;
-                    if (linkData && linkData.hoverZoomGallerySrc && linkData.hoverZoomGallerySrc.length > 1) rotateGalleryImg(1);
-                    else changeVideoPosition(parseInt(options.videoPositionStep));
-                    return false;
+                // "Previous image" and "Next image" keys
+                if (keyCode === options.prevImgKey || keyCode === options.nextImgKey) {
+                    const direction = keyCode === options.prevImgKey ? -1 : 1;
+                    const linkData = hz.currentLink ? hz.currentLink.data() : null;
+                    if (linkData && linkData.hoverZoomGallerySrc && linkData.hoverZoomGallerySrc.length > 1) {
+                        rotateGalleryImg(direction);
+                        return false;
+                    }
+                    if (imgFullSize.is('video')) {
+                        changeVideoPosition(direction * parseInt(options.videoPositionStep));
+                        return false;
+                    }
                 }
                 // "Flip image" key
                 if (keyCode === options.flipImageKey) {
@@ -3295,30 +3324,31 @@ var hoverZoom = {
                     rotateImage();
                     return false;
                 }
+                // These keys act on release, see documentOnKeyUp
+                if ((keyCode === options.openImageInWindowKey || keyCode === options.openImageInTabKey || keyCode === options.saveImageKey) &&
+                    !event.ctrlKey && !event.altKey && !event.metaKey) {
+                    return false;
+                }
                 // "+" key is pressed
-                if (event.which == 107) {
-                    event.preventDefault();
+                if (viewerLocked && event.which == 107) {
                     plusKeyDown = true;
                     zoomSpeedFactor = 1; // reset zoom speed factor on locked images & videos
                     return false;
                 }
                 // "-" key is pressed
-                if (event.which == 109) {
-                    event.preventDefault();
+                if (viewerLocked && event.which == 109) {
                     minusKeyDown = true;
                     zoomSpeedFactor = 1; // reset zoom speed factor on locked images & videos
                     return false;
                 }
                 // "Arrow Up" key is pressed
-                if (event.which == 38) {
-                    event.preventDefault();
+                if (viewerLocked && event.which == 38) {
                     arrowUpKeyDown = true;
                     zoomSpeedFactor = 1; // reset zoom speed factor on locked images & videos
                     return false;
                 }
                 // "Arrow Down" key is pressed
-                if (event.which == 40) {
-                    event.preventDefault();
+                if (viewerLocked && event.which == 40) {
                     arrowDownKeyDown = true;
                     zoomSpeedFactor = 1; // reset zoom speed factor on locked images & videos
                     return false;
@@ -3352,7 +3382,7 @@ var hoverZoom = {
             // Full zoom key is released
             if (keyCode === options.fullZoomKey && (!typing || fullZoomKeyDown)) {
                 fullZoomKeyDown = false;
-                $(this).trigger('mousemove');
+                $(document).trigger('mousemove');
             }
             // Hide key is released
             if (keyCode === options.hideKey && (!typing || hideKeyDown)) {
@@ -3362,7 +3392,7 @@ var hoverZoom = {
                     playMedias();
                 }
                 syncWheelListener();
-                $(this).trigger('mousemove');
+                $(document).trigger('mousemove');
             }
             // the following keys are processed only if an image is displayed, or released in a text field
             if (imgFullSize || typing) {
@@ -3389,25 +3419,21 @@ var hoverZoom = {
                 }
                 // "+" key is released
                 if (event.which == 107 && (!typing || plusKeyDown)) {
-                    if (!typing) event.preventDefault();
                     plusKeyDown = false;
                     zoomSpeedFactor = 1; // reset zoom speed factor on locked images & videos
                 }
                 // "-" key is released
                 if (event.which == 109 && (!typing || minusKeyDown)) {
-                    if (!typing) event.preventDefault();
                     minusKeyDown = false;
                     zoomSpeedFactor = 1; // reset zoom speed factor on locked images & videos
                 }
                 // "Arrow Up" key is released
                 if (event.which == 38 && (!typing || arrowUpKeyDown)) {
-                    if (!typing) event.preventDefault();
                     arrowUpKeyDown = false;
                     zoomSpeedFactor = 1; // reset zoom speed factor on locked images & videos
                 }
                 // "Arrow Down" key is released
                 if (event.which == 40 && (!typing || arrowDownKeyDown)) {
-                    if (!typing) event.preventDefault();
                     arrowDownKeyDown = false;
                     zoomSpeedFactor = 1; // reset zoom speed factor on locked images & videos
                 }

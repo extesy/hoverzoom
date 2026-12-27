@@ -92,7 +92,7 @@ const factorySettings = {
     fontSize: 11,
     fontOutline: false,
     actionKey: 0,
-    toggleKey: 69,
+    toggleKey: 0,
     fullZoomKey: 90,
     copyImageKey: 67,
     copyImageUrlKey: 85,
