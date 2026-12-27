@@ -23,6 +23,11 @@
 - **Media-grid `<img>` inside `<a>`**: On `f=media` / `/<user>/media`, `<img>` is a descendant of `<a href*="/status/">` and is the direct mouse hit target. Never let `urlReplace` tag status-tile `<img>`s or `*_video_thumb/` URLs with `.hoverZoomLink`, or hover will immediately load the static thumbnail and block async video/album resolution.
 - **GIFs and albums**: GIFs link to `/photo/1` with `tweet_video_thumb/` `<img>`s; album tiles render a single `/photo/1` (or `/video/1`) `<a>` with a corner `<svg>` stacked-cards icon. Both must resolve via `hoverZoomTweetMedia` (`cdn.syndication.twimg.com/tweet-result`) rather than being treated as complete single photos from the DOM.
 
+## Facebook (`plugins/facebook.js`)
+- **Testing without an account**: Public pages (e.g. `/NASA/photos_albums`) work logged out, including `/api/graphql`: `findFbDtsg()` then picks up the `LSD` token, which is accepted as `fb_dtsg`. Remove the login dialog from the DOM before hovering.
+- **Albums (`/media/set/?set=a.<id>`)**: `ProfileCometLegacyAlbumGridViewPaginationQuery` with `{count, cursor, scale, id}` returns `data.node.grid_media`, at most 14 photos per request whatever `count` is. `scale: 8` makes `image.uri` full size; CDN URLs are signed and can't be enlarged afterwards. Match a cover to its photo by the `<n>_<n>_<n>` file ID.
+- **Persisted query IDs**: Old `doc_id`s keep working for years. To find a new one, search the page's JS bundles for `<QueryName>_facebookRelayOperation`.
+
 ## ChatGPT (`plugins/chatgpt.js`)
 - `/images/` cards often render signed Estuary `#thumbnail` URLs (`/backend-api/estuary/content?id=file_...%23thumbnail&sig=...`); `sig` covers `id`, so `%23thumbnail` cannot be stripped and must not pass through `deepUnescape()`. Full-resolution signed URLs come from same-origin `GET /backend-api/my/recent/image_gen?limit=50` authenticated with the Bearer token (and optional `Chatgpt-Account-Id`) from `GET /api/auth/session` (`credentials: 'include'`). Chat images already render full-res Estuary, `oaiusercontent.com`, or `blob:` URLs downscaled by CSS.
 

@@ -1,7 +1,7 @@
 var hoverZoomPlugins = hoverZoomPlugins || [];
 hoverZoomPlugins.push({
     name:'Facebook',
-    version:'3.3',
+    version:'3.4',
     favicon:'facebook.svg',
     prepareImgLinks:function (callback) {
 
@@ -15,6 +15,8 @@ hoverZoomPlugins.push({
         const doc_id_CometVideoHomePlaylistRootQuery = 6812050608806936; // persisted query ID for CometVideoHomePlaylistRootQuery
         const doc_id_CometTahoeRootQuery = 6362686907141837; // persisted query ID for CometTahoeRootQuery
         const doc_id_FBReelsRootWithEntrypointQuery = 5939630689471693; // persisted query ID for FBReelsRootWithEntrypointQuery
+        const doc_id_AlbumGridViewPaginationQuery = '34407011978913359'; // persisted query ID for ProfileCometLegacyAlbumGridViewPaginationQuery
+        const albumBatchSize = 14; // maximum number of photos returned by ProfileCometLegacyAlbumGridViewPaginationQuery
 
         var fb_dtsg = undefined;
         var innerHTML = document.documentElement.innerHTML;
@@ -205,6 +207,78 @@ hoverZoomPlugins.push({
             const link = $(this);
             link.data().hoverZoomMouseOver = false;
         });
+
+        // album
+        // sample: https://www.facebook.com/media/set/?set=a.1673582744799070&type=3
+        // => albumId = 1673582744799070
+        $('a[href*="/media/set/"]').off('mouseenter.hzFacebookAlbum').on('mouseenter.hzFacebookAlbum', function () {
+            const link = $(this), data = link.data();
+            const matchesAlbumId = link.prop('href').match(/[?&]set=o?a\.(\d+)/);
+            if (!matchesAlbumId) return;
+
+            // reuse previous result, unless Facebook reused the link for another album
+            if (data.hoverZoomFacebookAlbum?.id != matchesAlbumId[1]) {
+                data.hoverZoomFacebookAlbum = {id: matchesAlbumId[1], cursor: null};
+                data.hoverZoomSrc = undefined;
+                data.hoverZoomGallerySrc = undefined;
+            }
+            loadAlbum(link);
+        });
+
+        // Loads the first photos of an album, then more of them as the user gets close to the last one:
+        // some albums have thousands of photos
+        function loadAlbum(link) {
+            const data = link.data(), album = data.hoverZoomFacebookAlbum;
+            clearTimeout(album.timeout);
+            if (album.loading || album.complete || !(link.is(hoverZoom.currentLink) || link.is(':hover'))) return;
+
+            if (data.hoverZoomGallerySrc && data.hoverZoomGallerySrc.length - data.hoverZoomGalleryIndex > albumBatchSize) {
+                album.timeout = setTimeout(() => loadAlbum(link), 300);
+                return;
+            }
+
+            if (fb_dtsg == undefined) {
+                fb_dtsg = findFbDtsg();
+            }
+            if (fb_dtsg == undefined) return;
+
+            album.loading = true;
+            const variables = {count: albumBatchSize, cursor: album.cursor, scale: 8, id: album.id};
+            $.ajax({
+                type: 'POST',
+                dataType: 'text',
+                url: 'https://www.facebook.com/api/graphql',
+                data: '__a=1&__comet_req=15&fb_dtsg=' + fb_dtsg + '&variables=' + encodeURIComponent(JSON.stringify(variables)) + '&doc_id=' + doc_id_AlbumGridViewPaginationQuery,
+                success: function(response) {
+                    album.loading = false;
+                    if (data.hoverZoomFacebookAlbum !== album) return;
+                    try {
+                        const media = JSON.parse(response.split('\n')[0]).data.node.grid_media;
+                        const gallery = media.edges.filter(e => e.node?.image?.uri).map(e => [e.node.image.uri]);
+                        album.cursor = media.page_info.end_cursor;
+                        album.complete = !media.page_info.has_next_page || !gallery.length;
+                        if (data.hoverZoomGallerySrc) {
+                            data.hoverZoomGallerySrc.push(...gallery);
+                        } else if (gallery.length) {
+                            // start with the photo used as album cover
+                            const coverId = link.find('img').prop('src')?.match(/\/(\d+_\d+_\d+)/)?.[1];
+                            const coverIndex = gallery.findIndex(src => coverId && src[0].includes(coverId));
+                            data.hoverZoomGalleryIndex = Math.max(coverIndex, 0);
+                            data.hoverZoomSrc = gallery[data.hoverZoomGalleryIndex];
+                            data.hoverZoomGallerySrc = gallery;
+                            callback(link, pluginName);
+                            // Image is displayed if the cursor is still over the link
+                            hoverZoom.displayPicFromElement(link);
+                        }
+                        loadAlbum(link);
+                    } catch (e) { cLog(e) }
+                },
+                error: function(response) {
+                    album.loading = false;
+                    cLog('error: ' + response);
+                }
+            });
+        }
 
         // marketplace item
         // sample: https://www.facebook.com/marketplace/item/188620124163085/
@@ -539,7 +613,7 @@ hoverZoomPlugins.push({
         // sample: https://www.facebook.com/sofia.urrea03
         // => username = sofia.urrea03
         // => profileid = 100005256759899
-        $('a[href]').filter(function() { return ! /(\.php\?|\/watch\/|profile_id|\/photos\/|\/videos\/|\/reel\/)/.test($(this).prop('href')) }).one('mouseenter', function () {
+        $('a[href]').filter(function() { return ! /(\.php\?|\/watch\/|profile_id|\/photos\/|\/videos\/|\/reel\/|\/media\/set\/)/.test($(this).prop('href')) }).one('mouseenter', function () {
             var link = $(this);
             if (link.data().hoverZoomMouseOver) return;
             link.data().hoverZoomMouseOver = true;

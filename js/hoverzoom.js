@@ -522,8 +522,8 @@ var hoverZoom = {
                 return;
             } else {
 
-                // img fully loaded
-                loading = false;
+                // img fully loaded, unless a gallery is still loading its next image
+                if (imgFullSize[0].complete !== false) loading = false;
                 imgFullSize.css({'background-image':''}); // remove background image displayed during loading
 
                 imgFullSize.width('auto').height('auto');
