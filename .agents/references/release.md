@@ -72,4 +72,7 @@ Reference for Hover Zoom+ release automation (`release.py`, `.github/workflows/s
 - Verify exact external API URL paths, query filters, and response schemas against primary vendor docs (never infer URL path segments from auth version names).
 - Trace the failure -> **Re-run failed jobs** path end-to-end: store idempotency for pending/unreviewed versions, artifact `overwrite: true`, atomic git push, and idempotent `gh release create`.
 - Audit every `permissions:` block (omitted scopes default to `none`; keep `github-assets` least-privilege vs `prepare`) and every `if:` across `publish`/`draft`/`check` x `existing_tag` combinations.
-- Run `py_compile`, YAML + em/en dash validation, helper unit tests, and `--build-only` across all 3 stores (confirming no `update_url` and `rules=25/17/25`).
+- Run `py_compile`, YAML + em/en dash validation, helper unit tests, and `--build-only` across all 3 stores (confirming no `update_url` and `rules=24/17/24`).
+
+## Issue templates
+- **Issue templates & Options sync**: Keep `js/options.js` (`#lnkReportIssue` -> `?template=bug-report.yml&version=...&browser=...`), cross-template `?template=` links in `.github/ISSUE_TEMPLATE/*.yml`, and exact label names in `.github/workflows/needs-info.yml` + `.github_changelog_generator` in sync. Keep `version` and `browser` as `input` fields (GitHub ignores URL prefill on `dropdown`).
