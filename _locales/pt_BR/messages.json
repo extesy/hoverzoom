@@ -1099,6 +1099,14 @@
         "message": "clique em qualquer lugar na página para ativar as teclas de atalho",
         "description": "[viewer] One-time overlay warning shown when the page lacks focus and action keys cannot fire."
     },
+    "msgCopied": {
+        "message": "Copiado para a área de transferência.",
+        "description": "[options] [viewer] Notification after copying exported settings, or after copying an image or its URL with an action key"
+    },
+    "msgCopyFailed": {
+        "message": "Falha ao copiar.",
+        "description": "[viewer] Overlay message shown when copying an image or its URL to the clipboard with an action key failed. Opposite of msgCopied."
+    },
     "optTheme": {
         "message": "Tema:",
         "description": "[options] Theme selector label"
@@ -1138,10 +1146,6 @@
     "optButtonCopy": {
         "message": "Copiar",
         "description": "[options] Copy exported settings button label"
-    },
-    "optCopied": {
-        "message": "Copiado para a área de transferência.",
-        "description": "[options] Notification after copying exported settings"
     },
     "popUnavailableSite": {
         "message": "Indisponível nesta página",

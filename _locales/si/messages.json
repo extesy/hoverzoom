@@ -1099,6 +1099,14 @@
         "message": "ක්‍රියා යතුරු සක්‍රිය කිරීමට පිටුවේ ඕනෑම තැනක ක්ලික් කරන්න",
         "description": "[viewer] One-time overlay warning shown when the page lacks focus and action keys cannot fire."
     },
+    "msgCopied": {
+        "message": "පසුරු පුවරුවට පිටපත් කරන ලදී.",
+        "description": "[options] [viewer] Notification after copying exported settings, or after copying an image or its URL with an action key"
+    },
+    "msgCopyFailed": {
+        "message": "පිටපත් කිරීම අසාර්ථක විය.",
+        "description": "[viewer] Overlay message shown when copying an image or its URL to the clipboard with an action key failed. Opposite of msgCopied."
+    },
     "optTheme": {
         "message": "තේමාව:",
         "description": "[options] Theme selector label"
@@ -1138,10 +1146,6 @@
     "optButtonCopy": {
         "message": "පිටපත් කරන්න",
         "description": "[options] Copy exported settings button label"
-    },
-    "optCopied": {
-        "message": "පසුරු පුවරුවට පිටපත් කරන ලදී.",
-        "description": "[options] Notification after copying exported settings"
     },
     "popUnavailableSite": {
         "message": "මෙම පිටුවේ ලබා ගත නොහැක",

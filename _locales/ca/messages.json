@@ -1099,6 +1099,14 @@
         "message": "fes clic a qualsevol lloc de la pàgina per activar les tecles d'acció",
         "description": "[viewer] One-time overlay warning shown when the page lacks focus and action keys cannot fire."
     },
+    "msgCopied": {
+        "message": "S'ha copiat al porta-retalls.",
+        "description": "[options] [viewer] Notification after copying exported settings, or after copying an image or its URL with an action key"
+    },
+    "msgCopyFailed": {
+        "message": "No s'ha pogut copiar.",
+        "description": "[viewer] Overlay message shown when copying an image or its URL to the clipboard with an action key failed. Opposite of msgCopied."
+    },
     "optTheme": {
         "message": "Tema:",
         "description": "[options] Theme selector label"
@@ -1138,10 +1146,6 @@
     "optButtonCopy": {
         "message": "Copia",
         "description": "[options] Copy exported settings button label"
-    },
-    "optCopied": {
-        "message": "S'ha copiat al porta-retalls.",
-        "description": "[options] Notification after copying exported settings"
     },
     "popUnavailableSite": {
         "message": "No disponible en aquesta pàgina",

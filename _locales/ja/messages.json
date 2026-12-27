@@ -1099,6 +1099,14 @@
         "message": "ページ上の任意の場所をクリックしてアクションキーを有効にしてください",
         "description": "[viewer] One-time overlay warning shown when the page lacks focus and action keys cannot fire."
     },
+    "msgCopied": {
+        "message": "クリップボードにコピーしました。",
+        "description": "[options] [viewer] Notification after copying exported settings, or after copying an image or its URL with an action key"
+    },
+    "msgCopyFailed": {
+        "message": "コピーに失敗しました。",
+        "description": "[viewer] Overlay message shown when copying an image or its URL to the clipboard with an action key failed. Opposite of msgCopied."
+    },
     "optTheme": {
         "message": "テーマ：",
         "description": "[options] Theme selector label"
@@ -1138,10 +1146,6 @@
     "optButtonCopy": {
         "message": "コピー",
         "description": "[options] Copy exported settings button label"
-    },
-    "optCopied": {
-        "message": "クリップボードにコピーしました。",
-        "description": "[options] Notification after copying exported settings"
     },
     "popUnavailableSite": {
         "message": "このページでは利用できません",

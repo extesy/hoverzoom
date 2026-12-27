@@ -1099,6 +1099,14 @@
         "message": "ആക്ഷൻ കീകൾ സജീവമാക്കാൻ പേജിൽ എവിടെയെങ്കിലും ക്ലിക്ക് ചെയ്യുക",
         "description": "[viewer] One-time overlay warning shown when the page lacks focus and action keys cannot fire."
     },
+    "msgCopied": {
+        "message": "ക്ലിപ്പ്ബോർഡിലേക്ക് പകർത്തി.",
+        "description": "[options] [viewer] Notification after copying exported settings, or after copying an image or its URL with an action key"
+    },
+    "msgCopyFailed": {
+        "message": "പകർത്തുന്നത് പരാജയപ്പെട്ടു.",
+        "description": "[viewer] Overlay message shown when copying an image or its URL to the clipboard with an action key failed. Opposite of msgCopied."
+    },
     "optTheme": {
         "message": "തീം:",
         "description": "[options] Theme selector label"
@@ -1138,10 +1146,6 @@
     "optButtonCopy": {
         "message": "പകർത്തുക",
         "description": "[options] Copy exported settings button label"
-    },
-    "optCopied": {
-        "message": "ക്ലിപ്പ്ബോർഡിലേക്ക് പകർത്തി.",
-        "description": "[options] Notification after copying exported settings"
     },
     "popUnavailableSite": {
         "message": "ഈ പേജിൽ ലഭ്യമല്ല",

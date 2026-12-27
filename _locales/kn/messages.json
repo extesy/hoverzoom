@@ -1099,6 +1099,14 @@
         "message": "ಆಕ್ಷನ್ ಕೀಗಳನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಲು ಪುಟದಲ್ಲಿ ಎಲ್ಲಿಯಾದರೂ ಕ್ಲಿಕ್ ಮಾಡಿ",
         "description": "[viewer] One-time overlay warning shown when the page lacks focus and action keys cannot fire."
     },
+    "msgCopied": {
+        "message": "ಕ್ಲಿಪ್‌ಬೋರ್ಡ್‌ಗೆ ನಕಲಿಸಲಾಗಿದೆ.",
+        "description": "[options] [viewer] Notification after copying exported settings, or after copying an image or its URL with an action key"
+    },
+    "msgCopyFailed": {
+        "message": "ನಕಲಿಸಲು ವಿಫಲವಾಗಿದೆ.",
+        "description": "[viewer] Overlay message shown when copying an image or its URL to the clipboard with an action key failed. Opposite of msgCopied."
+    },
     "optTheme": {
         "message": "ಥೀಮ್:",
         "description": "[options] Theme selector label"
@@ -1138,10 +1146,6 @@
     "optButtonCopy": {
         "message": "ನಕಲಿಸಿ",
         "description": "[options] Copy exported settings button label"
-    },
-    "optCopied": {
-        "message": "ಕ್ಲಿಪ್‌ಬೋರ್ಡ್‌ಗೆ ನಕಲಿಸಲಾಗಿದೆ.",
-        "description": "[options] Notification after copying exported settings"
     },
     "popUnavailableSite": {
         "message": "ಈ ಪುಟದಲ್ಲಿ ಲಭ್ಯವಿಲ್ಲ",

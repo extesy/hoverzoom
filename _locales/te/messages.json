@@ -1099,6 +1099,14 @@
         "message": "యాక్షన్ కీలను ప్రారంభించడానికి పేజీలో ఎక్కడైనా క్లిక్ చేయండి",
         "description": "[viewer] One-time overlay warning shown when the page lacks focus and action keys cannot fire."
     },
+    "msgCopied": {
+        "message": "క్లిప్‌బోర్డ్‌కు కాపీ చేయబడింది.",
+        "description": "[options] [viewer] Notification after copying exported settings, or after copying an image or its URL with an action key"
+    },
+    "msgCopyFailed": {
+        "message": "కాపీ చేయడం విఫలమైంది.",
+        "description": "[viewer] Overlay message shown when copying an image or its URL to the clipboard with an action key failed. Opposite of msgCopied."
+    },
     "optTheme": {
         "message": "థీమ్:",
         "description": "[options] Theme selector label"
@@ -1138,10 +1146,6 @@
     "optButtonCopy": {
         "message": "కాపీ చేయి",
         "description": "[options] Copy exported settings button label"
-    },
-    "optCopied": {
-        "message": "క్లిప్‌బోర్డ్‌కు కాపీ చేయబడింది.",
-        "description": "[options] Notification after copying exported settings"
     },
     "popUnavailableSite": {
         "message": "ఈ పేజీలో అందుబాటులో లేదు",

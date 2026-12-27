@@ -1099,6 +1099,14 @@
         "message": "點選頁面上任何地方以啟動快速鍵",
         "description": "[viewer] One-time overlay warning shown when the page lacks focus and action keys cannot fire."
     },
+    "msgCopied": {
+        "message": "已複製到剪貼簿。",
+        "description": "[options] [viewer] Notification after copying exported settings, or after copying an image or its URL with an action key"
+    },
+    "msgCopyFailed": {
+        "message": "複製失敗。",
+        "description": "[viewer] Overlay message shown when copying an image or its URL to the clipboard with an action key failed. Opposite of msgCopied."
+    },
     "optTheme": {
         "message": "主題：",
         "description": "[options] Theme selector label"
@@ -1138,10 +1146,6 @@
     "optButtonCopy": {
         "message": "複製",
         "description": "[options] Copy exported settings button label"
-    },
-    "optCopied": {
-        "message": "已複製到剪貼簿。",
-        "description": "[options] Notification after copying exported settings"
     },
     "popUnavailableSite": {
         "message": "無法在此頁面使用",

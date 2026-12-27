@@ -2116,11 +2116,11 @@ var hoverZoom = {
             linkRect.right = linkRect.left + elem.width();
         }
 
-        function displayMsg(msgId) {
+        function displayMsg(msgId, isWarning = true) {
             $('#hzMsg').remove(); // remove previous msg
             let fontSizeCss = getMsgFontSize();
             let msgDiv = $('<div/>', {id:'hzMsg'}).css(msgCss).css(fontSizeCss);
-            $('<p/>').text(chrome.i18n.getMessage(msgId)).addClass('blinkWarning').css(msgTextCss).appendTo(msgDiv);
+            $('<p/>').text(chrome.i18n.getMessage(msgId)).toggleClass('blinkWarning', isWarning).css(msgTextCss).appendTo(msgDiv);
             $(msgDiv).appendTo(hz.hzViewer.hzContainer);
         }
 
@@ -4064,39 +4064,55 @@ var hoverZoom = {
         function copyLink() {
             const url = (srcDetails.audio && !srcDetails.video ? srcDetails.audioUrl : srcDetails.url);
             if (!url) return;
-            navigator.clipboard.writeText(url);
+            showCopyResult(() => navigator.clipboard.writeText(url));
         }
 
         function copyImage() {
             if (! srcDetails.url) return;
             const url = srcDetails.url.replaceAll(' ', '%20');
-            const img = new Image;
-            const c = document.createElement('canvas');
-            const ctx = c.getContext('2d');
+            // Don't wait for the image before calling write(): it fails if the page has lost focus in the meantime
+            showCopyResult(() => navigator.clipboard.write([new ClipboardItem({'image/png': getPngBlob(url)})]));
+        }
 
-            // Converts an image into a blob in order to write to the clipboard
-            function setCanvasImage(path,func){
-                img.onload = function(){
-                    c.width = this.naturalWidth;
-                    c.height = this.naturalHeight;
-                    ctx.drawImage(this,0,0)
-                    c.toBlob(blob=>{
-                        func(blob);
-                    },'image/png')
-                }
-                // Cross origin required to be set in order to convert canvas to blob
-                img.setAttribute('crossorigin', 'anonymous')
-                img.src = path;
+        // Converts an image into a blob in order to write to the clipboard
+        async function getPngBlob(url) {
+            if (srcDetails.video || srcDetails.audio || srcDetails.playlist) {
+                throw new Error('Only images can be copied');
             }
+            const img = new Image;
+            // Cross-origin required to be set in order to convert canvas to blob
+            img.crossOrigin = 'anonymous';
+            img.src = url;
+            try {
+                await img.decode();
+            } catch {
+                // Many servers don't allow cross-origin access, but the background script is not affected by that
+                const dataUrl = await chrome.runtime.sendMessage({action:'ajaxGet', response:'DATA_URL', url:url});
+                if (!dataUrl) throw new Error('Failed to load ' + url);
+                img.src = dataUrl;
+                await img.decode();
+            }
+            const c = document.createElement('canvas');
+            c.width = img.naturalWidth;
+            c.height = img.naturalHeight;
+            c.getContext('2d').drawImage(img, 0, 0);
+            return new Promise((resolve, reject) => {
+                c.toBlob(blob => blob ? resolve(blob) : reject(new Error('Failed to convert ' + url)), 'image/png');
+            });
+        }
 
-            setCanvasImage(url,(imgBlob)=>{
-                cLog('Copying image to clipboard');
-                navigator.clipboard.write([
-                    new ClipboardItem({'image/png': imgBlob})
-                ])
-                .then(e=>{cLog('Image copied to clipboard')})
-                .catch(e=>{cLog(e)})
-            })
+        async function showCopyResult(copy) {
+            let copied = true;
+            try {
+                await copy();
+            } catch (e) {
+                cLog(e);
+                copied = false;
+            }
+            if (!hz.hzViewer || !imgFullSize) return;
+            displayMsg(copied ? 'msgCopied' : 'msgCopyFailed', !copied);
+            const msg = $('#hzMsg');
+            setTimeout(() => msg.remove(), 2000);
         }
 
         function saveImg() {

@@ -1099,6 +1099,14 @@
         "message": "noklikšķiniet uz jebkuras vietas lapā, lai aktivizētu darbības taustiņus",
         "description": "[viewer] One-time overlay warning shown when the page lacks focus and action keys cannot fire."
     },
+    "msgCopied": {
+        "message": "Nokopēts starpliktuvē.",
+        "description": "[options] [viewer] Notification after copying exported settings, or after copying an image or its URL with an action key"
+    },
+    "msgCopyFailed": {
+        "message": "Kopēšana neizdevās.",
+        "description": "[viewer] Overlay message shown when copying an image or its URL to the clipboard with an action key failed. Opposite of msgCopied."
+    },
     "optTheme": {
         "message": "Motīvs:",
         "description": "[options] Theme selector label"
@@ -1138,10 +1146,6 @@
     "optButtonCopy": {
         "message": "Kopēt",
         "description": "[options] Copy exported settings button label"
-    },
-    "optCopied": {
-        "message": "Nokopēts starpliktuvē.",
-        "description": "[options] Notification after copying exported settings"
     },
     "popUnavailableSite": {
         "message": "Nav pieejams šajā lapā",

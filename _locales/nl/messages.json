@@ -1099,6 +1099,14 @@
         "message": "klik ergens op de pagina om de actietoetsen te activeren",
         "description": "[viewer] One-time overlay warning shown when the page lacks focus and action keys cannot fire."
     },
+    "msgCopied": {
+        "message": "Gekopieerd naar klembord.",
+        "description": "[options] [viewer] Notification after copying exported settings, or after copying an image or its URL with an action key"
+    },
+    "msgCopyFailed": {
+        "message": "Kopiëren mislukt.",
+        "description": "[viewer] Overlay message shown when copying an image or its URL to the clipboard with an action key failed. Opposite of msgCopied."
+    },
     "optTheme": {
         "message": "Thema:",
         "description": "[options] Theme selector label"
@@ -1138,10 +1146,6 @@
     "optButtonCopy": {
         "message": "Kopiëren",
         "description": "[options] Copy exported settings button label"
-    },
-    "optCopied": {
-        "message": "Gekopieerd naar klembord.",
-        "description": "[options] Notification after copying exported settings"
     },
     "popUnavailableSite": {
         "message": "Niet beschikbaar op deze pagina",

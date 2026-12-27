@@ -11,6 +11,11 @@ function cLog(msg) {
     }
 }
 
+async function getDataUrl(fetchResponse) {
+    const contentType = fetchResponse.headers.get('content-type') || 'application/octet-stream';
+    return `data:${contentType};base64,${new Uint8Array(await fetchResponse.arrayBuffer()).toBase64()}`;
+}
+
 // Performs an ajax request
 async function ajaxRequest(request, sendResponse) {
     const response = request.response;
@@ -54,14 +59,14 @@ async function ajaxRequest(request, sendResponse) {
                      * 3. download Blob URL through Chrome API
                      */
                     case 'DOWNLOAD':
-                        const arrayBuffer = await fetchResponse.arrayBuffer();
-                        const contentType = fetchResponse.headers.get('content-type') || 'application/octet-stream';
-
                         // For ajax-based image loading, Firefox needs an Object URL, Chrome needs a Data URI
                         const blobUrl = isChromiumBased
-                            ? `data:${contentType};base64,${new Uint8Array(arrayBuffer).toBase64()}`
-                            : URL.createObjectURL(new Blob([arrayBuffer], { type: contentType }));
+                            ? await getDataUrl(fetchResponse)
+                            : URL.createObjectURL(await fetchResponse.blob());
                         downloadFile(blobUrl, filename, conflictAction, sendResponse);
+                        break;
+                    case 'DATA_URL':
+                        sendResponse(await getDataUrl(fetchResponse));
                         break;
                     case 'URL':
                         sendResponse(fetchResponse.url);

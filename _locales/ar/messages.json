@@ -1099,6 +1099,14 @@
         "message": "انقر في أي مكان على الصفحة لتفعيل مفاتيح الإجراءات",
         "description": "[viewer] One-time overlay warning shown when the page lacks focus and action keys cannot fire."
     },
+    "msgCopied": {
+        "message": "تم النسخ إلى الحافظة.",
+        "description": "[options] [viewer] Notification after copying exported settings, or after copying an image or its URL with an action key"
+    },
+    "msgCopyFailed": {
+        "message": "فشل النسخ.",
+        "description": "[viewer] Overlay message shown when copying an image or its URL to the clipboard with an action key failed. Opposite of msgCopied."
+    },
     "optTheme": {
         "message": "المظهر:",
         "description": "[options] Theme selector label"
@@ -1138,10 +1146,6 @@
     "optButtonCopy": {
         "message": "نسخ",
         "description": "[options] Copy exported settings button label"
-    },
-    "optCopied": {
-        "message": "تم النسخ إلى الحافظة.",
-        "description": "[options] Notification after copying exported settings"
     },
     "popUnavailableSite": {
         "message": "غير متاح في هذه الصفحة",

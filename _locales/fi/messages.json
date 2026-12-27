@@ -1099,6 +1099,14 @@
         "message": "aktivoi toimintonäppäimet napsauttamalla mitä tahansa kohtaa sivulla",
         "description": "[viewer] One-time overlay warning shown when the page lacks focus and action keys cannot fire."
     },
+    "msgCopied": {
+        "message": "Kopioitu leikepöydälle.",
+        "description": "[options] [viewer] Notification after copying exported settings, or after copying an image or its URL with an action key"
+    },
+    "msgCopyFailed": {
+        "message": "Kopiointi epäonnistui.",
+        "description": "[viewer] Overlay message shown when copying an image or its URL to the clipboard with an action key failed. Opposite of msgCopied."
+    },
     "optTheme": {
         "message": "Teema:",
         "description": "[options] Theme selector label"
@@ -1138,10 +1146,6 @@
     "optButtonCopy": {
         "message": "Kopioi",
         "description": "[options] Copy exported settings button label"
-    },
-    "optCopied": {
-        "message": "Kopioitu leikepöydälle.",
-        "description": "[options] Notification after copying exported settings"
     },
     "popUnavailableSite": {
         "message": "Ei käytettävissä tällä sivulla",

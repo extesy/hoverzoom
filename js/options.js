@@ -674,7 +674,7 @@ async function copyExportSettings() {
     if (!box.value.trim()) exportSettings();
     try {
         await navigator.clipboard.writeText(box.value);
-        showToast('optCopied', 'success');
+        showToast('msgCopied', 'success');
     } catch {
         box.focus();
         box.select();

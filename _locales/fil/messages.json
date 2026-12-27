@@ -1099,6 +1099,14 @@
         "message": "mag-click kahit saan sa pahina para i-activate ang mga Action Key",
         "description": "[viewer] One-time overlay warning shown when the page lacks focus and action keys cannot fire."
     },
+    "msgCopied": {
+        "message": "Nakopya na sa clipboard.",
+        "description": "[options] [viewer] Notification after copying exported settings, or after copying an image or its URL with an action key"
+    },
+    "msgCopyFailed": {
+        "message": "Nabigo ang pagkopya.",
+        "description": "[viewer] Overlay message shown when copying an image or its URL to the clipboard with an action key failed. Opposite of msgCopied."
+    },
     "optTheme": {
         "message": "Tema:",
         "description": "[options] Theme selector label"
@@ -1138,10 +1146,6 @@
     "optButtonCopy": {
         "message": "Kopyahin",
         "description": "[options] Copy exported settings button label"
-    },
-    "optCopied": {
-        "message": "Nakopya na sa clipboard.",
-        "description": "[options] Notification after copying exported settings"
     },
     "popUnavailableSite": {
         "message": "Hindi available sa pahinang ito",
