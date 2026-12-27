@@ -12,6 +12,7 @@ hoverZoomPlugins.push({
         const videoQuery = '6362686907141837'; // CometTahoeRootQuery
         const profileQuery = '5087453091272318'; // ProfileCometHeaderQuery
         const marketplaceQuery = '3423773414366589'; // MarketplacePDPContainerQuery
+        const storiesQuery = '2586853698032602'; // StoriesSuspenseContentPaneRootWithEntryPointQuery
         const albumQuery = '34407011978913359'; // ProfileCometLegacyAlbumGridViewPaginationQuery
         const albumBatchSize = 14; // maximum number of photos returned by albumQuery
 
@@ -22,8 +23,8 @@ hoverZoomPlugins.push({
         // Runs a persisted query, returns the first non-empty value found in response for given keys
         async function query(docId, variables, ...keys) {
             // samples:
-            // ["DTSGInitialData",[],{"token":"AQGNKxGZChye:AQE6nMJf1oiR"},258]
-            // ["DTSGInitData",[],{"token":"AQGNKxGZChye:AQE6nMJf1oiR","async_get_token":"..."},3515]
+            // ["DTSGInitialData",[],{"token":"<token>"},258]
+            // ["DTSGInitData",[],{"token":"<token>","async_get_token":"..."},3515]
             const html = document.documentElement.innerHTML;
             const token = html.match(/\["DTSGInit(?:ial)?Data",\[\],\{"token":"([^"]+)"/) || html.match(/\{"token":"([^"]+)"/);
             if (!token) return;
@@ -70,6 +71,23 @@ hoverZoomPlugins.push({
             return [media?.image?.uri];
         }
 
+        // Loads all images of a post, starting with the linked one
+        async function loadPost(id, data) {
+            const [photoId, mediaset] = id.split('&set=');
+            const photos = [];
+            let media, cursor = null;
+            do {
+                media = await query(albumQuery, {count: albumBatchSize, cursor, id: btoa('mediaset:' + mediaset)}, 'grid_media');
+                photos.push(...(media?.edges || []).map(e => e.node).filter(n => n?.image?.uri));
+                cursor = media?.page_info.end_cursor;
+            } while (media?.edges.length && media.page_info.has_next_page);
+
+            const index = photos.findIndex(p => p.id == photoId);
+            if (index == -1) return loadPhoto(photoId);
+            data.hoverZoomGalleryIndex = index;
+            return photos.map(p => p.image.uri);
+        }
+
         async function loadVideo(id) {
             const variables = {
                 videoID: id, feedbackSource: 41, feedLocation: 'TAHOE', isCrawler: false, privacySelectorRenderLocation: 'COMET_STREAM',
@@ -81,6 +99,18 @@ hoverZoomPlugins.push({
         async function loadMarketplaceItem(id) {
             const photos = await query(marketplaceQuery, {targetId: id}, 'listing_photos');
             return photos?.map(p => p.image?.uri) || [];
+        }
+
+        // Loads all current stories of a user, starting with the linked one. This doesn't mark them as seen.
+        async function loadStories(id, data) {
+            const [bucketID, storyId] = id.split('/');
+            const bucket = await query(storiesQuery, {bucketID, initialBucketID: bucketID, initialLoad: false}, 'bucket');
+            const stories = (bucket?.unified_stories?.edges || []).map(e => {
+                const media = e.node?.attachments?.[0]?.media;
+                return {id: e.node?.id, src: media?.playable_url_quality_hd || media?.playable_url || media?.image?.uri};
+            }).filter(s => s.src);
+            data.hoverZoomGalleryIndex = Math.max(stories.findIndex(s => s.id == decodeURIComponent(storyId)), 0);
+            return stories.map(s => s.src);
         }
 
         async function loadProfile(id) {
@@ -95,6 +125,9 @@ hoverZoomPlugins.push({
 
         // First match wins
         const linkTypes = [
+            // post with several images
+            // https://www.facebook.com/photo/?fbid=1960462544917229&set=pcb.1926832088494656
+            [/\/photo(?:\/|\.php)\?fbid=(\d+&set=pcb\.\d+)/, loadPost],
             // https://www.facebook.com/photo/?fbid=10232656805626323&set=gm.2536792859813975
             // https://www.facebook.com/photo.php?fbid=288195657198081&set=p.288195657198081&type=3
             [/\/photo(?:\/|\.php)\?(?:.*&)?fbid=(\d+)/, loadPhoto],
@@ -106,12 +139,15 @@ hoverZoomPlugins.push({
             [/(?:\/videos\/(?:[^/?]+\/)?|\/watch\/(?:live\/)?\?(?:.*&)?v=|\/reel\/)(\d+)(?:[/?&#]|$)/, loadVideo],
             // https://www.facebook.com/marketplace/item/188620124163085/
             [/\/marketplace\/item\/(\d+)/, loadMarketplaceItem],
+            // https://www.facebook.com/stories/165128064984632/UzpfSVNDOjExNTY5MjgzNDM5ODg5OTg=/?view_single=false
+            [/\/stories\/(\d+\/[^/?#]*)/, loadStories],
             // https://www.facebook.com/profile.php?id=100014884125598
             // https://www.facebook.com/friends/suggestions/?profile_id=100009267692104
             // https://www.facebook.com/watch/100077099961507
             // https://www.facebook.com/marketplace/profile/743742771/
             // https://www.facebook.com/people/The-Longer-View/61597123828029/
-            [/(?:\/profile\.php\?(?:.*&)?id=|[?&]profile_id=|\/watch\/|\/marketplace\/profile\/|\/people\/[^/]+\/)(\d+)/, loadProfile],
+            // https://www.facebook.com/groups/169421797651/user/100014884125598/
+            [/(?:\/profile\.php\?(?:.*&)?id=|[?&]profile_id=|\/watch\/|\/marketplace\/profile\/|\/people\/[^/]+\/|\/groups\/[^/]+\/user\/)(\d+)/, loadProfile],
             // https://www.facebook.com/sofia.urrea03
             // https://www.facebook.com/watch/expertarchaeologist/
             [/^(?!.*(?:\.php\?|\/photos\/|\/videos\/|\/reel\/)).*facebook\.com\/(?:watch\/)?([^/?#]+)/, loadUsername]
@@ -135,17 +171,15 @@ hoverZoomPlugins.push({
 
             if (albumId) return loadAlbum(link);
 
-            const srcs = (await load(id)).filter(Boolean);
+            data.hoverZoomGalleryIndex = 0;
+            const srcs = (await load(id, data)).filter(Boolean);
             if (data.hoverZoomFacebookId != id) return;
             if (!srcs.length) {
                 data.hoverZoomFacebookId = undefined; // try again on next hover
                 return;
             }
-            data.hoverZoomSrc = [srcs[0]];
-            if (load == loadMarketplaceItem) {
-                data.hoverZoomGallerySrc = srcs.map(src => [src]);
-                data.hoverZoomGalleryIndex = 0;
-            }
+            data.hoverZoomSrc = [srcs[data.hoverZoomGalleryIndex]];
+            if (srcs.length > 1) data.hoverZoomGallerySrc = srcs.map(src => [src]);
             callback(link, pluginName);
             // Image is displayed if the cursor is still over the link
             hoverZoom.displayPicFromElement(link);
