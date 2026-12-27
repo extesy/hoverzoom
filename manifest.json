@@ -2057,6 +2057,14 @@
         },
         {
             "js": [
+                "plugins/bid416.js"
+            ],
+            "matches": [
+                "*://*.bid416.com/*"
+            ]
+        },
+        {
+            "js": [
                 "plugins/maxsold.js"
             ],
             "matches": [
