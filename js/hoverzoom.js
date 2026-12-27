@@ -3833,6 +3833,7 @@ var hoverZoom = {
 
         // get all headers from servers
         function getAdditionalInfosFromServer(url) {
+            if (options.detailsLocation === 'none') return; // only shown in details
 
             // check if additional infos already received
             let additionaInfos = sessionStorage.getItem('hoverZoomAdditionalInfos');
