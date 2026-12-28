@@ -1,7 +1,7 @@
 var hoverZoomPlugins = hoverZoomPlugins || [];
 hoverZoomPlugins.push({
     name:'Facebook',
-    version:'4.1',
+    version:'4.2',
 
     prepareImgLinks:function (callback) {
         const pluginName = this.name;
@@ -65,21 +65,26 @@ hoverZoomPlugins.push({
             return [media?.image?.uri];
         }
 
-        // Loads all images of a post, starting with the linked one
+        // Albums and posts only list the still image of a video
+        async function getMediaSrc(media) {
+            return (media.__typename == 'Video' && (await loadVideo(media.id))[0]) || media.image.uri;
+        }
+
+        // Loads all images and videos of a post, starting with the linked one
         async function loadPost(id, data) {
-            const [photoId, mediaset] = id.split('&set=');
-            const photos = [];
+            const mediaset = id.match(/pcb\.\d+/)[0], mediaId = id.replace(mediaset, '').match(/\d+/)[0];
+            const items = [];
             let media, cursor = null;
             do {
                 media = await query(albumQuery, {count: albumBatchSize, cursor, id: btoa('mediaset:' + mediaset)}, 'grid_media');
-                photos.push(...(media?.edges || []).map(e => e.node).filter(n => n?.image?.uri));
+                items.push(...(media?.edges || []).map(e => e.node).filter(n => n?.image?.uri));
                 cursor = media?.page_info.end_cursor;
             } while (media?.edges.length && media.page_info.has_next_page);
 
-            const index = photos.findIndex(p => p.id == photoId);
-            if (index == -1) return loadPhoto(photoId);
+            const index = items.findIndex(m => m.id == mediaId);
+            if (index == -1) return id.startsWith('pcb') ? loadVideo(mediaId) : loadPhoto(mediaId);
             data.hoverZoomGalleryIndex = index;
-            return photos.map(p => p.image.uri);
+            return Promise.all(items.map(getMediaSrc));
         }
 
         async function loadVideo(id) {
@@ -119,9 +124,10 @@ hoverZoomPlugins.push({
 
         // First match wins
         const linkTypes = [
-            // post with several images
+            // post with several images or videos
             // https://www.facebook.com/photo/?fbid=1960462544917229&set=pcb.1926832088494656
-            [/\/photo(?:\/|\.php)\?fbid=(\d+&set=pcb\.\d+)/, loadPost],
+            // https://www.facebook.com/100064644223057/videos/pcb.1648471193984339/2389410308266715
+            [/\/(?:photo(?:\/|\.php)\?fbid=|videos\/)(\d+&set=pcb\.\d+|pcb\.\d+\/\d+)/, loadPost],
             // https://www.facebook.com/photo/?fbid=10232656805626323&set=gm.2536792859813975
             // https://www.facebook.com/photo.php?fbid=288195657198081&set=p.288195657198081&type=3
             [/\/photo(?:\/|\.php)\?(?:.*&)?fbid=(\d+)/, loadPhoto],
@@ -194,10 +200,11 @@ hoverZoomPlugins.push({
 
             album.loading = true;
             const media = await query(albumQuery, {count: albumBatchSize, cursor: album.cursor, id: album.id}, 'grid_media');
+            const items = (media?.edges || []).map(e => e.node).filter(n => n?.image?.uri);
+            const gallery = (await Promise.all(items.map(getMediaSrc))).map(src => [src]);
             album.loading = false;
             if (!media || data.hoverZoomFacebookAlbum !== album) return;
 
-            const gallery = media.edges.filter(e => e.node?.image?.uri).map(e => [e.node.image.uri]);
             album.cursor = media.page_info.end_cursor;
             album.complete = !media.page_info.has_next_page || !gallery.length;
             if (data.hoverZoomGallerySrc) {
@@ -205,7 +212,7 @@ hoverZoomPlugins.push({
             } else if (gallery.length) {
                 // start with the photo used as album cover
                 const coverId = link.find('img').prop('src')?.match(/\/(\d+_\d+_\d+)/)?.[1];
-                const coverIndex = gallery.findIndex(src => coverId && src[0].includes(coverId));
+                const coverIndex = items.findIndex(m => coverId && m.image.uri.includes(coverId));
                 data.hoverZoomGalleryIndex = Math.max(coverIndex, 0);
                 data.hoverZoomSrc = gallery[data.hoverZoomGalleryIndex];
                 data.hoverZoomGallerySrc = gallery;
@@ -224,6 +231,15 @@ hoverZoomPlugins.push({
             link.addClass('hoverZoomLink');
             hoverZoom.displayPicFromElement(link);
         });
+
+        // picture of an ad or of a link to another website: the size limit isn't part of the url's signature
+        // sample: https://scontent-sjc3-1.xx.fbcdn.net/v/t45.1600-4/870906200_10246146910110180_4593900723999868887_n.jpg?stp=cp0_dst-jpg_fr_q75_spS444_tt6&cstp=mx1080x1080&ctp=p526x296&_nc_cat=110&...
+        hoverZoom.urlReplace(res,
+            'a[href*="//l.facebook.com/"] img[src*="&ctp="], img[src*="/t45."][src*="&ctp="]',
+            /&ctp=[^&]*/,
+            '',
+            ['a', '']
+        );
 
         // external picture
         // sample: https://external-cdg4-1.xx.fbcdn.net/emg1/v/t13/17155566839907853609?url=https%3A%2F%2Fmedialb.ultimedia.com%2Fmulti%2F3vmlk%2Fqkv5vvz-H.jpg&fb_obo=1&utld=ultimedia.com&stp=c0.5000x0.5000f_dst-emg0_p428x223_q75&ccb=13-1&oh=06_AbHiyEgwgfPxOHT97ht7mHOOSqzWxEaUqnj-CVhgimFCzg&oe=64BEAC98&_nc_sid=e4a1ba
