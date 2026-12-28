@@ -2371,6 +2371,7 @@
                 "*://*.facebook.com/*",
                 "*://*.flickr.com/*",
                 "*://*.flickr.net/*",
+                "*://web.whatsapp.com/*",
                 "*://*.search.yahoo.com/*",
                 "*://*.search.yahoo.co.jp/*",
                 "*://*.ya.ru/*",
@@ -3530,6 +3531,14 @@
             ],
             "matches": [
                 "*://archive.gamehistory.org/*"
+            ]
+        },
+        {
+            "js": [
+                "plugins/whatsapp.js"
+            ],
+            "matches": [
+                "*://web.whatsapp.com/*"
             ]
         }
     ]

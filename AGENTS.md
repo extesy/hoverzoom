@@ -30,7 +30,7 @@ Operational guide for fixing bugs and updating plugins in **Hover Zoom+** (Chrom
 | Packaging & publishing releases (GitHub + 3 stores) | release.py, `.github/workflows/ship-release.yml`, `.github/scripts/publish_stores.py`, `.github/workflows/release.yml`, `.github/scripts/package_release.py`, `.agents/references/release.md` |
 | Issue templates, triage labels, changelog exclusions | `.github/ISSUE_TEMPLATE/`, `.github/workflows/needs-info.yml`, `.github_changelog_generator`, `/triage` skill, `.agents/references/release.md` |
 | Live browser debugging (CDP / OMP Relay), hover reproduction | `.agents/references/debugging.md` |
-| Site-specific notes (instagram.js, ebay.js, twitter.js, youtube_a.js, chatgpt.js, gemini.js) | `.agents/references/site-notes.md` |
+| Site-specific notes (instagram.js, ebay.js, twitter.js, youtube_a.js, whatsapp.js, chatgpt.js, gemini.js) | `.agents/references/site-notes.md` |
 
 ## Invariants and gotchas
 

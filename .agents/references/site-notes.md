@@ -36,6 +36,13 @@
 - **Testing**: In automated browsers playback stops after about a minute and `t=` links beyond that never start. A normally launched browser isn't affected.
 - **Reddit posts**: The post's link is only in `shreddit-post[content-href]`. In compact view the outer `div[slot="thumbnail"]` is 0×0, so tag the inner `div[data-testid="post-thumbnail"]`.
 
+## WhatsApp Web (`plugins/whatsapp.js`)
+- **Media comes from the page's own modules**: Files are end-to-end encrypted, so the `whatsapp` hook in `js/hoverZoomPageHook.js` calls `require('WAWeb…')` in the page. The message key and album list are only in React props (`msgKey`, `albumMsgs`) around the element.
+- **Stay passive**: Only call `msg.downloadMedia()` with `downloadEvenIfExpensive: false` and `isUserInitiated: false`, as WhatsApp does when it displays a message. `true` can ask the sender's phone to upload expired media again. Never open view-once messages, send receipts or store media in `sessionStorage`.
+- **Instant replies**: The hook answers before core handles the mouse move. Calling `displayPicFromElement()` while another link is still in `hoverZoom.currentLink` leaves the old image open.
+- **Profile photos**: Either an `<img>` or an SVG `<image>` with `pointer-events: none`. In the chat header a transparent button covers the photo and the name, so the plugin compares positions.
+- **Testing**: The login is in IndexedDB, not in cookies; don't copy a linked device's profile. The logged-out page usually has all modules, so fake messages can be added to `MsgCollection` and rendered with the real components while offline. Some visits get a light `/login/` page without them; reload.
+
 ## ChatGPT (`plugins/chatgpt.js`)
 - `/images/` cards often render signed Estuary `#thumbnail` URLs (`/backend-api/estuary/content?id=file_...%23thumbnail&sig=...`); `sig` covers `id`, so `%23thumbnail` cannot be stripped and must not pass through `deepUnescape()`. Full-resolution signed URLs come from same-origin `GET /backend-api/my/recent/image_gen?limit=50` authenticated with the Bearer token (and optional `Chatgpt-Account-Id`) from `GET /api/auth/session` (`credentials: 'include'`). Chat images already render full-res Estuary, `oaiusercontent.com`, or `blob:` URLs downscaled by CSS.
 

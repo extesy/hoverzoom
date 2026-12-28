@@ -4847,7 +4847,7 @@ var hoverZoom = {
 
     getFullUrl:function (url) {
         url = url.trim();
-        if (url.indexOf('http:') !== 0 && url.indexOf('https:') !== 0 && url.indexOf('file:') !== 0 && url.indexOf('blob:http:') !== 0 && url.indexOf('blob:https:') !== 0) {
+        if (url.indexOf('http:') !== 0 && url.indexOf('https:') !== 0 && url.indexOf('file:') !== 0 && url.indexOf('blob:http:') !== 0 && url.indexOf('blob:https:') !== 0 && url.indexOf('data:') !== 0) {
             if (url.indexOf('//') !== 0) {
                 if (url.indexOf('/') === 0) {
                     // image has absolute path (starts with '/')

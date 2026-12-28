@@ -164,6 +164,83 @@
             }
             document.addEventListener('hzSogouSync', syncSogou);
         },
+        whatsapp: function () {
+            function getLoadedUrl(msg) {
+                const cache = require('WAWebMediaInMemoryBlobCache').InMemoryMediaBlobCache;
+                const hash = msg.mediaObject?.filehash;
+                return cache.has(hash) ? cache.getOrCreateURL(hash) : msg.mediaData?.renderableUrl;
+            }
+
+            async function getFullUrl(msg) {
+                const hd = /^image/.test(msg.mimetype) && require('WAWebDualUploadsPreferredMsg').getHdChildMsg(msg);
+                for (const m of hd ? [hd, msg] : [msg]) {
+                    // Same request as when WhatsApp displays a message. Other values can make it contact
+                    // the sender's phone to upload expired media again.
+                    if (!getLoadedUrl(m)) await m.downloadMedia({
+                        downloadEvenIfExpensive: false,
+                        isUserInitiated: false,
+                        rmrReason: require('WAWebWamEnumWebcRmrReasonCode').WEBC_RMR_REASON_CODE.MSG_RENDER
+                    }).catch(() => {});
+                    const url = getLoadedUrl(m);
+                    if (url) return /^video/.test(m.mimetype) ? url + '.video' : url;
+                }
+            }
+
+            function getPreviewUrl(msg) {
+                try {
+                    return (msg.mediaData.fullPreviewData || msg.mediaData.preview).url();
+                } catch {
+                    return 'data:,';
+                }
+            }
+
+            function getProfilePhotoUrl(url) {
+                const { getImg, getImgFull } = require('WAWebProfilePicThumbGetters');
+                const photos = require('WAWebProfilePicThumbCollection').ProfilePicThumbCollection.getModelsArray();
+                const photo = photos.find(p => getImg(p) === url || getImgFull(p) === url);
+                return photo && getImgFull(photo);
+            }
+
+            // The message, or all messages of its album, are only known to the React components around the element
+            function getMessages(el) {
+                let msgKey, albumMsgs;
+                let fiber = el[Object.keys(el).find(key => key.startsWith('__reactFiber$'))];
+                for (; fiber && !albumMsgs; fiber = fiber.return) {
+                    msgKey = msgKey || fiber.memoizedProps?.msgKey;
+                    albumMsgs = fiber.memoizedProps?.albumMsgs;
+                }
+                const { MsgCollection } = require('WAWebMsgCollection');
+                const msg = msgKey && MsgCollection.get(msgKey);
+                const album = (albumMsgs || []).map(m => MsgCollection.get(m.id));
+                const msgs = (album.includes(msg) ? album : [msg]).filter(m => m && !m.isViewOnce);
+                return { msgs, index: msgs.indexOf(msg) };
+            }
+
+            document.addEventListener('hzWhatsApp', async function (event) {
+                const el = event.target;
+                const reply = (urls, index) => el.dispatchEvent(new CustomEvent('hzWhatsAppMedia', {
+                    bubbles: true,
+                    detail: JSON.stringify({ urls, index })
+                }));
+
+                if (el.matches('img, image')) {
+                    const url = getProfilePhotoUrl(el.getAttribute('src') || el.getAttribute('xlink:href'));
+                    if (url) reply([url], 0);
+                    return;
+                }
+
+                const { msgs, index } = getMessages(el);
+                if (index < 0) return;
+                const urls = msgs.map(getPreviewUrl);
+                // The hovered item first, then the rest of the album while it's still being viewed
+                for (let i = 0; i < msgs.length; i++) {
+                    if (i && !el.matches(':hover') && !document.querySelector('#hzViewer:hover')) return;
+                    const n = (index + i) % msgs.length;
+                    urls[n] = await getFullUrl(msgs[n]) || urls[n];
+                    reply(urls, index);
+                }
+            });
+        },
         yahoo: function () {
             hookXHROpen(function (data) {
                 if (data.indexOf('{"html":') !== -1) {
