@@ -409,6 +409,8 @@
                 "*://*.facebook.com/*",
                 "*://*.flickr.com/*",
                 "*://*.flickr.net/*",
+                "*://*.rednote.com/*",
+                "*://*.xiaohongshu.com/*",
                 "*://web.whatsapp.com/*",
                 "*://*.search.yahoo.com/*",
                 "*://*.search.yahoo.co.jp/*",
@@ -2773,6 +2775,15 @@
             ],
             "matches": [
                 "*://*.redgifs.com/*"
+            ]
+        },
+        {
+            "js": [
+                "plugins/rednote.js"
+            ],
+            "matches": [
+                "*://*.rednote.com/*",
+                "*://*.xiaohongshu.com/*"
             ]
         },
         {

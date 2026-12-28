@@ -37,6 +37,12 @@ Keep the sections sorted alphabetically by site name.
 - **Live test profiles**: `paperboyo`, `liminalsp3ces`, `github`.
 - **Known unfixed issue**: "Followed by" facepile chips share one `<a href="/…/followers/…">` ancestor (outermost `.hoverZoomLink` wins), so all 3 avatars zoom the same 150×150 image. Fix requires tagging the 32px `role="button"`/`role="link"` wrappers instead and resolving full-size avatars via `hd_profile_pic_url_info`.
 
+## RedNote / Xiaohongshu (`plugins/rednote.js`)
+- **Post data**: A card only has the cover. The `rednote` hook in `js/hoverZoomPageHook.js` finds the site's own function for `/api/sns/web/v1/feed` in its webpack modules, which signs the request. The site calls the same API for its video preview after 200 ms of hovering. An opened post has all its images in the page.
+- **Refused requests** (HTTP 461) start the site's CAPTCHA and the promise never settles, hence the time limit and the pause after a failure.
+- **Original images**: `https://sns-i11.rednotecdn.com/<file id>` without a signature. The `*.xhscdn.com` servers answer 403 when the Referer is rednote.com.
+- **Testing without an account**: Desktop pages redirect to the login, but shared posts (`/discovery/item/<id>?xsec_token=`) open with a mobile user agent. The real desktop app also runs on fake data: serve the HTML of `/login` for `/explore` and answer `user/me`, `homefeed` and `feed` locally. Let `as.rednote.com` through, otherwise signing takes over a second.
+
 ## Twitter / X (`plugins/twitter.js`, `plugins/twitter_a.js`)
 - **React wipes `a.className` on hover**: Hovering `a[href*="/status/"]` on `x.com` triggers React to replace the entire `class` attribute (toggling `r-1peqgm7`), deleting `hoverZoomLink`. `plugins/twitter.js` restores `hoverZoomLink` in a capture-phase `mousemove` listener on `document` before core's bubble-phase `documentMouseMove`.
 - **Media-grid `<img>` inside `<a>`**: On `f=media` / `/<user>/media`, `<img>` is a descendant of `<a href*="/status/">` and is the direct mouse hit target. Never let `urlReplace` tag status-tile `<img>`s or `*_video_thumb/` URLs with `.hoverZoomLink`, or hover will immediately load the static thumbnail and block async video/album resolution.
