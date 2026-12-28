@@ -58,6 +58,11 @@ Keep the sections sorted alphabetically by site name.
 - **Original images**: `https://sns-i11.rednotecdn.com/<file id>` without a signature. The `*.xhscdn.com` servers answer 403 when the Referer is rednote.com.
 - **Testing without an account**: Desktop pages redirect to the login, but shared posts (`/discovery/item/<id>?xsec_token=`) open with a mobile user agent. The real desktop app also runs on fake data: serve the HTML of `/login` for `/explore` and answer `user/me`, `homefeed` and `feed` locally. Let `as.rednote.com` through, otherwise signing takes over a second.
 
+## Shein (`plugins/shein.js`)
+- **Pictures of a card**: A product card only has its front picture and the second one it fades in on hover. The requests that return all pictures (`/bff-api/product/get_goods_detail_static_data`, `..._v2`) are in the site's `ANTIIN_URLS` list: without its anti-bot token they answer with a CAPTCHA after one or two products (in a normal browser too), so the plugin only uses what is in the page. An opened product has all pictures in `.thumbs-picture`.
+- **Image formats**: The image server has every picture in several formats. `.jpg` is the least compressed.
+- **Testing**: Automated browsers can open the home pages, but product and listing pages ask for verification. Test those with a saved page. The carousels on the home page move by themselves, so compare with the card that was under the cursor when it was hovered.
+
 ## Twitter / X (`plugins/twitter.js`, `plugins/twitter_a.js`)
 - **React wipes `a.className` on hover**: Hovering `a[href*="/status/"]` on `x.com` triggers React to replace the entire `class` attribute (toggling `r-1peqgm7`), deleting `hoverZoomLink`. `plugins/twitter.js` restores `hoverZoomLink` in a capture-phase `mousemove` listener on `document` before core's bubble-phase `documentMouseMove`.
 - **Media-grid `<img>` inside `<a>`**: On `f=media` / `/<user>/media`, `<img>` is a descendant of `<a href*="/status/">` and is the direct mouse hit target. Never let `urlReplace` tag status-tile `<img>`s or `*_video_thumb/` URLs with `.hoverZoomLink`, or hover will immediately load the static thumbnail and block async video/album resolution.
