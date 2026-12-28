@@ -52,6 +52,12 @@ Keep the sections sorted alphabetically by site name.
 ## Qwant (`plugins/qwant.js`)
 - The API (DataDome) refuses repeated requests, so the `qwant` hook in `js/hoverZoomPageHook.js` reads the full size address from the React props around the result. To test, answer `api.qwant.com/v3/search/images` with a saved response.
 
+## Reddit (`plugins/reddit.js`)
+- **Albums and search in the new design**: `/comments/<id>/.json` often answers 403 on www.reddit.com, so don't depend on it there. `gallery-carousel li` already holds every picture (later pages in `data-lazy-src`, sometimes on `cf.preview.redd.it`), but only full GIFs, not their mp4 versions. Search results only have a 140px preview; the post's HTML page has the real media in `shreddit-post`. An invisible link covers the whole result row, so titles never get mouse events. old.reddit.com needs a login.
+- **Videos in the new design**: The signed `src` of `shreddit-player` can go up to 1080p, while the unsigned `v.redd.it/<id>/HLSPlaylist.m3u8` stops at 720p.
+- **Imgur videos** can't be displayed: Reddit's `media-src` policy only allows its own hosts. The `.gif` version is no replacement, it's either a still picture or over 100 MB.
+- **Old design**: Titles and thumbnails link straight to the media, so `plugins/default.js` and other plugins cover most posts.
+
 ## RedNote / Xiaohongshu (`plugins/rednote.js`)
 - **Post data**: A card only has the cover. The `rednote` hook in `js/hoverZoomPageHook.js` finds the site's own function for `/api/sns/web/v1/feed` in its webpack modules, which signs the request. The site calls the same API for its video preview after 200 ms of hovering. An opened post has all its images in the page.
 - **Refused requests** (HTTP 461) start the site's CAPTCHA and the promise never settles, hence the time limit and the pause after a failure.

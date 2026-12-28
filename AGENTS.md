@@ -89,7 +89,7 @@ hoverZoom.prepareLink($el, [['https://a.jpg'], ['https://b.jpg']]); // Gallery -
   ```
   videourl.video[_audiourl(.audio|.audiomuted)][_subtitlesurl.subtitles]
   ```
-- Special case: `v.redd.it/<id>` URLs are rewritten to HLSPlaylist.m3u8 via hls.js (muxed video+audio so native controls work).
+- Special case: `v.redd.it/<id>` URLs (except playlists) are rewritten to HLSPlaylist.m3u8 via hls.js (muxed video+audio so native controls work).
 
 ### Lifecycle (4 steps)
 1. **Scan**: prepareImgLinks() / prepareImgLinksAsync() runs enabled plugins, pausing every 10 ms between them (runPlugins()) (also triggered by MutationObserver, scroll, and clicks). Plugins call `imgLinksPrepared(links, name)` (adds `.hoverZoomLink`, unescapes URLs, prepares captions) or call `hoverZoom.prepareLink(link, src)` lazily on hover.

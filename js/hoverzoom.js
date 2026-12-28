@@ -766,7 +766,8 @@ var hoverZoom = {
             // are muxed into the video element by hls.js. This ensures native video controls
             // have working audio/volume controls without duplicate audio elements.
             const redditMatch = srcDetails.url.match(/https?:\/\/v\.redd\.it\/([a-zA-Z0-9]+)/);
-            if (redditMatch) {
+            // A signed playlist address can have higher resolutions, so keep it.
+            if (redditMatch && !isPlaylistLink(srcDetails.url)) {
                 srcDetails.url = `https://v.redd.it/${redditMatch[1]}/HLSPlaylist.m3u8`;
                 delete srcDetails.audioUrl;
             }
