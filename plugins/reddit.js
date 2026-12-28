@@ -1,7 +1,7 @@
 var hoverZoomPlugins = hoverZoomPlugins || [];
 hoverZoomPlugins.push({
   name: 'Reddit',
-  version: '0.3',
+  version: '0.4',
   prepareImgLinks: function (callback) {
     // https://preview.redd.it/example.png?width=640&amp;...
     function transformPreviewUrl(url) {
@@ -184,7 +184,12 @@ hoverZoomPlugins.push({
           var items = gallery_data.items;
           var src = items
             .filter(item => media_metadata[item.media_id].status === 'valid')
-            .map(item => ['https://i.redd.it/' + item.media_id + '.' + media_metadata[item.media_id].m.substring(6)]);
+            .map(item => {
+              let media = media_metadata[item.media_id];
+              let url = 'https://i.redd.it/' + item.media_id + '.' + media.m.substring(6);
+              // GIFs can be very large (50+ MB), reddit's mp4 version is much smaller
+              return options.zoomVideos && media.s?.mp4 ? [media.s.mp4, url] : [url];
+            });
           var img = post.find('a.title');
           if (img.length === 0)
             img = post.find('a.thumbnail');

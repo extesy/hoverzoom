@@ -3995,6 +3995,7 @@ var hoverZoom = {
                     src = src.replace(/\/$/, '').split(/[\?!#&]/)[0];
                     // extract filename
                     filename = src.split('/').pop().split(':')[0].replace(regexForbiddenChars, '');
+                    filename = filename.replace(/\.gif$/, '.mp4'); // reddit's mp4 versions of GIFs, sample: preview.redd.it/<id>.gif?format=mp4
                     if (filename === '') {
                         filename = 'video';
                     }
@@ -4521,8 +4522,9 @@ var hoverZoom = {
             }
         }
 
+        // reused, so that preloading another image cancels the previous download
+        const preloadImg = new Image();
         function preloadGalleryImage(index) {
-            var preloadImg = new Image();
             preloadImg.src = hz.currentLink.data().hoverZoomGallerySrc[index][0];
         }
 
