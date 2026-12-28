@@ -1,15 +1,10 @@
-﻿var hoverZoomPlugins = hoverZoomPlugins || [];
-hoverZoomPlugins.push( {
+var hoverZoomPlugins = hoverZoomPlugins || [];
+hoverZoomPlugins.push({
     name: 'lemon8',
-    version: '1.0',
-    prepareImgLinks: function(callback) {
+    version: '1.1',
+    prepareImgLinks: function (callback) {
         const pluginName = this.name;
         var res = [];
-
-        // Hook Lemon8 'Fetch' XMLHttpRequests to catch data & metadata associated with images & videos
-        // Catched data is stored in sessionStorage for later use by plug-in
-
-        injectPageHook(this, 'lemon8');
 
         // avatars
         // sample:   https://p16.topbuzzcdn.com/img/user-avatar-alisg/57aecf356dc08cbc34413ecf9684b4ab~1200x0.image
@@ -22,123 +17,37 @@ hoverZoomPlugins.push( {
             'https://p16-va.topbuzzcdn.com/img/$1/$2~0x0.jpg',
             'a'
         );
-
-        // photos & videos with id
-        $('a[href]:not(.hoverZoomMouseover)').filter(function() { return (/lemon8-app/.test($(this).prop('href'))) }).filter(function() { return (/\/\d+/.test($(this).prop('href'))) }).addClass('hoverZoomMouseover').one('mouseover', function() {
-
-            var link = this;
-            link = $(link);
-
-            // sample: https://www.lemon8-app.com/hannahcrews/7216515352409358853?region=us
-            //  => id: 7216515352409358853
-            const re = /\/(\d+)/;
-            const m = link.attr('href').match(re);
-            if (m == null) return;
-            const id = m[1];
-
-            const fetchedData = sessionStorage.getItem('HZLemon8FetchData');
-            let index = fetchedData?.indexOf(id);
-            if (index && index !== -1) {
-                const j = JSON.parse(fetchedData);
-                j.forEach(function(jj) {
-
-                    // search id
-                    const values = hoverZoom.getValuesInJsonObject(jj, id, false, false, true); // look for a full match
-                    if (values.length == 0) return;
-
-                    // build path to parent object
-                    const path = values[0].path.replace('["group_id"]', '').replace('["item_id"]', '');
-                    // images
-                    const images = hoverZoom.getJsonObjectFromPath(jj, path).image_list;
-                    if (images && images.length) {
-                        const gallery = images.map(i => { if (i.url_list) return [i.url_list[0].url]; return [i.seo_url]; });
-                        link.data().hoverZoomSrc = undefined;
-                        link.data().hoverZoomGallerySrc = gallery;
-                        link.data().hoverZoomGalleryIndex = 0;
-                        callback(link, pluginName);
-                        hoverZoom.displayPicFromElement(link);
-                    } else {
-                        // video
-                        const video = hoverZoom.getJsonObjectFromPath(jj, path).video;
-                        if (video) {
-                            const gallery = video.url_list.map(i => [i.urls[0] + '.video']);
-                            link.data().hoverZoomSrc = undefined;
-                            link.data().hoverZoomGallerySrc = gallery;
-                            link.data().hoverZoomGalleryIndex = 0;
-                            callback(link, pluginName);
-                            hoverZoom.displayPicFromElement(link);
-                        }
-                    }
-                });
-            }
-
-            if (link.data().hoverZoomGallerySrc == undefined) {
-                // load link
-                hoverZoom.prepareFromDocument(link, this.href, function (doc, callback) {
-                    // video
-                    const video = doc.body.querySelector('video source');
-                    if (video) {
-                        callback(video.src + '.video');
-                        hoverZoom.displayPicFromElement(link);
-                    } else {
-                        // images
-                        const images = doc.body.querySelectorAll('ul.sharee-carousel-list-inner img');
-                        if (images && images.length) {
-                            var gallery = [];
-                            images.forEach(i => gallery.unshift([i.src]));
-                            link.data().hoverZoomSrc = undefined;
-                            link.data().hoverZoomGallerySrc = gallery;
-                            link.data().hoverZoomGalleryIndex = 0;
-                            callback(gallery);
-                            hoverZoom.displayPicFromElement(link);
-                        }
-                    }
-
-                }, true); // get source async
-            }
-        });
-
-        // photos & videos without id
-        $('a[href]:not(.hoverZoomMouseover)').filter(function() { return (/lemon8-app/.test($(this).prop('href'))) }).filter(function() { return (!/\/\d+/.test($(this).prop('href'))) }).addClass('hoverZoomMouseover').one('mouseover', function() {
-
-            var link = this;
-            link = $(link);
-            if (link.data().hoverZoomSrc) return;
-
-            // load link
-            hoverZoom.prepareFromDocument(link, this.href, function (doc, callback) {
-                const token = "window.__INITIAL_STATE__=";
-                const scripts = doc.querySelectorAll('script');
-                const script = Array.from(scripts).filter(s => s.text.indexOf(token) === 0);
-                if (script.length !== 1) return;
-
-                try {
-                    const j = JSON.parse(script[0].text.replace(token, '').replaceAll(':undefined,', ':"undefined",'));
-                    // video
-                    const video = j.article.video;
-                    if (video) {
-                        const gallery = video.url_list.map(i => [i.urls[0] + '.video']);
-                        link.data().hoverZoomSrc = undefined;
-                        link.data().hoverZoomGallerySrc = gallery;
-                        link.data().hoverZoomGalleryIndex = 0;
-                        callback(gallery);
-                        hoverZoom.displayPicFromElement(link);
-                    } else {
-                        // images
-                        const images = j.article.image_list;
-                        if (images && images.length) {
-                            const gallery = images.map(i => { if (i.url_list) return [i.url_list[0].url]; return [i.seo_url]; });
-                            link.data().hoverZoomSrc = undefined;
-                            link.data().hoverZoomGallerySrc = gallery;
-                            link.data().hoverZoomGalleryIndex = 0;
-                            callback(gallery);
-                            hoverZoom.displayPicFromElement(link);
-                        }
-                    }
-                } catch {}
-            }, true); // get source async
-        });
-
         callback($(res), pluginName);
+
+        async function getArticle(href) {
+            const url = new URL(href);
+            url.searchParams.set('_data', 'routes/$user_link_name_.$article_id');
+            // one JSON object per line: {"$ArticleDetail+7216515352409358853":{...},...} or data:{"$ArticleDetail+7216515352409358853":{...}}
+            const lines = (await (await fetch(url)).text()).split('\n');
+            const line = lines.find(l => /"\$ArticleDetail\+\d+":\{/.test(l));
+            const json = JSON.parse(line.replace(/^data:/, ''));
+            return json[Object.keys(json).find(key => key.startsWith('$ArticleDetail'))];
+        }
+
+        // photos & videos
+        // sample: https://www.lemon8-app.com/@hannahcrews/7216515352409358853?region=us
+        $(document).off('.hzLemon8').on('mouseenter.hzLemon8', 'a[href]', async function () {
+            const link = $(this), data = link.data(), href = this.href;
+            if (this.origin !== location.origin || !/^\/@[^/]+\/\d+/.test(this.pathname) || data.hoverZoomLemon8Href === href) return;
+            data.hoverZoomLemon8Href = href;
+            data.hoverZoomSrc = data.hoverZoomGallerySrc = undefined;
+
+            try {
+                const { video, imageList } = await getArticle(href);
+                if (data.hoverZoomLemon8Href !== href) return;
+                data.hoverZoomGallerySrc = video ? [[video.url + '.video']] : imageList.map(image => [image.url]);
+                data.hoverZoomGalleryIndex = 0;
+                callback(link, pluginName);
+                // Image is displayed if the cursor is still over the link
+                hoverZoom.displayPicFromElement(link);
+            } catch {
+                data.hoverZoomLemon8Href = undefined; // try again on next hover
+            }
+        });
     }
 });

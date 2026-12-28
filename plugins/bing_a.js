@@ -5,7 +5,6 @@ hoverZoomPlugins.push({
     prepareImgLinks:function (callback) {
 
         // skip some search engines
-        if (window.location.host.indexOf('you.com') != -1) return; // skip You.com
         if (window.location.host.indexOf('ecosia.org') != -1) return; // skip Ecosia.org
 
         var res = [];

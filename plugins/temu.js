@@ -1,7 +1,7 @@
 ﻿var hoverZoomPlugins = hoverZoomPlugins || [];
 hoverZoomPlugins.push({
     name:'temu',
-    version:'0.1',
+    version:'0.2',
     prepareImgLinks:function (callback) {
 
         var rawData = null;
@@ -18,12 +18,6 @@ hoverZoomPlugins.push({
         );
 
         callback($(res), this.name);
-
-        // Hook 'Open' XMLHttpRequests to catch data & metadata associated with pictures or videos displayed
-        // These client/server requests are issued when user scrolls down to retrieve more data
-        // Catched data is stored in sessionStorage for later use by plug-in
-
-        injectPageHook(this, 'temu');
 
         // Extract fullsize url from window.rawData
         function extractRawData(imgId) {
@@ -51,28 +45,6 @@ hoverZoomPlugins.push({
             return null;
         }
 
-        function extractOpenData(imgId) {
-            const openData = sessionStorage.getItem('HZOpenData');
-            let fullsize = null;
-            try {
-                const o = JSON.parse(openData);
-                o.every(oo => {
-                    oo = JSON.parse(oo);
-                    const values = hoverZoom.getValuesInJsonObject(oo, imgId, false, true, true); // look for a partial match & stop after 1st match
-                    if (values.length) {
-                        // extract object
-                        const ooo = hoverZoom.getJsonObjectFromPath(oo, values[0].path.substring(0, values[0].path.lastIndexOf('[')));
-                        if (ooo.url) {
-                            fullsize = ooo.url;
-                            return false;
-                        }
-                    }
-                    return true;
-                });
-            } catch {}
-            return fullsize;
-        }
-
         // video
         $('img[class*=playBtn]').one('mouseover', function() {
             var link = $(this);
@@ -82,7 +54,6 @@ hoverZoomPlugins.push({
             const imgName = src.replace(/.*\/([^\/]{1,})\?image.*/, '$1');
             const imgId = imgName.replace(/(.*?)\..*/, '$1');
             var fullsize = extractRawData(imgId);
-            if (!fullsize) fullsize = extractOpenData(imgId);
             if (!fullsize) fullsize = src.replace(/(.*)\?image.*/, '$1');
             link.data().hoverZoomSrc = [fullsize];
             link.addClass('hoverZoomLink');

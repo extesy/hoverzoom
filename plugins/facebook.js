@@ -1,7 +1,7 @@
 var hoverZoomPlugins = hoverZoomPlugins || [];
 hoverZoomPlugins.push({
     name:'Facebook',
-    version:'4.0',
+    version:'4.1',
 
     prepareImgLinks:function (callback) {
         const pluginName = this.name;
@@ -15,10 +15,6 @@ hoverZoomPlugins.push({
         const storiesQuery = '2586853698032602'; // StoriesSuspenseContentPaneRootWithEntryPointQuery
         const albumQuery = '34407011978913359'; // ProfileCometLegacyAlbumGridViewPaginationQuery
         const albumBatchSize = 14; // maximum number of photos returned by albumQuery
-
-        // Hook Facebook 'Open' XMLHttpRequests to catch data loaded when user scrolls down
-        // Hooked data is stored in sessionStorage
-        injectPageHook(this, 'facebook');
 
         // Runs a persisted query, returns the first non-empty value found in response for given keys
         async function query(docId, variables, ...keys) {
@@ -48,12 +44,10 @@ hoverZoomPlugins.push({
             } catch (e) { cLog(e) }
         }
 
-        // Searches document's scripts & hooked data for the user whose profile url ends with username
+        // Searches document's scripts for the user whose profile url ends with username
         function findUserId(username) {
             const profileUrl = 'facebook.com/' + username.toLowerCase();
-            const hookedData = JSON.parse(sessionStorage.getItem('HZFacebookOpenData') || '[]');
-            const texts = [...$('script').get().map(s => s.text), ...hookedData.map(d => JSON.stringify(d))];
-            for (const text of texts.filter(t => t.includes(username))) {
+            for (const text of $('script').get().map(s => s.text).filter(t => t.includes(username))) {
                 try {
                     const json = JSON.parse(text);
                     for (const match of hoverZoom.getValuesInJsonObject(json, profileUrl, false, true)) {

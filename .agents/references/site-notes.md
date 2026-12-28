@@ -10,6 +10,10 @@ Keep the sections sorted alphabetically by site name.
 ## ChatGPT (`plugins/chatgpt.js`)
 - `/images/` cards often render signed Estuary `#thumbnail` URLs (`/backend-api/estuary/content?id=file_...%23thumbnail&sig=...`); `sig` covers `id`, so `%23thumbnail` cannot be stripped and must not pass through `deepUnescape()`. Full-resolution signed URLs come from same-origin `GET /backend-api/my/recent/image_gen?limit=50` authenticated with the Bearer token (and optional `Chatgpt-Account-Id`) from `GET /api/auth/session` (`credentials: 'include'`). Chat images already render full-res Estuary, `oaiusercontent.com`, or `blob:` URLs downscaled by CSS.
 
+## Douyin (`plugins/douyin.js`)
+- The API needs signed requests, and `/video/<id>` no longer has the video data. `/jingxuan?modal_id=<id>` does (`#RENDER_DATA` > `app.videoDetail`), but only when requested from the page with its cookies. Of `bitRateList`, only the `mp4` entries have sound.
+- The login dialog covers the cards when logged out; remove it from the DOM before testing. Cards keep moving for about 10 s after the page loads.
+
 ## eBay (`plugins/ebay.js`, `plugins/ebay_a.js`)
 - **Plugin split**: `plugins/ebay_a.js` handles `ebayimg` on third-party sites and exits early on all eBay domains matched by `plugins/ebay.js` in `manifest.json` (including `ebay.ca` and `ebay.com.tw`).
 - **`/pi/layer/<itemId>` is dead and triggers Akamai IP bans (#1355)**: Never eagerly fetch `/pi/layer/` on scan (returns 403/418 and triggers Akamai edge 403 blocks). Resolve galleries lazily on hover via same-origin `fetch(location.origin + '/itm/' + itemId, { credentials: 'include' })` (100 ms hover dwell, in-memory cache, 60 s circuit breaker on 403/429/503 or challenge HTML), parsing `.ux-image-carousel-container:not(.x-photos-max-view--hide)` `.ux-image-carousel-item img` (`data-zoom-src` / `data-src` / `src`), deduplicated by `/images/g/<hash>/`. Require 9–14 digit `/itm/` IDs to skip placeholder `/itm/123456` template cards.
@@ -22,6 +26,9 @@ Keep the sections sorted alphabetically by site name.
 - **Albums (`/media/set/?set=a.<id>`)**: `ProfileCometLegacyAlbumGridViewPaginationQuery` with `{count, cursor, scale, id}` returns `data.node.grid_media`, at most 14 photos per request whatever `count` is. `scale: 8` makes `image.uri` full size; CDN URLs are signed and can't be enlarged afterwards. The same query lists the images of a post (photo links with `set=pcb.<post>`) when `id` is base64 of `mediaset:pcb.<post>`. Match a cover to its photo by the `<n>_<n>_<n>` file ID.
 - **Requests**: A response with "missing_required_variable_value" warnings usually still has the data, but the query then fails about 2% of the time. Count the warnings to find which variables are required; the rest can be left out. Keep both `__a=1` and `__comet_req=15`: without them recent photos come back as another file with a different file ID. `CometTahoeRootQuery` serves reels too. Stories (`/stories/<bucket>/<card>`) need a login. The current `StoriesSuspenseContentPaneRootWithEntryPointQuery` requires ~25 `__relay_internal__` variables; the old `doc_id` in the plugin needs only `bucketID`, `initialBucketID` and `initialLoad`, and doesn't mark stories as seen.
 - **Persisted query IDs**: Old `doc_id`s keep working for years. To find a new one, search the page's JS bundles for `<QueryName>_facebookRelayOperation`.
+
+## Flickr (`plugins/flickr.js`)
+- `/photo.gne?id=<photo id>` redirects to the page of a photo when its owner is unknown, as for the thumbnails on `/map`.
 
 ## Gemini (`plugins/gemini.js`)
 - `plugins/google_a.js` handles pathname-scoped `=s0` rewriting (preserving `?authuser=...`) and bare `/gg/`/`/rd-` paths, while `plugins/gemini.js` handles Gemini-specific `blob:https://gemini.google.com/` URLs, already-`=s0` downscaled thumbnails, card overlays (`[data-test-id="image-card"]`, `button.image-button`), and skipping `.generated-image-controls` and lightbox dialogs.
@@ -36,6 +43,12 @@ Keep the sections sorted alphabetically by site name.
 - **URLs, shortcodes & throttling**: CDN URLs are `oh`-signed (size params `stp`/`ig_cache_key` cannot be rewritten). Media ID = first 11 chars of any shortcode decoded in base-64 (`mediaId()`). Private accounts use 29–39 char codes and client-rendered shells without `og:` meta. Burst probing triggers 404 walls indistinguishable from missing IDs — pace requests and include a known-good control ID.
 - **Live test profiles**: `paperboyo`, `liminalsp3ces`, `github`.
 - **Known unfixed issue**: "Followed by" facepile chips share one `<a href="/…/followers/…">` ancestor (outermost `.hoverZoomLink` wins), so all 3 avatars zoom the same 150×150 image. Fix requires tagging the 32px `role="button"`/`role="link"` wrappers instead and resolving full-size avatars via `hd_profile_pic_url_info`.
+
+## Lemon8 (`plugins/lemon8.js`)
+- `<post URL>&_data=routes/$user_link_name_.$article_id` returns the data of a post as one JSON object per line. The post (`$ArticleDetail+<id>`) is either in the first line or in a later one that starts with `data:`.
+
+## Qwant (`plugins/qwant.js`)
+- The API (DataDome) refuses repeated requests, so the `qwant` hook in `js/hoverZoomPageHook.js` reads the full size address from the React props around the result. To test, answer `api.qwant.com/v3/search/images` with a saved response.
 
 ## RedNote / Xiaohongshu (`plugins/rednote.js`)
 - **Post data**: A card only has the cover. The `rednote` hook in `js/hoverZoomPageHook.js` finds the site's own function for `/api/sns/web/v1/feed` in its webpack modules, which signs the request. The site calls the same API for its video preview after 200 ms of hovering. An opened post has all its images in the page.
@@ -54,6 +67,9 @@ Keep the sections sorted alphabetically by site name.
 - **Instant replies**: The hook answers before core handles the mouse move. Calling `displayPicFromElement()` while another link is still in `hoverZoom.currentLink` leaves the old image open.
 - **Profile photos**: Either an `<img>` or an SVG `<image>` with `pointer-events: none`. In the chat header a transparent button covers the photo and the name, so the plugin compares positions.
 - **Testing**: The login is in IndexedDB, not in cookies; don't copy a linked device's profile. The logged-out page usually has all modules, so fake messages can be added to `MsgCollection` and rendered with the real components while offline. Some visits get a light `/login/` page without them; reload.
+
+## Yandex (`plugins/yandex.js`)
+- Shows a CAPTCHA to automated browsers as soon as more results are loaded. Larger copies of an image are only known for the first results (`data-state`); later ones open the address from their link (`img_url`).
 
 ## YouTube (`plugins/youtube_a.js`)
 - **Video files can't be played directly**: The web clients of `/youtubei/v1/player` return no URLs. The app clients (`ANDROID`, `IOS`) do, but the server answers 403 to `Range: bytes=0-`, which is what `<video>` always sends, and to anything after about the first minute. That's why the plugin displays the embedded player.

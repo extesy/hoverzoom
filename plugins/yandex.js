@@ -1,13 +1,9 @@
 var hoverZoomPlugins = hoverZoomPlugins || [];
 hoverZoomPlugins.push({
     name:'Yandex',
-    version:'1.3',
+    version:'1.4',
     prepareImgLinks:function (callback) {
         var res = [];
-
-        // Hook Yandex XMLHttpRequests and fetch to catch data & metadata associated with images and videos.
-        // Caught data is stored in sessionStorage for later use by plug-in.
-        injectPageHook(this, 'yandex');
 
         // Search result links with img_url parameter (universal fallback)
         hoverZoom.urlReplace(res,
@@ -40,7 +36,7 @@ hoverZoomPlugins.push({
             }
         });
 
-        // Collect entities from modern Yandex React data-state and hooked responses
+        // Collect entities from modern Yandex React data-state
         var entities = {};
 
         function collectEntities(obj) {
@@ -59,7 +55,6 @@ hoverZoomPlugins.push({
             }
         }
 
-        // 1. Initial state embedded in page DOM
         $('[data-state*="serpList"], [id^="ImagesApp"][data-state], .ImagesApp[data-state]').each(function() {
             try {
                 var raw = this.dataset.state || this.getAttribute('data-state');
@@ -68,19 +63,6 @@ hoverZoomPlugins.push({
                 else collectEntities(state);
             } catch (e) {}
         });
-
-        // 2. Responses stored in sessionStorage from XHR/fetch
-        var storedHookedData = sessionStorage.getItem('hookedData') || '[]';
-        var parsedHookedData = [];
-        try {
-            parsedHookedData = JSON.parse(storedHookedData);
-            parsedHookedData.forEach(function(itemStr) {
-                try {
-                    var j = JSON.parse(itemStr);
-                    collectEntities(j);
-                } catch (e) {}
-            });
-        } catch (e) {}
 
         // Index entities by thumbnail ID and img_url for fast lookup
         var byThumbId = {};
@@ -256,28 +238,7 @@ hoverZoomPlugins.push({
                 }
             }
 
-            // 5. Fallback to legacy hooked video data search by tid
-            if (mThumb) {
-                var tid = mThumb[1].split('-')[0];
-                try {
-                    var tidData = parsedHookedData.find(function(s) { return s.indexOf(tid) != -1; });
-                    if (tidData) {
-                        var j = JSON.parse(tidData);
-                        var values = hoverZoom.getValuesInJsonObject(j, tid, false, false, true);
-                        if (values.length > 0) {
-                            var obj = hoverZoom.getJsonObjectFromPath(j, values[0].path.substring(0, values[0].path.lastIndexOf('[')));
-                            if (obj && obj.s) {
-                                var fullsize = obj.s.sort(function(i) { return i.ih; })[0].iu;
-                                link.data().hoverZoomSrc = [fullsize];
-                                res.push(link);
-                                return;
-                            }
-                        }
-                    }
-                } catch (e) {}
-            }
-
-            // 6. Direct fallback if inside a[href*="img_url="]
+            // 5. Direct fallback if inside a[href*="img_url="]
             if (parentA.length) {
                 var pHref = parentA.attr('href') || '';
                 var pMatch = pHref.match(/img_url=([^&]+)/);
