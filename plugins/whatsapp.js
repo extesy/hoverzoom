@@ -18,7 +18,8 @@ hoverZoomPlugins.push({
             // Some profile photos are SVG images that ignore the mouse. In the chat header they are also
             // covered by a button as wide as the header, so compare positions.
             .on('mousemove.hzWhatsApp', event => {
-                if (!event.originalEvent) return; // triggered by displayPicFromElement()
+                // ignore events triggered by displayPicFromElement() and those over the viewer
+                if (!event.originalEvent || event.target.closest('#hzViewer')) return;
                 const { clientX: x, clientY: y } = event;
                 const photo = $(event.target).parent().find('image').get().find(el => {
                     const rect = el.getBoundingClientRect();

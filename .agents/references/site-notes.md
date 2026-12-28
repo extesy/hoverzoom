@@ -1,5 +1,31 @@
 # Site-Specific Plugin Notes
 
+Keep the sections sorted alphabetically by site name.
+
+## CarGurus (`plugins/cargurus.js`)
+- `/Cars/detailListingJson.action?inventoryListing=<id>` returns all photos of a listing (`listing.pictures[].url`, 1024x768 is the largest size). It must be requested from the page: requests from outside get 403/406.
+- The site (DataDome) shows a CAPTCHA to automated browsers on `/details/` pages and after many requests, so the plugin waits briefly before asking. Test with saved pages, not by loading the site repeatedly.
+- Search result cards are covered by a link stretched with a pseudo-element. Its own box is nearly empty, so tagging it as `.hoverZoomLink` makes the core close the viewer on the next mouse move (linkRect). Tag the parent of the link and the photo instead.
+
+## ChatGPT (`plugins/chatgpt.js`)
+- `/images/` cards often render signed Estuary `#thumbnail` URLs (`/backend-api/estuary/content?id=file_...%23thumbnail&sig=...`); `sig` covers `id`, so `%23thumbnail` cannot be stripped and must not pass through `deepUnescape()`. Full-resolution signed URLs come from same-origin `GET /backend-api/my/recent/image_gen?limit=50` authenticated with the Bearer token (and optional `Chatgpt-Account-Id`) from `GET /api/auth/session` (`credentials: 'include'`). Chat images already render full-res Estuary, `oaiusercontent.com`, or `blob:` URLs downscaled by CSS.
+
+## eBay (`plugins/ebay.js`, `plugins/ebay_a.js`)
+- **Plugin split**: `plugins/ebay_a.js` handles `ebayimg` on third-party sites and exits early on all eBay domains matched by `plugins/ebay.js` in `manifest.json` (including `ebay.ca` and `ebay.com.tw`).
+- **`/pi/layer/<itemId>` is dead and triggers Akamai IP bans (#1355)**: Never eagerly fetch `/pi/layer/` on scan (returns 403/418 and triggers Akamai edge 403 blocks). Resolve galleries lazily on hover via same-origin `fetch(location.origin + '/itm/' + itemId, { credentials: 'include' })` (100 ms hover dwell, in-memory cache, 60 s circuit breaker on 403/429/503 or challenge HTML), parsing `.ux-image-carousel-container:not(.x-photos-max-view--hide)` `.ux-image-carousel-item img` (`data-zoom-src` / `data-src` / `src`), deduplicated by `/images/g/<hash>/`. Require 9–14 digit `/itm/` IDs to skip placeholder `/itm/123456` template cards.
+- **Search `s-card` hover mutation race**: On `li.s-card` search results, eBay's `mouseenter` handler on `div.su-dynamic-media-overlay` synchronously injects carousel slides and a transparent overlay `<div>` *before* `mousemove` fires. Tagging inner `<img>` elements causes first-hover cancellation until `MutationObserver` re-scans. Tag the stable outer `div.s-card__media-wrapper` (and legacy `div.s-item__image-wrapper`) instead and guard re-scans with `data-hz-ebay-ready="1"` so injected carousel `<img>`s never get tagged.
+- **Seller Hub orders (#1855)**: Thumbnails sit inside `<button class="orders-image-control__ctrl">` with a sibling `<span class="orders-image-control__icon"><svg>` overlay that intercepts mouse events. Tag the `<button>` wrapper, not the `<img>`.
+- **URL normalization**: Strip `/thumbs/images/` → `/images/`, upgrade `/s-l\d+\./` → `/s-l1600.` (keeping original URL as fallback) and `$_N` → `$_32`.
+
+## Facebook (`plugins/facebook.js`)
+- **Testing without an account**: Public pages (e.g. `/NASA/photos_albums`) work logged out, including `/api/graphql`: `query()` then picks up the `LSD` token, which is accepted as `fb_dtsg`. Remove the login dialog from the DOM before hovering.
+- **Albums (`/media/set/?set=a.<id>`)**: `ProfileCometLegacyAlbumGridViewPaginationQuery` with `{count, cursor, scale, id}` returns `data.node.grid_media`, at most 14 photos per request whatever `count` is. `scale: 8` makes `image.uri` full size; CDN URLs are signed and can't be enlarged afterwards. The same query lists the images of a post (photo links with `set=pcb.<post>`) when `id` is base64 of `mediaset:pcb.<post>`. Match a cover to its photo by the `<n>_<n>_<n>` file ID.
+- **Requests**: A response with "missing_required_variable_value" warnings usually still has the data, but the query then fails about 2% of the time. Count the warnings to find which variables are required; the rest can be left out. Keep both `__a=1` and `__comet_req=15`: without them recent photos come back as another file with a different file ID. `CometTahoeRootQuery` serves reels too. Stories (`/stories/<bucket>/<card>`) need a login. The current `StoriesSuspenseContentPaneRootWithEntryPointQuery` requires ~25 `__relay_internal__` variables; the old `doc_id` in the plugin needs only `bucketID`, `initialBucketID` and `initialLoad`, and doesn't mark stories as seen.
+- **Persisted query IDs**: Old `doc_id`s keep working for years. To find a new one, search the page's JS bundles for `<QueryName>_facebookRelayOperation`.
+
+## Gemini (`plugins/gemini.js`)
+- `plugins/google_a.js` handles pathname-scoped `=s0` rewriting (preserving `?authuser=...`) and bare `/gg/`/`/rd-` paths, while `plugins/gemini.js` handles Gemini-specific `blob:https://gemini.google.com/` URLs, already-`=s0` downscaled thumbnails, card overlays (`[data-test-id="image-card"]`, `button.image-button`), and skipping `.generated-image-controls` and lightbox dialogs.
+
 ## Instagram (`plugins/instagram.js`)
 - **`/api/v1/` REST endpoints are retired**: Every call returns a 404 HTML `not-logged-in` wall (including `feed/reels_tray` and `media/<id>/info`). Before blaming DOM selectors when hover does nothing, replay the exact request from page `evaluate` on `instagram.com` to inspect status/shape.
 - **Posts (photos, carousels, reels)**: Served inside the HTML of `/p/<shortcode>/` (requires an HTML `accept: text/html…` header). Its `<script>` JSON blocks embed `xdt_api__v1__media__shortcode__web_info.items[0]` with REST-shaped `carousel_media`, `video_versions`, and `image_versions2` for photos, carousels, and reels alike (`/reel/<shortcode>/` does not embed it).
@@ -11,30 +37,10 @@
 - **Live test profiles**: `paperboyo`, `liminalsp3ces`, `github`.
 - **Known unfixed issue**: "Followed by" facepile chips share one `<a href="/…/followers/…">` ancestor (outermost `.hoverZoomLink` wins), so all 3 avatars zoom the same 150×150 image. Fix requires tagging the 32px `role="button"`/`role="link"` wrappers instead and resolving full-size avatars via `hd_profile_pic_url_info`.
 
-## eBay (`plugins/ebay.js`, `plugins/ebay_a.js`)
-- **Plugin split**: `plugins/ebay_a.js` handles `ebayimg` on third-party sites and exits early on all eBay domains matched by `plugins/ebay.js` in `manifest.json` (including `ebay.ca` and `ebay.com.tw`).
-- **`/pi/layer/<itemId>` is dead and triggers Akamai IP bans (#1355)**: Never eagerly fetch `/pi/layer/` on scan (returns 403/418 and triggers Akamai edge 403 blocks). Resolve galleries lazily on hover via same-origin `fetch(location.origin + '/itm/' + itemId, { credentials: 'include' })` (100 ms hover dwell, in-memory cache, 60 s circuit breaker on 403/429/503 or challenge HTML), parsing `.ux-image-carousel-container:not(.x-photos-max-view--hide)` `.ux-image-carousel-item img` (`data-zoom-src` / `data-src` / `src`), deduplicated by `/images/g/<hash>/`. Require 9–14 digit `/itm/` IDs to skip placeholder `/itm/123456` template cards.
-- **Search `s-card` hover mutation race**: On `li.s-card` search results, eBay's `mouseenter` handler on `div.su-dynamic-media-overlay` synchronously injects carousel slides and a transparent overlay `<div>` *before* `mousemove` fires. Tagging inner `<img>` elements causes first-hover cancellation until `MutationObserver` re-scans. Tag the stable outer `div.s-card__media-wrapper` (and legacy `div.s-item__image-wrapper`) instead and guard re-scans with `data-hz-ebay-ready="1"` so injected carousel `<img>`s never get tagged.
-- **Seller Hub orders (#1855)**: Thumbnails sit inside `<button class="orders-image-control__ctrl">` with a sibling `<span class="orders-image-control__icon"><svg>` overlay that intercepts mouse events. Tag the `<button>` wrapper, not the `<img>`.
-- **URL normalization**: Strip `/thumbs/images/` → `/images/`, upgrade `/s-l\d+\./` → `/s-l1600.` (keeping original URL as fallback) and `$_N` → `$_32`.
-
 ## Twitter / X (`plugins/twitter.js`, `plugins/twitter_a.js`)
 - **React wipes `a.className` on hover**: Hovering `a[href*="/status/"]` on `x.com` triggers React to replace the entire `class` attribute (toggling `r-1peqgm7`), deleting `hoverZoomLink`. `plugins/twitter.js` restores `hoverZoomLink` in a capture-phase `mousemove` listener on `document` before core's bubble-phase `documentMouseMove`.
 - **Media-grid `<img>` inside `<a>`**: On `f=media` / `/<user>/media`, `<img>` is a descendant of `<a href*="/status/">` and is the direct mouse hit target. Never let `urlReplace` tag status-tile `<img>`s or `*_video_thumb/` URLs with `.hoverZoomLink`, or hover will immediately load the static thumbnail and block async video/album resolution.
 - **GIFs and albums**: GIFs link to `/photo/1` with `tweet_video_thumb/` `<img>`s; album tiles render a single `/photo/1` (or `/video/1`) `<a>` with a corner `<svg>` stacked-cards icon. Both must resolve via `hoverZoomTweetMedia` (`cdn.syndication.twimg.com/tweet-result`) rather than being treated as complete single photos from the DOM.
-
-## Facebook (`plugins/facebook.js`)
-- **Testing without an account**: Public pages (e.g. `/NASA/photos_albums`) work logged out, including `/api/graphql`: `query()` then picks up the `LSD` token, which is accepted as `fb_dtsg`. Remove the login dialog from the DOM before hovering.
-- **Albums (`/media/set/?set=a.<id>`)**: `ProfileCometLegacyAlbumGridViewPaginationQuery` with `{count, cursor, scale, id}` returns `data.node.grid_media`, at most 14 photos per request whatever `count` is. `scale: 8` makes `image.uri` full size; CDN URLs are signed and can't be enlarged afterwards. The same query lists the images of a post (photo links with `set=pcb.<post>`) when `id` is base64 of `mediaset:pcb.<post>`. Match a cover to its photo by the `<n>_<n>_<n>` file ID.
-- **Requests**: A response with "missing_required_variable_value" warnings usually still has the data, but the query then fails about 2% of the time. Count the warnings to find which variables are required; the rest can be left out. Keep both `__a=1` and `__comet_req=15`: without them recent photos come back as another file with a different file ID. `CometTahoeRootQuery` serves reels too. Stories (`/stories/<bucket>/<card>`) need a login. The current `StoriesSuspenseContentPaneRootWithEntryPointQuery` requires ~25 `__relay_internal__` variables; the old `doc_id` in the plugin needs only `bucketID`, `initialBucketID` and `initialLoad`, and doesn't mark stories as seen.
-- **Persisted query IDs**: Old `doc_id`s keep working for years. To find a new one, search the page's JS bundles for `<QueryName>_facebookRelayOperation`.
-
-## YouTube (`plugins/youtube_a.js`)
-- **Video files can't be played directly**: The web clients of `/youtubei/v1/player` return no URLs. The app clients (`ANDROID`, `IOS`) do, but the server answers 403 to `Range: bytes=0-`, which is what `<video>` always sends, and to anything after about the first minute. That's why the plugin displays the embedded player.
-- **Embed errors 152/153**: The player refuses to run when the embedding page is on youtube.com (152) or sends no Referer (153). A rule in `ruleset.json` sets a neutral Referer (the player's own domain, so neither the visited page nor HZ+ is revealed). It matches the exact parameters of the plugin's URL, so change both together. Errors 101/150 mean that the owner doesn't allow embedding: core then loads the next source, the thumbnail.
-- **Site's own hover preview**: `ytd-video-preview` is a single element placed over the hovered thumbnail, with its own `<a href="/watch?v=…">`. It sometimes doesn't appear at all, even without extensions, so repeat a test before blaming a change.
-- **Testing**: In automated browsers playback stops after about a minute and `t=` links beyond that never start. A normally launched browser isn't affected.
-- **Reddit posts**: The post's link is only in `shreddit-post[content-href]`. In compact view the outer `div[slot="thumbnail"]` is 0×0, so tag the inner `div[data-testid="post-thumbnail"]`.
 
 ## WhatsApp Web (`plugins/whatsapp.js`)
 - **Media comes from the page's own modules**: Files are end-to-end encrypted, so the `whatsapp` hook in `js/hoverZoomPageHook.js` calls `require('WAWeb…')` in the page. The message key and album list are only in React props (`msgKey`, `albumMsgs`) around the element.
@@ -43,8 +49,9 @@
 - **Profile photos**: Either an `<img>` or an SVG `<image>` with `pointer-events: none`. In the chat header a transparent button covers the photo and the name, so the plugin compares positions.
 - **Testing**: The login is in IndexedDB, not in cookies; don't copy a linked device's profile. The logged-out page usually has all modules, so fake messages can be added to `MsgCollection` and rendered with the real components while offline. Some visits get a light `/login/` page without them; reload.
 
-## ChatGPT (`plugins/chatgpt.js`)
-- `/images/` cards often render signed Estuary `#thumbnail` URLs (`/backend-api/estuary/content?id=file_...%23thumbnail&sig=...`); `sig` covers `id`, so `%23thumbnail` cannot be stripped and must not pass through `deepUnescape()`. Full-resolution signed URLs come from same-origin `GET /backend-api/my/recent/image_gen?limit=50` authenticated with the Bearer token (and optional `Chatgpt-Account-Id`) from `GET /api/auth/session` (`credentials: 'include'`). Chat images already render full-res Estuary, `oaiusercontent.com`, or `blob:` URLs downscaled by CSS.
-
-## Gemini (`plugins/gemini.js`)
-- `plugins/google_a.js` handles pathname-scoped `=s0` rewriting (preserving `?authuser=...`) and bare `/gg/`/`/rd-` paths, while `plugins/gemini.js` handles Gemini-specific `blob:https://gemini.google.com/` URLs, already-`=s0` downscaled thumbnails, card overlays (`[data-test-id="image-card"]`, `button.image-button`), and skipping `.generated-image-controls` and lightbox dialogs.
+## YouTube (`plugins/youtube_a.js`)
+- **Video files can't be played directly**: The web clients of `/youtubei/v1/player` return no URLs. The app clients (`ANDROID`, `IOS`) do, but the server answers 403 to `Range: bytes=0-`, which is what `<video>` always sends, and to anything after about the first minute. That's why the plugin displays the embedded player.
+- **Embed errors 152/153**: The player refuses to run when the embedding page is on youtube.com (152) or sends no Referer (153). A rule in `ruleset.json` sets a neutral Referer (the player's own domain, so neither the visited page nor HZ+ is revealed). It matches the exact parameters of the plugin's URL, so change both together. Errors 101/150 mean that the owner doesn't allow embedding: core then loads the next source, the thumbnail.
+- **Site's own hover preview**: `ytd-video-preview` is a single element placed over the hovered thumbnail, with its own `<a href="/watch?v=…">`. It sometimes doesn't appear at all, even without extensions, so repeat a test before blaming a change.
+- **Testing**: In automated browsers playback stops after about a minute and `t=` links beyond that never start. A normally launched browser isn't affected.
+- **Reddit posts**: The post's link is only in `shreddit-post[content-href]`. In compact view the outer `div[slot="thumbnail"]` is 0×0, so tag the inner `div[data-testid="post-thumbnail"]`.

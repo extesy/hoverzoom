@@ -30,7 +30,7 @@ Operational guide for fixing bugs and updating plugins in **Hover Zoom+** (Chrom
 | Packaging & publishing releases (GitHub + 3 stores) | release.py, `.github/workflows/ship-release.yml`, `.github/scripts/publish_stores.py`, `.github/workflows/release.yml`, `.github/scripts/package_release.py`, `.agents/references/release.md` |
 | Issue templates, triage labels, changelog exclusions | `.github/ISSUE_TEMPLATE/`, `.github/workflows/needs-info.yml`, `.github_changelog_generator`, `/triage` skill, `.agents/references/release.md` |
 | Live browser debugging (CDP / OMP Relay), hover reproduction | `.agents/references/debugging.md` |
-| Site-specific notes (instagram.js, ebay.js, twitter.js, youtube_a.js, whatsapp.js, chatgpt.js, gemini.js) | `.agents/references/site-notes.md` |
+| Site-specific notes (instagram.js, ebay.js, twitter.js, youtube_a.js, whatsapp.js, cargurus.js, chatgpt.js, gemini.js) | `.agents/references/site-notes.md` |
 
 ## Invariants and gotchas
 
@@ -132,7 +132,7 @@ hoverZoom.prepareLink($el, [['https://a.jpg'], ['https://b.jpg']]); // Gallery -
 - ruleset.json — declarativeNetRequest modifyHeaders rules (Referer/Origin/CORS). release.py strips `Access-Control-Allow-Origin` and `Cross-Origin-Resource-Policy` for Firefox builds.
 - html/options.html + js/options.js, html/popup.html + js/popup.js — Extension UI. Control IDs mirror option names (`chk*`, `txt*`, `sel*`, `rng*`).
 - `_locales/*/messages.json`, promo/description.txt, `promo/_locales/*/description.txt`, crowdin.yml — Extension UI strings and store listings across English + 51 target locales (50 Chrome-supported + `si` for Firefox). **Always read `opt*` in `_locales/en/messages.json` before changing option logic**: several options are negated (e.g., disableMouseWheelForVideo = checked disables wheel seeking).
-- manifest.json — Execution order for core `<all_urls>` content script: jquery-4.1.0.js → tools.js → common.js → plugins/default.js → hoverzoom.js → hls.js → findMatchingBracket.js. Also registers page-world shims declaratively as `"world": "MAIN"` content scripts at `"document_start"` (js/hoverZoomXHROpen.js, js/duckduckgoInjected.js, js/hoverZoomVintedFetch.js, js/hoverZoomPageHook.js).
+- manifest.json — Execution order for core `<all_urls>` content script: jquery-4.1.0.js → tools.js → common.js → plugins/default.js → hoverzoom.js → hls.js → findMatchingBracket.js. Also registers page-world shims declaratively as `"world": "MAIN"` content scripts at `"document_start"` (js/hoverZoomXHROpen.js, js/duckduckgoInjected.js, js/hoverZoomVintedFetch.js, js/hoverZoomPageHook.js). Keep the entry order: core first, all-sites `*_a.js` second, then keyCapture.js and page-world shims, then site plugins sorted by file name. Chromium compares entry indexes as text (10 runs before 2), so any other position for the `*_a.js` entry makes it run after some site plugins.
 
 ## Development and verification workflow
 
