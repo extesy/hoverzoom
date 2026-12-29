@@ -554,7 +554,7 @@ function initTabs() {
 
     window.addEventListener('hashchange', () => {
         const hash = location.hash.replace(/^#/, '');
-        if (hash) activate(hash, false);
+        if (hash && tabs.some(t => t.dataset.tab === hash)) activate(hash, false);
     });
 
     document.querySelectorAll('a.faq-jump[data-focus]').forEach(link => {
