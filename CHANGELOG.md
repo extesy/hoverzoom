@@ -31,6 +31,19 @@
 - Add livechart.me plugin [\#1879](https://github.com/extesy/hoverzoom/pull/1879) ([Nagalekha](https://github.com/Nagalekha))
 - Add bid416 plugin [\#1878](https://github.com/extesy/hoverzoom/pull/1878) ([Nagalekha](https://github.com/Nagalekha))
 
+**Other changes:**
+
+- Close popup menu when opening options from it. ([ee8d5f1](https://github.com/extesy/hoverzoom/commit/ee8d5f1bb5527ffde411b294f54696a385fd1cc5))
+- Add sponsorship links. ([2bf61ac](https://github.com/extesy/hoverzoom/commit/2bf61ac5e1dd7be4d2c91a5d79b8fb802fb58bab))
+- Update gitlab plugin ([68ab96d](https://github.com/extesy/hoverzoom/commit/68ab96dcb4b7d0ff0aa1ef9bbf89ae1fcda5e123))
+- Improve albums support on facebook ([4b9fdfb](https://github.com/extesy/hoverzoom/commit/4b9fdfb1a7ce77edfa81f2a3031966e09e843eb0))
+- Remove unnecessary page hooks ([cb694d0](https://github.com/extesy/hoverzoom/commit/cb694d0d8f58a5abd0ac9ea995399c455aff7e97))
+- Fix video albums on reddit getting stuck ([7c4e8f1](https://github.com/extesy/hoverzoom/commit/7c4e8f1f2841a0efd404b73864d30fe60baed0b0))
+- Don't ask for image details if turned off ([ea230a6](https://github.com/extesy/hoverzoom/commit/ea230a61eab5281be88cc58f25679c6670f4d057))
+- Add support for facebook stories and multi-image posts ([3bd7461](https://github.com/extesy/hoverzoom/commit/3bd74619f11ce0c6cde8fbd8fe62c2f908f6db47))
+- Remove favicon parameters ([7c40e78](https://github.com/extesy/hoverzoom/commit/7c40e7824e88647d8fbf31d0352070f308aa1403))
+- Simplify facebook plugin to improve maintenance ([8d47321](https://github.com/extesy/hoverzoom/commit/8d47321d8b41e0dacc4b9f04c6428130f5ed5ce2))
+
 ## [1.1.22](https://github.com/extesy/hoverzoom/tree/1.1.22) (2026-12-26)
 
 [Full Changelog](https://github.com/extesy/hoverzoom/compare/1.1.21...1.1.22)

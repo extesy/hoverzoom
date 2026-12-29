@@ -561,6 +561,7 @@ def publish_firefox(
             warnings = validation.get("warnings", 0)
             notices = validation.get("notices", 0)
             _log(f"AMO validation passed in {elapsed}s (warnings={warnings}, notices={notices}).")
+            package_release.log_amo_validation_warnings(validation, log_fn=_log)
             break
         if time.monotonic() >= deadline:
             raise ReleaseError(f"Timed out after {val_timeout}s waiting for AMO upload validation.")

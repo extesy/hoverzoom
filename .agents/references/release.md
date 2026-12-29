@@ -1,19 +1,19 @@
 # Release Pipeline, Store APIs & Recovery
 
-Reference for Hover Zoom+ release automation (`release.py`, `.github/workflows/ship-release.yml`, `.github/scripts/publish_stores.py`, `.github/workflows/release.yml`, `.github/scripts/package_release.py`).
+Reference for Hover Zoom+ release automation (`release.py`, `.github/workflows/ship-release.yml`, `.github/scripts/publish_stores.py`, `.github/workflows/release-assets.yml`, `.github/scripts/package_release.py`, `.github/scripts/update_changelog.py`).
 
 ## Two distinct build flavors (never mix them)
 
 - **Web-store ZIP bundles** (`release.py` / `publish_stores.py`): built with `release.build_variant()` defaults. NO custom `update_url` (neither top-level nor `gecko.update_url`), listed Firefox Gecko ID `{92e6fe1c-6e1d-44e1-8bc6-d309e59406af}` from `manifest.json`, and `strip_firefox_headers=True` (17 rules instead of 25, removing `Access-Control-Allow-Origin` and `Cross-Origin-Resource-Policy`). Enforced strictly by `verify_store_zip()`.
-- **GitHub self-hosted assets** (`package_release.py` / `release.yml` / `ship-release.yml` `github-assets` job): signed `hoverzoom_chrome.crx`, `hoverzoom_edge.crx`, `hoverzoom_firefox.xpi`, plus `chrome-updates.xml`, `edge-updates.xml`, and `firefox-updates.json`. Includes `update_url` pointing to `releases/latest/download/...`, uses the separate unlisted Firefox Gecko ID (`vars.AMO_GECKO_ID = hoverzoom-github@extesy.github.io`, `channel=unlisted`), and sets `strip_firefox_headers=False`.
+- **GitHub self-hosted assets** (`package_release.py` / `release-assets.yml` / `ship-release.yml` `github-assets` job): signed `hoverzoom_chrome.crx`, `hoverzoom_edge.crx`, `hoverzoom_firefox.xpi`, plus `chrome-updates.xml`, `edge-updates.xml`, and `firefox-updates.json`. Includes `update_url` pointing to `releases/latest/download/...`, uses the separate unlisted Firefox Gecko ID (`vars.AMO_GECKO_ID = hoverzoom-github@extesy.github.io`, `channel=unlisted`), and sets `strip_firefox_headers=False`.
 - `release.py` copies from an explicit allowlist (`PACKAGE_DIRECTORIES`, `PACKAGE_FILES`), so CI checkout/output dirs (`_packager`, `_publisher`, `dist`, `store-zips`) are never bundled.
 
-## Workflows (`ship-release.yml` vs `release.yml`)
+## Workflows (`ship-release.yml` vs `release-assets.yml`)
 
 - **`ship-release.yml`** (`workflow_dispatch`, `concurrency: group: ship-release`, `cancel-in-progress: false`):
-  - `prepare` (`ubuntu-latest`, Ruby `3.3`): bumps `manifest.json` (preserving CRLF via `newline=""`), regenerates `CHANGELOG.md`, commits, creates annotated tag, pushes `master` and tag atomically (`git push --atomic origin master "refs/tags/$VERSION"`), and creates the GitHub Release via `gh release create --generate-notes` (checks `gh release view` first and retries create up to 3 times with 5s delay).
-  - Fans out to `github-assets`, `publish-chrome`, `publish-firefox`, and isolated `publish-edge` on `ubuntu-slim` (preinstalls `jq`, `openssl`, `gh`, `python3`).
-- **No double-trigger**: because `prepare` creates the GitHub Release using `GITHUB_TOKEN`, `release.yml`'s `on: release: types: [published]` does not fire a duplicate build. `release.yml` remains active for manual GitHub UI releases and tag backfills.
+  - `prepare` (`ubuntu-slim`): bumps `manifest.json` (preserving CRLF via `newline=""`), runs `.github/scripts/update_changelog.py` to prepend the new `## [$VERSION]` section to `CHANGELOG.md` and write `$RUNNER_TEMP/release-notes.md`, commits, creates annotated tag, pushes `master` and tag atomically (`git push --atomic origin master "refs/tags/$VERSION"`), and creates the GitHub Release via `gh release create --notes-file "$RUNNER_TEMP/release-notes.md"` (falls back to `--generate-notes` if empty; checks `gh release view` first and retries create up to 3 times with 5s delay).
+  - Fans out to `github-assets` (`timeout-minutes: 20`, default `AMO_APPROVAL_TIMEOUT=900` with 30s backoff after 2m), `publish-chrome`, `publish-firefox`, and isolated `publish-edge` on `ubuntu-slim` (preinstalls `jq`, `openssl`, `gh`, `python3`).
+- **No double-trigger**: because `prepare` creates the GitHub Release using `GITHUB_TOKEN`, `release-assets.yml`'s `on: release: types: [published]` does not fire a duplicate build. `release-assets.yml` remains active for manual GitHub UI releases and tag backfills.
 - **Modes (`store_publish_mode`)**:
   - `check`: read-only auth/status check. With blank `existing_tag`, skips `prepare` and checks against `master` (no commit, tag, release, or artifact upload).
   - `draft`: uploads/validates store bundles without submitting for review. Requires `existing_tag` (fails fast if blank so draft tests cannot accidentally bump `master` or publish a GitHub Release; to cut a release first without submitting to stores, run with `stores=none`, then re-run with `existing_tag=<tag>` and `store_publish_mode=draft`).
@@ -23,13 +23,13 @@ Reference for Hover Zoom+ release automation (`release.py`, `.github/workflows/s
 - **Sparse script checkout**: downstream jobs check out the release tag into `.` and sparse-check out `release.py` plus `.github/scripts/*` from `${{ github.sha }}` into `_packager/` or `_publisher/`, ensuring `existing_tag` re-runs always execute current scripts against the older tag's extension source.
 - **Version rules**: 3- or 4-part dot versions with each segment in `0..65535`. Chrome and Edge treat trailing `.0` as equal (`1.1.21.0 == 1.1.21`), so `ship-release.yml` pads version tuples to 4 components before comparing.
 
-## Changelog generation (`github_changelog_generator`)
+## Changelog generation (`.github/scripts/update_changelog.py`)
 
-- Configured in `.github_changelog_generator` (`since-tag=1.1.0`, `bug-labels=bug,update existing plugin`, `exclude-labels=duplicate,question,invalid,wontfix,cannot reproduce,stale`).
-- `github_changelog_generator` ignores GitHub `state_reason` (`not_planned`/`duplicate`), so non-fix closed issues must carry one of the excluded labels (see `/triage`).
-- Pass the token via `CHANGELOG_GITHUB_TOKEN` env var (never via `--token` CLI argument).
-- Direct-commit hotfixes with no closed issues or merged PRs can leave `CHANGELOG.md` unchanged; `prepare` emits a warning and still commits the `manifest.json` bump.
-- Keep Ruby pinned to `3.3` on `ubuntu-latest` to avoid Ruby 3.4 default-gem removals (e.g., `base64`).
+- Stdlib-only Python script (runs via `python3` in CI or `uv run` locally) that fetches closed issues and merged PRs since the previous tag and prepends the new `## [$VERSION]` section to `CHANGELOG.md` without rewriting older history.
+- Excludes issues with `state_reason` in `not_planned`/`duplicate` and issues/PRs carrying any excluded label (`duplicate`, `question`, `invalid`, `wontfix`, `cannot reproduce`, `stale`).
+- Appends unlinked direct commits on `master` that touch user-facing paths (`plugins/`, `js/`, `html/`, `css/`, `_locales/`, `images/`, `manifest.json`, `ruleset.json`) under `**Other changes:**`. Skips `Release X.Y.Z` commits, commits containing `[skip changelog]`/`[changelog skip]`, and commits referencing an issue/PR already listed in the section.
+- Writes the section body to `--notes-out` so GitHub Releases, `CHANGELOG.md`, and AMO release notes stay in sync.
+- Uses `GH_TOKEN` / `GITHUB_TOKEN` (falling back to `gh auth token` locally).
 
 ## GitHub Secrets & Variables
 
@@ -75,4 +75,4 @@ Reference for Hover Zoom+ release automation (`release.py`, `.github/workflows/s
 - Run `py_compile`, YAML + em/en dash validation, helper unit tests, and `--build-only` across all 3 stores (confirming no `update_url` and `rules=24/17/24`).
 
 ## Issue templates
-- **Issue templates & Options sync**: Keep `js/options.js` (`#lnkReportIssue` -> `?template=bug-report.yml&version=...&browser=...`), cross-template `?template=` links in `.github/ISSUE_TEMPLATE/*.yml`, and exact label names in `.github/workflows/needs-info.yml` + `.github_changelog_generator` in sync. Keep `version` and `browser` as `input` fields (GitHub ignores URL prefill on `dropdown`).
+- **Issue templates & Options sync**: Keep `js/options.js` (`#lnkReportIssue` -> `?template=bug-report.yml&version=...&browser=...`), cross-template `?template=` links in `.github/ISSUE_TEMPLATE/*.yml`, and exact label names in `.github/workflows/needs-info.yml` + `.github/scripts/update_changelog.py` in sync. Keep `version` and `browser` as `input` fields (GitHub ignores URL prefill on `dropdown`).

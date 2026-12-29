@@ -27,8 +27,8 @@ Operational guide for fixing bugs and updating plugins in **Hover Zoom+** (Chrom
 | Option names & real semantics (many are negated!) | `_locales/en/messages.json` (`opt*` keys) |
 | Localization, store descriptions, Crowdin sync | `_locales/*/messages.json`, promo/description.txt, `promo/_locales/*/description.txt`, crowdin.yml, `.agents/references/localization.md` |
 | Domain matching, plugin registration, page-world shims | manifest.json |
-| Packaging & publishing releases (GitHub + 3 stores) | release.py, `.github/workflows/ship-release.yml`, `.github/scripts/publish_stores.py`, `.github/workflows/release.yml`, `.github/scripts/package_release.py`, `.agents/references/release.md` |
-| Issue templates, triage labels, changelog exclusions | `.github/ISSUE_TEMPLATE/`, `.github/workflows/needs-info.yml`, `.github_changelog_generator`, `/triage` skill, `.agents/references/release.md` |
+| Packaging & publishing releases (GitHub + 3 stores) | release.py, `.github/workflows/ship-release.yml`, `.github/scripts/publish_stores.py`, `.github/workflows/release-assets.yml`, `.github/scripts/package_release.py`, `.github/scripts/update_changelog.py`, `.agents/references/release.md` |
+| Issue templates, triage labels, changelog exclusions | `.github/ISSUE_TEMPLATE/`, `.github/workflows/needs-info.yml`, `.github/scripts/update_changelog.py`, `/triage` skill, `.agents/references/release.md` |
 | Live browser debugging (CDP / OMP Relay), hover reproduction | `.agents/references/debugging.md` |
 | Site-specific notes (check for the site before changing its plugin) | `.agents/references/site-notes.md` |
 

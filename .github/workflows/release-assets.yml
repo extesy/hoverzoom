@@ -20,7 +20,7 @@ concurrency:
 jobs:
   release-assets:
     runs-on: ubuntu-slim
-    timeout-minutes: 15
+    timeout-minutes: 20
 
     steps:
       - name: Checkout release tag

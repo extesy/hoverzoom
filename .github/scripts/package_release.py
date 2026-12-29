@@ -26,7 +26,7 @@ import urllib.parse
 import urllib.request
 import zipfile
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 from xml.sax.saxutils import quoteattr
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -291,6 +291,47 @@ def _build_multipart(file_field: str, file_path: Path, fields: dict[str, str]) -
     return b"".join(parts), f"multipart/form-data; boundary={boundary}"
 
 
+def log_amo_validation_warnings(
+    validation: Any,
+    log_fn: Callable[[str], None] = _log,
+) -> None:
+    """Log a compact grouped summary of AMO validator warnings."""
+    if not isinstance(validation, dict):
+        return
+    messages = validation.get("messages")
+    if not isinstance(messages, list):
+        return
+
+    groups: dict[tuple[str, str], dict[str, Any]] = {}
+    for msg in messages:
+        if not isinstance(msg, dict) or msg.get("type") != "warning":
+            continue
+        raw_id = msg.get("id")
+        if isinstance(raw_id, list):
+            code = ".".join(str(part) for part in raw_id)
+        elif raw_id:
+            code = str(raw_id)
+        else:
+            code = "WARNING"
+        text = " ".join(str(msg.get("message") or "").split())
+        key = (code, text)
+        entry = groups.setdefault(key, {"count": 0, "files": set()})
+        entry["count"] += 1
+        file_name = msg.get("file")
+        if file_name:
+            entry["files"].add(str(file_name))
+
+    for (code, text), entry in groups.items():
+        files = sorted(entry["files"])
+        if files:
+            shown = ", ".join(files[:3])
+            if len(files) > 3:
+                shown += f" +{len(files) - 3} more"
+            log_fn(f"AMO warning {code} (x{entry['count']}): {text} [{shown}]")
+        else:
+            log_fn(f"AMO warning {code} (x{entry['count']}): {text}")
+
+
 def _extract_file_info(version_data: dict[str, Any]) -> tuple[str | None, str | None]:
     file_obj = version_data.get("file")
     if isinstance(file_obj, dict):
@@ -431,6 +472,7 @@ def sign_firefox_xpi(
                         f"AMO validation failed: {json.dumps(chk_data.get('validation', chk_data))}"
                     )
                 _log("AMO validation passed.")
+                log_amo_validation_warnings(chk_data.get("validation"))
                 break
             if time.monotonic() >= deadline:
                 raise ReleaseError("Timed out waiting for AMO upload validation.")
@@ -492,11 +534,15 @@ def sign_firefox_xpi(
                 f"Timed out after {approval_timeout}s waiting for AMO signing approval."
             )
         elapsed_poll = int(time.monotonic() - poll_start)
+        sleep_for = min(delay, max(1, int(deadline - time.monotonic())))
         _log(
-            f"Waiting for AMO signing approval (status={last_status}, {elapsed_poll}s/{approval_timeout}s, next check in {delay}s)..."
+            f"Waiting for AMO signing approval (status={last_status}, {elapsed_poll}s/{approval_timeout}s, next check in {sleep_for}s)..."
         )
-        time.sleep(delay)
-        delay = min(15, delay + 5)
+        time.sleep(sleep_for)
+        if elapsed_poll + sleep_for < 120:
+            delay = min(15, delay + 5)
+        else:
+            delay = 30
 
         poll_status, poll_data = _amo_json("GET", poll_target, issuer, secret)
         if poll_status != 200 or not isinstance(poll_data, dict):
@@ -643,7 +689,7 @@ def main(argv: list[str] | None = None) -> int:
     if amo_channel not in ("unlisted", "listed"):
         raise ReleaseError(f"AMO_CHANNEL must be 'unlisted' or 'listed', got {amo_channel!r}.")
     try:
-        amo_timeout = int(os.environ.get("AMO_APPROVAL_TIMEOUT", "600").strip() or "600")
+        amo_timeout = int(os.environ.get("AMO_APPROVAL_TIMEOUT", "900").strip() or "900")
     except ValueError as error:
         raise ReleaseError("AMO_APPROVAL_TIMEOUT must be an integer.") from error
 
