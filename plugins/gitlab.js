@@ -1,7 +1,7 @@
 var hoverZoomPlugins = hoverZoomPlugins || [];
 hoverZoomPlugins.push({
     name:'gitlab',
-    version:'0.2',
+    version:'0.3',
     prepareImgLinks:function (callback) {
         var res = [];
 
@@ -17,8 +17,8 @@ hoverZoomPlugins.push({
         // sample: https://gitlab.com/gitlab-com/www-gitlab-com/-/blob/master/sites/marketing/source/images/team/pets/Alfred.jpg
         //      -> https://gitlab.com/gitlab-com/www-gitlab-com/-/raw/master/sites/marketing/source/images/team/pets/Alfred.jpg
         hoverZoom.urlReplace(res,
-            'a[href]',
-            /\/blob\//,
+            'a[href*="/blob/"]',
+            /\/blob\/(?=[^?#]*\.(?:avif|bmp|gif|ico|jfif|jpe?g|png|svg|webp|3gpp|m4v|mkv|mp4|ogv|webm|flac|m4a|mp3|oga|ogg|opus|wav)(?:[?#]|$))/i,
             '/raw/'
         );
 
@@ -48,5 +48,15 @@ hoverZoomPlugins.push({
         if (res.length) {
             callback($(res), this.name);
         }
+
+        // Pictures in a readme, issue or comment are the original files, only scaled down by the page
+        $(document).off('mouseenter.hzGitlab').on('mouseenter.hzGitlab', '.md img', function () {
+            const img = $(this), data = img.data();
+            if (data.hoverZoomSrc || this.naturalWidth < this.clientWidth * 1.2) return;
+            data.hoverZoomSrc = [this.src];
+            data.hoverZoomSrcIndex = 0;
+            img.addClass('hoverZoomLink');
+            hoverZoom.displayPicFromElement(img);
+        });
     }
 });
