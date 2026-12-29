@@ -1136,6 +1136,12 @@ var hoverZoom = {
 
         var lastMousePosTop = -1, lastMousePosLeft = -1, cursorHideTimeout = 0;
 
+        // when the mouse last moved, or the page moved something else under it
+        let hoverTime = 0;
+        function updateHoverTime() {
+            hoverTime = performance.now();
+        }
+
         function documentMouseMove(event) {
             if (!options.extensionEnabled || fullZoomKeyDown || isExcludedSite() || wnd.height() < 30 || wnd.width() < 30) {
                 return;
@@ -1174,6 +1180,7 @@ var hoverZoom = {
             if (explicitCall) {
                 links = hz.currentLink;
             } else {
+                updateHoverTime();
                 mousePos = {top:event.pageY, left:event.pageX};
                 links = target.parents('.hoverZoomLink');
                 if (target.hasClass('hoverZoomLink')) {
@@ -1225,7 +1232,9 @@ var hoverZoom = {
                             clearTimeout(loadFullSizeImageTimeout);
 
                             // if the action key has been pressed over an image, no delay is applied
-                            const delay = actionKeyDown || explicitCall ? 0 : (isVideoLink(srcDetails.url) ? options.displayDelayVideo : options.displayDelay);
+                            let delay = actionKeyDown ? 0 : (isVideoLink(srcDetails.url) ? options.displayDelayVideo : options.displayDelay);
+                            // the time a plugin spent looking up the source counts towards the delay
+                            if (explicitCall) delay = Math.max(0, delay - (performance.now() - hoverTime));
 
                             // mark that a new source got scheduled: a pending viewer close
                             // (fade-out still in progress) must not wipe this new state
@@ -3078,6 +3087,7 @@ var hoverZoom = {
             $(document).off('.hzCore');
             hzKeyListener = null;
             window.removeEventListener('message', onEmbedMessage);
+            window.removeEventListener('mouseover', updateHoverTime, true);
             unbindWheelListener();
         }
 
@@ -3108,6 +3118,7 @@ var hoverZoom = {
             $(document).on('mouseup.hzCore', function(event) { documentMouseUp(event); });
             hzKeyListener = windowOnKey;
             window.addEventListener('message', onEmbedMessage);
+            window.addEventListener('mouseover', updateHoverTime, true); // capture: must run before the plugins' handlers
             if (options.zoomVideos) {
                 // don't pass the event as 'now': a tab switch must not force-close a locked viewer
                 $(document).on('visibilitychange.hzCore', () => closeHoverZoomViewer());

@@ -93,7 +93,7 @@ hoverZoom.prepareLink($el, [['https://a.jpg'], ['https://b.jpg']]); // Gallery -
 
 ### Lifecycle (4 steps)
 1. **Scan**: prepareImgLinks() / prepareImgLinksAsync() runs enabled plugins, pausing every 10 ms between them (runPlugins()) (also triggered by MutationObserver, scroll, and clicks). Plugins call `imgLinksPrepared(links, name)` (adds `.hoverZoomLink`, unescapes URLs, prepares captions) or call `hoverZoom.prepareLink(link, src)` lazily on hover.
-2. **Hover**: documentMouseMove() finds `.hoverZoomLink` in target ancestry. If `!imgFullSize`, schedules loadFullSizeImage() after displayDelay / displayDelayVideo (0 ms with actionKey). If imgFullSize is already set, it only calls posViewer().
+2. **Hover**: documentMouseMove() finds `.hoverZoomLink` in target ancestry. If `!imgFullSize`, schedules loadFullSizeImage() after displayDelay / displayDelayVideo (0 ms with actionKey; for displayPicFromElement() the delay counts from the hover, so a slow lookup isn't added to it). If imgFullSize is already set, it only calls posViewer().
 3. **Load**: loadFullSizeImage() creates one of:
    - `<video>` (plus a hidden synced `<audio>` if srcDetails.audioUrl is set),
    - visible `<audio controls>` over images/spectrogram.png `<img>` (standalone audio),
