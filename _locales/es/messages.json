@@ -947,6 +947,10 @@
         "message": "Desplácese hacia abajo o haga clic en cualquier lugar de la página para reactivar HoverZoom+.",
         "description": "[options] FAQ Answer 7"
     },
+    "optFAQ_Q8": {
+        "message": "¿Cómo puedo apoyar a Hover Zoom+?",
+        "description": "[options] FAQ Question 8. Leave 'Hover Zoom+' untranslated."
+    },
     "optActionKeyTitle": {
         "message": "Activar HoverZoom+",
         "description": "[options] Action key title"
@@ -1086,6 +1090,30 @@
     "optFooterReportIssue": {
         "message": "Informar de un error",
         "description": "[options] Report a bug link in page footer"
+    },
+    "optFooterSupport": {
+        "message": "Apoyar",
+        "description": "[options] Support link in sidebar footer that opens the support dialog."
+    },
+    "optSupportTitle": {
+        "message": "Apoyar a Hover Zoom+",
+        "description": "[options] [popup] Heading for the support dialog and tooltip for the popup support icon. Leave 'Hover Zoom+' untranslated."
+    },
+    "optSupportIntro": {
+        "message": "Hover Zoom+ ha sido gratuito, de código abierto y sin anuncios ni rastreo desde 2014. Si lo usas con frecuencia y quieres ayudar a cubrir las correcciones de sitios y el mantenimiento continuo, puedes apoyar el proyecto abajo.",
+        "description": "[options] Introductory paragraph in the support dialog and FAQ explaining optional ways to support the project. Leave 'Hover Zoom+' untranslated."
+    },
+    "optSupportOtherWays": {
+        "message": "Otras formas de ayudar:",
+        "description": "[options] Label in the support dialog before links to non-financial ways to contribute (translating, reporting bugs)."
+    },
+    "optSupportTranslate": {
+        "message": "Ayudar a traducir",
+        "description": "[options] Link label pointing to the Crowdin translation project."
+    },
+    "optButtonClose": {
+        "message": "Cerrar",
+        "description": "[options] Close button label inside the support dialog."
     },
     "optFooterVersionCopyright": {
         "message": "Versión $1 - © 2014-$2 Oleg Anashkin",

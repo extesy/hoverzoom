@@ -638,6 +638,24 @@ function setupResetButton() {
     });
 }
 
+function setupSupportDialog() {
+    const dialog = document.getElementById('dlgSupport');
+    if (!dialog) return;
+
+    function openFromHash() {
+        if (location.hash !== '#support') return;
+        if (!dialog.open) dialog.showModal();
+        history.replaceState(null, '', location.pathname + location.search);
+    }
+
+    dialog.addEventListener('click', event => {
+        if (event.target === dialog) dialog.close();
+    });
+
+    window.addEventListener('hashchange', openFromHash);
+    openFromHash();
+}
+
 async function importSettings() {
     const box = document.getElementById('txtBoxImportExportSettings');
     let jsonImport;
@@ -738,6 +756,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     writeOptionsToControls();
     bindDeclarativeControls();
     setupResetButton();
+    setupSupportDialog();
 
     document.getElementById('btnDisableAllPlugins').addEventListener('click', () => setVisiblePluginsChecked(false));
     document.getElementById('btnEnableAllPlugins').addEventListener('click', () => setVisiblePluginsChecked(true));

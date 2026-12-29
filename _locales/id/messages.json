@@ -947,6 +947,10 @@
         "message": "Gulir ke bawah atau klik di mana saja pada halaman untuk mengaktifkan HoverZoom+!",
         "description": "[options] FAQ Answer 7"
     },
+    "optFAQ_Q8": {
+        "message": "Bagaimana cara mendukung Hover Zoom+?",
+        "description": "[options] FAQ Question 8. Leave 'Hover Zoom+' untranslated."
+    },
     "optActionKeyTitle": {
         "message": "Aktifkan HoverZoom+",
         "description": "[options] Action key title"
@@ -1086,6 +1090,30 @@
     "optFooterReportIssue": {
         "message": "Laporkan bug",
         "description": "[options] Report a bug link in page footer"
+    },
+    "optFooterSupport": {
+        "message": "Dukung",
+        "description": "[options] Support link in sidebar footer that opens the support dialog."
+    },
+    "optSupportTitle": {
+        "message": "Dukung Hover Zoom+",
+        "description": "[options] [popup] Heading for the support dialog and tooltip for the popup support icon. Leave 'Hover Zoom+' untranslated."
+    },
+    "optSupportIntro": {
+        "message": "Hover Zoom+ gratis, bersumber terbuka, serta tanpa iklan atau pelacakan sejak 2014. Jika Anda rutin menggunakannya dan ingin membantu menutupi perbaikan situs serta pemeliharaan berkelanjutan, Anda dapat mendukung proyek ini di bawah.",
+        "description": "[options] Introductory paragraph in the support dialog and FAQ explaining optional ways to support the project. Leave 'Hover Zoom+' untranslated."
+    },
+    "optSupportOtherWays": {
+        "message": "Cara lain untuk membantu:",
+        "description": "[options] Label in the support dialog before links to non-financial ways to contribute (translating, reporting bugs)."
+    },
+    "optSupportTranslate": {
+        "message": "Bantu menerjemahkan",
+        "description": "[options] Link label pointing to the Crowdin translation project."
+    },
+    "optButtonClose": {
+        "message": "Tutup",
+        "description": "[options] Close button label inside the support dialog."
     },
     "optFooterVersionCopyright": {
         "message": "Versi $1 - © 2014-$2 Oleg Anashkin",

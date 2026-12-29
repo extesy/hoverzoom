@@ -947,6 +947,10 @@
         "message": "HoverZoom+ വീണ്ടും സജീവമാക്കാൻ താഴേക്ക് സ്ക്രോൾ ചെയ്യുകയോ പേജിൽ എവിടെയെങ്കിലും ക്ലിക്ക് ചെയ്യുകയോ ചെയ്യുക!",
         "description": "[options] FAQ Answer 7"
     },
+    "optFAQ_Q8": {
+        "message": "എനിക്ക് Hover Zoom+ എങ്ങനെ പിന്തുണയ്ക്കാം?",
+        "description": "[options] FAQ Question 8. Leave 'Hover Zoom+' untranslated."
+    },
     "optActionKeyTitle": {
         "message": "HoverZoom+ സജീവമാക്കുക",
         "description": "[options] Action key title"
@@ -1086,6 +1090,30 @@
     "optFooterReportIssue": {
         "message": "ബഗ് റിപ്പോർട്ട് ചെയ്യുക",
         "description": "[options] Report a bug link in page footer"
+    },
+    "optFooterSupport": {
+        "message": "പിന്തുണ",
+        "description": "[options] Support link in sidebar footer that opens the support dialog."
+    },
+    "optSupportTitle": {
+        "message": "Hover Zoom+ പിന്തുണയ്ക്കുക",
+        "description": "[options] [popup] Heading for the support dialog and tooltip for the popup support icon. Leave 'Hover Zoom+' untranslated."
+    },
+    "optSupportIntro": {
+        "message": "2014 മുതൽ Hover Zoom+ സൗജന്യവും ഓപ്പൺ സോഴ്സും പരസ്യങ്ങളോ ട്രാക്കിംഗോ ഇല്ലാത്തതുമായി തുടരുന്നു. നിങ്ങൾ ഇത് പതിവായി ഉപയോഗിക്കുകയും തുടർച്ചയായ സൈറ്റ് പരിഹാരങ്ങൾക്കും പരിപാലനത്തിനും സഹായിക്കാൻ ആഗ്രഹിക്കുകയും ചെയ്യുന്നുവെങ്കിൽ, താഴെ പ്രോജക്റ്റിനെ പിന്തുണയ്ക്കാം.",
+        "description": "[options] Introductory paragraph in the support dialog and FAQ explaining optional ways to support the project. Leave 'Hover Zoom+' untranslated."
+    },
+    "optSupportOtherWays": {
+        "message": "സഹായിക്കാനുള്ള മറ്റ് വഴികൾ:",
+        "description": "[options] Label in the support dialog before links to non-financial ways to contribute (translating, reporting bugs)."
+    },
+    "optSupportTranslate": {
+        "message": "പരിഭാഷയിൽ സഹായിക്കുക",
+        "description": "[options] Link label pointing to the Crowdin translation project."
+    },
+    "optButtonClose": {
+        "message": "അടയ്ക്കുക",
+        "description": "[options] Close button label inside the support dialog."
     },
     "optFooterVersionCopyright": {
         "message": "പതിപ്പ് $1 - © 2014-$2 Oleg Anashkin",

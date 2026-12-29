@@ -947,6 +947,10 @@
         "message": "Cuộn xuống hoặc nhấp vào bất kỳ đâu trên trang để đánh thức HoverZoom+!",
         "description": "[options] FAQ Answer 7"
     },
+    "optFAQ_Q8": {
+        "message": "Làm thế nào để ủng hộ Hover Zoom+?",
+        "description": "[options] FAQ Question 8. Leave 'Hover Zoom+' untranslated."
+    },
     "optActionKeyTitle": {
         "message": "Kích hoạt HoverZoom+",
         "description": "[options] Action key title"
@@ -1086,6 +1090,30 @@
     "optFooterReportIssue": {
         "message": "Báo lỗi",
         "description": "[options] Report a bug link in page footer"
+    },
+    "optFooterSupport": {
+        "message": "Ủng hộ",
+        "description": "[options] Support link in sidebar footer that opens the support dialog."
+    },
+    "optSupportTitle": {
+        "message": "Ủng hộ Hover Zoom+",
+        "description": "[options] [popup] Heading for the support dialog and tooltip for the popup support icon. Leave 'Hover Zoom+' untranslated."
+    },
+    "optSupportIntro": {
+        "message": "Từ năm 2014, Hover Zoom+ luôn miễn phí, mã nguồn mở và không có quảng cáo hay theo dõi. Nếu bạn sử dụng thường xuyên và muốn góp phần hỗ trợ việc sửa lỗi trang web và duy trì liên tục, bạn có thể ủng hộ dự án bên dưới.",
+        "description": "[options] Introductory paragraph in the support dialog and FAQ explaining optional ways to support the project. Leave 'Hover Zoom+' untranslated."
+    },
+    "optSupportOtherWays": {
+        "message": "Các cách khác để giúp đỡ:",
+        "description": "[options] Label in the support dialog before links to non-financial ways to contribute (translating, reporting bugs)."
+    },
+    "optSupportTranslate": {
+        "message": "Giúp dịch thuật",
+        "description": "[options] Link label pointing to the Crowdin translation project."
+    },
+    "optButtonClose": {
+        "message": "Đóng",
+        "description": "[options] Close button label inside the support dialog."
     },
     "optFooterVersionCopyright": {
         "message": "Phiên bản $1 - © 2014-$2 Oleg Anashkin",

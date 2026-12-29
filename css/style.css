@@ -129,6 +129,15 @@ button, input, select, textarea {
     border-color: var(--accent-hover);
 }
 
+a.btn,
+a.btn:hover {
+    text-decoration: none;
+}
+
+a.btn-primary {
+    color: var(--accent-text);
+}
+
 .btn-secondary {
     background: var(--bg-surface);
     border-color: var(--border);
@@ -448,6 +457,7 @@ kbd {
 
 label[data-tooltip],
 button[data-tooltip],
+a[data-tooltip],
 select[data-tooltip],
 input[data-tooltip] {
     cursor: pointer;
@@ -585,6 +595,29 @@ textarea[data-tooltip] {
 
 .footer-links a:hover {
     color: var(--accent);
+}
+
+.footer-link-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font: inherit;
+    cursor: pointer;
+}
+
+.footer-link-btn:hover {
+    color: var(--accent);
+    text-decoration: underline;
+}
+
+.icon-heart {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
 }
 
 .footer-version {
@@ -1024,6 +1057,29 @@ body.popup {
     font-weight: 500;
 }
 
+.popup-footer-links {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.popup-support-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 4px;
+    border-radius: var(--radius-sm);
+    color: var(--text-muted);
+    transition: background-color 120ms ease, color 120ms ease;
+}
+
+.popup-support-link:hover {
+    background: var(--bg-hover);
+    color: var(--accent);
+    text-decoration: none;
+}
+
 /* ---------- Toast & Floating Tooltip ---------- */
 
 .toast {
@@ -1134,6 +1190,31 @@ dialog.confirm-dialog p {
     display: flex;
     justify-content: flex-end;
     gap: 8px;
+}
+
+dialog.support-dialog {
+    max-width: 420px;
+}
+
+dialog.support-dialog > p:first-of-type {
+    margin-bottom: 14px;
+}
+
+.support-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.support-links .btn {
+    flex: 1 1 auto;
+}
+
+dialog.support-dialog .support-other {
+    margin: 0 0 18px;
+    font-size: 12px;
+    color: var(--text-muted);
 }
 
 /* ---------- Responsive (Options) ---------- */

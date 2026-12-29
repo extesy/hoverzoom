@@ -186,6 +186,10 @@ function i18n() {
         const msg = chrome.i18n.getMessage(elem.getAttribute('data-i18n-tooltip'));
         if (msg) elem.setAttribute('data-tooltip', msg);
     });
+    document.querySelectorAll('[data-i18n-aria-label]').forEach(elem => {
+        const msg = chrome.i18n.getMessage(elem.getAttribute('data-i18n-aria-label'));
+        if (msg) elem.setAttribute('aria-label', msg);
+    });
 }
 
 // Viewport-clamped floating tooltip for [data-tooltip] elements (never clips inside overflow containers)

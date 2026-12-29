@@ -947,6 +947,10 @@
         "message": "HoverZoom+ पुन्हा सक्रिय करण्यासाठी खाली स्क्रोल करा किंवा पृष्ठावर कुठेही क्लिक करा!",
         "description": "[options] FAQ Answer 7"
     },
+    "optFAQ_Q8": {
+        "message": "मी Hover Zoom+ ला कसे समर्थन देऊ शकतो?",
+        "description": "[options] FAQ Question 8. Leave 'Hover Zoom+' untranslated."
+    },
     "optActionKeyTitle": {
         "message": "HoverZoom+ सक्रिय करा",
         "description": "[options] Action key title"
@@ -1086,6 +1090,30 @@
     "optFooterReportIssue": {
         "message": "त्रुटी नोंदवा",
         "description": "[options] Report a bug link in page footer"
+    },
+    "optFooterSupport": {
+        "message": "समर्थन",
+        "description": "[options] Support link in sidebar footer that opens the support dialog."
+    },
+    "optSupportTitle": {
+        "message": "Hover Zoom+ ला समर्थन द्या",
+        "description": "[options] [popup] Heading for the support dialog and tooltip for the popup support icon. Leave 'Hover Zoom+' untranslated."
+    },
+    "optSupportIntro": {
+        "message": "Hover Zoom+ 2014 पासून मोफत, ओपन सोर्स आणि कोणत्याही जाहिराती किंवा ट्रॅकिंगशिवाय उपलब्ध आहे. तुम्ही ते नियमित वापरत असाल आणि सततच्या साइट दुरुस्त्या व देखभालीसाठी मदत करू इच्छित असाल, तर खाली प्रकल्पाला समर्थन देऊ शकता.",
+        "description": "[options] Introductory paragraph in the support dialog and FAQ explaining optional ways to support the project. Leave 'Hover Zoom+' untranslated."
+    },
+    "optSupportOtherWays": {
+        "message": "मदत करण्याचे इतर मार्ग:",
+        "description": "[options] Label in the support dialog before links to non-financial ways to contribute (translating, reporting bugs)."
+    },
+    "optSupportTranslate": {
+        "message": "भाषांतरात मदत करा",
+        "description": "[options] Link label pointing to the Crowdin translation project."
+    },
+    "optButtonClose": {
+        "message": "बंद करा",
+        "description": "[options] Close button label inside the support dialog."
     },
     "optFooterVersionCopyright": {
         "message": "आवृत्ती $1 - © 2014-$2 Oleg Anashkin",
