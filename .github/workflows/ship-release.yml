@@ -41,7 +41,7 @@ concurrency:
 jobs:
   prepare:
     name: Prepare release & changelog
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     timeout-minutes: 10
     permissions:
       contents: write
@@ -162,24 +162,16 @@ jobs:
           print(f"Updated manifest.json version to {version}", flush=True)
           PY
 
-      - name: Set up Ruby for changelog generator
-        if: steps.resolve.outputs.prepared == 'true'
-        uses: ruby/setup-ruby@v1
-        with:
-          ruby-version: '3.3'
-
       - name: Generate CHANGELOG.md
         if: steps.resolve.outputs.prepared == 'true'
         env:
           VERSION: ${{ steps.resolve.outputs.release_tag }}
-          CHANGELOG_GITHUB_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          gem install --no-document github_changelog_generator
-          github_changelog_generator --future-release "$VERSION"
-          if ! grep -Fq "## [$VERSION]" CHANGELOG.md; then
-            echo "::warning::CHANGELOG.md has no '## [$VERSION]' heading (no closed issues or merged PRs since last tag?)."
-          fi
+          python3 -u .github/scripts/update_changelog.py \
+            --version "$VERSION" \
+            --notes-out "$RUNNER_TEMP/release-notes.md"
           if git diff --quiet CHANGELOG.md; then
             echo "::warning::CHANGELOG.md did not change; proceeding with manifest.json version bump only."
           fi
@@ -203,8 +195,12 @@ jobs:
           git push --atomic origin master "refs/tags/$VERSION"
           if ! gh release view "$VERSION" >/dev/null 2>&1; then
             created=0
+            NOTES_ARGS=(--generate-notes)
+            if [ -s "$RUNNER_TEMP/release-notes.md" ]; then
+              NOTES_ARGS=(--notes-file "$RUNNER_TEMP/release-notes.md")
+            fi
             for attempt in 1 2 3; do
-              if gh release create "$VERSION" --title "$VERSION" --generate-notes; then
+              if gh release create "$VERSION" --title "$VERSION" "${NOTES_ARGS[@]}"; then
                 created=1
                 break
               fi
@@ -232,7 +228,7 @@ jobs:
     needs: prepare
     if: success() && needs.prepare.outputs.prepared == 'true'
     runs-on: ubuntu-slim
-    timeout-minutes: 15
+    timeout-minutes: 20
     permissions:
       contents: write
 

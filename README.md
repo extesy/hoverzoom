@@ -20,6 +20,8 @@ Websites sometimes change their layout, which can break zooming until the extens
 
 > Please help with [localizing this extension](https://crowdin.com/project/hoverzoom) to the language you are familiar with!
 
+Hover Zoom+ is free and maintained in my spare time. If you use it regularly and want to support ongoing maintenance, you can contribute via [GitHub Sponsors](https://github.com/sponsors/extesy) or [Buy Me a Coffee](https://buymeacoffee.com/extesy).
+
 ---
 
 <a href="https://star-history.dera.page/extesy/hoverzoom?logscale&legend=bottom-right">

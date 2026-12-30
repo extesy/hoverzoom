@@ -27,8 +27,8 @@ Operational guide for fixing bugs and updating plugins in **Hover Zoom+** (Chrom
 | Option names & real semantics (many are negated!) | `_locales/en/messages.json` (`opt*` keys) |
 | Localization, store descriptions, Crowdin sync | `_locales/*/messages.json`, promo/description.txt, `promo/_locales/*/description.txt`, crowdin.yml, `.agents/references/localization.md` |
 | Domain matching, plugin registration, page-world shims | manifest.json |
-| Packaging & publishing releases (GitHub + 3 stores) | release.py, `.github/workflows/ship-release.yml`, `.github/scripts/publish_stores.py`, `.github/workflows/release.yml`, `.github/scripts/package_release.py`, `.agents/references/release.md` |
-| Issue templates, triage labels, changelog exclusions | `.github/ISSUE_TEMPLATE/`, `.github/workflows/needs-info.yml`, `.github_changelog_generator`, `/triage` skill, `.agents/references/release.md` |
+| Packaging & publishing releases (GitHub + 3 stores) | release.py, `.github/workflows/ship-release.yml`, `.github/scripts/publish_stores.py`, `.github/workflows/release-assets.yml`, `.github/scripts/package_release.py`, `.github/scripts/update_changelog.py`, `.agents/references/release.md` |
+| Issue templates, triage labels, changelog exclusions | `.github/ISSUE_TEMPLATE/`, `.github/workflows/needs-info.yml`, `.github/scripts/update_changelog.py`, `/triage` skill, `.agents/references/release.md` |
 | Live browser debugging (CDP / OMP Relay), hover reproduction | `.agents/references/debugging.md` |
 | Site-specific notes (check for the site before changing its plugin) | `.agents/references/site-notes.md` |
 
@@ -89,11 +89,11 @@ hoverZoom.prepareLink($el, [['https://a.jpg'], ['https://b.jpg']]); // Gallery -
   ```
   videourl.video[_audiourl(.audio|.audiomuted)][_subtitlesurl.subtitles]
   ```
-- Special case: `v.redd.it/<id>` URLs are rewritten to HLSPlaylist.m3u8 via hls.js (muxed video+audio so native controls work).
+- Special case: `v.redd.it/<id>` URLs (except playlists) are rewritten to HLSPlaylist.m3u8 via hls.js (muxed video+audio so native controls work).
 
 ### Lifecycle (4 steps)
 1. **Scan**: prepareImgLinks() / prepareImgLinksAsync() runs enabled plugins, pausing every 10 ms between them (runPlugins()) (also triggered by MutationObserver, scroll, and clicks). Plugins call `imgLinksPrepared(links, name)` (adds `.hoverZoomLink`, unescapes URLs, prepares captions) or call `hoverZoom.prepareLink(link, src)` lazily on hover.
-2. **Hover**: documentMouseMove() finds `.hoverZoomLink` in target ancestry. If `!imgFullSize`, schedules loadFullSizeImage() after displayDelay / displayDelayVideo (0 ms with actionKey). If imgFullSize is already set, it only calls posViewer().
+2. **Hover**: documentMouseMove() finds `.hoverZoomLink` in target ancestry. If `!imgFullSize`, schedules loadFullSizeImage() after displayDelay / displayDelayVideo (0 ms with actionKey; for displayPicFromElement() the delay counts from the hover, so a slow lookup isn't added to it). If imgFullSize is already set, it only calls posViewer().
 3. **Load**: loadFullSizeImage() creates one of:
    - `<video>` (plus a hidden synced `<audio>` if srcDetails.audioUrl is set),
    - visible `<audio controls>` over images/spectrogram.png `<img>` (standalone audio),

@@ -1,298 +1,143 @@
 var hoverZoomPlugins = hoverZoomPlugins || [];
 hoverZoomPlugins.push({
   name: 'Reddit',
-  version: '0.4',
+  version: '1.0',
   prepareImgLinks: function (callback) {
-    // https://preview.redd.it/example.png?width=640&amp;...
-    function transformPreviewUrl(url) {
-      url = url.replace('preview', 'i');
-      url = url.slice('0', url.indexOf('?'));
-      return url;
+    // sample: https://preview.redd.it/post-title-v0-vlpew6v6z7ai1.jpeg?width=640&crop=smart&auto=webp&s=...
+    //   full: https://i.redd.it/vlpew6v6z7ai1.jpeg
+    function getFullImage(url) {
+      return url?.replace(/\/\/(?:cf\.)?preview\.redd\.it\/(?:[^?]*-)?(\w+\.\w+)\?.*/, '//i.redd.it/$1');
     }
 
-    // https://external-preview.redd.it/example.jpg?width=640...
-    function transformExternalPreviewUrl(url) {
-      if (url.indexOf('&amp') !== -1) {
-        url = url.replaceAll('&amp%3B', '&');
-        url = url.replaceAll('&amp;', '&');
-      }
-      return url;
-    }
+    // The functions below return a list of pictures and videos, each one is a list of alternative URLs
 
-    $('.hoverZoomLink').each(function () {
-      let _this = $(this);
-      if (options.filterNSFW && _this.parents('.over18').length) {
-        _this.removeClass('hoverZoomLink');
-      }
-      _this.data().hoverZoomCaption = _this.parent().find('a.title').text();
-    });
-
-    $('.Post').one('mouseover', function() {
-      var post = $(this);
-
-      var gallery = post.find('ul');
-      if (gallery.length > 0) {
-        // Remove default hoverzoom processing to avoid gallery being processed as single image
-        post.find('.hoverZoomLink').each(function() {
-          $(this).removeClass('hoverZoomLink');
-        })
-
-        var items = gallery.find('img');
-
-        var src = [];
-        items.each(function() {
-          var item = $(this)
-          src.push([transformPreviewUrl(item.attr('src'))]);
+    // Reddit often blocks this request in the new design
+    async function fetchGallery(id) {
+      const response = await fetch(`${location.origin}/comments/${id}/.json?raw_json=1`);
+      const [listing] = await response.json();
+      const { gallery_data, media_metadata } = listing.data.children[0].data;
+      return gallery_data?.items
+        .filter(({ media_id }) => media_metadata[media_id].status === 'valid')
+        .map(({ media_id }) => {
+          const { m, s } = media_metadata[media_id];
+          const url = `https://i.redd.it/${media_id}.${m.replace('image/', '')}`;
+          // GIFs can be very large (50+ MB), reddit's mp4 version is much smaller
+          return options.zoomVideos && s?.mp4 ? [s.mp4, url] : [url];
         });
-
-        hoverZoom.prepareLink(gallery, src);
-      }
-
-      var img = post.find('img.ImageBox-image');
-      if (img.length > 0) {
-        var src = img.attr('src');
-
-        switch (src.slice(8, src.indexOf('.'))) {
-        case 'preview':
-          src = transformPreviewUrl(src);
-          break;
-        case 'external-preview':
-          src = transformExternalPreviewUrl(src);
-        }
-
-        hoverZoom.prepareLink(img, src);
-      }
-    });
-
-    $('a[href*="//external-preview.redd.it/"]').each(function () {
-      const post = $(this);
-      let href = post.attr('href');
-
-      href = transformExternalPreviewUrl(href)
-      post.attr('href', href);
-      post.data('hoverZoomSrc', [href]);
-    });
-
-    $('a.outbound.thumbnail, a.outbound.title').one('mouseover', function () {
-      var link = this;
-      if (link.href.indexOf('reddit.com') !== -1) return;
-      if (!link.classList.contains('hoverZoomLink')) {
-        hoverZoom.prepareFromDocument($(link), link.href, function (doc) {
-          var meta = doc.querySelector('meta[property="og:image"][content]');
-          if (meta && !link.classList.contains('hoverZoomLink')) {
-            return meta.content;
-          } else {
-            return false;
-          }
-        });
-      }
-    });
-
-    // To load Image from thumbnail in searches in sh.reddit
-    $('faceplate-tracker[data-faceplate-tracking-context*="post_thumbnail"]').each(function () {
-      let img = $(this);
-      let url = this.children[0].href;
-      chrome.runtime.sendMessage({action:'ajaxRequest', url: url, method: 'GET'}, function(data) {
-        let doc = document.implementation.createHTMLDocument();
-        doc.body.innerHTML = data;
-
-        let post = $(doc.querySelector('shreddit-post'));
-        let link = post.attr('content-href');
-        let type = post.attr('post-type');
-        if (link.search('.gifv') != -1) { type = 'video' }
-
-        switch (type) {
-          case 'video': {
-            let title = post.attr('post-title');
-            img.data('hoverZoomSrc', [link + '/DASH_480.mp4', link + '/DASH_360.mp4']);
-            if (link.search('.gifv') != -1) {
-              img.data('hoverZoomSrc', [link.replace(/\.gifv?/, '.mp4'), link.replace(/\.gifv?/, '.webm')]);
-            }
-            img.data('hoverZoomCaption', [title]);
-            img.addClass('hoverZoomLink');
-            return
-          }
-          case 'gallery': {
-            let galleryid = post.attr('id');
-            $.get(galleryJsonUrl(galleryid), data => processGalleryResponse(img, data));
-            return
-          }
-          case 'link': 
-            link = post.find('img[src*="external-preview.redd.it"]:first').attr('src');
-            break
-          default:
-            break
-          }
-          hoverZoom.prepareLink(img, link);
-      });
-    });
-
-    // Supports embedded images in sh.reddit
-    $('img[class*="max-w-[240px] min-w-[20px]"][src*="//preview.redd.it"]').one('mouseover', function () {
-      const post = $(this);
-      let link = post.attr('src');
-      hoverZoom.prepareLink(post, link);
-    });
-
-    // Supports images in sh.reddit
-    $('shreddit-post[content-href*="//i.redd.it"]').one('mouseover', function () {
-      const post = $(this);
-      let link = post.attr('content-href');
-      // Thumbnail selector changes if we're in card view or compact view
-      let thumbnail = (post.attr('view-type') === 'compactView') ? post.find('div[slot*="thumbnail"] > div') : post.find('img.i18n-post-media-img');    
-      hoverZoom.prepareLink(thumbnail, link);
-    });
-
-    // Supports videos in sh.reddit card view 
-    $('shreddit-player-2').one('mouseover', function () {
-      const post = $(this);
-      let src = post.attr('src');
-      let packagedMedia = post.attr('packaged-media-json');
-
-      if (packagedMedia) {
-        src = 'https://' + packagedMedia.match(/"source":{"url":".*(packaged-media.redd.it\/.*)","dimensions"/)[1];
-      }
-      hoverZoom.prepareLink(post, src);
-    });
-    
-    var promises = [];
-
-    $('div[data-url*="//i.redd.it/"], div[data-url*="//i.reddituploads.com/"]').each(function () {
-      var post = $(this);
-      var link = post.attr('data-url');
-      var title = post.find('a.title').text();
-      post.find('a.thumbnail,a.title').each(function () {
-        var img = $(this);
-        img.data('hoverZoomSrc', [link]);
-        img.data('hoverZoomCaption', [title]);
-        promises.push(Promise.resolve(img));
-      });
-    });
-
-    // /by_id/ is blocked by Reddit, so use /comments/ which accepts a bare post id (without t3_ prefix)
-    function galleryJsonUrl(id) {
-      return '/comments/' + id.replace(/^t3_/, '') + '/.json?raw_json=1';
     }
 
-    function processGalleryResponse(post, data) {
-      // /comments/ returns [postListing, commentsListing]
-      if (Array.isArray(data)) data = data[0];
-      if (data && data.data) {
-        var gallery_data = data.data.children[0].data.gallery_data;
-        var media_metadata = data.data.children[0].data.media_metadata;
-        if (gallery_data != null && media_metadata != null) {
-          var items = gallery_data.items;
-          var src = items
-            .filter(item => media_metadata[item.media_id].status === 'valid')
-            .map(item => {
-              let media = media_metadata[item.media_id];
-              let url = 'https://i.redd.it/' + item.media_id + '.' + media.m.substring(6);
-              // GIFs can be very large (50+ MB), reddit's mp4 version is much smaller
-              return options.zoomVideos && media.s?.mp4 ? [media.s.mp4, url] : [url];
-            });
-          var img = post.find('a.title');
-          if (img.length === 0)
-            img = post.find('a.thumbnail');
-          if (img.length === 0)
-            img = post;
-          hoverZoom.prepareLink(img, src);
-          post.data().hoverZoomMouseOver = false;
-        }
+    // post: <shreddit-post> of the new design
+    async function getPostMedia(post) {
+      const images = [...post.querySelectorAll('gallery-carousel li:has(img)')].map(page => page.querySelector('img'));
+      if (images.length) {
+        const media = images.map(img => [getFullImage(img.getAttribute('src') || img.getAttribute('data-lazy-src'))]);
+        if (!options.zoomVideos || !media.some(([url]) => url.endsWith('.gif'))) return media;
+        // the page doesn't have mp4 versions of GIFs
+        const id = post.querySelector('gallery-carousel').getAttribute('post-id').replace('t3_', '');
+        const mp4 = await fetchGallery(id).catch(() => null);
+        return mp4?.length === media.length ? mp4 : media;
       }
+
+      const video = options.zoomVideos && post.querySelector('shreddit-player')?.getAttribute('src');
+      const href = post.getAttribute('content-href') || '';
+      const isMedia = /\/\/[iv]\.redd\.it\/|\/[^/:]+\.(?:gif|jpe?g|png|webp)$/i.test(href);
+      const urls = [video, isMedia && href].filter(Boolean);
+      return urls.length ? [urls] : [];
     }
 
-    $('div[data-url*="//www.reddit.com/gallery/"]').one('mouseover', function () {
-      let post = $(this);
-      if (post.data().hoverZoomMouseOver) return;
-      post.data().hoverZoomMouseOver = true;
-      let link = post.attr('data-url');
-      var galleryid = link.substring(link.lastIndexOf('/') + 1);
-      $.get(galleryJsonUrl(galleryid), data => processGalleryResponse(post, data));
-    });
+    const isFiltered = element => options.filterNSFW && element.closest('.over18');
 
-    $('a[href*="//www.reddit.com/gallery/"]').one('mouseover', function () {
-      let post = $(this);
-      if (post.data().hoverZoomMouseOver) return;
-      post.data().hoverZoomMouseOver = true;
-      let link = post.attr('href');
-      let galleryid = link.substring(link.lastIndexOf('/') + 1);
-      $.get(galleryJsonUrl(galleryid), data => processGalleryResponse(post, data));
-    });
-    
-    $('div[data-is-gallery=true]').one('mouseover', function () {
-      let post = $(this);
-      if (post.data().hoverZoomMouseOver) return;
-      post.data().hoverZoomMouseOver = true;
-      let galleryid = post.attr('data-fullname');
-      $.get(galleryJsonUrl(galleryid), data => processGalleryResponse(post, data));
-    });
-    
-    // supports sh.reddit compact view galleries
-    $('shreddit-post[content-href*="//www.reddit.com/gallery/"]').one('mouseover', function () {
-      let post = $(this);
-      if (post.data().hoverZoomMouseOver || post.attr('view-type') === "cardView") return;
-      post.data().hoverZoomMouseOver = true;
-      let galleryid = post.attr('id');
-      let thumbnail = post.find('div[slot*="thumbnail"] > div'); //finds thumbnail
-      $.get(galleryJsonUrl(galleryid), data => processGalleryResponse(thumbnail, data));
-    });
+    // getMedia returns { media, index, caption }
+    function onHover(selector, getMedia) {
+      $(document).on('mouseenter.hzReddit', selector, async function () {
+        const link = $(this), data = link.data();
+        if (data.hoverZoomSrc || data.hoverZoomLoading || isFiltered(this)) return;
+        data.hoverZoomLoading = true;
+        const { media, index = 0, caption } = await getMedia(this).finally(() => data.hoverZoomLoading = false);
+        if (!media?.length) return;
 
-    // supports sh.reddit card view galleries
-    $('gallery-carousel').one('mouseover', function () {
-      let post = $(this);
-      if (post.data().hoverZoomMouseOver) return;
-      post.data().hoverZoomMouseOver = true;
-      let galleryid = post.attr('post-id');
-      $.get(galleryJsonUrl(galleryid), data => processGalleryResponse(post, data));
-    });
-
-    $('div[data-url*="//v.redd.it/"], shreddit-post[content-href*="//v.redd.it/"], shreddit-post[content-href*="https://i.imgur.com/"]').each(function () {
-      let post = $(this);
-      let link = post.attr('data-url') || post.attr('content-href');
-      let title = post.find('a.title').text() || post.attr('post-title');
-      let hoverTargets =  post.attr('data-url') ? 'a.thumbnail,a.title' : 'div[slot*="thumbnail"] > div'
-      post.find(hoverTargets).each(function() {
-        let img = $(this);
-        // Use /DASH_600_K as a default if for any reason the ajax request below doesn't find a valid link
-        // In case of imgur link, replace .gifv with .mp4 or .webm
-        img.data('hoverZoomSrc', [link + '/DASH_600_K',link.replace(/\.gifv?/, '.mp4'),link.replace(/\.gifv?/, '.webm')]);
-        img.data('hoverZoomCaption', [title]);
-
-        promises.push(new Promise(function (resolve, reject) {
-          chrome.runtime.sendMessage(
-            { action:'ajaxRequest', url: link + '/DASHPlaylist.mpd', method: 'GET' },
-            function (xml) {
-              try {
-                let xmlDoc = (new DOMParser()).parseFromString(xml, 'application/xml');
-                let highestRes = [].slice.call(xmlDoc.querySelectorAll('Representation[frameRate]'))
-                  .sort(function (r1, r2) {
-                    let w1 = parseInt(r1.getAttribute('width')), w2 = parseInt(r2.getAttribute('width'));
-                    return w1 > w2 ? -1 : (w1 < w2 ? 1 : 0);
-                  })
-                  .find(function (repr) { return !!repr.querySelector('BaseURL'); });
-
-                if (highestRes) {
-                  let baseUrl = highestRes.querySelector('BaseURL').textContent.trim();
-                  img.data('hoverZoomSrc', [baseUrl.indexOf('//') !== -1 ? baseUrl : link + '/' + baseUrl]);
-                }
-
-                let audio = xmlDoc.querySelector('Representation[audioSamplingRate]'),
-                  audioUrl = audio ? audio.querySelector('BaseURL').textContent.trim() : undefined;
-                if (audioUrl) {
-                  img.data('hoverZoomAudioSrc', [audioUrl.indexOf('//') !== -1 ? audioUrl : link + '/' + audioUrl]);
-                }
-
-                resolve(img);
-              } catch (err) {
-                reject(err);
-              }
-          });
-        }));
+        if (media.length > 1) Object.assign(data, { hoverZoomGallerySrc: media, hoverZoomGalleryIndex: index });
+        Object.assign(data, { hoverZoomSrc: media[index], hoverZoomCaption: caption });
+        link.addClass('hoverZoomLink');
+        hoverZoom.displayPicFromElement(link);
       });
+    }
+
+    $(document).off('.hzReddit');
+
+    // New design: feed and post page
+    onHover('gallery-carousel li, shreddit-player, img.i18n-post-media-img, [data-testid="post-thumbnail"]', async target => {
+      const post = target.closest('shreddit-post, shreddit-ad-post');
+      if (!post) return {};
+      const pages = [...post.querySelectorAll('gallery-carousel li:has(img)')];
+      return { media: await getPostMedia(post), index: Math.max(pages.indexOf(target), 0), caption: post.getAttribute('post-title') };
     });
 
-    Promise.all(promises.map(function (p) {
-      return p.catch(function(err) { console.error('Error initializing reddit image', err); });
-    })).then(function (res) { callback($(res), this.name); })
+    // New design: search results only have a preview, the media is in the post's page
+    onHover('[data-testid="search_post_thumbnail"], .search-media-post-image', async target => {
+      const response = await fetch(target.closest('a').href);
+      const post = new DOMParser().parseFromString(await response.text(), 'text/html').querySelector('shreddit-post');
+      if (!post) return {};
+      let media = await getPostMedia(post);
+      const preview = getFullImage(post.querySelector('img[src*="preview.redd.it"]')?.getAttribute('src'));
+      if (!media.length && preview) media = [[preview]];
+      return { media, caption: post.getAttribute('post-title') };
+    });
+
+    // New design: images in comments
+    onHover('shreddit-comment img[src*="//preview.redd.it/"]', async target => ({ media: [[target.src]] }));
+
+    // Old design: titles and thumbnails link to the media, so most of them are handled by other plugins
+    const getCaption = link => $(link).parent().find('a.title').text();
+
+    onHover('a[href*="reddit.com/gallery/"]', async target => ({
+      media: await fetchGallery(target.href.match(/\/gallery\/(\w+)/)[1]),
+      caption: getCaption(target)
+    }));
+
+    $(document).on('mouseenter.hzReddit', 'a.outbound.thumbnail, a.outbound.title', function () {
+      const link = $(this), data = link.data();
+      if (link.hasClass('hoverZoomLink') || data.hoverZoomRequested || isFiltered(this) || this.href.includes('reddit.com')) return;
+      data.hoverZoomRequested = true;
+      hoverZoom.prepareFromDocument(link, this.href, doc =>
+        !link.hasClass('hoverZoomLink') && doc.querySelector('meta[property="og:image"][content]')?.content);
+    });
+
+    callback($('a[href*="//v.redd.it/"], a[href*="//i.reddituploads.com/"]').each(function () {
+      $(this).data().hoverZoomSrc = [this.href];
+    }), this.name);
+
+    // Encoded ampersands break the signature
+    $('a[href*="//external-preview.redd.it/"][href*="&amp"]').each(function () {
+      $(this).data().hoverZoomSrc = [this.href.replace(/&amp(?:;|%3B)/g, '&')];
+    });
+
+    $('a.title.hoverZoomLink, a.thumbnail.hoverZoomLink').each(function () {
+      $(this).data().hoverZoomCaption = getCaption(this);
+    });
+    if (options.filterNSFW) $('.over18 .hoverZoomLink').removeClass('hoverZoomLink');
+
+    if (!this.viewerObserver) {
+      this.viewerObserver = new MutationObserver(() => this.syncSiteVideo());
+      this.viewerObserver.observe(document.body, { childList: true });
+    }
+  },
+
+  // Pauses the video in the feed while HZ+ displays it
+  syncSiteVideo: function () {
+    const viewer = document.getElementById('hzViewer');
+    if (!viewer) return;
+    this.viewerObserver.observe(viewer, { childList: true });
+
+    if (viewer.querySelector('video')) {
+      const video = hoverZoom.currentLink?.[0]?.shadowRoot?.querySelector('video');
+      if (video && !video.paused) {
+        video.pause();
+        this.pausedVideo = video;
+      }
+    } else if (this.pausedVideo) {
+      this.pausedVideo.play().catch(() => {});
+      this.pausedVideo = null;
+    }
   }
 });

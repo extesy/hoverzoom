@@ -215,6 +215,38 @@ function setupResetButton() {
     });
 }
 
+async function openOptionsPage(hash = '') {
+    const baseUrl = chrome.runtime.getURL('html/options.html');
+    const url = hash ? `${baseUrl}${hash}` : baseUrl;
+    try {
+        const tabs = await chrome.tabs.query({ url: `${baseUrl}*` });
+        if (tabs.length > 0) {
+            const tab = tabs[0];
+            const updateProps = hash ? { url, active: true } : { active: true };
+            await chrome.tabs.update(tab.id, updateProps);
+            if (tab.windowId !== undefined) {
+                await chrome.windows.update(tab.windowId, { focused: true });
+            }
+        } else {
+            await chrome.tabs.create({ url });
+        }
+    } catch {
+        await chrome.tabs.create({ url });
+    } finally {
+        window.close();
+    }
+}
+
+function bindFooterLink(id, hash = '') {
+    const link = document.getElementById(id);
+    if (!link) return;
+    link.addEventListener('click', event => {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        openOptionsPage(hash);
+    });
+}
+
 function onMessage(message) {
     if (message.action === 'optionsChanged' && message.options) {
         options = message.options;
@@ -231,5 +263,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     document.getElementById('chkExcludeSite').addEventListener('change', () => saveOptions());
     setupResetButton();
+    bindFooterLink('aMoreOptions');
+    bindFooterLink('aSupport', '#support');
     chrome.runtime.onMessage.addListener(onMessage);
 });

@@ -40,6 +40,12 @@
                     <a target="_blank" rel="noopener noreferrer" href="https://github.com/extesy/hoverzoom/" data-i18n="optFooterSourceCode"></a>
                     <a target="_blank" rel="noopener noreferrer" href="https://github.com/extesy/hoverzoom/blob/master/CHANGELOG.md" data-i18n="optFooterChangelog"></a>
                     <a id="lnkReportIssue" target="_blank" rel="noopener noreferrer" href="https://github.com/extesy/hoverzoom/issues" data-i18n="optFooterReportIssue"></a>
+                    <button type="button" id="btnSupport" class="footer-link-btn" command="show-modal" commandfor="dlgSupport">
+                        <svg class="icon-heart" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M8 13.7s-5.5-3.4-5.5-7.2A3.25 3.25 0 0 1 8 4.4a3.25 3.25 0 0 1 5.5 2.1c0 3.8-5.5 7.2-5.5 7.2Z"/>
+                        </svg>
+                        <span data-i18n="optFooterSupport"></span>
+                    </button>
                 </div>
                 <p id="version" class="footer-version"></p>
             </div>
@@ -817,6 +823,19 @@
                         <p class="faq-question" data-i18n="optFAQ_Q7"></p>
                         <p class="faq-answer" data-i18n="optFAQ_A7"></p>
                     </div>
+                    <div class="faq-item">
+                        <p class="faq-question" data-i18n="optFAQ_Q8"></p>
+                        <p class="faq-answer" data-i18n="optSupportIntro"></p>
+                        <div class="faq-answer">
+                            <a href="https://buymeacoffee.com/extesy" target="_blank" rel="noopener noreferrer">Buy Me a Coffee</a>
+                            <span>·</span>
+                            <a href="https://github.com/sponsors/extesy" target="_blank" rel="noopener noreferrer">GitHub Sponsors</a>
+                            <span>·</span>
+                            <a href="https://crowdin.com/project/hoverzoom" target="_blank" rel="noopener noreferrer" data-i18n="optSupportTranslate"></a>
+                            <span>·</span>
+                            <a href="https://github.com/extesy/hoverzoom/issues" target="_blank" rel="noopener noreferrer" data-i18n="optFooterReportIssue"></a>
+                        </div>
+                    </div>
                 </div>
             </section>
         </main>
@@ -828,6 +847,24 @@
         <div class="dialog-actions">
             <button type="button" class="btn btn-secondary" command="close" commandfor="dlgResetConfirm" data-i18n="optButtonCancel"></button>
             <button type="button" id="btnResetConfirm" class="btn btn-danger" data-i18n="optButtonReset"></button>
+        </div>
+    </dialog>
+
+    <dialog id="dlgSupport" class="confirm-dialog support-dialog" aria-labelledby="dlgSupportTitle">
+        <h3 id="dlgSupportTitle" data-i18n="optSupportTitle"></h3>
+        <p data-i18n="optSupportIntro"></p>
+        <div class="support-links">
+            <a class="btn btn-primary" href="https://buymeacoffee.com/extesy" target="_blank" rel="noopener noreferrer">Buy Me a Coffee</a>
+            <a class="btn btn-secondary" href="https://github.com/sponsors/extesy" target="_blank" rel="noopener noreferrer">GitHub Sponsors</a>
+        </div>
+        <p class="support-other">
+            <span data-i18n="optSupportOtherWays"></span>
+            <a href="https://crowdin.com/project/hoverzoom" target="_blank" rel="noopener noreferrer" data-i18n="optSupportTranslate"></a>
+            <span>·</span>
+            <a href="https://github.com/extesy/hoverzoom/issues" target="_blank" rel="noopener noreferrer" data-i18n="optFooterReportIssue"></a>
+        </p>
+        <div class="dialog-actions">
+            <button type="button" class="btn btn-secondary" command="close" commandfor="dlgSupport" data-i18n="optButtonClose"></button>
         </div>
     </dialog>
 

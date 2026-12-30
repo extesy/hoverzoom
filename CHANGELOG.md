@@ -1,5 +1,49 @@
 # Changelog
 
+## [1.2.0](https://github.com/extesy/hoverzoom/tree/1.2.0) (2026-12-29)
+
+[Full Changelog](https://github.com/extesy/hoverzoom/compare/1.1.22...1.2.0)
+
+**Fixed bugs:**
+
+- \[Bug\]: Copy keybing often failing [\#1825](https://github.com/extesy/hoverzoom/issues/1825)
+- \[Bug\]: Not working in facebook albums [\#1690](https://github.com/extesy/hoverzoom/issues/1690)
+- \[Bug\]: Up and Down keyboard arrow keys don't work on www.old.reddit.com when Hover Zoom is enabled and an image/video is enlarged [\#1676](https://github.com/extesy/hoverzoom/issues/1676)
+- \[Bug\]: Key presses for this extension's key bindings propagate outside the extension [\#1666](https://github.com/extesy/hoverzoom/issues/1666)
+- \[Bug\]: Broken on Reddit search [\#1661](https://github.com/extesy/hoverzoom/issues/1661)
+- \[Bug\]: Youtube is not showing a video preview on hovering [\#1644](https://github.com/extesy/hoverzoom/issues/1644)
+- \[Bug\]: hover zoom not working on all shein pages/ items [\#1619](https://github.com/extesy/hoverzoom/issues/1619)
+- 403 Forbidden Error randomly occurring on Flickr [\#1488](https://github.com/extesy/hoverzoom/issues/1488)
+- YouTube Subscriptions freezes and stutters crazily the farther down you go [\#1425](https://github.com/extesy/hoverzoom/issues/1425)
+- HoverZoom+ doesn't respect the show picture delay. [\#1388](https://github.com/extesy/hoverzoom/issues/1388)
+
+**Closed issues:**
+
+- \[Website\]: RedNote [\#1777](https://github.com/extesy/hoverzoom/issues/1777)
+- \[Website\]: bid416.com [\#1748](https://github.com/extesy/hoverzoom/issues/1748)
+- Add support for : WhatsApp Web [\#1446](https://github.com/extesy/hoverzoom/issues/1446)
+- Add support for : anilist.co & livechart.me [\#1166](https://github.com/extesy/hoverzoom/issues/1166)
+- hoverzoom not zooming on images from CarGurus.com [\#267](https://github.com/extesy/hoverzoom/issues/267)
+- Request: gyazo [\#20](https://github.com/extesy/hoverzoom/issues/20)
+
+**Merged pull requests:**
+
+- Add livechart.me plugin [\#1879](https://github.com/extesy/hoverzoom/pull/1879) ([Nagalekha](https://github.com/Nagalekha))
+- Add bid416 plugin [\#1878](https://github.com/extesy/hoverzoom/pull/1878) ([Nagalekha](https://github.com/Nagalekha))
+
+**Other changes:**
+
+- Close popup menu when opening options from it. ([ee8d5f1](https://github.com/extesy/hoverzoom/commit/ee8d5f1bb5527ffde411b294f54696a385fd1cc5))
+- Add sponsorship links. ([2bf61ac](https://github.com/extesy/hoverzoom/commit/2bf61ac5e1dd7be4d2c91a5d79b8fb802fb58bab))
+- Update gitlab plugin ([68ab96d](https://github.com/extesy/hoverzoom/commit/68ab96dcb4b7d0ff0aa1ef9bbf89ae1fcda5e123))
+- Improve albums support on facebook ([4b9fdfb](https://github.com/extesy/hoverzoom/commit/4b9fdfb1a7ce77edfa81f2a3031966e09e843eb0))
+- Remove unnecessary page hooks ([cb694d0](https://github.com/extesy/hoverzoom/commit/cb694d0d8f58a5abd0ac9ea995399c455aff7e97))
+- Fix video albums on reddit getting stuck ([7c4e8f1](https://github.com/extesy/hoverzoom/commit/7c4e8f1f2841a0efd404b73864d30fe60baed0b0))
+- Don't ask for image details if turned off ([ea230a6](https://github.com/extesy/hoverzoom/commit/ea230a61eab5281be88cc58f25679c6670f4d057))
+- Add support for facebook stories and multi-image posts ([3bd7461](https://github.com/extesy/hoverzoom/commit/3bd74619f11ce0c6cde8fbd8fe62c2f908f6db47))
+- Remove favicon parameters ([7c40e78](https://github.com/extesy/hoverzoom/commit/7c40e7824e88647d8fbf31d0352070f308aa1403))
+- Simplify facebook plugin to improve maintenance ([8d47321](https://github.com/extesy/hoverzoom/commit/8d47321d8b41e0dacc4b9f04c6428130f5ed5ce2))
+
 ## [1.1.22](https://github.com/extesy/hoverzoom/tree/1.1.22) (2026-12-26)
 
 [Full Changelog](https://github.com/extesy/hoverzoom/compare/1.1.21...1.1.22)
@@ -18,8 +62,6 @@
 
 **Closed issues:**
 
-- Consider MITNCAI-1.0 - same idea as MITNC, generalized to all closed-model AI providers [\#1867](https://github.com/extesy/hoverzoom/issues/1867)
-- Congrats: extesy/hoverzoom is \#3 in JavaScript \(\#11 overall\) on MITNC Pulse [\#1866](https://github.com/extesy/hoverzoom/issues/1866)
 - \[Website\]: Weidian [\#1809](https://github.com/extesy/hoverzoom/issues/1809)
 - \[Website\]: shopgoodwill.com [\#1771](https://github.com/extesy/hoverzoom/issues/1771)
 - \[Website\]: archive.gamehistory.org [\#1722](https://github.com/extesy/hoverzoom/issues/1722)
@@ -81,7 +123,6 @@
 
 **Closed issues:**
 
-- \[Website\]: facebook [\#1841](https://github.com/extesy/hoverzoom/issues/1841)
 - \[Website\]: Gemini Images Gallery [\#1769](https://github.com/extesy/hoverzoom/issues/1769)
 - \[Website\]: ChatGPT Images Gallery [\#1768](https://github.com/extesy/hoverzoom/issues/1768)
 
@@ -145,7 +186,6 @@
 - \[Bug\]: If I disable the "Use mousewheel to navigate albums" toggle, I can't zoom the image [\#1746](https://github.com/extesy/hoverzoom/issues/1746)
 - \[Bug\]: doesn't work in yandex images [\#1692](https://github.com/extesy/hoverzoom/issues/1692)
 - \[Bug\]: Doesn't recognize albums containing multiple artworks in homepage of Pixiv.net [\#1689](https://github.com/extesy/hoverzoom/issues/1689)
-- \[Bug\]: Imgur.com video hover doesn't work [\#1682](https://github.com/extesy/hoverzoom/issues/1682)
 - \[Bug\]: Twitter images only using :large instead of :orig [\#1674](https://github.com/extesy/hoverzoom/issues/1674)
 - \[Bug\]: Redgifs Not Working with Hover Zoom+ \(NSFW\) [\#1670](https://github.com/extesy/hoverzoom/issues/1670)
 - \[Bug\]: Duplicate video controls [\#1566](https://github.com/extesy/hoverzoom/issues/1566)
@@ -155,7 +195,6 @@
 - \[Bug\] Threads: video zoom triggers when hovering blank space near the video [\#1788](https://github.com/extesy/hoverzoom/issues/1788)
 - \[Bug\] Threads: video posts don't zoom \(and overlay-wrapped media\) [\#1787](https://github.com/extesy/hoverzoom/issues/1787)
 - \[Website\]: New plugin request: threads.com [\#1784](https://github.com/extesy/hoverzoom/issues/1784)
-- \[Website\]: Please add plug-in support for nhentai.net \[NSFW\] [\#1718](https://github.com/extesy/hoverzoom/issues/1718)
 
 **Merged pull requests:**
 
@@ -297,12 +336,6 @@
 
 - Right-clicking dismisses zoomed image instead of showing right-click menu [\#470](https://github.com/extesy/hoverzoom/issues/470)
 
-**Fixed bugs:**
-
-- advices [\#1695](https://github.com/extesy/hoverzoom/issues/1695)
-- \[Bug\]: Not much size difference [\#1691](https://github.com/extesy/hoverzoom/issues/1691)
-- \[Bug\]: Performance Issue on specific Naver cafe. \(cafe.naver.com\) [\#1683](https://github.com/extesy/hoverzoom/issues/1683)
-
 **Closed issues:**
 
 - \[Website\]: printables.com [\#1705](https://github.com/extesy/hoverzoom/issues/1705)
@@ -319,10 +352,8 @@
 
 **Fixed bugs:**
 
-- \[Bug\]: pixiv open image in a new tab doesn't work [\#1681](https://github.com/extesy/hoverzoom/issues/1681)
 - \[Bug\]: Hoverzoom breaks formatting on Firefox XML pages [\#1672](https://github.com/extesy/hoverzoom/issues/1672)
 - \[Website\]: https://www.behance.net/ [\#1667](https://github.com/extesy/hoverzoom/issues/1667)
-- \[Bug\]: Albums don't work [\#1663](https://github.com/extesy/hoverzoom/issues/1663)
 - kleinanzeigen.de does not work again [\#1533](https://github.com/extesy/hoverzoom/issues/1533)
 
 **Closed issues:**
@@ -346,7 +377,6 @@
 **Fixed bugs:**
 
 - \[Bug\]: The "Open Image in a New Tab" action sometimes opens new tabs in subpar locations [\#1649](https://github.com/extesy/hoverzoom/issues/1649)
-- \[Bug\]: I can't install the extension as keep getting 'Installation aborted because the add-on appears to be corrupt' bug. [\#1646](https://github.com/extesy/hoverzoom/issues/1646)
 - \[Bug\]: It will cause a second refresh when entering the page of bilibili.com [\#1640](https://github.com/extesy/hoverzoom/issues/1640)
 - \[Bug\]: Not working on DuckDuckGo Image Searches in Chrome [\#1630](https://github.com/extesy/hoverzoom/issues/1630)
 
@@ -399,7 +429,6 @@
 
 **Implemented enhancements:**
 
-- \[Feature or Bug\]: "... could not be installed because ... not compatible with Firefox 128.10.0" [\#1623](https://github.com/extesy/hoverzoom/issues/1623)
 - \[Feature\]: Optionally disable looping of the images in a multi-image album. [\#1618](https://github.com/extesy/hoverzoom/issues/1618)
 
 **Merged pull requests:**
@@ -419,10 +448,6 @@
 
 - \[Feature\]: Firefox browser lacks quick image copying operations compared to Google browser. [\#1607](https://github.com/extesy/hoverzoom/issues/1607)
 
-**Fixed bugs:**
-
-- \[Compabilite\]: Floorp 128.9.0 Alternative Firefox [\#1609](https://github.com/extesy/hoverzoom/issues/1609)
-
 **Merged pull requests:**
 
 - Fix copy image and copy image url [\#1608](https://github.com/extesy/hoverzoom/pull/1608) ([LiliaDoe](https://github.com/LiliaDoe))
@@ -430,10 +455,6 @@
 ## [1.1.2](https://github.com/extesy/hoverzoom/tree/1.1.2) (2025-04-05)
 
 [Full Changelog](https://github.com/extesy/hoverzoom/compare/1.1.1...1.1.2)
-
-**Fixed bugs:**
-
-- \[Bug\]: viewed pictures are not being added to history [\#1603](https://github.com/extesy/hoverzoom/issues/1603)
 
 **Merged pull requests:**
 
@@ -458,7 +479,6 @@
 
 - \[Bug\]: Hoverzoom is no longer showing images full size when locking the image on the screen [\#1586](https://github.com/extesy/hoverzoom/issues/1586)
 - \[Bug\]: Save image doesn't work on Pixiv [\#1585](https://github.com/extesy/hoverzoom/issues/1585)
-- \[Bug\]: Firefox 136.0.2 and Hoverzoom 1.1.0 now doesn't show icon in address bar. [\#1578](https://github.com/extesy/hoverzoom/issues/1578)
 - This extension is no longer available because it doesn't follow best practices for Chrome extensions. [\#1564](https://github.com/extesy/hoverzoom/issues/1564)
 - "Save as" hotkey assigns no longer works [\#978](https://github.com/extesy/hoverzoom/issues/978)
 

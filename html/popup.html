@@ -26,7 +26,14 @@
             </svg>
             <span data-i18n="optButtonReset"></span>
         </button>
-        <a id="aMoreOptions" href="options.html" target="_blank" data-i18n="popMoreOptions"></a>
+        <div class="popup-footer-links">
+            <a id="aSupport" class="popup-support-link" href="options.html#support" target="_blank" data-i18n-tooltip="optSupportTitle" data-i18n-aria-label="optSupportTitle">
+                <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M8 13.7s-5.5-3.4-5.5-7.2A3.25 3.25 0 0 1 8 4.4a3.25 3.25 0 0 1 5.5 2.1c0 3.8-5.5 7.2-5.5 7.2Z"/>
+                </svg>
+            </a>
+            <a id="aMoreOptions" href="options.html" target="_blank" data-i18n="popMoreOptions"></a>
+        </div>
     </footer>
     <div id="msgtxt" class="toast" role="status" aria-live="polite"></div>
     <script src="../js/tools.js"></script>

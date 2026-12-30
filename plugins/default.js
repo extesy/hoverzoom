@@ -1,7 +1,7 @@
 var hoverZoomPlugins = hoverZoomPlugins || [];
 hoverZoomPlugins.push({
     name: 'Default',
-    version:'0.7',
+    version:'0.8',
     prepareImgLinks: function (callback) {
         const res = [];
         const reVideos = /\/[^:\/]*[^:]\.(?:3gpp|m4v|mkv|mp4|ogv|webm)(?:[\?#].*)?(?:\/)?$/i
@@ -9,7 +9,8 @@ hoverZoomPlugins.push({
         const rePlaylists = /\/[^:\/]*[^:]\.(?:m3u8)(?:[\?#].*)?(?:\/)?$/i
         const reAudios = /\/[^:\/]*[^:]\.(?:flac|m4a|mp3|oga|ogg|opus|wav)(?:[\?#].*)?(?:\/)?$/i
 
-        $('a[href]').filter(function () {
+        // "#..." links stay on this page, even if its own address looks like an image
+        $('a[href]:not([href^="#"])').filter(function () {
             if (typeof(this.href) != 'string')
 			    return false;
             if (this.href.substr(0, 10).toLowerCase() === 'data:image')
