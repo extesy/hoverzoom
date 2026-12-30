@@ -947,6 +947,10 @@
         "message": "Skrolla nedåt eller klicka var som helst på sidan för att väcka HoverZoom+!",
         "description": "[options] FAQ Answer 7"
     },
+    "optFAQ_Q8": {
+        "message": "Hur kan jag stödja Hover Zoom+?",
+        "description": "[options] FAQ Question 8. Leave 'Hover Zoom+' untranslated."
+    },
     "optActionKeyTitle": {
         "message": "Aktivera HoverZoom+",
         "description": "[options] Action key title"
@@ -1086,6 +1090,30 @@
     "optFooterReportIssue": {
         "message": "Rapportera bugg",
         "description": "[options] Report a bug link in page footer"
+    },
+    "optFooterSupport": {
+        "message": "Stöd",
+        "description": "[options] Support link in sidebar footer that opens the support dialog."
+    },
+    "optSupportTitle": {
+        "message": "Stöd Hover Zoom+",
+        "description": "[options] [popup] Heading for the support dialog and tooltip for the popup support icon. Leave 'Hover Zoom+' untranslated."
+    },
+    "optSupportIntro": {
+        "message": "Hover Zoom+ har varit gratis, öppen källkod och utan reklam eller spårning sedan 2014. Om du använder tillägget regelbundet och vill hjälpa till att täcka löpande webbplatsfixar och underhåll kan du stödja projektet nedan.",
+        "description": "[options] Introductory paragraph in the support dialog and FAQ explaining optional ways to support the project. Leave 'Hover Zoom+' untranslated."
+    },
+    "optSupportOtherWays": {
+        "message": "Andra sätt att hjälpa:",
+        "description": "[options] Label in the support dialog before links to non-financial ways to contribute (translating, reporting bugs)."
+    },
+    "optSupportTranslate": {
+        "message": "Hjälp till att översätta",
+        "description": "[options] Link label pointing to the Crowdin translation project."
+    },
+    "optButtonClose": {
+        "message": "Stäng",
+        "description": "[options] Close button label inside the support dialog."
     },
     "optFooterVersionCopyright": {
         "message": "Version $1 - © 2014-$2 Oleg Anashkin",
