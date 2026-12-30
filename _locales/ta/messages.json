@@ -947,6 +947,10 @@
         "message": "HoverZoom+ ஐ எழுப்ப பக்கத்தில் கீழே உருட்டவும் அல்லது எங்காவது கிளிக் செய்யவும்!",
         "description": "[options] FAQ Answer 7"
     },
+    "optFAQ_Q8": {
+        "message": "Hover Zoom+ ஐ நான் எவ்வாறு ஆதரிக்கலாம்?",
+        "description": "[options] FAQ Question 8. Leave 'Hover Zoom+' untranslated."
+    },
     "optActionKeyTitle": {
         "message": "HoverZoom+ ஐ இயக்கு",
         "description": "[options] Action key title"
@@ -1086,6 +1090,30 @@
     "optFooterReportIssue": {
         "message": "பிழையைப் புகாரளி",
         "description": "[options] Report a bug link in page footer"
+    },
+    "optFooterSupport": {
+        "message": "ஆதரவு",
+        "description": "[options] Support link in sidebar footer that opens the support dialog."
+    },
+    "optSupportTitle": {
+        "message": "Hover Zoom+ ஐ ஆதரிக்கவும்",
+        "description": "[options] [popup] Heading for the support dialog and tooltip for the popup support icon. Leave 'Hover Zoom+' untranslated."
+    },
+    "optSupportIntro": {
+        "message": "Hover Zoom+ 2014 முதல் இலவசமாகவும், திறந்த மூலமாகவும், விளம்பரங்கள் அல்லது கண்காணிப்பு இல்லாமலும் இயங்கி வருகிறது. இதை நீங்கள் தொடர்ந்து பயன்படுத்தி, தள திருத்தங்கள் மற்றும் தொடர்ச்சியான பராமரிப்பிற்கு உதவ விரும்பினால், கீழே இத்திட்டத்தை ஆதரிக்கலாம்.",
+        "description": "[options] Introductory paragraph in the support dialog and FAQ explaining optional ways to support the project. Leave 'Hover Zoom+' untranslated."
+    },
+    "optSupportOtherWays": {
+        "message": "உதவக்கூடிய பிற வழிகள்:",
+        "description": "[options] Label in the support dialog before links to non-financial ways to contribute (translating, reporting bugs)."
+    },
+    "optSupportTranslate": {
+        "message": "மொழிபெயர்க்க உதவவும்",
+        "description": "[options] Link label pointing to the Crowdin translation project."
+    },
+    "optButtonClose": {
+        "message": "மூடு",
+        "description": "[options] Close button label inside the support dialog."
     },
     "optFooterVersionCopyright": {
         "message": "பதிப்பு $1 - © 2014-$2 Oleg Anashkin",
