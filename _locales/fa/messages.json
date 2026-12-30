@@ -947,6 +947,10 @@
         "message": "برای فعال کردن دوباره HoverZoom+، صفحه را به پایین پیمایش کنید یا روی هر جایی از صفحه کلیک کنید!",
         "description": "[options] FAQ Answer 7"
     },
+    "optFAQ_Q8": {
+        "message": "چگونه می‌توانم از Hover Zoom+ حمایت کنم؟",
+        "description": "[options] FAQ Question 8. Leave 'Hover Zoom+' untranslated."
+    },
     "optActionKeyTitle": {
         "message": "فعال کردن HoverZoom+",
         "description": "[options] Action key title"
@@ -1086,6 +1090,30 @@
     "optFooterReportIssue": {
         "message": "گزارش اشکال",
         "description": "[options] Report a bug link in page footer"
+    },
+    "optFooterSupport": {
+        "message": "حمایت",
+        "description": "[options] Support link in sidebar footer that opens the support dialog."
+    },
+    "optSupportTitle": {
+        "message": "حمایت از Hover Zoom+",
+        "description": "[options] [popup] Heading for the support dialog and tooltip for the popup support icon. Leave 'Hover Zoom+' untranslated."
+    },
+    "optSupportIntro": {
+        "message": "افزونه Hover Zoom+ از سال ۲۰۱۴ رایگان، متن‌باز و بدون تبلیغات یا ردیابی بوده است. اگر به‌طور منظم از آن استفاده می‌کنید و می‌خواهید به پوشش هزینه‌های رفع مشکل سایت‌ها و نگهداری مداوم کمک کنید، می‌توانید از طریق لینک‌های زیر از پروژه حمایت کنید.",
+        "description": "[options] Introductory paragraph in the support dialog and FAQ explaining optional ways to support the project. Leave 'Hover Zoom+' untranslated."
+    },
+    "optSupportOtherWays": {
+        "message": "راه‌های دیگر برای کمک:",
+        "description": "[options] Label in the support dialog before links to non-financial ways to contribute (translating, reporting bugs)."
+    },
+    "optSupportTranslate": {
+        "message": "کمک به ترجمه",
+        "description": "[options] Link label pointing to the Crowdin translation project."
+    },
+    "optButtonClose": {
+        "message": "بستن",
+        "description": "[options] Close button label inside the support dialog."
     },
     "optFooterVersionCopyright": {
         "message": "نسخه $1 - © 2014-$2 Oleg Anashkin",
