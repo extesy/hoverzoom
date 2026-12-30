@@ -947,6 +947,10 @@
         "message": "เลื่อนหน้าลงหรือคลิกที่ใดก็ได้บนหน้าเว็บเพื่อปลุก HoverZoom+!",
         "description": "[options] FAQ Answer 7"
     },
+    "optFAQ_Q8": {
+        "message": "ฉันจะสนับสนุน Hover Zoom+ ได้อย่างไร?",
+        "description": "[options] FAQ Question 8. Leave 'Hover Zoom+' untranslated."
+    },
     "optActionKeyTitle": {
         "message": "เปิดใช้งาน HoverZoom+",
         "description": "[options] Action key title"
@@ -1086,6 +1090,30 @@
     "optFooterReportIssue": {
         "message": "รายงานข้อผิดพลาด",
         "description": "[options] Report a bug link in page footer"
+    },
+    "optFooterSupport": {
+        "message": "สนับสนุน",
+        "description": "[options] Support link in sidebar footer that opens the support dialog."
+    },
+    "optSupportTitle": {
+        "message": "สนับสนุน Hover Zoom+",
+        "description": "[options] [popup] Heading for the support dialog and tooltip for the popup support icon. Leave 'Hover Zoom+' untranslated."
+    },
+    "optSupportIntro": {
+        "message": "Hover Zoom+ ใช้งานได้ฟรี เป็นโอเพนซอร์ส และไม่มีโฆษณาหรือการติดตามมาตั้งแต่ปี 2014 หากคุณใช้งานเป็นประจำและต้องการช่วยสนับสนุนการแก้ไขเว็บไซต์และการดูแลรักษาอย่างต่อเนื่อง คุณสามารถสนับสนุนโปรเจกต์ได้ด้านล่าง",
+        "description": "[options] Introductory paragraph in the support dialog and FAQ explaining optional ways to support the project. Leave 'Hover Zoom+' untranslated."
+    },
+    "optSupportOtherWays": {
+        "message": "วิธีอื่นในการช่วยเหลือ:",
+        "description": "[options] Label in the support dialog before links to non-financial ways to contribute (translating, reporting bugs)."
+    },
+    "optSupportTranslate": {
+        "message": "ช่วยแปลภาษา",
+        "description": "[options] Link label pointing to the Crowdin translation project."
+    },
+    "optButtonClose": {
+        "message": "ปิด",
+        "description": "[options] Close button label inside the support dialog."
     },
     "optFooterVersionCopyright": {
         "message": "เวอร์ชัน $1 - © 2014-$2 Oleg Anashkin",
