@@ -1,11 +1,11 @@
-Passe o rato por cima de qualquer miniatura de imagem ou vídeo para a ver em tamanho real, ajustada automaticamente à janela do navegador. Não precisa de clicar em links nem abrir separadores extra só para ver uma imagem.
+Passe o rato sobre qualquer miniatura de imagem ou vídeo para ver a versão em tamanho original, ajustada automaticamente à janela do navegador. Não precisa de clicar em links nem de abrir separadores adicionais só para ver uma imagem.
 
 Funcionalidades:
-- Funciona em mais de 350 sites populares, além de links diretos de imagem, vídeo e áudio em qualquer parte da web.
-- Suporta galerias de várias imagens (use a roda do rato ou as teclas de seta para mudar de imagem) e reprodução direta de vídeo e áudio.
-- Atalhos de teclado e rato para bloquear, ampliar e mover pré-visualizações, guardar ficheiros, copiar imagens ou links, ou exigir uma tecla premida antes de ampliar.
-- Desative a extensão em sites específicos a partir do popup da barra de ferramentas ou mude para o modo de lista branca em Opções.
+- Funciona em mais de 350 sites populares e com links diretos para imagens, vídeos e áudio em qualquer parte da web.
+- Suporta galerias de imagens (utilize a roda do rato ou as teclas de direção para mudar de imagem) e permite reproduzir vídeo e áudio diretamente na página.
+- Atalhos de teclado e de rato para fixar, ampliar, reduzir e deslocar pré-visualizações, guardar ficheiros e copiar imagens ou links. Também é possível exigir que se mantenha uma tecla premida para ampliar.
+- Desative a extensão em sites específicos através da janela pop-up da barra de ferramentas ou ative o modo de lista de sites permitidos em Opções.
 
-O Hover Zoom+ é gratuito, de código aberto e não recolhe quaisquer dados do utilizador nem estatísticas. O acesso aos sites é utilizado apenas para encontrar e carregar imagens e vídeos em tamanho real. A transferência de ficheiros e a adição de links visualizados ao histórico do navegador utilizam permissões opcionais, pedidas apenas se ativar essas funcionalidades.
+O Hover Zoom+ é gratuito, de código aberto e não recolhe dados dos utilizadores nem estatísticas de utilização. O acesso aos sites é utilizado apenas para encontrar e carregar imagens e vídeos no tamanho original. A transferência de ficheiros e a adição dos links dos conteúdos visualizados ao histórico do navegador requerem permissões opcionais, que só são solicitadas se ativar essas funcionalidades.
 
-Os sites alteram por vezes a sua estrutura, o que pode interromper a ampliação até a extensão ser atualizada. Se algo deixar de funcionar, comunique-o no separador de Suporte ou no GitHub: https://github.com/extesy/hoverzoom/issues
+Por vezes, os sites alteram a sua estrutura, o que pode fazer com que a ampliação deixe de funcionar até a extensão ser atualizada. Se algo deixar de funcionar, comunique o problema no separador «Suporte» ou no GitHub: https://github.com/extesy/hoverzoom/issues
