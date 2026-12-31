@@ -44,7 +44,7 @@
         "description": "[options] Button label in Options sidebar footer, reset dialog, and Popup footer. Keep identical to optButtonResetAllBannedImages."
     },
     "optSaved": {
-        "message": "Opções guardadas. Algumas definições podem exigir que recarregue a página.",
+        "message": "Guardado. Se necessário, recarregue a página.",
         "description": "[options] Toast notification shown after options are auto-saved."
     },
     "optPageGeneral": {
@@ -72,7 +72,7 @@
         "description": "[options] Adjust the size of zoomed images option"
     },
     "optZoomFactorUnitName": {
-        "message": "vez(es)",
+        "message": "×",
         "description": "[options] Multiplier unit right after the zoom factor number (e.g. '2 times'), NOT clock time or percentage."
     },
     "optZoomFactorTooltip": {
@@ -116,7 +116,7 @@
         "description": "[options] Caption dropdown option placing captions below the image. Keep identical to optDetailsLocationBelow."
     },
     "optCaptionLocationNone": {
-        "message": "Nenhuma",
+        "message": "Não mostrar",
         "description": "[options] Caption dropdown option hiding captions completely. Keep identical to optDetailsLocationNone."
     },
     "optDetailsLocation": {
@@ -136,7 +136,7 @@
         "description": "[options] Details dropdown option placing metadata below the image. Keep identical to optCaptionLocationBelow."
     },
     "optDetailsLocationNone": {
-        "message": "Nenhuma",
+        "message": "Não mostrar",
         "description": "[options] Details dropdown option hiding metadata completely. Keep identical to optCaptionLocationNone."
     },
     "optFontOutline": {
@@ -148,7 +148,7 @@
         "description": "[options] Tooltip for outline option"
     },
     "optMouseUnderlap": {
-        "message": "Estender imagens ampliadas por baixo do ponteiro do rato",
+        "message": "Permitir que as imagens ampliadas se estendam por baixo do ponteiro do rato",
         "description": "[options] Toggle allowing zoomed previews to extend underneath the mouse cursor (when unchecked, previews shrink to avoid covering the cursor)."
     },
     "optMouseUnderlapTooltip": {
@@ -168,7 +168,7 @@
         "description": "[options] Use zoom factor for lock image option"
     },
     "optLockImageZoomFactorEnabledTooltip": {
-        "message": "Se pressionar a tecla de atalho “Bloquear imagem no ecrã” duas vezes, a imagem será ampliada para 100% por predefinição. Se ativar esta opção, a ampliação será feita de acordo com o fator de ampliação",
+        "message": "Por predefinição, prima duas vezes a tecla de atalho «Fixar imagem no ecrã» para ampliar a imagem. Se esta opção estiver ativada, aplica-se o fator de ampliação definido. Se estiver desativada, a imagem é apresentada a 100%",
         "description": "[options] Tooltip for lock zoom factor option. Match the translated label of optLockImageKeyTitle."
     },
     "optLockImageZoomDefaultEnabled": {
@@ -176,7 +176,7 @@
         "description": "[options] Locked images start zoomed in option"
     },
     "optLockImageZoomDefaultEnabledTooltip": {
-        "message": "Se pressionar a tecla de atalho “Bloquear imagem no ecrã” duas vezes, a imagem será ampliada por predefinição. Se ativar esta opção, a ampliação será feita logo na primeira vez que pressionar",
+        "message": "Por predefinição, é necessário premir duas vezes a tecla de atalho «Fixar imagem no ecrã» para ampliar a imagem. Com esta opção ativada, basta premi-la uma vez para ampliar a imagem",
         "description": "[options] Tooltip for locked images start zoomed in option. Match the translated label of optLockImageKeyTitle."
     },
     "optPageActionEnabled": {
@@ -188,7 +188,7 @@
         "description": "[options] Tooltip for change toolbar icon option."
     },
     "optShowWhileLoading": {
-        "message": "Mostrar imagens ampliadas enquanto carregam",
+        "message": "Mostrar imagens ampliadas durante o carregamento",
         "description": "[options] Show zoomed pictures while loading option"
     },
     "optShowWhileLoadingTooltip": {
@@ -224,7 +224,7 @@
         "description": "[options] NEGATED checkbox: when checked, scrolling the mouse wheel does NOT seek inside videos (album wheel navigation still works)."
     },
     "optDisableMouseWheelForVideoTooltip": {
-        "message": "Navega pelos álbuns, mas não avança nem recua nos vídeos",
+        "message": "Permite navegar nas galerias sem avançar nem recuar nos vídeos",
         "description": "[options] Tooltip clarifying that checking this option disables wheel seeking in videos while keeping album wheel navigation enabled."
     },
     "optZoomVideos": {
@@ -240,11 +240,11 @@
         "description": "[options] Changing video position amount option"
     },
     "optVideoPositionStepUnitName": {
-        "message": "seg",
+        "message": "s",
         "description": "[options] Short unit abbreviation for seconds next to video seek step input. Keep identical to optDurationUnitName."
     },
     "optVideoPositionStepTooltip": {
-        "message": "Avança ou recua o vídeo pelo número de segundos indicado",
+        "message": "Avança ou recua no vídeo o número de segundos indicado",
         "description": "[options] Tooltip for changing video position option"
     },
     "optMuteVideos": {
@@ -308,7 +308,7 @@
         "description": "[options] Enable shadow behind image viewer option"
     },
     "optEnableViewerShadowTooltip": {
-        "message": "Adiciona uma pequena sombra atrás do visualizador de imagens ampliadas, destacando-o melhor do fundo",
+        "message": "Adiciona uma pequena sombra atrás do visualizador para o destacar do fundo",
         "description": "[options] Tooltip for enable shadow behind image viewer option."
     },
     "optEnableCaptionDetailShadow": {
@@ -336,7 +336,7 @@
         "description": "[options] Unit name (percentage) for halo size"
     },
     "optAmbilightHaloSizeTooltip": {
-        "message": "Tamanho do brilho em torno da imagem ampliada (0%: sem brilho)",
+        "message": "Tamanho do halo luminoso em torno da imagem ampliada (0%: sem halo)",
         "description": "[options] Tooltip for size of halo"
     },
     "optAmbilightBackgroundOpacity": {
@@ -364,7 +364,7 @@
         "description": "[options] Tooltip for adjust the zoomed image padding size option"
     },
     "optFullZoomHidesDetailsCaptions": {
-        "message": "A tecla de ampliação completa oculta os detalhes e as legendas",
+        "message": "A tecla de ampliação total oculta os detalhes e as legendas",
         "description": "[options] Full zoom key hides details and captions option"
     },
     "optFullZoomHidesDetailsCaptionsTooltip": {
@@ -520,11 +520,11 @@
         "description": "[options] Page title for site options"
     },
     "optSectionSitesEnabled": {
-        "message": "Links em que o Hover Zoom+ deve estar ativo",
+        "message": "Endereços em que o Hover Zoom+ deve estar ativo",
         "description": "[options] Page section heading for enabling Hover Zoom+ on specific sites (whitelist mode)."
     },
     "optSectionSitesDisabled": {
-        "message": "Links em que o Hover Zoom+ deve estar inativo",
+        "message": "Endereços em que o Hover Zoom+ deve estar inativo",
         "description": "[options] Page section heading for disabling Hover Zoom+ on specific sites (blacklist mode)."
     },
     "optWhitelistMode": {
@@ -540,7 +540,7 @@
         "description": "[options] Placeholder for a site url input box"
     },
     "optSiteDisclaimer": {
-        "message": "Tenha em atenção que os filtros de domínio podem sobrepor-se. Por exemplo, se tiver adicionado «picasaweb.google.com» e «google.com» à lista, remover «picasaweb.google.com» não voltará a ativar o Picasa Web Albums, pois o site continuará excluído pelo filtro «google.com».",
+        "message": "O Hover Zoom+ guarda apenas o domínio de cada endereço. Os filtros podem sobrepor-se. Por exemplo, se excluir «picasaweb.google.com» e «google.com» e depois remover apenas «picasaweb.google.com», o filtro «google.com» mantém a extensão desativada no Picasa Web Albums.",
         "description": "[options] Disclaimer on the sites option page"
     },
     "optButtonAddSite": {
@@ -580,7 +580,7 @@
         "description": "[options] Enable albums support option"
     },
     "optEnableNoFocusMsg": {
-        "message": "Ativar a mensagem de sobreposição de foco das Teclas de Atalho",
+        "message": "Avisar se as teclas de atalho não funcionarem por falta de foco da página",
         "description": "[options] Enable Action Keys focus overlay message option"
     },
     "optEnableNoFocusMsgTooltip": {
@@ -604,7 +604,7 @@
         "description": "[options] Unit name (percentage) for opacity option"
     },
     "optDetailsSelectorTooltip": {
-        "message": "Selecione quais os detalhes a mostrar, caso os detalhes sejam apresentados",
+        "message": "Selecione os detalhes a apresentar, caso a opção de os mostrar esteja ativada",
         "description": "[options] Tooltip for details selector"
     },
     "optTitleBoxDetails": {
@@ -648,7 +648,7 @@
         "description": "[options] Compact metadata checkbox in viewer details bar: displays pixel dimensions (width x height)."
     },
     "optBelowPositionOffset": {
-        "message": "Deslocamento da posição abaixo:",
+        "message": "Deslocamento do texto abaixo da imagem:",
         "description": "[options] Below offset option"
     },
     "optBelowPositionOffsetTooltip": {
@@ -656,7 +656,7 @@
         "description": "[options] Tooltip for below position offset"
     },
     "optAbovePositionOffset": {
-        "message": "Deslocamento da posição acima:",
+        "message": "Deslocamento do texto acima da imagem:",
         "description": "[options] Above offset option"
     },
     "optAbovePositionOffsetTooltip": {
@@ -668,7 +668,7 @@
         "description": "[options] Unit badge showing pixels or percent ('px/%') for text offset input."
     },
     "optBelowPositionOffsetUnitTooltip": {
-        "message": "Selecione entre deslocamento em píxeis ou em percentagem",
+        "message": "Permite escolher entre um deslocamento em píxeis ou em percentagem",
         "description": "[options] Tooltip for setting unit for below position offset"
     },
     "optBelowPositionOffsetUnitPixel": {
@@ -680,7 +680,7 @@
         "description": "[options] Unit dropdown option: percent ('%'). Keep identical to optAbovePositionOffsetUnitPercent."
     },
     "optAbovePositionOffsetUnitTooltip": {
-        "message": "Selecione entre deslocamento em píxeis ou em percentagem",
+        "message": "Permite escolher entre um deslocamento em píxeis ou em percentagem",
         "description": "[options] Tooltip for setting unit for above position offset"
     },
     "optAbovePositionOffsetUnitPixel": {
@@ -708,7 +708,7 @@
         "description": "[options] Display image loader option"
     },
     "optUseSeparateTabOrWindowForUnloadableUrlsTooltip": {
-        "message": "Útil em sites HTTPS, como o Google Images, que impedem o carregamento de imagens HTTP",
+        "message": "Útil em sites HTTPS, como o Google Imagens, que impedem o carregamento de imagens por HTTP",
         "description": "[options] Tooltip for using separate tab or window for unloadable urls option"
     },
     "optUseSeparateTabOrWindowForUnloadableUrls": {
@@ -728,11 +728,11 @@
         "description": "[options] Tooltip for download folder option"
     },
     "optDownloadFolderPlaceholder": {
-        "message": "Exemplo: animals/cats",
+        "message": "Exemplo: animais/gatos",
         "description": "[options] Placeholder for download folder option"
     },
     "optDownloadFolder": {
-        "message": "Guardar imagens, vídeos e áudios na pasta: Downloads/",
+        "message": "Guardar imagens, vídeos e áudio em «Transferências»: Downloads/",
         "description": "[options] Label directly before subfolder input. Keep the literal 'Downloads/' prefix."
     },
     "optRenameDownloadsTooltip": {
@@ -788,7 +788,7 @@
         "description": "[options] Tooltip for replace original filename when downloading option"
     },
     "optDownloadReplaceOriginalFilenamePlaceholder": {
-        "message": "Exemplo: fullsize_image",
+        "message": "Exemplo: imagem_original",
         "description": "[options] Placeholder example for replacement filename (without extension)."
     },
     "optDownloadReplaceOriginalFilename": {
@@ -872,11 +872,11 @@
         "description": "[options] Page section for Frequently Asked Questions"
     },
     "optFAQ_Q1": {
-        "message": "Editei algumas opções, mas não vejo alterações.",
+        "message": "Alterei algumas opções, mas não vejo diferenças.",
         "description": "[options] FAQ Question 1"
     },
     "optFAQ_A1_AutoSave": {
-        "message": "As opções são guardadas automaticamente assim que as altera (não é necessário botão Guardar).",
+        "message": "As opções são guardadas automaticamente assim que as altera (não é necessário clicar num botão «Guardar»).",
         "description": "[options] FAQ Answer 1 part 1 (auto-save)"
     },
     "optFAQ_Reload": {
@@ -920,7 +920,7 @@
         "description": "[options] FAQ Answer 4 step 1. Keep literal default lock key \"L\" unchanged."
     },
     "optFAQ_A4_2": {
-        "message": "A imagem ou o vídeo passa a ser apresentado no tamanho original. Pode aumentar ou diminuir a ampliação com a roda do rato.",
+        "message": "Com as predefinições de fábrica, prima novamente a tecla «L» para ver a imagem ou o vídeo no tamanho original. Pode aumentar ou diminuir a ampliação com a roda do rato.",
         "description": "[options] FAQ Answer 4 part 2"
     },
     "optFAQ_Q5": {
@@ -936,7 +936,7 @@
         "description": "[options] FAQ Answer 5 part 2"
     },
     "optFAQ_A5_3": {
-        "message": "Em Opções -> Avançadas, ative \"Ativar a mensagem de sobreposição de foco das Teclas de Atalho\", para receber uma mensagem de aviso quando a página perder o foco.",
+        "message": "Em Opções -> Avançadas, selecione «Avisar se as teclas de atalho não funcionarem por falta de foco da página» para receber um aviso quando a página perder o foco.",
         "description": "[options] FAQ instruction referencing UI path. Match translated labels for optPageAdvanced and optEnableNoFocusMsg."
     },
     "optFAQ_Q7": {
@@ -1068,7 +1068,7 @@
         "description": "[options] Action key title"
     },
     "optFlipImageKeyDescription": {
-        "message": "Pressione esta tecla para inverter alternadamente a imagem vertical e horizontalmente. Útil para ler textos e logótipos em imagens ou vídeos espelhados.",
+        "message": "Prima esta tecla para espelhar alternadamente a imagem ou o vídeo na horizontal e na vertical. Útil para ler textos e logótipos em imagens ou vídeos espelhados.",
         "description": "[options] Action key description"
     },
     "optRotateImageKeyTitle": {
@@ -1076,7 +1076,7 @@
         "description": "[options] Action key title. Rotates the image or video."
     },
     "optRotateImageKeyDescription": {
-        "message": "Pressione esta tecla para rodar a imagem.",
+        "message": "Prima esta tecla para rodar a imagem ou o vídeo.",
         "description": "[options] Action key description. Rotates the image or video."
     },
     "optFooterSourceCode": {
@@ -1100,7 +1100,7 @@
         "description": "[options] [popup] Heading for the support dialog and tooltip for the popup support icon. Leave 'Hover Zoom+' untranslated."
     },
     "optSupportIntro": {
-        "message": "O Hover Zoom+ é gratuito, de código aberto e sem anúncios nem rastreamento desde 2014. Se o utiliza regularmente e pretende ajudar a cobrir correções de sites e a manutenção contínua, pode apoiar o projeto abaixo.",
+        "message": "Desde 2014, o Hover Zoom+ é gratuito, de código aberto e não apresenta anúncios nem utiliza mecanismos de rastreio. Se o utiliza regularmente e pretende ajudar a cobrir os custos das correções de compatibilidade com os sites e da manutenção, pode apoiar o projeto abaixo.",
         "description": "[options] Introductory paragraph in the support dialog and FAQ explaining optional ways to support the project. Leave 'Hover Zoom+' untranslated."
     },
     "optSupportOtherWays": {
@@ -1120,7 +1120,7 @@
         "description": "[options] Copyright and version line in sidebar footer. '$1' is version, '$2' is current year. Keep '$1', '$2', '2014-$2', and 'Oleg Anashkin' unchanged."
     },
     "msgClickPageToPlayVideo": {
-        "message": "clique em qualquer lugar na página e passe o rato novamente",
+        "message": "clique em qualquer ponto da página e volte a passar o rato sobre o conteúdo",
         "description": "[viewer] Overlay message shown when browser autoplay policy requires a click on the page before playing zoomed video."
     },
     "msgClickPageToActivateActionKeys": {
@@ -1156,19 +1156,19 @@
         "description": "[options] Search placeholder for filtering plugins list"
     },
     "optPluginCount": {
-        "message": "$1 de $2 ativados",
+        "message": "Ativados: $1 de $2",
         "description": "[options] Counter in Plugins toolbar. '$1' is enabled count, '$2' is total count. Keep '$1' and '$2' unchanged."
     },
     "optButtonResetConfirm": {
-        "message": "Clique novamente para confirmar",
+        "message": "Volte a clicar para confirmar",
         "description": "[popup] Inline confirmation label shown on Reset button after first click (2-click confirm)."
     },
     "optResetConfirmMessage": {
-        "message": "Repor todas as opções do Hover Zoom+ para as predefinições de fábrica?",
+        "message": "Repor as predefinições de fábrica do Hover Zoom+?",
         "description": "[options] Confirmation dialog body text before resetting all options to factory defaults."
     },
     "optResetDone": {
-        "message": "Opções repostas para as predefinições de fábrica.",
+        "message": "Reposição concluída.",
         "description": "[options] Notification after resetting options to factory settings"
     },
     "optButtonCopy": {
