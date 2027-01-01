@@ -109,9 +109,10 @@ hoverZoomPlugins.push({
 
     // Profile pictures
     // sample: https://styles.redditmedia.com/t5_ni2xw/styles/profileIcon_693gst64kzfa1.png?width=64&height=64&frame=1&auto=webp&crop=64%3A64%2Csmart&s=...
-    //   full: https://styles.redditmedia.com/t5_ni2xw/styles/profileIcon_693gst64kzfa1.png
+    //   full: https://styles.redditmedia.com/t5_ni2xw/styles/profileIcon_693gst64kzfa1.png?
+    // The user card shows the icon without a query, so a bare "?" keeps the full URL different from src.
     const profileIcons = [];
-    hoverZoom.urlReplace(profileIcons, 'img[src*="//styles.redditmedia.com/"][src*="/profileIcon_"]', /\?.*$/, '');
+    hoverZoom.urlReplace(profileIcons, 'img[src*="//styles.redditmedia.com/"][src*="/profileIcon_"]', /(\?.*)?$/, '?');
     callback($(profileIcons), this.name);
 
     // Encoded ampersands break the signature
