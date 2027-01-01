@@ -1578,6 +1578,14 @@
         },
         {
             "js": [
+                "plugins/gocomics.js"
+            ],
+            "matches": [
+                "*://*.gocomics.com/*"
+            ]
+        },
+        {
+            "js": [
                 "plugins/gog.js"
             ],
             "matches": [
